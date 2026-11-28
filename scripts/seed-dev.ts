@@ -145,7 +145,7 @@ async function main() {
   const storagePath = `${demoCourses.classroom.id}/b1000000-0000-4000-8000-000000000001.pdf`;
 
   // The same slides in English: a file material holds one file per language.
-  const pdfEn = buildSamplePdf(6, "AI Training - sample slides (English)");
+  const pdfEn = buildSamplePdf(6, "AI Training - English sample slides");
   const storagePathEn = `${demoCourses.classroom.id}/b1000000-0000-4000-8000-000000000002.pdf`;
 
   for (const [path, bytes] of [
