@@ -146,6 +146,12 @@ Two rules hold everywhere:
   form, which visitors cannot write to the database themselves.
 - **Text is bilingual by column.** Catalogue names and titles are required in both languages;
   modules and materials need one, and the interface falls back to the other and says so.
+- **So are the resources.** A file, video, Google document or link holds one version per
+  language: Portuguese, the default, in `url` / `storage_path` / `file_name` / `mime_type` /
+  `size_bytes`, and an optional English one in the same columns ending in `_en`. At least one
+  is required. A learner gets the version in the language they use, else the other one, with a
+  note saying so (`src/lib/i18n/resource.ts`). Downloads and links name the language
+  (`?lang=en`; Portuguese needs none). Backups carry both files.
 
 And one more for the back-office:
 

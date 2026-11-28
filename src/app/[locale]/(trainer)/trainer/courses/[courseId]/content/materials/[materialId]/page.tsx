@@ -14,6 +14,7 @@ import {
   fetchCourseEditions,
   fetchCourseLearners,
   fetchEditableMaterial,
+  type StoredFile,
 } from "@/lib/dal/trainer-queries";
 import { formatFileSize } from "@/lib/files/rules";
 import { routes } from "@/lib/routes";
@@ -57,6 +58,17 @@ export default async function EditMaterialPage({ params, searchParams }: Props) 
   // Opened from one edition's view of the content: saving or cancelling goes back to it.
   const view = editions.find((candidate) => candidate.id === asked.edition) ?? null;
   const isQuiz = material.kind === "quiz";
+  /** A language's uploaded file, as the form shows it: what it is, and where to open it. */
+  const currentFile = (file: StoredFile | null, lang: "pt" | "en") =>
+    file
+      ? {
+          name: file.name,
+          details: [fileTypeLabel(file.name), formatFileSize(file.sizeBytes, locale)]
+            .filter(Boolean)
+            .join(" · "),
+          downloadHref: routes.materialDownload(material.id, lang),
+        }
+      : undefined;
   const [questions, results, learners] = isQuiz
     ? await Promise.all([
         fetchQuizForEdit(supabase, material.id),
@@ -82,20 +94,10 @@ export default async function EditMaterialPage({ params, searchParams }: Props) 
         }))}
         viewEdition={view?.id}
         questions={questions}
-        currentFile={
-          material.file
-            ? {
-                name: material.file.name,
-                details: [
-                  fileTypeLabel(material.file.name),
-                  formatFileSize(material.file.sizeBytes, locale),
-                ]
-                  .filter(Boolean)
-                  .join(" · "),
-                downloadHref: routes.materialDownload(material.id),
-              }
-            : undefined
-        }
+        currentFiles={{
+          pt: currentFile(material.files.pt, "pt"),
+          en: currentFile(material.files.en, "en"),
+        }}
       />
 
       {isQuiz ? (

@@ -1,7 +1,8 @@
-import { areaColors, type AreaColor, type Locale } from "@/config/site";
+import { areaColors, defaultLocale, type AreaColor, type Locale } from "@/config/site";
 import { parseEmbed, type ParsedEmbed } from "@/lib/embeds/parse";
 import { isUuid } from "@/lib/ids";
 import { pickLocalized, translationGaps } from "@/lib/i18n/localized";
+import { pickResource, resourceIn, resourceLanguages } from "@/lib/i18n/resource";
 import { levelStep } from "./catalog-queries";
 import type { Bilingual } from "./mutations";
 import { byEditionOrder, bySortOrder } from "./order";
@@ -359,18 +360,24 @@ export async function fetchCourseEditions(
 // Course content
 // ---------------------------------------------------------------------------------------------
 
+export type StoredFile = { name: string; mimeType: string; sizeBytes: number };
+
 export type BuilderMaterial = {
   id: string;
   kind: MaterialKind;
   title: Bilingual;
   description: Bilingual;
-  contentLanguage: Locale | null;
+  /** Languages the material's video, document, file or link exists in; empty for text. */
+  languages: Locale[];
   isPublished: boolean;
-  /** The address as stored, for videos, Google documents and links. */
-  url: string | null;
-  /** Frame details when the stored address is a supported video or Google document. */
+  /** The address of each language's version as stored, for videos, documents and links. */
+  urls: Bilingual;
+  /** Frame details of the default version, when it is a supported video or Google document. */
   embed: ParsedEmbed | null;
-  file: { name: string; mimeType: string; sizeBytes: number } | null;
+  /** The default version's file (the other language's when it has no Portuguese one). */
+  file: StoredFile | null;
+  /** Each language's file, for uploads. */
+  files: Record<Locale, StoredFile | null>;
   /** Languages the title, description or text has not been translated into. */
   gaps: Locale[];
   /** The one edition that shows the material; null when every edition of the course does. */
@@ -387,28 +394,34 @@ export type BuilderModule = {
   materials: BuilderMaterial[];
 };
 
+function storedFile(row: MaterialRow, lang: Locale): StoredFile | null {
+  const resource = resourceIn(row, lang);
+  return row.kind === "file" && resource.fileName
+    ? {
+        name: resource.fileName,
+        mimeType: resource.mimeType ?? "application/octet-stream",
+        sizeBytes: resource.sizeBytes ?? 0,
+      }
+    : null;
+}
+
 function toBuilderMaterial(row: MaterialRow, hiddenIn: string[] = []): BuilderMaterial {
+  const shown = pickResource(row, defaultLocale);
+  const files = { pt: storedFile(row, "pt"), en: storedFile(row, "en") };
   return {
     id: row.id,
     kind: row.kind,
     title: both(row, "title"),
     description: both(row, "description"),
-    contentLanguage:
-      row.content_language === "pt" || row.content_language === "en" ? row.content_language : null,
+    languages: resourceLanguages(row),
     isPublished: row.is_published,
-    url: row.url,
+    urls: { pt: row.url ?? "", en: row.url_en ?? "" },
     embed:
-      (row.kind === "video" || row.kind === "embed") && row.url
-        ? parseEmbed(row.kind, row.url)
+      (row.kind === "video" || row.kind === "embed") && shown?.url
+        ? parseEmbed(row.kind, shown.url)
         : null,
-    file:
-      row.kind === "file" && row.file_name
-        ? {
-            name: row.file_name,
-            mimeType: row.mime_type ?? "application/octet-stream",
-            sizeBytes: row.size_bytes ?? 0,
-          }
-        : null,
+    file: row.kind === "file" ? (files[shown?.lang ?? "pt"] ?? null) : null,
+    files,
     gaps: translationGaps(row, ["title", "description", "body"]),
     editionId: row.edition_id,
     hiddenIn,

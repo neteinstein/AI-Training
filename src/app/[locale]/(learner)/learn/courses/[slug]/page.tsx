@@ -257,6 +257,7 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                       lang={
                         material.titleLang === locale ? undefined : htmlLang[material.titleLang]
                       }
+                      locale={locale}
                       hiddenLabel={t("hidden")}
                       openedLabel={material.kind === "quiz" ? t("handedIn") : t("opened")}
                       downloadLabel={t("download", { title: material.title })}
@@ -280,6 +281,7 @@ function MaterialRow({
   onlyIn,
   meta,
   lang,
+  locale,
   hiddenLabel,
   openedLabel,
   downloadLabel,
@@ -292,6 +294,8 @@ function MaterialRow({
   onlyIn?: string;
   meta: string;
   lang?: string;
+  /** The language the reader uses: it picks the version of a file or link that opens. */
+  locale: string;
   hiddenLabel: string;
   openedLabel: string;
   downloadLabel: string;
@@ -336,7 +340,7 @@ function MaterialRow({
     return (
       // Through the site, which notes the opening and sends the browser on.
       <a
-        href={routes.materialOpen(material.id)}
+        href={routes.materialOpen(material.id, locale)}
         target="_blank"
         rel="noopener noreferrer"
         className={rowClass}
@@ -358,7 +362,7 @@ function MaterialRow({
       {material.kind === "file" ? (
         // A plain link: the answer is a file, not a page of the app.
         <a
-          href={routes.materialDownload(material.id)}
+          href={routes.materialDownload(material.id, locale)}
           aria-label={downloadLabel}
           className="text-primary hover:bg-accent flex size-11 flex-none items-center justify-center rounded-lg transition-colors"
         >

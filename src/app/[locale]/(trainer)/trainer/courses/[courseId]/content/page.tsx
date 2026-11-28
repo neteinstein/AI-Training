@@ -333,7 +333,7 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                         </Link>
                         <span className="text-muted-foreground text-[0.8125rem]">
                           {/* The language has its own chip in this list. */}
-                          {materialMeta({ ...material, contentLanguage: null }, labels, locale)}
+                          {materialMeta(material, labels, locale)}
                         </span>
                       </span>
                       <span className="flex flex-wrap items-center gap-2">
@@ -351,9 +351,9 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                         {edition && !own && !material.isPublished ? (
                           <Chip tone="attention">{t("content.hiddenForAll")}</Chip>
                         ) : null}
-                        {material.contentLanguage ? (
-                          <Chip>{material.contentLanguage.toUpperCase()}</Chip>
-                        ) : null}
+                        {material.languages.map((language) => (
+                          <Chip key={language}>{language.toUpperCase()}</Chip>
+                        ))}
                         {material.gaps.map((gap) => (
                           <Chip key={gap} tone="attention">
                             {t("common.missing", { language: gap.toUpperCase() })}

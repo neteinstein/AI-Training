@@ -450,9 +450,7 @@
       "title": "Título",
       "description": "Descrição",
       "descriptionHelp": "Uma frase que ajude o formando a decidir se abre o material.",
-      "contentLanguage": "Idioma do conteúdo",
-      "contentLanguageHelp": "O idioma do próprio vídeo, documento ou ficheiro. Aparece como etiqueta (PT ou EN).",
-      "notSet": "Não indicar",
+      "urlOneLanguage": "O português é o idioma por omissão; acrescente também uma versão em inglês, se existir. Basta um idioma: quem usa o outro recebe a que existe.",
       "visibleLabel": "Visível para os formandos",
       "visibleHelp": "Sem esta opção, o material fica oculto até decidir mostrá-lo.",
       "url": {
@@ -474,6 +472,9 @@
       "previewOf": "Pré-visualização em {language}",
       "file": {
         "label": "Ficheiro",
+        "oneLanguage": "O português é o idioma por omissão; acrescente também uma versão em inglês, se existir. Basta um ficheiro: quem usa o outro idioma recebe o que existe.",
+        "removeVersion": "Remover a versão em {language} (a outra mantém-se)",
+        "last": "Esta é a única versão: envie outra antes de a remover.",
         "choose": "Escolher ficheiro",
         "replace": "Substituir por outro ficheiro",
         "help": "PDF, PowerPoint, Word, Excel, imagens, ZIP, MP3 ou MP4, até {max}.",
@@ -1123,6 +1124,10 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "prompt": "Prompt",
+    "resourceOnlyIn": {
+      "pt": "Este material só está disponível em português.",
+      "en": "Este material só está disponível em inglês."
+    },
     "onlyIn": {
       "pt": "Este texto só está disponível em português.",
       "en": "Este texto só está disponível em inglês."

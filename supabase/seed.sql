@@ -75,27 +75,27 @@ values
   ('d1000000-0000-4000-8000-000000000005', 'c1000000-0000-4000-8000-000000000003', 'Introdução', 'Introduction', 10);
 
 insert into public.materials
-  (id, module_id, kind, title_pt, title_en, description_pt, content_language, is_published,
-   url, body_pt, body_en, sort_order)
+  (id, module_id, kind, title_pt, title_en, description_pt, is_published,
+   url, url_en, body_pt, body_en, sort_order)
 values
   ('e1000000-0000-4000-8000-000000000002', 'd1000000-0000-4000-8000-000000000001', 'video',
    'Vídeo de exemplo', 'Example video',
-   'Um vídeo público, usado aqui apenas para mostrar como os vídeos aparecem.', 'en', true,
-   'https://www.youtube.com/watch?v=aqz-KE-bpKQ', null, null, 20),
+   'Um vídeo público, usado aqui apenas para mostrar como os vídeos aparecem.', true,
+   null, 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', null, null, 20),
   ('e1000000-0000-4000-8000-000000000003', 'd1000000-0000-4000-8000-000000000001', 'link',
    'Leitura recomendada', 'Recommended reading',
-   'Artigo de enciclopédia sobre IA generativa.', 'en', true,
-   'https://en.wikipedia.org/wiki/Generative_artificial_intelligence', null, null, 30),
+   'Artigo de enciclopédia sobre IA generativa.', true,
+   null, 'https://en.wikipedia.org/wiki/Generative_artificial_intelligence', null, null, 30),
   ('e1000000-0000-4000-8000-000000000004', 'd1000000-0000-4000-8000-000000000001', 'page',
-   'Guia de prompts', 'Prompt guide', null, null, true, null,
+   'Guia de prompts', 'Prompt guide', null, true, null, null,
    E'Um bom pedido a um assistente de IA tem quatro partes. Não precisa de as usar sempre, mas quanto mais contexto der, melhor será a resposta.\n\n## As quatro partes\n\n1. **Papel.** Diga quem o assistente deve ser.\n2. **Contexto.** Descreva a turma, o tema e o objetivo.\n3. **Tarefa.** Peça uma coisa concreta.\n4. **Formato.** Indique como quer receber a resposta.\n\n## Exemplo\n\n```prompt\nÉs um professor de Ciências do 7.º ano. Vou dar uma aula de 50 minutos sobre o ciclo da água a uma turma de 24 alunos. Cria um plano de aula com três atividades e indica o tempo de cada uma. Apresenta o resultado numa tabela.\n```\n\n> **Reveja sempre a resposta.** O assistente pode errar factos ou inventar referências.',
    E'A good request to an AI assistant has four parts. You do not need all of them every time, but the more context you give, the better the answer.\n\n## The four parts\n\n1. **Role.** Say who the assistant should be.\n2. **Context.** Describe the class, the topic and the goal.\n3. **Task.** Ask for one concrete thing.\n4. **Format.** Say how you want the answer.\n\n## Example\n\n```prompt\nYou are a Year 7 science teacher. I am teaching a 50-minute lesson on the water cycle to a class of 24 students. Create a lesson plan with three activities and the time for each. Present the result as a table.\n```\n\n> **Always review the answer.** The assistant can get facts wrong or invent references.',
    40),
   ('e1000000-0000-4000-8000-000000000005', 'd1000000-0000-4000-8000-000000000001', 'page',
-   'Notas do formador (rascunho)', null, null, null, false, null,
+   'Notas do formador (rascunho)', null, null, false, null, null,
    E'Material ainda oculto: os formandos não o veem.', null, 50),
   ('e1000000-0000-4000-8000-000000000006', 'd1000000-0000-4000-8000-000000000002', 'page',
-   'Plano de aula modelo', 'Sample lesson plan', null, null, true, null,
+   'Plano de aula modelo', 'Sample lesson plan', null, true, null, null,
    E'## Estrutura sugerida\n\n| Momento | Tempo | Atividade |\n| --- | --- | --- |\n| Abertura | 10 min | Pergunta de partida e levantamento de ideias |\n| Desenvolvimento | 30 min | Trabalho em pares com guião |\n| Fecho | 10 min | Síntese e bilhete de saída |',
    E'## Suggested structure\n\n| Stage | Time | Activity |\n| --- | --- | --- |\n| Opening | 10 min | Starter question and gathering ideas |\n| Main part | 30 min | Pair work with a guide |\n| Closing | 10 min | Summary and exit ticket |',
    10);
