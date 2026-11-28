@@ -105,6 +105,8 @@ export type Catalogue = {
   materials: {
     visible: string;
     hidden: string;
+    /** Published, but for trainers only: no learner ever sees it. */
+    trainerOnly: string;
     other: string;
     draft: string;
     unlisted: string;
@@ -200,6 +202,23 @@ export async function createCatalogue(): Promise<Catalogue> {
     .single();
   if (hiddenError || !hidden) throw new Error(`Hidden material failed: ${hiddenError?.message}`);
   materials.hidden = hidden.id;
+
+  const { data: forTrainers, error: forTrainersError } = await service
+    .from("materials")
+    .insert({
+      module_id: modules.published,
+      kind: "page",
+      title_pt: "Guia do formador",
+      body_pt: "Só para formadores",
+      is_published: true,
+      trainer_only: true,
+    })
+    .select("id")
+    .single();
+  if (forTrainersError || !forTrainers) {
+    throw new Error(`Trainer-only material failed: ${forTrainersError?.message}`);
+  }
+  materials.trainerOnly = forTrainers.id;
 
   return { areaId: area.id, levelId: level.id, courses, modules, materials };
 }

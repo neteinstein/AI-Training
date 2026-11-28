@@ -152,7 +152,9 @@
     "accessEndedTitle": "Your access has ended",
     "accessEndedText": "Access to the course materials ended on {date}, two months after your last training day. To take another course, get in touch with the training team.",
     "dataKeptUntil": "Your account and its data will be deleted after {date}, a year after your last training day.",
-    "dataKeptUntilRemoved": "Your account and its data will be deleted after {date} unless you are enrolled in a course by then."
+    "dataKeptUntilRemoved": "Your account and its data will be deleted after {date} unless you are enrolled in a course by then.",
+    "trainerOnly": "Trainers only",
+    "trainerOnlyNote": "Learners do not see this material. It is shown to you because you are a trainer."
   },
   "Conversation": {
     "title": "Messages",
@@ -534,7 +536,11 @@
         "attempts": "{count, plural, one {# attempt} other {# attempts}}",
         "lastAttempt": "Last: {date}",
         "moved": "The question is now in position {number}."
-      }
+      },
+      "trainerOnly": "Trainers only",
+      "trainerOnlyLabel": "Trainers only",
+      "trainerOnlyHelp": "Learners never see this material, visible or not: it is not shown in the course, its link does not open for them and it does not count towards progress. Trainers see it marked in amber.",
+      "trainerOnlyCount": "{count, plural, one {# for trainers only} other {# for trainers only}}"
     },
     "editions": {
       "title": "Editions",

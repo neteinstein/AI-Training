@@ -152,6 +152,16 @@ describe("course content", () => {
     expect(ids).toEqual(sorted([catalogue.materials.visible, catalogue.materials.unlisted]));
   });
 
+  test("an enrolled learner never sees a material for trainers only, even published", async () => {
+    const ids = await visibleIds(enrolled.client, "materials", [catalogue.materials.trainerOnly]);
+    expect(ids).toEqual([]);
+    const page = await enrolled.client
+      .from("materials")
+      .select("body_pt")
+      .eq("id", catalogue.materials.trainerOnly);
+    expect(page.data ?? []).toEqual([]);
+  });
+
   test("a learner who is not enrolled sees no content", async () => {
     expect(await visibleIds(outsider.client, "modules", Object.values(catalogue.modules))).toEqual(
       [],

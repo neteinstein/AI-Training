@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Tone = "good" | "neutral" | "attention";
+type Tone = "good" | "neutral" | "attention" | "trainer";
 
 const tones: Record<Tone, string> = {
   good: "bg-accent text-accent-foreground",
   neutral: "border-border bg-muted text-muted-foreground border",
   attention: "bg-highlight-tint text-highlight-foreground",
+  // Solid amber: a material only trainers see. Meant to be impossible to miss.
+  trainer: "bg-trainer text-on-trainer uppercase tracking-wide",
 };
 
 /** A small label for a state. The words carry the meaning; the colour only helps scanning. */

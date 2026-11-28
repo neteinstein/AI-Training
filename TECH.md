@@ -230,6 +230,11 @@ It prints a one-time activation link to send to that person.
 | Text page       | Written in Markdown in the back-office; raw HTML and remote images are not allowed     |
 | Quiz            | Questions with answers to choose; graded when handed in, as often as the learner likes |
 
+Any material can be marked **for trainers only** (a teacher's guide, answer keys, session
+notes). Learners never get it, published or not: it is left out of the course, of file links,
+of progress and of quizzes, by the database itself (`private.edition_materials`). Trainers see it
+in amber, with a padlock badge, in the back-office and on the learners' pages.
+
 Two things worth knowing:
 
 - **Google files are protected by Google, not by this platform.** To be embedded, a file must

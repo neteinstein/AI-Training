@@ -61,6 +61,7 @@ export function toMaterialItem(row: MaterialRow, locale: Locale, isDone = false)
     description: pickLocalized(row, "description", locale),
     contentLanguage: resource && languages.length === 1 ? resource.lang : null,
     isPublished: row.is_published,
+    trainerOnly: row.trainer_only,
     url: row.kind === "link" && resource?.url ? parseExternalLink(resource.url) : null,
     embed:
       (row.kind === "video" || row.kind === "embed") && resource?.url
