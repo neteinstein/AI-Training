@@ -168,7 +168,7 @@ test.describe("course builder", () => {
       // Editing keeps what was there; deleting asks first.
       await chooseFromMenu(page, "Leitura", "Editar");
       await expect(page.getByRole("heading", { level: 2, name: "Editar ligação" })).toBeVisible();
-      await expect(field(page, "Endereço")).toHaveValue("https://example.org/leitura");
+      await expect(field(page, "Endereço: Português")).toHaveValue("https://example.org/leitura");
       await fillBoth(page, "Título", "Leitura recomendada", "Reading");
       await page.getByRole("button", { name: "Guardar" }).click();
       await expectNotice(page, "Material guardado.");
