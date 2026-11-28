@@ -25,7 +25,12 @@ async function chooseFromMenu(page: Page, row: string, entry: string | RegExp) {
 }
 
 /** The file field of the page on screen (the page before it stays in the document, hidden). */
-const filePicker = (page: Page) => page.locator('input[type="file"]').filter({ visible: true });
+/** The file chooser of one language: Portuguese comes first, English second. */
+const filePicker = (page: Page, language: "pt" | "en" = "pt") =>
+  page
+    .locator('input[type="file"]')
+    .filter({ visible: true })
+    .nth(language === "pt" ? 0 : 1);
 
 async function addMaterial(page: Page, module: number, kind: string, heading: string) {
   await moduleCard(page, module).getByRole("link", { name: kind, exact: true }).click();
@@ -73,19 +78,25 @@ test.describe("course builder", () => {
 
       // A video: only addresses the platform can show are accepted.
       await addMaterial(page, 1, "Vídeo", "Novo vídeo");
-      await field(page, "Ligação do vídeo").fill("https://example.org/um-video");
+      await fillBoth(page, "Ligação do vídeo", "https://example.org/um-video", "");
       await fillBoth(page, "Título", "", "First steps");
       await page.getByRole("button", { name: "Criar" }).click();
       await expect(alertWith(page, "Verifique os campos assinalados.")).toBeVisible();
-      await expect(field(page, "Ligação do vídeo")).toHaveAttribute("aria-invalid", "true");
-      await field(page, "Ligação do vídeo").fill("https://youtu.be/aqz-KE-bpKQ");
-      await field(page, "Idioma do conteúdo").selectOption("en");
+      await expect(field(page, "Ligação do vídeo: Português")).toHaveAttribute(
+        "aria-invalid",
+        "true",
+      );
+      // Each language has its own address; one is enough, here the English one.
+      await fillBoth(page, "Ligação do vídeo", "", "https://youtu.be/aqz-KE-bpKQ");
       await page.getByRole("button", { name: "Criar" }).click();
       await expectNotice(page, "Material adicionado.");
 
       await addMaterial(page, 1, "Documento Google", "Novo documento Google");
-      await field(page, "Ligação do documento").fill(
+      await fillBoth(
+        page,
+        "Ligação do documento",
         "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdEFG/edit",
+        "",
       );
       await fillBoth(page, "Título", "Apresentação", "Slides");
       await page.getByRole("button", { name: "Criar" }).click();
@@ -93,7 +104,7 @@ test.describe("course builder", () => {
 
       // A link, hidden for now.
       await addMaterial(page, 1, "Ligação", "Nova ligação");
-      await field(page, "Endereço").fill("https://example.org/leitura");
+      await fillBoth(page, "Endereço", "https://example.org/leitura", "");
       await fillBoth(page, "Título", "Leitura", "Reading");
       await page.getByRole("checkbox", { name: /Visível para os formandos/ }).uncheck();
       await page.getByRole("button", { name: "Criar" }).click();

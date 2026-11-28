@@ -83,7 +83,7 @@ test.describe("a course", () => {
     await expect(first.getByText("4 materiais")).toBeVisible();
     await expect(first.getByRole("listitem")).toHaveCount(4);
 
-    await expect(first.getByText(/^PDF · .* · EN$/)).toBeVisible();
+    await expect(first.getByText(/^PDF · [^·]+$/)).toBeVisible();
     await expect(first.getByText("Vídeo · YouTube · EN")).toBeVisible();
     await expect(first.getByText("Página", { exact: true })).toBeVisible();
     // The trainer's hidden draft is not there.
