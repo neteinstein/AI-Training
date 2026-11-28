@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { hasLocale } from "next-intl";
+import { defaultLocale, locales } from "@/config/site";
 import { FILE_LINK_SECONDS, signedFileUrl } from "@/lib/dal/files";
 import { fetchMaterialFile, recordMaterialOpen } from "@/lib/dal/learner-queries";
 import { routes } from "@/lib/routes";
@@ -13,7 +15,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
  * published, or a trainer), and then redirects to an address that works for one minute.
  * Sharing the link to this handler gives nothing to someone who is not signed in and allowed.
  *
- * `?inline=1` opens the file in the browser instead of saving it.
+ * `?inline=1` opens the file in the browser instead of saving it. `?lang=en` asks for the English
+ * version (Portuguese is the default); a material with one version only gives that one.
  */
 const notFound = () =>
   new NextResponse("Not found", {
@@ -37,7 +40,13 @@ export async function GET(
     });
   }
 
-  const file = await fetchMaterialFile(supabase, materialId);
+  // Which language's version: the page names it, so a file is the one the reader was shown.
+  const asked = request.nextUrl.searchParams.get("lang");
+  const file = await fetchMaterialFile(
+    supabase,
+    materialId,
+    hasLocale(locales, asked) ? asked : defaultLocale,
+  );
   if (!file) return notFound();
 
   const inline = request.nextUrl.searchParams.get("inline") === "1";

@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { hasLocale } from "next-intl";
+import { defaultLocale, locales } from "@/config/site";
 import { fetchMaterialLink, recordMaterialOpen } from "@/lib/dal/learner-queries";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -33,7 +35,13 @@ export async function GET(
     });
   }
 
-  const url = await fetchMaterialLink(supabase, materialId);
+  // The page names the language, so the link is the one the reader was shown.
+  const asked = request.nextUrl.searchParams.get("lang");
+  const url = await fetchMaterialLink(
+    supabase,
+    materialId,
+    hasLocale(locales, asked) ? asked : defaultLocale,
+  );
   if (!url) return notFound();
   await recordMaterialOpen(supabase, materialId);
 

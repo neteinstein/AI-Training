@@ -118,16 +118,22 @@ export async function collectBackup(
 
   const files: BackupFile[] = [];
   for (const material of tables.materials ?? []) {
-    if (material.kind !== "file" || typeof material.storage_path !== "string") continue;
+    if (material.kind !== "file") continue;
     const courseId = courseOfModule.get(material.module_id as string);
-    files.push({
-      materialId: material.id as string,
-      storagePath: material.storage_path,
-      fileName: (material.file_name as string | null) ?? material.storage_path,
-      courseSlug: (courseId && slugOfCourse.get(courseId)) || "_",
-      sizeBytes: typeof material.size_bytes === "number" ? material.size_bytes : null,
-      updatedAt: material.updated_at as string,
-    });
+    // A file material may hold a file for each language: both belong in the backup.
+    for (const suffix of ["", "_en"]) {
+      const storagePath = material[`storage_path${suffix}`];
+      if (typeof storagePath !== "string") continue;
+      const size = material[`size_bytes${suffix}`];
+      files.push({
+        materialId: material.id as string,
+        storagePath,
+        fileName: (material[`file_name${suffix}`] as string | null) ?? storagePath,
+        courseSlug: (courseId && slugOfCourse.get(courseId)) || "_",
+        sizeBytes: typeof size === "number" ? size : null,
+        updatedAt: material.updated_at as string,
+      });
+    }
   }
 
   return { tables, files };
@@ -156,12 +162,16 @@ export async function fetchBackupSummary(client: Client): Promise<BackupSummary>
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await client
         .from("materials")
-        .select("size_bytes")
+        .select("storage_path, size_bytes, storage_path_en, size_bytes_en")
         .eq("kind", "file")
         .order("id")
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw new Error(`Reading file sizes failed: ${error.message}`);
-      sizes.push(...(data ?? []).map((row) => row.size_bytes ?? 0));
+      for (const row of data ?? []) {
+        // One file per language that has one.
+        if (row.storage_path) sizes.push(row.size_bytes ?? 0);
+        if (row.storage_path_en) sizes.push(row.size_bytes_en ?? 0);
+      }
       if (!data || data.length < PAGE_SIZE) return sizes;
     }
   };

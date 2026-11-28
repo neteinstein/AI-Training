@@ -137,6 +137,16 @@ export async function expectNotice(page: Page, text: string) {
 }
 
 /**
+ * A phone's switch between the languages of a form. Only real buttons: a file chooser counts as
+ * one for the role, and its name now ends in the language it is for.
+ */
+const languageSwitch = (page: Page, language: string) =>
+  page
+    .getByRole("button", { name: language })
+    .and(page.locator("button"))
+    .filter({ visible: true });
+
+/**
  * Fills a text that exists in both languages. Wide screens show the two side by side; a phone
  * shows one at a time, behind a switch.
  */
@@ -151,12 +161,12 @@ export async function fillBoth(page: Page, label: string, pt: string, en: string
   ] as const) {
     const input = field(page, `${label}: ${language}`);
     if (!(await input.isVisible())) {
-      await page.getByRole("button", { name: language }).filter({ visible: true }).click();
+      await languageSwitch(page, language).click();
     }
     await input.fill(value);
   }
   // Leave a phone's switch on Portuguese, where the rest of a test expects to find it.
-  const portuguese = page.getByRole("button", { name: "Português" }).filter({ visible: true });
+  const portuguese = languageSwitch(page, "Português");
   if ((await portuguese.count()) > 0) await portuguese.click();
 }
 

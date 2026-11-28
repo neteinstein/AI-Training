@@ -74,7 +74,7 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
   let fileUrl: string | null = null;
   let mimeType = "";
   if (material.kind === "file") {
-    const file = await fetchMaterialFile(supabase, material.id);
+    const file = await fetchMaterialFile(supabase, material.id, locale);
     if (file) {
       mimeType = file.mimeType;
       fileUrl = await signedFileUrl(supabase, file.storagePath, {
@@ -82,8 +82,8 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
       });
     }
   }
-  const downloadHref = routes.materialDownload(material.id);
-  const openHref = `${downloadHref}?inline=1`;
+  const downloadHref = routes.materialDownload(material.id, locale);
+  const openHref = routes.materialDownload(material.id, locale, true);
 
   // A quiz: its questions, without what is right (that only comes back with a graded attempt),
   // and how this person has done so far. A trainer only tries it out, so has no results.
@@ -141,6 +141,13 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
           ) : null}
         </div>
 
+        {/* A video, document, file or link that exists only in the other language. */}
+        {material.contentLanguage && material.contentLanguage !== locale ? (
+          <p className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[0.9375rem]">
+            {tm(`resourceOnlyIn.${material.contentLanguage}`)}
+          </p>
+        ) : null}
+
         {material.kind === "page" ? (
           <article>
             {material.bodyLang === locale ? null : (
@@ -177,7 +184,7 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
             </div>
             <p className="text-muted-foreground text-sm">{tm("linkNote")}</p>
             <a
-              href={routes.materialOpen(material.id)}
+              href={routes.materialOpen(material.id, locale)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClass()}

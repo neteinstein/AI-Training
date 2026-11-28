@@ -207,7 +207,8 @@ describe("course content", () => {
       kind: "video",
       title: { pt: "Vídeo", en: "Video" },
       gaps: [],
-      url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      urls: { pt: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", en: "" },
+      languages: ["pt"],
       embed: {
         provider: "youtube",
         embedUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0",

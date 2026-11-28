@@ -624,6 +624,15 @@ export async function restoreBackup(
   };
 
   const fileMaterials = (tables.materials ?? []).filter((row) => row.kind === "file");
+  // Each language of a file material has its own stored file, with its own type.
+  const storedFiles = fileMaterials.flatMap((row) =>
+    (["", "_en"] as const).flatMap((suffix) => {
+      const storagePath = row[`storage_path${suffix}`];
+      return typeof storagePath === "string"
+        ? [{ storagePath, mimeType: row[`mime_type${suffix}`] }]
+        : [];
+    }),
+  );
   const restorable = new Set((tables.materials ?? []).map((row) => row.id as string));
   const report: RestoreReport = {
     dryRun,
@@ -643,7 +652,7 @@ export async function restoreBackup(
       uploaded: 0,
       failed: [],
       missing: manifest.missingFiles,
-      notInBackup: manifest.includes?.files ? 0 : fileMaterials.length,
+      notInBackup: manifest.includes?.files ? 0 : storedFiles.length,
     },
   };
 
@@ -742,7 +751,7 @@ export async function restoreBackup(
   }
 
   // --- The files ------------------------------------------------------------------------------
-  const mimeTypes = new Map(fileMaterials.map((row) => [row.id as string, row.mime_type]));
+  const mimeTypes = new Map(storedFiles.map((file) => [file.storagePath, file.mimeType]));
   const files = manifest.files.filter((file) => restorable.has(file.materialId));
   const storage = client.storage.from(MATERIALS_BUCKET);
   for (const [index, file] of files.entries()) {
@@ -754,7 +763,7 @@ export async function restoreBackup(
       continue;
     }
     const { error } = await storage.upload(file.storagePath, bytes, {
-      contentType: (mimeTypes.get(file.materialId) as string | null) ?? "application/octet-stream",
+      contentType: (mimeTypes.get(file.storagePath) as string | null) ?? "application/octet-stream",
       upsert: true,
     });
     if (error) report.files.failed.push({ path, storagePath, fileName, error: error.message });

@@ -144,10 +144,19 @@ async function main() {
   const pdf = buildSamplePdf(6, "AI Training - sample slides");
   const storagePath = `${demoCourses.classroom.id}/b1000000-0000-4000-8000-000000000001.pdf`;
 
-  const upload = await supabase.storage
-    .from(BUCKET)
-    .upload(storagePath, pdf, { contentType: "application/pdf", upsert: true });
-  if (upload.error) fail("Uploading the sample PDF", upload.error.message);
+  // The same slides in English: a file material holds one file per language.
+  const pdfEn = buildSamplePdf(6, "AI Training - English sample slides");
+  const storagePathEn = `${demoCourses.classroom.id}/b1000000-0000-4000-8000-000000000002.pdf`;
+
+  for (const [path, bytes] of [
+    [storagePath, pdf],
+    [storagePathEn, pdfEn],
+  ] as const) {
+    const upload = await supabase.storage
+      .from(BUCKET)
+      .upload(path, bytes, { contentType: "application/pdf", upsert: true });
+    if (upload.error) fail("Uploading the sample PDF", upload.error.message);
+  }
 
   const material = await supabase.from("materials").upsert({
     id: demoMaterials.slidesPdf,
@@ -155,12 +164,15 @@ async function main() {
     kind: "file",
     title_pt: "Diapositivos da sessão 1",
     title_en: "Session 1 slides",
-    content_language: "en",
     is_published: true,
     storage_path: storagePath,
     file_name: "Diapositivos da sessão 1.pdf",
     mime_type: "application/pdf",
     size_bytes: pdf.byteLength,
+    storage_path_en: storagePathEn,
+    file_name_en: "Session 1 slides.pdf",
+    mime_type_en: "application/pdf",
+    size_bytes_en: pdfEn.byteLength,
     sort_order: 10,
   });
   if (material.error) fail("Creating the file material", material.error.message);

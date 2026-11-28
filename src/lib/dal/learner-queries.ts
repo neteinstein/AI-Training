@@ -1,7 +1,8 @@
-import type { Locale } from "@/config/site";
+import { defaultLocale, type Locale } from "@/config/site";
 import { parseEmbed, parseExternalLink } from "@/lib/embeds/parse";
 import { isUuid } from "@/lib/ids";
 import { localized, pickLocalized } from "@/lib/i18n/localized";
+import { pickResource, resourceLanguages } from "@/lib/i18n/resource";
 import {
   EDITION_SUMMARY,
   toAreaSummary,
@@ -50,26 +51,27 @@ async function toCourseCards(client: Client, rows: CourseRow[], locale: Locale) 
 
 export function toMaterialItem(row: MaterialRow, locale: Locale, isDone = false): MaterialItem {
   const title = localized(row, "title", locale);
+  const resource = pickResource(row, locale);
+  const languages = resourceLanguages(row);
   return {
     id: row.id,
     kind: row.kind,
     title: title.value,
     titleLang: title.lang,
     description: pickLocalized(row, "description", locale),
-    contentLanguage:
-      row.content_language === "pt" || row.content_language === "en" ? row.content_language : null,
+    contentLanguage: resource && languages.length === 1 ? resource.lang : null,
     isPublished: row.is_published,
-    url: row.kind === "link" && row.url ? parseExternalLink(row.url) : null,
+    url: row.kind === "link" && resource?.url ? parseExternalLink(resource.url) : null,
     embed:
-      (row.kind === "video" || row.kind === "embed") && row.url
-        ? parseEmbed(row.kind, row.url)
+      (row.kind === "video" || row.kind === "embed") && resource?.url
+        ? parseEmbed(row.kind, resource.url)
         : null,
     file:
-      row.kind === "file" && row.file_name
+      row.kind === "file" && resource?.fileName
         ? {
-            name: row.file_name,
-            mimeType: row.mime_type ?? "application/octet-stream",
-            sizeBytes: row.size_bytes ?? 0,
+            name: resource.fileName,
+            mimeType: resource.mimeType ?? "application/octet-stream",
+            sizeBytes: resource.sizeBytes ?? 0,
           }
         : null,
     editionId: row.edition_id,
@@ -338,44 +340,53 @@ export async function fetchMaterialPage(
 }
 
 /**
- * Where a file material is stored, for the download route. Row Level Security on `materials`
- * decides whether the caller gets a row at all.
+ * Where a file material is stored, for the download route: the version in the language asked
+ * for, else the other one. Row Level Security on `materials` decides whether the caller gets a
+ * row at all.
  */
 export async function fetchMaterialFile(
   client: Client,
   materialId: string,
+  locale: Locale = defaultLocale,
 ): Promise<{ storagePath: string; fileName: string; mimeType: string } | null> {
   if (!isUuid(materialId)) return null;
   const { data, error } = await client
     .from("materials")
-    .select("kind, storage_path, file_name, mime_type")
+    .select(
+      "kind, storage_path, file_name, mime_type, size_bytes, url, url_en, storage_path_en, file_name_en, mime_type_en, size_bytes_en",
+    )
     .eq("id", materialId)
     .maybeSingle();
   if (error) throw new Error(`material: ${error.message}`);
-  if (!data || data.kind !== "file" || !data.storage_path || !data.file_name) return null;
+  const file = data && data.kind === "file" ? pickResource(data, locale) : null;
+  if (!file?.storagePath || !file.fileName) return null;
   return {
-    storagePath: data.storage_path,
-    fileName: data.file_name,
-    mimeType: data.mime_type ?? "application/octet-stream",
+    storagePath: file.storagePath,
+    fileName: file.fileName,
+    mimeType: file.mimeType ?? "application/octet-stream",
   };
 }
 
 /**
- * The address a "link" material points to, for the route that sends the browser there. Row
- * Level Security on `materials` decides whether the caller gets a row at all; the address is
- * checked again as it was when it was saved.
+ * The address a "link" material points to, for the route that sends the browser there: the one
+ * in the language asked for, else the other one. Row Level Security on `materials` decides
+ * whether the caller gets a row at all; the address is checked again as it was when it was
+ * saved.
  */
 export async function fetchMaterialLink(
   client: Client,
   materialId: string,
+  locale: Locale = defaultLocale,
 ): Promise<string | null> {
   if (!isUuid(materialId)) return null;
   const { data, error } = await client
     .from("materials")
-    .select("kind, url")
+    .select(
+      "kind, storage_path, file_name, mime_type, size_bytes, url, url_en, storage_path_en, file_name_en, mime_type_en, size_bytes_en",
+    )
     .eq("id", materialId)
     .maybeSingle();
   if (error) throw new Error(`material: ${error.message}`);
-  if (!data || data.kind !== "link" || !data.url) return null;
-  return parseExternalLink(data.url);
+  const link = data && data.kind === "link" ? pickResource(data, locale) : null;
+  return link?.url ? parseExternalLink(link.url) : null;
 }

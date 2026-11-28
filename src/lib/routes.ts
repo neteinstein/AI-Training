@@ -6,6 +6,17 @@
 const editionQuery = (editionId: string | null | undefined, first = true) =>
   editionId ? `${first ? "?" : "&"}edition=${editionId}` : "";
 
+/**
+ * "?lang=en&inline=1" and the like, or nothing. Portuguese is the default version of a
+ * material's file or link, so only another language is named.
+ */
+const resourceQuery = (lang?: string, inline = false) => {
+  const parts = [lang && lang !== "pt" ? `lang=${lang}` : "", inline ? "inline=1" : ""].filter(
+    Boolean,
+  );
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+};
+
 /** Sections of the home page that other pages link to. */
 export const homeSections = {
   courses: "courses",
@@ -40,9 +51,11 @@ export const routes = {
   learnConversation: (slug: string) => `/learn/courses/${slug}/messages`,
   account: "/learn/account",
   /** Not under a language: it answers with a file, not a page. `?inline=1` opens it in the browser. */
-  materialDownload: (materialId: string) => `/api/materials/${materialId}/download`,
+  materialDownload: (materialId: string, lang?: string, inline = false) =>
+    `/api/materials/${materialId}/download${resourceQuery(lang, inline)}`,
   /** Also not under a language: it sends the browser on to the site a link material points to. */
-  materialOpen: (materialId: string) => `/api/materials/${materialId}/open`,
+  materialOpen: (materialId: string, lang?: string) =>
+    `/api/materials/${materialId}/open${resourceQuery(lang)}`,
 
   trainer: "/trainer",
   trainerAreas: "/trainer/areas",

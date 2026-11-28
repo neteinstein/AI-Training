@@ -451,9 +451,7 @@
       "title": "Title",
       "description": "Description",
       "descriptionHelp": "One sentence that helps the learner decide whether to open the material.",
-      "contentLanguage": "Language of the content",
-      "contentLanguageHelp": "The language of the video, document or file itself. Shown as a tag (PT or EN).",
-      "notSet": "Do not say",
+      "urlOneLanguage": "Portuguese is the default; add an English version too if there is one. One language is enough: learners who use the other language get the one that exists.",
       "visibleLabel": "Visible to learners",
       "visibleHelp": "Without this option, the material stays hidden until you decide to show it.",
       "url": {
@@ -475,6 +473,9 @@
       "previewOf": "Preview in {language}",
       "file": {
         "label": "File",
+        "oneLanguage": "Portuguese is the default; add an English version too if there is one. One file is enough: learners who use the other language get the one that exists.",
+        "removeVersion": "Remove the {language} version (the other one stays)",
+        "last": "This is the only version: upload another one before removing it.",
         "choose": "Choose file",
         "replace": "Replace with another file",
         "help": "PDF, PowerPoint, Word, Excel, images, ZIP, MP3 or MP4, up to {max}.",
@@ -1124,6 +1125,10 @@
     "copy": "Copy",
     "copied": "Copied",
     "prompt": "Prompt",
+    "resourceOnlyIn": {
+      "pt": "This material is only available in Portuguese.",
+      "en": "This material is only available in English."
+    },
     "onlyIn": {
       "pt": "This text is only available in Portuguese.",
       "en": "This text is only available in English."

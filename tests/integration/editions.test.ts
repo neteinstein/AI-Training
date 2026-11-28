@@ -121,7 +121,6 @@ const page = (title: string) => ({
   title: { pt: title, en: "" },
   description: none,
   body: { pt: "Texto", en: "" },
-  contentLanguage: null,
   isPublished: true,
 });
 
@@ -443,11 +442,9 @@ describe("editions: what trainers do with them", () => {
     expect(upload.error).toBeNull();
     const file = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "marco.pdf",
+      files: { pt: { storagePath: path, originalName: "marco.pdf" } },
       title: { pt: "Ficheiro de março", en: "" },
       description: none,
-      contentLanguage: null,
       isPublished: true,
       editionId: created.id,
     });
@@ -734,11 +731,9 @@ describe("editions: what each learner sees", () => {
     expect(upload.error).toBeNull();
     const file = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "janeiro.pdf",
+      files: { pt: { storagePath: path, originalName: "janeiro.pdf" } },
       title: { pt: "Ficheiro de janeiro", en: "" },
       description: none,
-      contentLanguage: null,
       isPublished: true,
       editionId: january,
     });
