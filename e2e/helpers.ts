@@ -151,12 +151,17 @@ export async function fillBoth(page: Page, label: string, pt: string, en: string
   ] as const) {
     const input = field(page, `${label}: ${language}`);
     if (!(await input.isVisible())) {
-      await page.getByRole("button", { name: language }).filter({ visible: true }).click();
+      await page
+        .getByRole("button", { name: language, exact: true })
+        .filter({ visible: true })
+        .click();
     }
     await input.fill(value);
   }
   // Leave a phone's switch on Portuguese, where the rest of a test expects to find it.
-  const portuguese = page.getByRole("button", { name: "Português" }).filter({ visible: true });
+  const portuguese = page
+    .getByRole("button", { name: "Português", exact: true })
+    .filter({ visible: true });
   if ((await portuguese.count()) > 0) await portuguese.click();
 }
 
