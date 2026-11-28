@@ -162,12 +162,16 @@ export async function fetchBackupSummary(client: Client): Promise<BackupSummary>
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await client
         .from("materials")
-        .select("size_bytes, size_bytes_en")
+        .select("storage_path, size_bytes, storage_path_en, size_bytes_en")
         .eq("kind", "file")
         .order("id")
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw new Error(`Reading file sizes failed: ${error.message}`);
-      for (const row of data ?? []) sizes.push(row.size_bytes ?? 0, row.size_bytes_en ?? 0);
+      for (const row of data ?? []) {
+        // One file per language that has one.
+        if (row.storage_path) sizes.push(row.size_bytes ?? 0);
+        if (row.storage_path_en) sizes.push(row.size_bytes_en ?? 0);
+      }
       if (!data || data.length < PAGE_SIZE) return sizes;
     }
   };

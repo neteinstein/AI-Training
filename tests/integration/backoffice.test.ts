@@ -517,6 +517,9 @@ describe("modules and materials", () => {
       url: null,
       url_en: "https://example.org/guide",
     });
+    // The module is shared with the tests that follow.
+    expect(await deleteMaterial(trainer.client, both.id)).toBe("deleted");
+    expect(await deleteMaterial(trainer.client, english.id)).toBe("deleted");
 
     // Each language's address is checked on its own, and one is needed.
     expect(
