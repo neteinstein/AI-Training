@@ -26,6 +26,7 @@
     "bootstrap-trainer": "tsx --env-file=.env.local scripts/bootstrap-trainer.ts",
     "verify-project": "tsx --env-file=.env.local scripts/verify-project.ts",
     "restore-backup": "tsx --env-file=.env.local scripts/restore-backup.ts",
+    "import-course": "tsx --env-file-if-exists=.env.local scripts/import-course.ts",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"

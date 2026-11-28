@@ -1,0 +1,559 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 3,
+  "questions": [
+    {
+      "id": "m3-q1",
+      "prompt": {
+        "pt": "Um aluno diz que uma resposta da IA tem de estar certa porque parece muito segura. Que ideia do Módulo 3 responde melhor a isto?",
+        "en": "A pupil says an AI answer must be right because it sounds so sure. Which idea from Module 3 answers this best?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Soar confiante não é prova: os factos importantes confirmam-se numa segunda fonte independente",
+            "en": "Confidence isn't evidence: confirm important facts with a second, independent source"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "As ferramentas de IA costumam acertar nos temas escolares, por isso basta uma leitura rápida",
+            "en": "AI tools are usually right about school topics, so a quick read is enough"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Se a resposta tiver números precisos, já foi verificada",
+            "en": "If an answer includes precise numbers, it has already been checked"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pergunta-se à ferramenta se tem a certeza; se disser que sim, pode confiar-se na resposta",
+            "en": "Ask the tool whether it is sure; if it says yes, the answer can be trusted"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A certeza com que algo é dito não nos diz se é verdade, por isso os alunos confirmam os factos importantes numa fonte independente.",
+        "en": "How sure something sounds tells you nothing about whether it is true, so students confirm important facts with an independent source."
+      }
+    },
+    {
+      "id": "m3-q2",
+      "prompt": {
+        "pt": "Quais destes são sinais de alerta de que uma resposta da IA pode conter detalhes inventados? Escolha todos os que se aplicam.",
+        "en": "Which of these are warning signs that an AI answer may contain invented details? Choose all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Números precisos sem fonte",
+            "en": "Precise numbers with no source"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Um título de livro que não encontra no catálogo de uma biblioteca",
+            "en": "A book title you can't find in a library catalogue"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma ligação que não leva a nada",
+            "en": "A link that leads nowhere"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A resposta usa linguagem simples e clara",
+            "en": "The answer uses plain, simple language"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Números sem fonte, títulos que não se encontram e ligações que não levam a nada são sinais de alerta; a linguagem simples, por si só, nada diz sobre o rigor.",
+        "en": "Unsourced numbers, titles you can't find and dead links are the warning signs; plain language on its own says nothing about accuracy."
+      }
+    },
+    {
+      "id": "m3-q3",
+      "prompt": {
+        "pt": "Na ronda de detetives, facto ou ficção, que cartão costuma ser mais difícil de avaliar?",
+        "en": "In the fact or fiction detective round, which card do pairs usually find hardest to judge?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O cartão tendencioso, porque todos os factos nele podem ser verdadeiros",
+            "en": "The one-sided card, because every fact on it can be true"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Os cartões certos, porque têm mais detalhes",
+            "en": "The accurate cards, because they contain the most detail"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os cartões com erro subtil, porque estão escritos num tom mais confiante",
+            "en": "The subtly wrong cards, because they are written in a more confident tone"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nenhum: os seis são igualmente fáceis para quem conhece o tema",
+            "en": "None: all six are equally easy once you know the topic"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um cartão tendencioso pode passar no Verdadeiro? e falhar no Completo? e no Justo?, por isso é o mais difícil de detetar; todos os cartões têm o mesmo tom confiante.",
+        "en": "A one-sided card can pass True? and still fail Whole? and Fair?, which makes it the hardest to spot; all cards share the same confident tone."
+      }
+    },
+    {
+      "id": "m3-q4",
+      "prompt": {
+        "pt": "Duas páginas da internet que copiam o mesmo comunicado de imprensa contam como duas fontes independentes.",
+        "en": "Two websites that copy the same press release count as two independent sources."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Duas páginas que copiam o mesmo comunicado de imprensa contam como uma só fonte, por isso não cumprem a regra das duas fontes.",
+        "en": "Two websites copying the same press release are one source, so they do not satisfy the two-source rule."
+      }
+    },
+    {
+      "id": "m3-q11",
+      "prompt": {
+        "en": "Bias enters AI in three places. Which one can students act on directly?",
+        "pt": "O enviesamento entra na IA em três pontos. Em qual deles podem os alunos agir diretamente?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nos dados com que a ferramenta aprendeu.",
+            "en": "In the data the tool learned from."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Na conceção: o que a ferramenta privilegia e o que filtra.",
+            "en": "In the design: what the tool optimises for and filters out."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No nosso uso: os pedidos que fazemos e o que aceitamos sem questionar.",
+            "en": "In our use: the prompts we write and what we accept without question."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Em nenhum: o enviesamento fica fixo quando a ferramenta é treinada.",
+            "en": "In none of them: bias is fixed once a tool is trained."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Data and design are decided by others. Students can act on their use, which is why concrete practice matters more than abstract warnings.",
+        "pt": "Os dados e a conceção são decididos por outros. Os alunos podem agir no seu uso, e é por isso que a prática concreta conta mais do que avisos abstratos."
+      }
+    },
+    {
+      "id": "m3-q5",
+      "prompt": {
+        "pt": "No projetor (Modo 1), pede dez vezes a uma ferramenta de imagens «cientista num laboratório», com a sua turma de alunos de 9 anos a ver. Nove imagens mostram um homem mais velho de bata branca, e uma aluna pergunta baixinho: «As meninas podem ser cientistas?» O que faz primeiro?",
+        "en": "On the projector (Mode 1), you ask an image tool for “a scientist in a lab” ten times while your class of 9-year-olds watches. Nine pictures show an older man in a white coat, and a pupil quietly asks, “Can girls be scientists?” What do you do first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Responde de forma direta e calorosa: sim, e mostra cientistas reais de origens muito diferentes",
+            "en": "Answer directly and warmly: yes, and show real scientists of many backgrounds"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Explica como funcionam os dados de treino antes de responder à pergunta",
+            "en": "Explain how training data works before answering the question"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Muda o pedido rapidamente e avança sem comentar",
+            "en": "Change the prompt quickly and move on without comment"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Diz à turma que a ferramenta está avariada e deixa de a usar",
+            "en": "Tell the class the tool is broken and stop using it"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Primeiro tranquiliza-se a criança; depois transforma-se o momento numa investigação sobre a razão pela qual a ferramenta desenha sempre a mesma pessoa.",
+        "en": "Reassure the child first, then turn it into an investigation of why the tool keeps drawing the same person."
+      }
+    },
+    {
+      "id": "m3-q6",
+      "prompt": {
+        "pt": "No teste das pessoas em falta, porque se pergunta «Isto funcionaria para esta pessoa?» em vez de «Isto é justo?»?",
+        "en": "In the missing-people test, why ask “Would this work for this person?” rather than “Is this fair?”"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma pessoa concreta torna o enviesamento palpável, e os alunos conseguem agir sobre ele",
+            "en": "A specific person makes bias concrete enough for students to act on"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A palavra «justo» é demasiado difícil para alunos com menos de 15 anos",
+            "en": "“Fair” is too difficult a word for students under 15"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Assim evita-se ter de falar de enviesamento",
+            "en": "It avoids having to talk about bias at all"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É a pergunta mais rápida de responder",
+            "en": "It is the quickest question to answer"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Testar um resultado com uma pessoa concreta, como um aluno sem dispositivo em casa, transforma uma preocupação vaga em algo que os alunos conseguem resolver.",
+        "en": "Testing an output against a specific person, such as a student with no device at home, turns a vague worry into something students can fix."
+      }
+    },
+    {
+      "id": "m3-q12",
+      "prompt": {
+        "en": "Which of these are among the four checks before using an AI image in class? Select all that apply.",
+        "pt": "Quais destas estão entre as quatro verificações antes de usar uma imagem de IA na aula? Selecione todas as que se aplicam."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Assinalá-la como «gerada por IA», para ninguém a confundir com uma foto real.",
+            "en": "Label it “AI-generated” so nobody takes it for a real photo."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Nunca gerar nem editar imagens de colegas, professores ou outras pessoas reais.",
+            "en": "Never generate or edit images of classmates, staff or other real people."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Perguntar quem aparece, quem falta e se há algum estereótipo.",
+            "en": "Ask who is shown, who is missing, and whether it is a stereotype."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Usar personagens famosas, para os alunos as reconhecerem logo.",
+            "en": "Use famous characters so pupils recognise them at once."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Compará-la com o esboço ou o plano da turma.",
+            "en": "Compare it with the class's own sketch or plan."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "en": "The four checks are: label it, no real faces, who's missing, and does it fit our plan, which also means avoiding famous characters and brands. “No real faces” is a firm rule at every age, because using images of real people, even playfully, normalises the behaviour behind harmful deepfakes.",
+        "pt": "As quatro verificações são: assinalar, sem rostos reais, quem falta e encaixa no nosso plano, o que inclui evitar personagens e marcas famosas. «Sem rostos reais» é uma regra firme em todas as idades, porque usar imagens de pessoas reais, mesmo a brincar, banaliza o comportamento que está por trás dos deepfakes prejudiciais."
+      }
+    },
+    {
+      "id": "m3-q7",
+      "prompt": {
+        "pt": "Uma aluna de 13 anos cola num chatbot gratuito uma página do diário sobre uma discussão familiar, com nomes completos, a escola e a terra onde vive, para a transformar num poema. Que respostas estão de acordo com o Módulo 3? Escolha todas as que se aplicam.",
+        "en": "A 13-year-old pastes a diary entry about a family argument, with full names, her school and her town, into a free chatbot to turn it into a poem. Which responses fit Module 3? Choose all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Ver como está a aluna, porque a página pode mostrar que precisa do apoio de um adulto",
+            "en": "Check on her wellbeing, because the entry may show she needs an adult's support"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Mostrar um caminho mais seguro: escrever primeiro o poema, retirar nomes e lugares e usar a IA só como crítico de um rascunho ficcionado",
+            "en": "Show a safer route: write the poem first, remove names and places, and use AI only as a critic on a fictionalised draft"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Proibir todos os trabalhos de escrita baseados em experiências pessoais",
+            "en": "Ban all writing tasks that draw on personal experience"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Explicar com calma que os dados pessoais e familiares podem ficar guardados pela empresa e ser usados para treino",
+            "en": "Explain calmly that personal and family details can be stored by the company and possibly used for training"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O módulo alia a atenção ao bem-estar da aluna a uma explicação calma do risco para a privacidade e a uma forma mais segura de fazer a tarefa; proibir a escrita pessoal não é a solução.",
+        "en": "The module pairs a calm explanation of the privacy risk and a safer way to do the task with attention to the student's wellbeing; banning personal writing is not the answer."
+      }
+    },
+    {
+      "id": "m3-q8",
+      "prompt": {
+        "pt": "Uma aluna de 16 anos conta-lhe que está a circular num grupo de conversa uma imagem falsa e sexualizada dela. Qual é a primeira resposta certa?",
+        "en": "A 16-year-old tells you a sexualised fake image of her is being shared in a group chat. What is the right first response?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Ouvi-la, tranquilizá-la e comunicar no próprio dia ao responsável pela proteção dos alunos, sem pedir para ver a imagem",
+            "en": "Listen, reassure her and report to the safeguarding lead today, without asking to see the image"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pedir-lhe que reencaminhe a imagem para a mostrar ao responsável pela proteção dos alunos",
+            "en": "Ask her to forward the image so you can show it to the safeguarding lead"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Verificar os telemóveis dos alunos de quem suspeita",
+            "en": "Check the phones of the students you suspect made it"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Aconselhá-la a sair do grupo e a tentar ignorar o assunto",
+            "en": "Advise her to leave the group chat and try to ignore it"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "É um caso de proteção de menores: primeiro apoia-se a aluna, nunca se pede, copia, guarda nem reencaminha a imagem, nem se fazem capturas de ecrã, e não se investigam dispositivos por conta própria.",
+        "en": "Treat it as a safeguarding incident: support her first, never ask for, copy, screenshot, save or forward the image, and don't investigate devices yourself."
+      }
+    },
+    {
+      "id": "m3-q13",
+      "prompt": {
+        "en": "A voice note that seems to be a teacher insulting a student by name spreads through a year-group chat. It was made with a free voice-cloning app. What belongs in the school's first hour?",
+        "pt": "Espalha-se pelo grupo do ano uma mensagem de voz que parece ser um professor a insultar um aluno pelo nome. Foi feita com uma aplicação gratuita de clonagem de voz. O que deve a escola fazer na primeira hora?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Reencaminhar a gravação a todos os professores, para cada um a avaliar.",
+            "en": "Forward the clip to all staff so everyone can judge it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Preservar as provas sem as espalhar mais, informar a direção e o responsável pela proteção dos alunos, apoiar as pessoas afetadas e pedir às plataformas que removam o conteúdo.",
+            "en": "Preserve the evidence without spreading it further, inform leadership and the safeguarding lead, support the people affected and ask platforms to remove it."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Esperar uns dias para ver se o assunto morre.",
+            "en": "Wait a few days to see whether it dies down."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir aos alunos que respondam no grupo que é falsa.",
+            "en": "Ask students to reply in the chat that it is fake."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Act fast without spreading it, and support both the teacher and the student. Then teach that voices and faces can be faked from short clips, to check before sharing, that sharing harmful fakes can have serious consequences, including legal ones, and to report rather than forward.",
+        "pt": "Agir depressa sem espalhar o conteúdo, e apoiar tanto o professor como o aluno. Depois, ensinar que vozes e rostos podem ser falsificados a partir de pequenos excertos, que se verifica antes de partilhar, que partilhar falsificações prejudiciais pode ter consequências graves, incluindo legais, e que se denuncia em vez de reencaminhar."
+      }
+    },
+    {
+      "id": "m3-q9",
+      "prompt": {
+        "pt": "Durante uma aula em Modo 2 · Uso acompanhado, um aluno escreve a sua morada num chatbot. Que resposta segue os quatro passos de resposta a incidentes?",
+        "en": "During a supervised lesson (Mode 2), a student types their home address into a chatbot. Which response follows the four-step incident response?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Parar a atividade, ver se o aluno está bem, comunicar pelo circuito de proteção de dados e depois ponderar descer um modo de acesso",
+            "en": "Pause the activity, check the student is OK, report through the data-protection route, then review whether to drop an access mode"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Apagar logo o histórico da conversa por sua conta e continuar a aula",
+            "en": "Delete the chat history yourself straight away and carry on with the lesson"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Tomar nota e referir o caso numa reflexão no fim do período",
+            "en": "Note it down and mention it in an end-of-term review"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Lembrar as regras à turma com dureza e continuar",
+            "en": "Remind the class of the rules sharply, then carry on"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Parar, Apoiar, Comunicar, Aprender: interromper, cuidar da pessoa, usar o circuito certo e depois corrigir a rotina.",
+        "en": "Pause, Support, Report, Learn: stop, look after the person, use the proper route, then fix the routine."
+      }
+    },
+    {
+      "id": "m3-q14",
+      "prompt": {
+        "en": "With students aged 12–17, Module 3 suggests presenting a chatbot as a friend they can confide in when something worries them.",
+        "pt": "Com alunos de 12–17 anos, o Módulo 3 sugere apresentar o chatbot como um amigo a quem podem confiar o que os preocupa."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "en": "The message is the opposite: “A chatbot is not a friend or a counsellor. If something worries you, talk to a person.” Safety conversations work best when they are regular and calm, not one dramatic assembly.",
+        "pt": "A mensagem é a contrária: «Um chatbot não é amigo nem psicólogo. Se alguma coisa te preocupa, fala com uma pessoa.» As conversas sobre segurança resultam melhor quando são regulares e calmas, e não uma única sessão dramática."
+      }
+    },
+    {
+      "id": "m3-q10",
+      "prompt": {
+        "pt": "Está a auditar uma ferramenta de IA que os seus alunos usam. Onde deve procurar a idade mínima e as regras sobre dados?",
+        "en": "You are auditing an AI tool your students use. Where should you look for its minimum age and data settings?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nas páginas de ajuda e nos termos do próprio fornecedor, registando a data em que verificou",
+            "en": "The provider's own help pages and terms, noting the date you checked"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Numa página de terceiros que resume muitas ferramentas",
+            "en": "A third-party review site that summarises many tools"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Na classificação por estrelas da loja de aplicações",
+            "en": "The tool's star rating in the app store"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No que os alunos dizem ser a idade mínima",
+            "en": "Whatever your students say the age limit is"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Use as páginas do próprio fornecedor em vez de resumos e registe a data de cada veredicto, porque os termos mudam.",
+        "en": "Use the provider's own pages rather than summaries, and date each verdict because terms change."
+      }
+    }
+  ]
+}

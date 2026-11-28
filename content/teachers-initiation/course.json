@@ -1,0 +1,286 @@
+{
+  "course": {
+    "slug": "teachers-feb-2027"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "01fa7717-558a-561d-863a-765385ea7cdc",
+      "title": {
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
+      },
+      "description": {
+        "pt": "O guia do curso Ensinar com IA, dos 8 aos 17 anos, e os diapositivos da sessão de 4 horas que percorre os Módulos 1 a 4.",
+        "en": "The guide to the course Teaching with AI, ages 8–17, and the slides of the four-hour session that runs through Modules 1 to 4."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "Documento Word.",
+            "en": "Word document."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · Ensinar com IA, dos 8 aos 17 anos.docx",
+            "en": "00 · Course guide · Teaching with AI, ages 8–17.docx"
+          },
+          "id": "a6aa4dde-8622-5065-945f-80815baff1c0"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Módulos 1–4",
+            "en": "Four-hour session · Modules 1–4"
+          },
+          "description": {
+            "pt": "Diapositivos em PowerPoint.",
+            "en": "PowerPoint slides."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Módulos 1–4 · Ensinar com IA, dos 8 aos 17 anos.pptx",
+            "en": "Four-hour session · Modules 1–4 · Teaching with AI, ages 8–17.pptx"
+          },
+          "id": "c4ff6950-5985-5474-8df1-9ba287ef26b4"
+        }
+      ]
+    },
+    {
+      "id": "51de7b58-ae0d-5c37-b828-c4f1e88827d6",
+      "title": {
+        "pt": "Módulo 1 · Como funciona a IA generativa e porque importa nas aulas",
+        "en": "Module 1 · How generative AI works, and why it matters in class"
+      },
+      "description": {
+        "pt": "O que estas ferramentas fazem de facto, como os seus alunos já as usam e uma rotina que os mantém no comando.",
+        "en": "What these tools really do, how your students already use them, and a routine that keeps learners in charge."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos",
+            "en": "Slides"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa.pptx",
+            "en": "Module 1 (Week 1) · How generative AI works.pptx"
+          },
+          "id": "7a203ba0-f4f3-5968-ae6a-d9ccb74cf7ec"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do professor",
+            "en": "Teacher pack"
+          },
+          "description": {
+            "pt": "Planos de atividade, fichas para imprimir e soluções, em Word.",
+            "en": "Activity plans, printable handouts and answer keys, in Word."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Guia do professor.docx",
+            "en": "Module 1 (Week 1) · Teacher pack.docx"
+          },
+          "id": "0c8d540b-7a3b-59ba-9e56-954342b238b8"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste do Módulo 1",
+            "en": "Module 1 test"
+          },
+          "description": {
+            "pt": "13 perguntas sobre todo o Módulo 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "13 questions on the whole of Module 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "96b72f02-c72f-51cc-b017-ef5f95c6bd08"
+        }
+      ]
+    },
+    {
+      "id": "e1480552-e7d0-5ad5-803b-b96dff38fc03",
+      "title": {
+        "pt": "Módulo 2 · Pedir melhor: saber pedir é saber pensar",
+        "en": "Module 2 · Asking better: prompting as a thinking skill"
+      },
+      "description": {
+        "pt": "Como um pedido (prompt) claro transforma a IA de máquina de respostas em treinador, crítico e examinador, para os alunos e para si.",
+        "en": "How a clear request turns AI from an answer machine into a coach, a critic and a quiz partner, for students and for you."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos",
+            "en": "Slides"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 2 (Semana 2) · Pedir melhor_ saber pedir é saber pensar.pptx",
+            "en": "Module 2 (Week 2) · Asking better_ prompting as a thinking skill.pptx"
+          },
+          "id": "47e0814b-ce2d-5566-8f2e-4fbbadac1918"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do professor",
+            "en": "Teacher pack"
+          },
+          "description": {
+            "pt": "Planos de atividade, fichas para imprimir e soluções, em Word.",
+            "en": "Activity plans, printable handouts and answer keys, in Word."
+          },
+          "files": {
+            "pt": "Módulo 2 (Semana 2) · Guia do professor.docx",
+            "en": "Module 2 (Week 2) · Teacher pack.docx"
+          },
+          "id": "d6d8ebba-093a-5c47-8647-870a6bf85945"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste do Módulo 2",
+            "en": "Module 2 test"
+          },
+          "description": {
+            "pt": "13 perguntas sobre todo o Módulo 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "13 questions on the whole of Module 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m2.json",
+          "id": "e9588ff4-a37e-54f5-8367-f745b2f3b112"
+        }
+      ]
+    },
+    {
+      "id": "e008551a-5321-52e0-a5b4-90535c276b0e",
+      "title": {
+        "pt": "Módulo 3 · Ler com atenção: rigor, enviesamento, privacidade e segurança",
+        "en": "Module 3 · Look closely: accuracy, bias, privacy and safety"
+      },
+      "description": {
+        "pt": "Verificar as respostas da IA, detetar enviesamentos e pessoas em falta, e proteger os alunos de riscos de privacidade e de deepfakes.",
+        "en": "Checking AI answers, spotting bias and missing people, and protecting students from privacy risks and deepfakes."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos",
+            "en": "Slides"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 3 (Semana 3) · Ler com atenção_ rigor, enviesamento, privacidade e segurança.pptx",
+            "en": "Module 3 (Week 3) · Look closely_ accuracy, bias, privacy and safety.pptx"
+          },
+          "id": "62a7363a-d935-520b-90f8-9ff95998dfec"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do professor",
+            "en": "Teacher pack"
+          },
+          "description": {
+            "pt": "Planos de atividade, fichas para imprimir e soluções, em Word.",
+            "en": "Activity plans, printable handouts and answer keys, in Word."
+          },
+          "files": {
+            "pt": "Módulo 3 (Semana 3) · Guia do professor.docx",
+            "en": "Module 3 (Week 3) · Teacher pack.docx"
+          },
+          "id": "16e0488e-7fe6-5c2b-bfce-f57cb8d04b40"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste do Módulo 3",
+            "en": "Module 3 test"
+          },
+          "description": {
+            "pt": "14 perguntas sobre todo o Módulo 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "14 questions on the whole of Module 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m3.json",
+          "id": "c2dfefd4-47a7-52ce-baae-445f1ec5aa2a"
+        }
+      ]
+    },
+    {
+      "id": "c0fa3b12-9093-5d15-9509-448f5e5f3db5",
+      "title": {
+        "pt": "Módulo 4 · Conceber a aprendizagem e a avaliação num mundo com IA",
+        "en": "Module 4 · Designing learning and assessment for an AI world"
+      },
+      "description": {
+        "pt": "Redesenhar tarefas para que o pensamento se veja, pedir aos alunos que declarem com honestidade o uso de IA e planear os próximos 30 dias.",
+        "en": "Redesigning tasks so thinking is visible, asking students to disclose AI use honestly, and planning your next 30 days."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos",
+            "en": "Slides"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 4 (Semana 4) · Conceber a aprendizagem e a avaliação.pptx",
+            "en": "Module 4 (Week 4) · Designing learning and assessment.pptx"
+          },
+          "id": "1b630b4a-06e5-53aa-97e9-aa180f1fd647"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do professor",
+            "en": "Teacher pack"
+          },
+          "description": {
+            "pt": "Planos de atividade, fichas para imprimir e soluções, em Word.",
+            "en": "Activity plans, printable handouts and answer keys, in Word."
+          },
+          "files": {
+            "pt": "Módulo 4 (Semana 4) · Guia do professor.docx",
+            "en": "Module 4 (Week 4) · Teacher pack.docx"
+          },
+          "id": "b7d0431e-fae2-5b3a-934b-d3837f0c3e9c"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste do Módulo 4",
+            "en": "Module 4 test"
+          },
+          "description": {
+            "pt": "14 perguntas sobre todo o Módulo 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "14 questions on the whole of Module 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m4.json",
+          "id": "095c74a5-0078-5a1b-99d3-1586732c2603"
+        }
+      ]
+    }
+  ]
+}

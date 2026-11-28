@@ -115,6 +115,7 @@ Emails sent locally (invitations, password resets) are caught at <http://127.0.0
 | `npm run bootstrap-trainer` | Create the first trainer and print their activation link   |
 | `npm run verify-project`    | Check that a Supabase project is set up as the app expects |
 | `npm run restore-backup`    | Put a backup back into an empty project (see Backups)      |
+| `npm run import-course`     | Add a course's files and quizzes kept in `content/`        |
 
 ## How the code is organised
 
@@ -287,6 +288,22 @@ Choices worth knowing:
   `src/lib/dal/conversation-queries.ts`) and says so when there are older ones.
 - A trainer can delete a whole conversation. A learner's conversations go with their account;
   when a trainer's account is removed their answers stay, without a name.
+
+### Course content kept in the repository
+
+`content/<course>/course.json` describes modules and their materials (titles and descriptions
+in both languages, the Portuguese and English file of each, and a quiz file per chapter, last
+in its module). `npm test` checks it against the same rules as the back-office forms. To add it
+to its course (found by slug):
+
+```bash
+npm run import-course -- content/teachers-initiation "<folder with Português/ and English/>" --dry-run
+```
+
+Without `--dry-run` it uploads the files and writes the modules, materials and quizzes; add
+`--allow-remote` for a hosted project and `--publish` to show new materials to learners at once
+(otherwise they are drafts). Ids and storage paths are fixed, so running it again updates the
+same rows and objects and touches nothing else.
 
 ## Backups
 
