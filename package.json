@@ -20,6 +20,7 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
+    "db:schema": "supabase db dump --local --schema public,private --file supabase/schema.sql",
     "db:types": "supabase gen types --lang typescript -s public > src/lib/supabase/database.types.ts && prettier --write src/lib/supabase/database.types.ts",
     "env:local": "node scripts/write-env.mjs",
     "seed:dev": "tsx --env-file=.env.local scripts/seed-dev.ts",
