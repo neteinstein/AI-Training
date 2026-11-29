@@ -152,7 +152,9 @@
     "accessEndedTitle": "O seu acesso terminou",
     "accessEndedText": "O acesso aos materiais dos cursos terminou a {date}, dois meses após o seu último dia de formação. Para fazer outro curso, contacte a equipa de formação.",
     "dataKeptUntil": "A sua conta e os respetivos dados serão apagados depois de {date}, um ano após o seu último dia de formação.",
-    "dataKeptUntilRemoved": "A sua conta e os respetivos dados serão apagados depois de {date}, a menos que entretanto seja inscrito(a) num curso."
+    "dataKeptUntilRemoved": "A sua conta e os respetivos dados serão apagados depois de {date}, a menos que entretanto seja inscrito(a) num curso.",
+    "trainerOnly": "Só para formadores",
+    "trainerOnlyNote": "Os formandos não veem este material. Aparece-lhe por ser formador."
   },
   "Conversation": {
     "title": "Mensagens",
@@ -534,7 +536,11 @@
         "attempts": "{count, plural, one {# tentativa} other {# tentativas}}",
         "lastAttempt": "Última: {date}",
         "moved": "A pergunta passou para a posição {number}."
-      }
+      },
+      "trainerOnly": "Só para formadores",
+      "trainerOnlyLabel": "Só para formadores",
+      "trainerOnlyHelp": "Os formandos nunca veem este material, esteja visível ou não: não aparece no curso, não abre por ligação e não conta para o progresso. Os formadores veem-no marcado a âmbar.",
+      "trainerOnlyCount": "{count, plural, one {# só para formadores} other {# só para formadores}}"
     },
     "editions": {
       "title": "Edições",

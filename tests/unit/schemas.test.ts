@@ -286,6 +286,7 @@ describe("modules and materials", () => {
       description: { pt: "", en: "" },
       editionId: null,
       isPublished: true,
+      trainerOnly: false,
     });
     expect(materialSchemas.embed.parse({ ...details, ...urls, url_en: slides })).toMatchObject({
       kind: "embed",
@@ -322,6 +323,14 @@ describe("modules and materials", () => {
     });
     expect(problems(materialSchemas.page, { ...page, body_en: "  \n" })).toEqual({
       body_pt: "Preencha este campo em pelo menos um dos idiomas.",
+    });
+  });
+
+  test("a material is for learners unless marked for trainers only", () => {
+    const page = { ...details, body_pt: "Notas do formador", body_en: "" };
+    expect(materialSchemas.page.parse(page)).toMatchObject({ trainerOnly: false });
+    expect(materialSchemas.page.parse({ ...page, trainer_only: true })).toMatchObject({
+      trainerOnly: true,
     });
   });
 

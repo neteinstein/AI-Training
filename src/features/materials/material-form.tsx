@@ -1,5 +1,6 @@
 "use client";
 
+import { LockKeyhole } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useRef } from "react";
 import { BilingualField } from "@/components/forms/bilingual-field";
@@ -223,6 +224,20 @@ export function MaterialForm({
             {t("content.visibleLabel")}
           </span>
           <span className="block">{t("content.visibleHelp")}</span>
+        </CheckboxField>
+      </div>
+
+      {/* Amber, like the row it becomes in the course: hard to tick by mistake, or to miss. */}
+      <div className="border-trainer-border bg-trainer-tint rounded-xl border-2 border-l-[6px] px-4 py-3">
+        <CheckboxField
+          name="trainer_only"
+          defaultChecked={values ? values.trainer_only === "on" : (material?.trainerOnly ?? false)}
+        >
+          <span className="text-trainer flex items-center gap-1.5 text-base font-semibold">
+            <LockKeyhole aria-hidden="true" className="size-4" />
+            {t("content.trainerOnlyLabel")}
+          </span>
+          <span className="text-foreground block">{t("content.trainerOnlyHelp")}</span>
         </CheckboxField>
       </div>
 

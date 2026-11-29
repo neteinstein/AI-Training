@@ -241,6 +241,8 @@ export type MaterialDetails = {
   description: Bilingual;
   /** Learners only see published materials. */
   isPublished: boolean;
+  /** Only trainers see it: learners never do, published or not. Left out, it stays as it is. */
+  trainerOnly?: boolean;
   /**
    * The one edition that shows the material; null when every edition of the course does.
    * Left out, a new material is for every edition and an existing one stays as it is.
@@ -271,6 +273,7 @@ function detailColumns(details: MaterialDetails) {
     ...title,
     ...describeColumns(details.description),
     is_published: details.isPublished,
+    trainer_only: details.trainerOnly,
     edition_id: details.editionId,
   };
 }

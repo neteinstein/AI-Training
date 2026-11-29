@@ -18,6 +18,7 @@ let catalogue: Catalogue;
 let enrolled: TestUser;
 let outsider: TestUser;
 let trainer: TestUser;
+let trainerOnlyId: string;
 
 beforeAll(async () => {
   await ensureKeeperTrainer();
@@ -31,6 +32,23 @@ beforeAll(async () => {
     catalogue.courses.draft,
     catalogue.courses.unlisted,
   ]);
+
+  // Published, but for trainers only: no learner may ever see it. Kept out of the shared
+  // catalogue, whose other tests count its materials.
+  const forTrainers = await admin()
+    .from("materials")
+    .insert({
+      module_id: catalogue.modules.published,
+      kind: "page",
+      title_pt: "Guia do formador",
+      body_pt: "Só para formadores",
+      is_published: true,
+      trainer_only: true,
+    })
+    .select("id")
+    .single();
+  if (forTrainers.error) throw new Error(`Trainer-only material: ${forTrainers.error.message}`);
+  trainerOnlyId = forTrainers.data.id;
 });
 
 afterAll(async () => {
@@ -152,6 +170,13 @@ describe("course content", () => {
     expect(ids).toEqual(sorted([catalogue.materials.visible, catalogue.materials.unlisted]));
   });
 
+  test("an enrolled learner never sees a material for trainers only, even published", async () => {
+    const ids = await visibleIds(enrolled.client, "materials", [trainerOnlyId]);
+    expect(ids).toEqual([]);
+    const page = await enrolled.client.from("materials").select("body_pt").eq("id", trainerOnlyId);
+    expect(page.data ?? []).toEqual([]);
+  });
+
   test("a learner who is not enrolled sees no content", async () => {
     expect(await visibleIds(outsider.client, "modules", Object.values(catalogue.modules))).toEqual(
       [],
@@ -162,7 +187,7 @@ describe("course content", () => {
   });
 
   test("a trainer sees all content, hidden materials included", async () => {
-    const all = Object.values(catalogue.materials);
+    const all = [...Object.values(catalogue.materials), trainerOnlyId];
     expect(await visibleIds(trainer.client, "materials", all)).toEqual(sorted(all));
   });
 
