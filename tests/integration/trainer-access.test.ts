@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { answerConversation, sendCourseMessage } from "@/features/conversations/operations";
 import {
   admin,
   createCatalogue,
@@ -132,6 +133,57 @@ describe("trainer access", () => {
     expect(given).toHaveLength(1);
   });
 
+  test("an assigned trainer cannot change anyone's role, nor enrol in a course not given", async () => {
+    const { error } = await assigned.client.rpc("set_user_role", {
+      target: learner.id,
+      new_role: "trainer",
+    });
+    expect(error?.code).toBe("42501");
+
+    const outside = await assigned.client.from("enrollments").insert({
+      user_id: learner.id,
+      course_id: catalogue.courses.unlisted,
+      edition_id: await defaultEdition(catalogue.courses.unlisted),
+    });
+    expect(outside.error).not.toBeNull();
+
+    // Nor hand a course to a trainer: enrolling one is giving them the course.
+    const trainerIn = await assigned.client.from("enrollments").insert({
+      user_id: global.id,
+      course_id: catalogue.courses.draft,
+      edition_id: await defaultEdition(catalogue.courses.draft),
+    });
+    expect(trainerIn.error?.code).toBe("42501");
+  });
+
+  test("an assigned trainer reads and answers only the conversations of courses given", async () => {
+    expect(await sendCourseMessage(learner.client, catalogue.courses.published, "Olá")).toBe(
+      "sent",
+    );
+    const { data: conversation } = await admin()
+      .from("conversations")
+      .select("id")
+      .eq("course_id", catalogue.courses.published)
+      .eq("learner_id", learner.id)
+      .single();
+
+    const hidden = await assigned.client.from("conversations").select("id");
+    expect(hidden.data).toEqual([]);
+    expect(await answerConversation(assigned.client, conversation!.id, "Não")).toBe("denied");
+
+    await admin()
+      .from("course_trainers")
+      .insert({ course_id: catalogue.courses.published, user_id: assigned.id });
+    const given = await assigned.client.from("conversations").select("id");
+    expect(given.data).toEqual([{ id: conversation!.id }]);
+    expect(await answerConversation(assigned.client, conversation!.id, "Sim")).toBe("sent");
+    await admin()
+      .from("course_trainers")
+      .delete()
+      .eq("course_id", catalogue.courses.published)
+      .eq("user_id", assigned.id);
+  });
+
   test("taking the course away ends access at once", async () => {
     await global.client
       .from("course_trainers")
@@ -159,5 +211,20 @@ describe("trainer access", () => {
       new_scope: "assigned",
     });
     expect(down.error).toBeNull();
+  });
+
+  test("someone who stops being a trainer loses global access with the role", async () => {
+    await global.client.rpc("set_trainer_scope", { target: assigned.id, new_scope: "global" });
+    const { error } = await global.client.rpc("set_user_role", {
+      target: assigned.id,
+      new_role: "learner",
+    });
+    expect(error).toBeNull();
+    const { data } = await admin()
+      .from("profiles")
+      .select("role, trainer_scope")
+      .eq("id", assigned.id)
+      .single();
+    expect(data).toEqual({ role: "learner", trainer_scope: "assigned" });
   });
 });
