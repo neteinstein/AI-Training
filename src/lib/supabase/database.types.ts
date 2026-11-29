@@ -545,6 +545,7 @@ export type Database = {
           storage_path_en: string | null;
           title_en: string | null;
           title_pt: string | null;
+          trainer_only: boolean;
           updated_at: string;
           url: string | null;
           url_en: string | null;
@@ -572,6 +573,7 @@ export type Database = {
           storage_path_en?: string | null;
           title_en?: string | null;
           title_pt?: string | null;
+          trainer_only?: boolean;
           updated_at?: string;
           url?: string | null;
           url_en?: string | null;
@@ -598,6 +600,7 @@ export type Database = {
           storage_path_en?: string | null;
           title_en?: string | null;
           title_pt?: string | null;
+          trainer_only?: boolean;
           updated_at?: string;
           url?: string | null;
           url_en?: string | null;

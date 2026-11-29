@@ -1,4 +1,4 @@
-import { Eye, Pencil, Plus, Trash2 } from "lucide-react";
+import { Eye, LockKeyhole, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { KindGlyph, MaterialIcon } from "@/components/materials/kind";
@@ -161,13 +161,22 @@ export default async function CourseContentPage({ params, searchParams }: Props)
 
       {named.map((module, index) => {
         const total = module.materials.length;
-        const published = module.materials.filter((material) => material.isPublished).length;
+        // Materials only trainers see are never "visible": no learner gets them.
+        const forTrainers = module.materials.filter((material) => material.trainerOnly).length;
+        const published = module.materials.filter(
+          (material) => material.isPublished && !material.trainerOnly,
+        ).length;
         // In an edition's view: what its learners actually get.
         const shown = edition
           ? module.materials.filter(
-              (material) => material.isPublished && !material.hiddenIn.includes(edition.id),
+              (material) =>
+                material.isPublished &&
+                !material.trainerOnly &&
+                !material.hiddenIn.includes(edition.id),
             ).length
           : published;
+        const forTrainersNote =
+          forTrainers > 0 ? ` · ${t("content.trainerOnlyCount", { count: forTrainers })}` : "";
         const elsewhere = named.filter((candidate) => candidate.id !== module.id);
 
         return (
@@ -180,9 +189,9 @@ export default async function CourseContentPage({ params, searchParams }: Props)
             summary={
               total === 0
                 ? t("content.noMaterials")
-                : edition
-                  ? t("content.editionSummary", { total, visible: shown })
-                  : t("content.summary", { total, visible: published })
+                : (edition
+                    ? t("content.editionSummary", { total, visible: shown })
+                    : t("content.summary", { total, visible: published })) + forTrainersNote
             }
             defaultOpen={index === 0 || module.id === focused}
             focused={module.id === focused}
@@ -196,7 +205,7 @@ export default async function CourseContentPage({ params, searchParams }: Props)
               // Modules belong to the course: they are changed in its own view.
               edition ? null : (
                 <>
-                  {published < total ? (
+                  {published < total - forTrainers ? (
                     <ActionButton
                       action={showAllMaterials}
                       fields={{ module_id: module.id }}
@@ -321,7 +330,12 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                   return (
                     <li
                       key={material.id}
-                      className="border-muted flex min-h-15 flex-wrap items-center gap-x-4 gap-y-1 py-1.5 pr-2 pl-5 not-first:border-t"
+                      className={cn(
+                        "border-muted flex min-h-15 flex-wrap items-center gap-x-4 gap-y-1 py-1.5 pr-2 pl-5 not-first:border-t",
+                        // Only trainers see it: an amber row with a bar down its side.
+                        material.trainerOnly &&
+                          "bg-trainer-tint border-l-trainer-border border-l-[6px] pl-[14px]",
+                      )}
                     >
                       <MaterialIcon material={material} size="sm" className="rounded-[10px]" />
                       <span className="flex min-w-0 flex-[1_1_15rem] flex-col">
@@ -337,6 +351,12 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                         </span>
                       </span>
                       <span className="flex flex-wrap items-center gap-2">
+                        {material.trainerOnly ? (
+                          <Chip tone="trainer">
+                            <LockKeyhole aria-hidden="true" className="size-3.5" />
+                            {t("content.trainerOnly")}
+                          </Chip>
+                        ) : null}
                         {own ? <Chip tone="good">{t("content.onlyThisEdition")}</Chip> : null}
                         {!edition && material.editionId ? (
                           <Chip tone="good" className="max-w-full whitespace-normal">
@@ -348,7 +368,7 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                             {t("content.hiddenInCount", { count: material.hiddenIn.length })}
                           </Chip>
                         ) : null}
-                        {edition && !own && !material.isPublished ? (
+                        {edition && !own && !material.isPublished && !material.trainerOnly ? (
                           <Chip tone="attention">{t("content.hiddenForAll")}</Chip>
                         ) : null}
                         {material.languages.map((language) => (
@@ -362,7 +382,7 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                       </span>
                       {/* Kept together, so on a phone they wrap as one line of controls. */}
                       <span className="flex items-center gap-x-2">
-                        {edition && !own ? (
+                        {material.trainerOnly ? null : edition && !own ? (
                           // One of the course's materials: shown or not in this edition.
                           <VisibilitySwitch
                             materialId={material.id}

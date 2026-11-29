@@ -96,6 +96,8 @@ export type MaterialItem = {
    */
   contentLanguage: Locale | null;
   isPublished: boolean;
+  /** Only trainers see it (a learner is never sent one): shown to them marked as such. */
+  trainerOnly: boolean;
   /** External address, for links (in the reader's language, else the other one). */
   url: string | null;
   /** Frame details, for videos and Google documents. Null when the address is not usable. */

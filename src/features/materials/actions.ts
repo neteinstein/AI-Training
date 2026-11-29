@@ -217,11 +217,13 @@ export async function saveMaterial(
   const kind = text(formData, "kind");
   const id = text(formData, "id");
   const isPublished = checked(formData, "is_published");
+  const trainerOnly = checked(formData, "trainer_only");
 
   if (kind === "file") {
     const values: Record<string, string> = {
       ...fields(formData, detailFields),
       is_published: isPublished ? "on" : "",
+      trainer_only: trainerOnly ? "on" : "",
     };
     // The file is still on its way: saving now would leave the material without it.
     if (text(formData, "upload_pending")) {
@@ -255,7 +257,11 @@ export async function saveMaterial(
 
     let materialId = id;
     if (id) {
-      const parsed = fileDetailsSchema.safeParse({ ...values, is_published: isPublished });
+      const parsed = fileDetailsSchema.safeParse({
+        ...values,
+        is_published: isPublished,
+        trainer_only: trainerOnly,
+      });
       if (!parsed.success) {
         return failed(t("common.checkFields"), {
           fieldErrors: fieldErrors(parsed.error, tv),
@@ -297,6 +303,7 @@ export async function saveMaterial(
         ...uploads,
         module_id: text(formData, "module_id"),
         is_published: isPublished,
+        trainer_only: trainerOnly,
       });
       if (!parsed.success) {
         const {
@@ -343,8 +350,13 @@ export async function saveMaterial(
         ? {}
         : fields(formData, urlFields)),
     is_published: isPublished ? "on" : "",
+    trainer_only: trainerOnly ? "on" : "",
   };
-  const parsed = materialSchemas[kind].safeParse({ ...values, is_published: isPublished });
+  const parsed = materialSchemas[kind].safeParse({
+    ...values,
+    is_published: isPublished,
+    trainer_only: trainerOnly,
+  });
   // A quiz also sends its questions, as one value its editor keeps (so it is not in `values`).
   const quiz =
     kind === "quiz" ? quizSchema.safeParse(parseQuestions(text(formData, "questions"))) : null;

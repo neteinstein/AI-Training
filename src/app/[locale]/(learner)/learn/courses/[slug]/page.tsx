@@ -5,6 +5,7 @@ import {
   Download,
   ExternalLink,
   EyeOff,
+  LockKeyhole,
   MessagesSquare,
   Pencil,
   UsersRound,
@@ -238,11 +239,13 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                 {module.materials.map((material, position) => (
                   <li
                     key={material.id}
-                    className={
-                      position === 0
-                        ? "flex items-center gap-1 pr-2 pl-4"
-                        : "border-border/60 flex items-center gap-1 border-t pr-2 pl-4"
-                    }
+                    className={cn(
+                      "flex items-center gap-1 pr-2 pl-4",
+                      position > 0 && "border-border/60 border-t",
+                      // Only trainers ever get this far with one: amber, with a bar down its side.
+                      material.trainerOnly &&
+                        "bg-trainer-tint border-l-trainer-border border-l-[6px] pl-2.5",
+                    )}
                   >
                     <MaterialRow
                       href={routes.learnMaterial(slug, material.id, previewEdition)}
@@ -259,6 +262,7 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                       }
                       locale={locale}
                       hiddenLabel={t("hidden")}
+                      trainerOnlyLabel={t("trainerOnly")}
                       openedLabel={material.kind === "quiz" ? t("handedIn") : t("opened")}
                       downloadLabel={t("download", { title: material.title })}
                       newTabLabel={tm("newTab")}
@@ -283,6 +287,7 @@ function MaterialRow({
   lang,
   locale,
   hiddenLabel,
+  trainerOnlyLabel,
   openedLabel,
   downloadLabel,
   newTabLabel,
@@ -297,6 +302,7 @@ function MaterialRow({
   /** The language the reader uses: it picks the version of a file or link that opens. */
   locale: string;
   hiddenLabel: string;
+  trainerOnlyLabel: string;
   openedLabel: string;
   downloadLabel: string;
   newTabLabel: string;
@@ -312,10 +318,18 @@ function MaterialRow({
         </span>
         <span className="text-muted-foreground text-[0.8125rem]">{meta}</span>
       </span>
-      {onlyIn || !material.isPublished || material.isDone ? (
+      {onlyIn || !material.isPublished || material.trainerOnly || material.isDone ? (
         <span className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
+          {material.trainerOnly ? (
+            <span
+              className={cn(tag, "bg-trainer text-on-trainer flex-none tracking-wide uppercase")}
+            >
+              <LockKeyhole aria-hidden="true" className="size-3.5" />
+              {trainerOnlyLabel}
+            </span>
+          ) : null}
           {onlyIn ? <span className={cn(tag, "min-w-0 break-words")}>{onlyIn}</span> : null}
-          {material.isPublished ? null : (
+          {material.isPublished || material.trainerOnly ? null : (
             <span className={cn(tag, "flex-none")}>
               <EyeOff aria-hidden="true" className="size-3.5" />
               {hiddenLabel}

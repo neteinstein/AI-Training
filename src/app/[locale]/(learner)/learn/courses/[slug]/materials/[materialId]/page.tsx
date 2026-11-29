@@ -1,4 +1,4 @@
-import { Download, ExternalLink, EyeOff } from "lucide-react";
+import { Download, ExternalLink, EyeOff, LockKeyhole } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -130,7 +130,19 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
                 : meta}
             </p>
           )}
-          {material.isPublished ? null : (
+          {material.trainerOnly ? (
+            // Only a trainer ever reaches this page for such a material: make sure they know.
+            <p className="border-trainer-border bg-trainer-tint text-foreground mt-1 flex items-start gap-2.5 rounded-xl border-2 border-l-[6px] px-4 py-3 text-[0.9375rem]">
+              <LockKeyhole aria-hidden="true" className="text-trainer mt-0.5 size-5 flex-none" />
+              <span>
+                <strong className="text-trainer block font-semibold tracking-wide uppercase">
+                  {t("trainerOnly")}
+                </strong>
+                {t("trainerOnlyNote")}
+              </span>
+            </p>
+          ) : null}
+          {material.isPublished || material.trainerOnly ? null : (
             <p className="bg-highlight-tint text-highlight-foreground mt-1 inline-flex min-h-7 items-center gap-1.5 self-start rounded-full px-3 text-[0.8125rem] font-semibold">
               <EyeOff aria-hidden="true" className="size-4" />
               {t("hidden")}

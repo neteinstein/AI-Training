@@ -370,6 +370,8 @@ export type BuilderMaterial = {
   /** Languages the material's video, document, file or link exists in; empty for text. */
   languages: Locale[];
   isPublished: boolean;
+  /** Only trainers see it; learners never do, published or not. */
+  trainerOnly: boolean;
   /** The address of each language's version as stored, for videos, documents and links. */
   urls: Bilingual;
   /** Frame details of the default version, when it is a supported video or Google document. */
@@ -415,6 +417,7 @@ function toBuilderMaterial(row: MaterialRow, hiddenIn: string[] = []): BuilderMa
     description: both(row, "description"),
     languages: resourceLanguages(row),
     isPublished: row.is_published,
+    trainerOnly: row.trainer_only,
     urls: { pt: row.url ?? "", en: row.url_en ?? "" },
     embed:
       (row.kind === "video" || row.kind === "embed") && shown?.url

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   DatabaseBackup,
+  Home,
   Inbox,
   Layers,
   LayoutDashboard,
@@ -74,6 +75,16 @@ export async function Sidebar() {
     { href: routes.trainerBackup, label: t("backup"), icon: DatabaseBackup },
   ];
 
+  const siteLink = (
+    <Link
+      href={routes.home}
+      className="text-foreground hover:bg-card/70 flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium no-underline transition-colors"
+    >
+      <Home aria-hidden="true" className="size-5 flex-none" strokeWidth={1.75} />
+      {t("website")}
+    </Link>
+  );
+
   const account = (
     <>
       <Link
@@ -107,6 +118,7 @@ export async function Sidebar() {
           exactFirst
           footer={
             <>
+              {siteLink}
               <p className="flex flex-col px-3">
                 <span className="font-semibold break-words">{user.fullName || user.email}</span>
                 <span className="text-muted-foreground text-[0.8125rem]">{t("role")}</span>
@@ -138,6 +150,7 @@ export async function Sidebar() {
           <Logo size={30} className="[&>span]:text-xl" />
         </Link>
         <nav aria-label={t("label")} className="flex flex-col gap-1">
+          {siteLink}
           {items.map((item, index) => (
             <NavLink
               key={item.href}

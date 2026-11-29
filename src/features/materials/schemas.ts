@@ -28,7 +28,7 @@ export const moduleSchema = z
     description: { pt: value.description_pt, en: value.description_en },
   }));
 
-/** Fields every kind of material has. `is_published` comes from a switch. */
+/** Fields every kind of material has. `is_published` and `trainer_only` come from switches. */
 export const detailFields = [
   "title_pt",
   "title_en",
@@ -45,6 +45,8 @@ const details = {
   // "" means every edition of the course; otherwise the one edition that shows the material.
   edition_id: optionalId,
   is_published: z.boolean("required"),
+  // Absent means no: what every material was before the option existed.
+  trainer_only: z.boolean("required").default(false),
 };
 
 type Details = {
@@ -54,6 +56,7 @@ type Details = {
   description_en: string;
   edition_id: string | null;
   is_published: boolean;
+  trainer_only: boolean;
 };
 
 const toDetails = (value: Details) => ({
@@ -61,6 +64,7 @@ const toDetails = (value: Details) => ({
   description: { pt: value.description_pt, en: value.description_en },
   editionId: value.edition_id,
   isPublished: value.is_published,
+  trainerOnly: value.trainer_only,
 });
 
 const titled = { path: ["title_pt"], message: "oneLanguage" };
