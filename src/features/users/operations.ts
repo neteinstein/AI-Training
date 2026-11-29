@@ -16,8 +16,9 @@ import { MAX_INVITES } from "./constants";
  */
 
 /**
- * True when `client` is signed in as a trainer. Row Level Security makes the answer reliable:
- * a learner can read no profile but their own, so a trainer's row only comes back for a trainer.
+ * True when `client` is signed in as a global trainer, the only kind that manages people.
+ * Row Level Security makes the answer reliable: a learner can read no profile but their own,
+ * so a trainer's row only comes back for a trainer.
  */
 export async function isTrainerSession(client: Client, callerId: string): Promise<boolean> {
   const { data } = await client
@@ -25,6 +26,7 @@ export async function isTrainerSession(client: Client, callerId: string): Promis
     .select("id")
     .eq("id", callerId)
     .eq("role", "trainer")
+    .eq("trainer_scope", "global")
     .maybeSingle();
   return Boolean(data);
 }
@@ -252,17 +254,18 @@ export async function removeUser(
 
   const { data: profile } = await trainer
     .from("profiles")
-    .select("role")
+    .select("role, trainer_scope")
     .eq("id", userId)
     .maybeSingle();
   if (!profile) return "not_found";
 
-  if (profile.role === "trainer") {
+  if (profile.role === "trainer" && profile.trainer_scope === "global") {
     // Friendly answer up front; the database refuses as well.
     const { count } = await trainer
       .from("profiles")
       .select("id", { count: "exact", head: true })
-      .eq("role", "trainer");
+      .eq("role", "trainer")
+      .eq("trainer_scope", "global");
     if ((count ?? 0) <= 1) return "last_trainer";
   }
 
@@ -286,6 +289,23 @@ export async function setUserRole(
   if (actorId === userId && role !== "trainer") return "self";
 
   const { error } = await trainer.rpc("set_user_role", { target: userId, new_role: role });
+  if (!error) return "ok";
+  if (error.code === PG.raised && error.hint === "last_trainer") return "last_trainer";
+  if (error.code === PG.noData) return "not_found";
+  return "failed";
+}
+
+/**
+ * Makes a trainer global (every course, the whole back-office) or assigned (only the courses
+ * given). The database refuses to leave the platform without a global trainer.
+ */
+export async function setTrainerScope(
+  trainer: Client,
+  userId: string,
+  scope: "global" | "assigned",
+): Promise<RoleResult> {
+  if (!isUuid(userId)) return "not_found";
+  const { error } = await trainer.rpc("set_trainer_scope", { target: userId, new_scope: scope });
   if (!error) return "ok";
   if (error.code === PG.raised && error.hint === "last_trainer") return "last_trainer";
   if (error.code === PG.noData) return "not_found";

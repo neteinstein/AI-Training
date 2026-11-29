@@ -11,6 +11,8 @@ export type CurrentUser = {
   email: string;
   fullName: string;
   role: "learner" | "trainer";
+  /** For a trainer: "global" runs the whole back-office, "assigned" only the courses given. */
+  trainerScope: "global" | "assigned" | null;
   locale: Locale;
 };
 
@@ -28,7 +30,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, email, full_name, role, locale")
+    .select("id, email, full_name, role, trainer_scope, locale")
     .eq("id", userId)
     .maybeSingle();
   if (!profile) return null;
@@ -38,6 +40,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: profile.email,
     fullName: profile.full_name,
     role: profile.role,
+    trainerScope: profile.role === "trainer" ? profile.trainer_scope : null,
     locale: profile.locale === "en" ? "en" : "pt",
   };
 });
@@ -58,5 +61,19 @@ export async function requireUser(locale: Locale): Promise<CurrentUser> {
 export async function requireTrainer(locale: Locale): Promise<CurrentUser> {
   const user = await requireUser(locale);
   if (user.role !== "trainer") notFound();
+  return user;
+}
+
+/** True for a trainer who runs the whole back-office, not only the courses they were given. */
+export const isGlobalTrainer = (user: CurrentUser) =>
+  user.role === "trainer" && user.trainerScope === "global";
+
+/**
+ * For the parts of the back-office that are not about one course: people, requests, areas,
+ * levels, backups, new courses. A trainer who was only given some courses gets "not found".
+ */
+export async function requireGlobalTrainer(locale: Locale): Promise<CurrentUser> {
+  const user = await requireTrainer(locale);
+  if (!isGlobalTrainer(user)) notFound();
   return user;
 }

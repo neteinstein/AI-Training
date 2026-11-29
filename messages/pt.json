@@ -385,7 +385,8 @@
       "saveTrainers": "Guardar formadores",
       "trainersSaved": "Formadores do curso atualizados.",
       "noTrainer": "Sem formador",
-      "taughtBy": "Formadores: {names}"
+      "taughtBy": "Formadores: {names}",
+      "noneGiven": "Ainda não tem nenhum curso. Um formador global pode dar-lhe acesso aos cursos que vai acompanhar."
     },
     "content": {
       "empty": "Este curso ainda não tem conteúdo. Comece por criar um módulo: os materiais ficam dentro de módulos.",
@@ -615,6 +616,27 @@
       "handedIn": "Entregue a {date} · melhor {best} · {attempts, plural, one {# tentativa} other {# tentativas}}",
       "notHandedIn": "Por entregar"
     },
+    "courseTrainers": {
+      "title": "Formadores",
+      "lead": "Os formadores globais têm acesso a todos os cursos. Os pontuais só aos cursos que lhes der.",
+      "scope": {
+        "global": "Global",
+        "assigned": "Pontual"
+      },
+      "allCourses": "Acesso a todos os cursos",
+      "hasAccess": "Com acesso",
+      "give": "Dar acesso",
+      "take": "Retirar acesso",
+      "giveNamed": "Dar a {name} acesso a este curso",
+      "takeNamed": "Retirar a {name} o acesso a este curso",
+      "giveCourse": "Dar acesso a «{course}»",
+      "takeCourse": "Retirar o acesso a «{course}»",
+      "takeTitle": "Retirar a {name} o acesso a este curso?",
+      "takeText": "Deixa de ver e de editar este curso no back-office. Pode voltar a dar-lhe acesso quando quiser.",
+      "confirmTake": "Sim, retirar",
+      "given": "Acesso dado.",
+      "taken": "Acesso retirado."
+    },
     "users": {
       "title": "Utilizadores",
       "lead": "Todas as pessoas com conta ou com um convite por aceitar.",
@@ -647,7 +669,17 @@
       "language": "Idioma",
       "languageHelp": "O email do convite e a plataforma aparecem neste idioma. A pessoa pode mudá-lo depois.",
       "roleLabel": "Papel",
-      "roleHelp": "Os formadores têm acesso ao back-office e a todos os cursos.",
+      "roleHelp": "Os formadores têm acesso ao back-office: os globais a tudo, os pontuais só aos cursos que lhes forem dados.",
+      "scopeLabel": "Acesso de formador",
+      "scope": {
+        "global": "Global",
+        "assigned": "Pontual"
+      },
+      "changeScope": "Alterar acesso",
+      "scopeHelp": "Global: todos os cursos, as pessoas, os pedidos e as definições. Pontual: só os cursos que lhe der, e mais nada.",
+      "scopeChanged": "Acesso alterado.",
+      "lastGlobalTrainer": "Tem de haver sempre pelo menos um formador global.",
+      "givenCoursesHelp": "Um formador pontual só vê e edita os cursos a que tem acesso.",
       "courses": "Cursos",
       "coursesHelp": "Pode também inscrever as pessoas mais tarde.",
       "noCourses": "Ainda não há cursos.",
@@ -679,7 +711,7 @@
       "changeRole": "Alterar papel",
       "roleChanged": "Papel alterado.",
       "roleSelf": "Não pode retirar a si próprio o papel de formador. Peça a outro formador.",
-      "lastTrainer": "Tem de existir pelo menos um formador.",
+      "lastTrainer": "Tem de existir pelo menos um formador global.",
       "coursesOf": "Cursos desta pessoa",
       "trainerCourses": "Os formadores têm acesso a todos os cursos. As inscrições abaixo só contam se a pessoa voltar a ser formanda.",
       "saveCourses": "Guardar cursos",

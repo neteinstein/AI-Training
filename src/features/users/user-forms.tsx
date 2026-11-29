@@ -20,6 +20,7 @@ import type { CourseOption } from "@/lib/dal/trainer-queries";
 import type { CourseStatus, UserRole } from "@/lib/dal/types";
 import { cn } from "@/lib/utils";
 import {
+  changeTrainerScope,
   changeUserRole,
   createAccessLink,
   resendInvitation,
@@ -132,6 +133,62 @@ export function RoleForm({ userId, role }: { userId: string; role: UserRole }) {
       </div>
       <p id={`${id}-help`} className="text-muted-foreground text-sm">
         {t("roleHelp")}
+      </p>
+    </form>
+  );
+}
+
+/** Whether a trainer runs every course, or only the courses given to them. */
+export function TrainerScopeForm({
+  userId,
+  scope,
+}: {
+  userId: string;
+  scope: "global" | "assigned";
+}) {
+  const t = useTranslations("Trainer.users");
+  const id = useId();
+  const [formAction, pending] = useNoticeAction(changeTrainerScope);
+  const [chosen, setChosen] = useState(scope);
+  const unchanged = chosen === scope;
+
+  return (
+    <form action={formAction} className="flex flex-col gap-1.5">
+      <LocaleField />
+      <input type="hidden" name="id" value={userId} />
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+        <label htmlFor={id} className="sr-only">
+          {t("scopeLabel")}
+        </label>
+        <select
+          id={id}
+          name="scope"
+          value={chosen}
+          ref={keepSelected(chosen)}
+          onChange={(event) => setChosen(event.target.value as "global" | "assigned")}
+          aria-describedby={`${id}-help`}
+          className="border-input bg-card text-foreground h-11 min-w-42 rounded-lg border px-3 font-semibold"
+        >
+          <option value="global">{t("scope.global")}</option>
+          <option value="assigned">{t("scope.assigned")}</option>
+        </select>
+        <button
+          type="submit"
+          aria-disabled={unchanged || pending || undefined}
+          onClick={(event) => {
+            if (unchanged || pending) event.preventDefault();
+          }}
+          className={cn(
+            actionLooks.primary,
+            "aria-disabled:bg-border aria-disabled:text-muted-foreground aria-disabled:cursor-default",
+          )}
+        >
+          {pending ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : null}
+          {t("changeScope")}
+        </button>
+      </div>
+      <p id={`${id}-help`} className="text-muted-foreground text-sm">
+        {t("scopeHelp")}
       </p>
     </form>
   );

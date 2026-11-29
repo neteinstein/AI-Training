@@ -124,6 +124,7 @@ export const REFERENCES: readonly Reference[] = [
   { table: "quiz_attempts", columns: ["edition_id"], parent: "editions", onDelete: "set null" },
   { table: "course_trainers", columns: ["course_id"], parent: "courses", onDelete: "cascade" },
   { table: "course_trainers", columns: ["user_id"], parent: "profiles", onDelete: "cascade" },
+  { table: "course_trainers", columns: ["created_by"], parent: "profiles", onDelete: "set null" },
   { table: "conversations", columns: ["course_id"], parent: "courses", onDelete: "cascade" },
   { table: "conversations", columns: ["learner_id"], parent: "profiles", onDelete: "cascade" },
   {

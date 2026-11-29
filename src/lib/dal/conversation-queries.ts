@@ -50,7 +50,7 @@ export async function fetchCourseTrainerNames(
 async function fetchTeaching(client: Client): Promise<Map<string, Set<string>>> {
   const { data, error } = await client
     .from("course_trainers")
-    .select("course_id, user_id, profiles!inner(role)")
+    .select("course_id, user_id, profiles!course_trainers_user_id_fkey!inner(role)")
     .eq("profiles.role", "trainer");
   check("course trainers", error);
   const teaching = new Map<string, Set<string>>();

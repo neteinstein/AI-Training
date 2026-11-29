@@ -385,7 +385,8 @@
       "saveTrainers": "Save trainers",
       "trainersSaved": "The course's trainers were updated.",
       "noTrainer": "No trainer",
-      "taughtBy": "Trainers: {names}"
+      "taughtBy": "Trainers: {names}",
+      "noneGiven": "You have no courses yet. A global trainer can give you access to the courses you will run."
     },
     "content": {
       "empty": "This course has no content yet. Start by creating a module: materials live inside modules.",
@@ -615,6 +616,27 @@
       "handedIn": "Handed in on {date} · best {best} · {attempts, plural, one {# attempt} other {# attempts}}",
       "notHandedIn": "Not handed in"
     },
+    "courseTrainers": {
+      "title": "Trainers",
+      "lead": "Global trainers have access to every course. Assigned trainers only to the courses you give them.",
+      "scope": {
+        "global": "Global",
+        "assigned": "Assigned"
+      },
+      "allCourses": "Access to every course",
+      "hasAccess": "Has access",
+      "give": "Give access",
+      "take": "Remove access",
+      "giveNamed": "Give {name} access to this course",
+      "takeNamed": "Remove {name}'s access to this course",
+      "giveCourse": "Give access to “{course}”",
+      "takeCourse": "Remove access to “{course}”",
+      "takeTitle": "Remove {name}'s access to this course?",
+      "takeText": "They will no longer see or edit this course in the back-office. You can give access again at any time.",
+      "confirmTake": "Yes, remove",
+      "given": "Access given.",
+      "taken": "Access removed."
+    },
     "users": {
       "title": "Users",
       "lead": "Everyone with an account or an invitation not yet accepted.",
@@ -647,7 +669,17 @@
       "language": "Language",
       "languageHelp": "The invitation email and the platform appear in this language. The person can change it later.",
       "roleLabel": "Role",
-      "roleHelp": "Trainers have access to the back-office and to every course.",
+      "roleHelp": "Trainers use the back-office: global ones all of it, assigned ones only the courses they are given.",
+      "scopeLabel": "Trainer access",
+      "scope": {
+        "global": "Global",
+        "assigned": "Assigned"
+      },
+      "changeScope": "Change access",
+      "scopeHelp": "Global: every course, the people, the requests and the settings. Assigned: only the courses you give them, nothing else.",
+      "scopeChanged": "Access changed.",
+      "lastGlobalTrainer": "There must always be at least one global trainer.",
+      "givenCoursesHelp": "An assigned trainer only sees and edits the courses they have access to.",
       "courses": "Courses",
       "coursesHelp": "You can also enrol people later.",
       "noCourses": "There are no courses yet.",
@@ -679,7 +711,7 @@
       "changeRole": "Change role",
       "roleChanged": "Role changed.",
       "roleSelf": "You cannot take the trainer role away from yourself. Ask another trainer.",
-      "lastTrainer": "There must be at least one trainer.",
+      "lastTrainer": "There must be at least one global trainer.",
       "coursesOf": "This person's courses",
       "trainerCourses": "Trainers have access to every course. The enrolments below only count if the person becomes a learner again.",
       "saveCourses": "Save courses",

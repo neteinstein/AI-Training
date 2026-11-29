@@ -35,7 +35,7 @@ export async function ensureKeeperTrainer(): Promise<void> {
   const service = admin();
   const { data: existing } = await service
     .from("profiles")
-    .select("id, role")
+    .select("id, role, trainer_scope")
     .eq("email", KEEPER_EMAIL)
     .maybeSingle();
 
@@ -50,8 +50,11 @@ export async function ensureKeeperTrainer(): Promise<void> {
     if (error || !data.user) throw new Error(`Could not create keeper trainer: ${error?.message}`);
     id = data.user.id;
   }
-  if (existing?.role !== "trainer") {
-    const { error } = await service.from("profiles").update({ role: "trainer" }).eq("id", id);
+  if (existing?.role !== "trainer" || existing?.trainer_scope !== "global") {
+    const { error } = await service
+      .from("profiles")
+      .update({ role: "trainer", trainer_scope: "global" })
+      .eq("id", id);
     if (error) throw new Error(`Could not promote keeper trainer: ${error.message}`);
   }
 }
@@ -60,6 +63,7 @@ export async function createUser(
   role: "learner" | "trainer",
   label: string,
   metadata: Record<string, unknown> = {},
+  scope: "global" | "assigned" = "global",
 ): Promise<TestUser> {
   const service = admin();
   const email = `${label}-${runId}@example.test`;
@@ -74,7 +78,7 @@ export async function createUser(
   if (role === "trainer") {
     const { error: roleError } = await service
       .from("profiles")
-      .update({ role: "trainer" })
+      .update({ role: "trainer", trainer_scope: scope })
       .eq("id", data.user.id);
     if (roleError) throw new Error(`Promoting ${label} failed: ${roleError.message}`);
   }

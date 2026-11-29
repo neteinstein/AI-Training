@@ -164,7 +164,10 @@ And one more for the back-office:
 
 ## The back-office
 
-Trainers sign in at the same address as learners and land on the back-office (`/trainer`):
+Trainers sign in at the same address as learners and land on the back-office (`/trainer`). A
+global trainer sees all of it; an assigned trainer only the Courses list, with the courses
+given to them. Who runs a course is set at the top of its "Pessoas inscritas" page, or on a
+trainer's own page under People:
 
 - **Courses**: create and describe a course in both languages, order the list (it is the order
   of the public site), and set its status. A course needs both summaries before it can leave
@@ -493,7 +496,7 @@ All access rules live in the database, in `supabase/migrations`:
   `save_quiz`, which replaces all questions at once; the app only calls it when the questions
   changed, because a form opened before the change has to be opened again. A quiz without
   questions is shown to no learner. Deleting a quiz deletes its attempts.
-- Who teaches a course is in `course_trainers`, which only trainers can read or change. A
+- Who teaches a course is in `course_trainers`, which only global trainers change. A
   learner gets their trainers' names from one function, `course_trainer_names`, which answers
   for a course the caller may open and gives the names of people who are trainers now, nothing
   else: learners still cannot read anyone else's profile.
@@ -523,8 +526,14 @@ All access rules live in the database, in `supabase/migrations`:
   `learner_access` tells the person, or a trainer, both dates. Trainers are never affected, nor
   are learners whose enrolments have no day at all. A restored backup brings back the people
   it holds; the job deletes those already due the following night.
-- A user's role is never taken from data the user can edit, and the last trainer can be neither
-  demoted nor deleted.
+- A user's role is never taken from data the user can edit, and the last global trainer can be
+  neither demoted nor deleted.
+- Trainers are **global** (every course, the people, requests, areas, levels, backups) or
+  **assigned** ("Pontual": only the courses a global trainer gave them, in `course_trainers`). A
+  new trainer starts assigned, with no course; `bootstrap-trainer` makes a global one. Enrolling a
+  trainer gives them the course instead. An assigned trainer reads and answers only the
+  conversations of their courses. Course rules read
+  `private.managed_course_ids()`; platform-wide ones `private.is_global_trainer()`.
 
 The app also sends a Content Security Policy and related headers with every response
 (`src/lib/security/headers.ts`): scripts only from the site itself, frames only from the video

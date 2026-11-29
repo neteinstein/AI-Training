@@ -10,7 +10,7 @@ import { EmptyState, MoveButtons, Row, RowList, RowTile } from "@/components/tra
 import { buttonClass } from "@/components/ui/button";
 import { removeArea, reorderArea } from "@/features/catalog/actions";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { getTrainerAreas } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
 
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AreasPage() {
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer");
   const areas = await getTrainerAreas();
   const other = locale === "pt" ? "en" : "pt";

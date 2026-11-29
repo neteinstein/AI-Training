@@ -19,7 +19,7 @@ import { ThemeSwitch } from "@/components/layout/theme-switch";
 import { SignOutButton } from "@/features/auth/sign-out-button";
 import { Link } from "@/i18n/navigation";
 import { countConversationsToAnswer } from "@/lib/dal/conversation-queries";
-import { requireTrainer } from "@/lib/dal/session";
+import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -37,10 +37,17 @@ export async function Sidebar() {
   const t = await getTranslations("Trainer.nav");
   const tMenu = await getTranslations("Nav");
   const supabase = await createSupabaseServerClient();
-  // What is waiting: requests from the public form, and learners' messages that fall to this
-  // trainer (those of the courses they teach, and of courses nobody teaches yet).
+  const global = isGlobalTrainer(user);
+  // What is waiting: requests from the public form (global trainers only), and learners'
+  // messages that fall to this trainer (those of the courses they teach, and of courses nobody
+  // teaches yet). The database only shows an assigned trainer the courses they were given.
   const [{ count }, toAnswer] = await Promise.all([
-    supabase.from("info_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
+    global
+      ? supabase
+          .from("info_requests")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new")
+      : Promise.resolve({ count: 0 }),
     countConversationsToAnswer(supabase, user.id),
   ]);
   const newRequests = count ?? 0;
@@ -53,11 +60,17 @@ export async function Sidebar() {
     /** What the number counts, for assistive technology. */
     badgeLabel?: string;
   }> = [
-    { href: routes.trainer, label: t("dashboard"), icon: LayoutDashboard },
+    // A trainer given only some courses sees those courses and their messages, and nothing
+    // that is platform-wide.
+    ...(global ? [{ href: routes.trainer, label: t("dashboard"), icon: LayoutDashboard }] : []),
     { href: routes.trainerCourses, label: t("courses"), icon: BookOpen },
-    { href: routes.trainerAreas, label: t("areas"), icon: Layers },
-    { href: routes.trainerLevels, label: t("levels"), icon: Signal },
-    { href: routes.trainerUsers, label: t("users"), icon: Users },
+    ...(global
+      ? [
+          { href: routes.trainerAreas, label: t("areas"), icon: Layers },
+          { href: routes.trainerLevels, label: t("levels"), icon: Signal },
+          { href: routes.trainerUsers, label: t("users"), icon: Users },
+        ]
+      : []),
     {
       href: routes.trainerConversations,
       label: t("conversations"),
@@ -65,14 +78,18 @@ export async function Sidebar() {
       badge: toAnswer,
       badgeLabel: toAnswer > 0 ? t("toAnswer", { count: toAnswer }) : undefined,
     },
-    {
-      href: routes.trainerRequests,
-      label: t("requests"),
-      icon: Inbox,
-      badge: newRequests,
-      badgeLabel: newRequests > 0 ? t("newRequests", { count: newRequests }) : undefined,
-    },
-    { href: routes.trainerBackup, label: t("backup"), icon: DatabaseBackup },
+    ...(global
+      ? [
+          {
+            href: routes.trainerRequests,
+            label: t("requests"),
+            icon: Inbox,
+            badge: newRequests,
+            badgeLabel: newRequests > 0 ? t("newRequests", { count: newRequests }) : undefined,
+          },
+          { href: routes.trainerBackup, label: t("backup"), icon: DatabaseBackup },
+        ]
+      : []),
   ];
 
   const siteLink = (

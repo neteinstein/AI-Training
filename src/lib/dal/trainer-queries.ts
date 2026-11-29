@@ -128,7 +128,7 @@ export async function fetchTrainerCourses(
     // Only people who are trainers now: a row of someone who is a learner again does not count.
     client
       .from("course_trainers")
-      .select("course_id, profiles!inner(full_name, email, role)")
+      .select("course_id, profiles!course_trainers_user_id_fkey!inner(full_name, email, role)")
       .eq("profiles.role", "trainer"),
   ]);
   check("courses", courses.error);
@@ -637,6 +637,41 @@ export async function fetchTrainerOptions(
 }
 
 /** Learners who could be added to a course: everyone with an account who is not in it yet. */
+export type CourseTrainer = Person & {
+  scope: "global" | "assigned";
+  /** A global trainer always has the course; an assigned one only when given it. */
+  hasCourse: boolean;
+};
+
+/**
+ * Every trainer, and whether they run this course: global trainers always do, the others only
+ * when a global trainer has given it to them. Only a global trainer reads everyone's courses,
+ * so this is for their eyes.
+ */
+export async function fetchCourseTrainers(
+  client: Client,
+  courseId: string,
+): Promise<CourseTrainer[]> {
+  if (!isUuid(courseId)) return [];
+  const [trainers, given] = await Promise.all([
+    client
+      .from("profiles")
+      .select("id, email, full_name, email_confirmed_at, trainer_scope")
+      .eq("role", "trainer"),
+    client.from("course_trainers").select("user_id").eq("course_id", courseId),
+  ]);
+  check("profiles", trainers.error);
+  check("course_trainers", given.error);
+  const withCourse = new Set((given.data ?? []).map((row) => row.user_id));
+  return (trainers.data ?? [])
+    .map((row) => ({
+      ...toPerson(row),
+      scope: row.trainer_scope,
+      hasCourse: row.trainer_scope === "global" || withCourse.has(row.id),
+    }))
+    .sort((a, b) => (a.scope === b.scope ? byName(a, b) : a.scope === "global" ? -1 : 1));
+}
+
 export async function fetchPeopleNotEnrolled(client: Client, courseId: string): Promise<Person[]> {
   if (!isUuid(courseId)) return [];
   const [people, enrolled] = await Promise.all([
@@ -657,6 +692,8 @@ export async function fetchPeopleNotEnrolled(client: Client, courseId: string): 
 
 export type TrainerUserRow = Person & {
   role: UserRole;
+  /** For a trainer: every course ("global"), or only those given ("assigned"). */
+  trainerScope: "global" | "assigned" | null;
   locale: Locale;
   courseCount: number;
   createdAt: string;
@@ -667,6 +704,7 @@ type ProfileWithCount = ProfileRow & { enrollments: { count: number }[] };
 const toUserRow = (row: ProfileWithCount): TrainerUserRow => ({
   ...toPerson(row),
   role: row.role,
+  trainerScope: row.role === "trainer" ? row.trainer_scope : null,
   locale: toLocale(row.locale),
   courseCount: countOf(row.enrollments),
   createdAt: row.created_at,
@@ -689,22 +727,27 @@ export type TrainerUser = TrainerUserRow & {
   courseIds: string[];
   /** The edition the person is in, for each of those courses. */
   editionByCourse: Record<string, string>;
+  /** For a trainer: the courses a global trainer has given them. */
+  givenCourseIds: string[];
 };
 
 export async function fetchTrainerUser(client: Client, id: string): Promise<TrainerUser | null> {
   if (!isUuid(id)) return null;
-  const [profile, enrollments] = await Promise.all([
+  const [profile, enrollments, given] = await Promise.all([
     client.from("profiles").select(PROFILE_WITH_COUNT).eq("id", id).maybeSingle(),
     client.from("enrollments").select("course_id, edition_id").eq("user_id", id),
+    client.from("course_trainers").select("course_id").eq("user_id", id),
   ]);
   check("profile", profile.error);
   check("enrollments", enrollments.error);
+  check("course_trainers", given.error);
   if (!profile.data) return null;
   const rows = enrollments.data ?? [];
   return {
     ...toUserRow(profile.data),
     courseIds: rows.map((row) => row.course_id),
     editionByCourse: Object.fromEntries(rows.map((row) => [row.course_id, row.edition_id])),
+    givenCourseIds: (given.data ?? []).map((row) => row.course_id),
   };
 }
 

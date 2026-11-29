@@ -5,17 +5,21 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ActionButton } from "@/components/trainer/action-button";
 import { Chip } from "@/components/trainer/chips";
+import { Row, RowList } from "@/components/trainer/rows";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { editionLines } from "@/features/editions/label";
+import { setTrainerCourseAccess } from "@/features/enrollments/actions";
 import { deleteUser } from "@/features/users/actions";
 import {
   AccessPanel,
   RoleForm,
+  TrainerScopeForm,
   UserCoursesForm,
   UserDetailsForm,
 } from "@/features/users/user-forms";
+import { Link } from "@/i18n/navigation";
 import { fetchLearnerAccess } from "@/lib/dal/learner-queries";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { fetchCourseOptions, fetchTrainerUser } from "@/lib/dal/trainer-queries";
 import { dayToDate } from "@/lib/dates";
 import { routes } from "@/lib/routes";
@@ -26,7 +30,7 @@ type Props = PageProps<"/[locale]/trainer/users/[userId]">;
 async function load(params: Props["params"]) {
   const { userId } = await params;
   const locale = await getLocale();
-  const me = await requireTrainer(locale);
+  const me = await requireGlobalTrainer(locale);
   const supabase = await createSupabaseServerClient();
   return { locale, me, supabase, user: await fetchTrainerUser(supabase, userId) };
 }
@@ -73,6 +77,7 @@ export default async function UserPage({ params }: Props) {
           <Chip tone={user.role === "trainer" ? "good" : "neutral"}>
             {t(`users.role.${user.role}`)}
           </Chip>
+          {user.trainerScope ? <Chip>{t(`users.scope.${user.trainerScope}`)}</Chip> : null}
           {user.isPending ? <Chip tone="attention">{t("users.pending")}</Chip> : null}
           {isMe ? <Chip>{t("users.you")}</Chip> : null}
           {access?.endsOn ? (
@@ -105,6 +110,12 @@ export default async function UserPage({ params }: Props) {
           <RoleForm userId={user.id} role={user.role} />
         </Section>
 
+        {user.trainerScope ? (
+          <Section id="user-scope" title={t("users.scopeLabel")}>
+            <TrainerScopeForm userId={user.id} scope={user.trainerScope} />
+          </Section>
+        ) : null}
+
         <Section id="user-courses" title={t("users.courses")}>
           {access?.keptUntil ? (
             <p className="text-muted-foreground max-w-[44em] text-sm">
@@ -113,14 +124,56 @@ export default async function UserPage({ params }: Props) {
               })}
             </p>
           ) : null}
-          <UserCoursesForm
-            userId={user.id}
-            courses={courses}
-            editionLines={editionLines(courses, format)}
-            selected={user.courseIds}
-            selectedEditions={user.editionByCourse}
-            isTrainer={user.role === "trainer"}
-          />
+          {user.trainerScope === "global" ? (
+            <p className="text-muted-foreground max-w-[44em]">{t("courseTrainers.allCourses")}</p>
+          ) : user.trainerScope === "assigned" ? (
+            <>
+              <p className="text-muted-foreground max-w-[44em]">{t("users.givenCoursesHelp")}</p>
+              <RowList label={t("users.courses")}>
+                {courses.map((course) => {
+                  const has = user.givenCourseIds.includes(course.id);
+                  const fields = { course_id: course.id, user_id: user.id };
+                  return (
+                    <Row key={course.id}>
+                      <span className="flex min-w-0 flex-[1_1_15rem] flex-col">
+                        <Link
+                          href={routes.trainerCourseLearners(course.id)}
+                          className="text-foreground self-start font-semibold break-words no-underline hover:underline"
+                        >
+                          {course.title}
+                        </Link>
+                        <span className="text-muted-foreground text-[0.8125rem]">
+                          {course.areaName}
+                        </span>
+                      </span>
+                      {has ? <Chip tone="good">{t("courseTrainers.hasAccess")}</Chip> : null}
+                      <ActionButton
+                        action={setTrainerCourseAccess}
+                        fields={{ ...fields, give: has ? "false" : "true" }}
+                        look={has ? "danger" : "text"}
+                        label={
+                          has
+                            ? t("courseTrainers.takeCourse", { course: course.title })
+                            : t("courseTrainers.giveCourse", { course: course.title })
+                        }
+                      >
+                        {has ? t("courseTrainers.take") : t("courseTrainers.give")}
+                      </ActionButton>
+                    </Row>
+                  );
+                })}
+              </RowList>
+            </>
+          ) : (
+            <UserCoursesForm
+              userId={user.id}
+              courses={courses}
+              editionLines={editionLines(courses, format)}
+              selected={user.courseIds}
+              selectedEditions={user.editionByCourse}
+              isTrainer={false}
+            />
+          )}
         </Section>
 
         {/* A trainer changes their own password on their account page. */}

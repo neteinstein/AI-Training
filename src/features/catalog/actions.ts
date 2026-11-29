@@ -46,7 +46,7 @@ async function save<Name extends string, Input>(
   create: (client: Client, input: Input) => Promise<SaveResult>,
   update: (client: Client, id: string, input: Input) => Promise<SaveResult>,
 ): Promise<ActionState> {
-  const { locale, supabase, t, tv } = await trainerAction(formData);
+  const { locale, supabase, t, tv } = await trainerAction(formData, { global: true });
   const id = text(formData, "id");
   const values: Record<string, string> = fields(formData, names);
 
@@ -93,7 +93,7 @@ async function remove(
   kind: Kind,
   run: (client: Client, id: string) => Promise<DeleteResult>,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const result = await run(supabase, text(formData, "id"));
   switch (result) {
     case "deleted":
@@ -113,7 +113,7 @@ async function reorder(
   formData: FormData,
   run: (client: Client, id: string, direction: Direction) => Promise<boolean>,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const direction: Direction = text(formData, "direction") === "up" ? "up" : "down";
   const done = await run(supabase, text(formData, "id"), direction);
   // Either way the list is shown again as it now is.

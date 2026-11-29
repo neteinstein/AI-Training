@@ -16,10 +16,11 @@ import {
   issueAccessLink,
   MAX_INVITES_PER_REQUEST,
   removeUser,
+  setTrainerScope,
   setUserRole,
   type InviteResult,
 } from "./operations";
-import { inviteSchema, profileSchema, roleSchema } from "./schemas";
+import { inviteSchema, profileSchema, roleSchema, trainerScopeSchema } from "./schemas";
 
 /**
  * Form handlers for accounts: invitations, a person's details, role and access, and removal.
@@ -39,7 +40,7 @@ export async function invitePeople(
   _previous: InviteState,
   formData: FormData,
 ): Promise<InviteState> {
-  const { user, supabase, t, tv } = await trainerAction(formData);
+  const { user, supabase, t, tv } = await trainerAction(formData, { global: true });
   const courseIds = textList(formData, "course_ids");
   // Which edition of each course, where the form offered a choice.
   const editionIds = chosenEditions(formData, courseIds);
@@ -116,7 +117,7 @@ export async function invitePeople(
 
 /** A trainer corrects someone's name or language. */
 export async function saveUser(_previous: ActionState, formData: FormData): Promise<ActionState> {
-  const { supabase, t, tv } = await trainerAction(formData);
+  const { supabase, t, tv } = await trainerAction(formData, { global: true });
   const values = { full_name: text(formData, "full_name"), language: text(formData, "language") };
   const parsed = profileSchema.safeParse({ full_name: values.full_name, locale: values.language });
   if (!parsed.success) {
@@ -136,7 +137,7 @@ export async function changeUserRole(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { user, supabase, t } = await trainerAction(formData);
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
   const role = roleSchema.safeParse(text(formData, "role"));
   if (!role.success) return failed(t("common.failed"));
 
@@ -156,6 +157,29 @@ export async function changeUserRole(
   }
 }
 
+/** Global (every course) or assigned (only the courses given) access for a trainer. */
+export async function changeTrainerScope(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const { supabase, t } = await trainerAction(formData, { global: true });
+  const scope = trainerScopeSchema.safeParse(text(formData, "scope"));
+  if (!scope.success) return failed(t("common.failed"));
+
+  const result = await setTrainerScope(supabase, text(formData, "id"), scope.data);
+  refresh();
+  switch (result) {
+    case "ok":
+      return succeeded(t("users.scopeChanged"));
+    case "last_trainer":
+      return failed(t("users.lastGlobalTrainer"));
+    case "not_found":
+      return failed(t("common.gone"));
+    default:
+      return failed(t("common.failed"));
+  }
+}
+
 export type LinkState = ActionState & { link?: string; linkType?: "invite" | "recovery" };
 
 /** A fresh one-time link for someone who cannot get in. Nothing is emailed. */
@@ -163,7 +187,7 @@ export async function createAccessLink(
   _previous: LinkState,
   formData: FormData,
 ): Promise<LinkState> {
-  const { user, supabase, t } = await trainerAction(formData);
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
   const link = await issueAccessLink(
     createSupabaseAdminClient(),
     supabase,
@@ -179,7 +203,7 @@ export async function resendInvitation(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { user, supabase, t } = await trainerAction(formData);
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
   const id = text(formData, "id");
   if (!isUuid(id)) return failed(t("common.gone"));
   const { data: profile } = await supabase
@@ -201,7 +225,7 @@ export async function resendInvitation(
 }
 
 export async function deleteUser(_previous: ActionState, formData: FormData): Promise<ActionState> {
-  const { locale, user, supabase, t } = await trainerAction(formData);
+  const { locale, user, supabase, t } = await trainerAction(formData, { global: true });
   const result = await removeUser(
     createSupabaseAdminClient(),
     supabase,

@@ -65,7 +65,7 @@ async function main() {
     if (user.role === "trainer") {
       const { error } = await supabase
         .from("profiles")
-        .update({ role: "trainer" })
+        .update({ role: "trainer", trainer_scope: "global" })
         .eq("id", user.id);
       if (error) fail(`Promoting ${user.email}`, error.message);
     }

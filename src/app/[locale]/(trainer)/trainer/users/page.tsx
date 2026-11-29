@@ -8,7 +8,7 @@ import { PageFrame } from "@/components/trainer/page-frame";
 import { EmptyState, Row, RowList } from "@/components/trainer/rows";
 import { buttonClass } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { fetchTrainerUsers, type TrainerUserRow } from "@/lib/dal/trainer-queries";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -33,7 +33,7 @@ const keeps: Record<Show, (user: TrainerUserRow) => boolean> = {
 export default async function UsersPage({ searchParams }: Props) {
   const asked = await searchParams;
   const locale = await getLocale();
-  const me = await requireTrainer(locale);
+  const me = await requireGlobalTrainer(locale);
   const [t, format, everyone] = await Promise.all([
     getTranslations("Trainer"),
     getFormatter(),

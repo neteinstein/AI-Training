@@ -3,7 +3,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { editionLines } from "@/features/editions/label";
 import { InviteForm } from "@/features/users/invite-form";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { fetchCourseOptions } from "@/lib/dal/trainer-queries";
 import { isUuid } from "@/lib/ids";
 import { routes } from "@/lib/routes";
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function InvitePage({ searchParams }: Props) {
   const asked = await searchParams;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const supabase = await createSupabaseServerClient();
   const [t, format, courses] = await Promise.all([
     getTranslations("Trainer"),
