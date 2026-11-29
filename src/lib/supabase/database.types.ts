@@ -1020,12 +1020,12 @@ export type Database = {
       save_quiz: { Args: { questions: Json; target_material_id: string }; Returns: number };
       send_course_message: { Args: { message: string; target_course_id: string }; Returns: string };
       set_default_edition: { Args: { target_edition_id: string }; Returns: undefined };
-      set_user_role: {
-        Args: { new_role: Database["public"]["Enums"]["user_role"]; target: string };
-        Returns: undefined;
-      };
       set_trainer_scope: {
         Args: { new_scope: Database["public"]["Enums"]["trainer_scope"]; target: string };
+        Returns: undefined;
+      };
+      set_user_role: {
+        Args: { new_role: Database["public"]["Enums"]["user_role"]; target: string };
         Returns: undefined;
       };
       submit_quiz: { Args: { answers: Json; target_material_id: string }; Returns: Json };
