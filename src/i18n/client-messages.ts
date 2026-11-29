@@ -29,8 +29,9 @@ export async function getClientMessages(...extra: string[]): Promise<Messages> {
   for (const namespace of [...CLIENT_NAMESPACES, ...extra]) {
     if (namespace in all) picked[namespace] = all[namespace];
   }
-  // The catalogue browser only needs the course list's own strings from the home page.
+  // From the home page, only the parts Client Components read: the course list's own strings
+  // (catalogue browser) and the hero's (hero exchange).
   const home = all.Home as Record<string, unknown> | undefined;
-  if (home?.courses) picked.Home = { courses: home.courses };
+  if (home) picked.Home = { courses: home.courses, orbit: home.orbit };
   return picked as Messages;
 }
