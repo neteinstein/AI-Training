@@ -56,6 +56,15 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
     },
     twitter: { card: "summary_large_image" },
+    // Static files in public/, so Cloudflare serves them without running the Worker (as
+    // app/icon.svg and friends, each request went through Next.js).
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      ],
+      apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    },
   };
 }
 
