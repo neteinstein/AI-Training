@@ -386,7 +386,11 @@ drop policy enrollments_insert on public.enrollments;
 drop policy enrollments_update on public.enrollments;
 drop policy enrollments_delete on public.enrollments;
 create policy enrollments_read on public.enrollments for select to authenticated
-  using (user_id = (select auth.uid()) or course_id in (select private.managed_course_ids()));
+  using (
+    user_id = (select auth.uid())
+    or (select private.is_global_trainer())
+    or course_id in (select private.managed_course_ids())
+  );
 create policy enrollments_insert on public.enrollments for insert to authenticated
   with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy enrollments_update on public.enrollments for update to authenticated
@@ -404,7 +408,8 @@ drop policy modules_update on public.modules;
 drop policy modules_delete on public.modules;
 create policy modules_read on public.modules for select to authenticated
   using (
-    course_id in (select private.managed_course_ids())
+    (select private.is_global_trainer())
+    or course_id in (select private.managed_course_ids())
     or course_id in (select private.accessible_course_ids())
   );
 create policy modules_insert on public.modules for insert to authenticated
@@ -421,7 +426,8 @@ drop policy materials_update on public.materials;
 drop policy materials_delete on public.materials;
 create policy materials_read on public.materials for select to authenticated
   using (
-    module_id in (select private.managed_module_ids())
+    (select private.is_global_trainer())
+    or module_id in (select private.managed_module_ids())
     or id in (select private.visible_material_ids())
   );
 create policy materials_insert on public.materials for insert to authenticated
@@ -441,7 +447,8 @@ drop policy editions_update on public.editions;
 drop policy editions_delete on public.editions;
 create policy editions_read on public.editions for select to authenticated
   using (
-    course_id in (select private.managed_course_ids())
+    (select private.is_global_trainer())
+    or course_id in (select private.managed_course_ids())
     or id in (select private.my_edition_ids())
     or (is_listed
       and course_id in (select c.id from public.courses c where c.status = 'published'))
@@ -475,18 +482,18 @@ create policy course_materials_read on storage.objects
   for select to authenticated
   using (
     bucket_id = 'course-materials'
-    and (private.manages_object(name) or private.can_read_material_object(name))
+    and (((select private.is_global_trainer()) or private.manages_object(name)) or private.can_read_material_object(name))
   );
 create policy course_materials_insert on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'course-materials' and private.manages_object(name));
+  with check (bucket_id = 'course-materials' and ((select private.is_global_trainer()) or private.manages_object(name)));
 create policy course_materials_update on storage.objects
   for update to authenticated
-  using (bucket_id = 'course-materials' and private.manages_object(name))
-  with check (bucket_id = 'course-materials' and private.manages_object(name));
+  using (bucket_id = 'course-materials' and ((select private.is_global_trainer()) or private.manages_object(name)))
+  with check (bucket_id = 'course-materials' and ((select private.is_global_trainer()) or private.manages_object(name)));
 create policy course_materials_delete on storage.objects
   for delete to authenticated
-  using (bucket_id = 'course-materials' and private.manages_object(name));
+  using (bucket_id = 'course-materials' and ((select private.is_global_trainer()) or private.manages_object(name)));
 
 -- A deleted course leaves its files here with no course to match, so those are a global
 -- trainer's to clear.
@@ -508,7 +515,8 @@ drop policy quiz_question_keys_read on public.quiz_question_keys;
 drop policy quiz_attempts_read on public.quiz_attempts;
 create policy quiz_questions_read on public.quiz_questions for select to authenticated
   using (
-    material_id in (select private.managed_material_ids())
+    (select private.is_global_trainer())
+    or material_id in (select private.managed_material_ids())
     or material_id in (select private.visible_material_ids())
   );
 create policy quiz_options_read on public.quiz_options for select to authenticated
@@ -523,6 +531,7 @@ create policy quiz_question_keys_read on public.quiz_question_keys for select to
 create policy quiz_attempts_read on public.quiz_attempts for select to authenticated
   using (
     user_id = (select auth.uid())
+    or (select private.is_global_trainer())
     or material_id in (select private.managed_material_ids())
   );
 
@@ -695,6 +704,7 @@ drop policy material_progress_read on public.material_progress;
 create policy material_progress_read on public.material_progress for select to authenticated
   using (
     user_id = (select auth.uid())
+    or (select private.is_global_trainer())
     or material_id in (select private.managed_material_ids())
   );
 
@@ -841,6 +851,7 @@ drop policy conversation_messages_read on public.conversation_messages;
 create policy conversations_read on public.conversations for select to authenticated
   using (
     learner_id = (select auth.uid())
+    or (select private.is_global_trainer())
     or course_id in (select private.managed_course_ids())
   );
 create policy conversations_delete on public.conversations for delete to authenticated
