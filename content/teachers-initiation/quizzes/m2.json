@@ -1,0 +1,511 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 2,
+  "questions": [
+    {
+      "id": "m2-q1",
+      "prompt": {
+        "pt": "Que passo da rotina PILOT é o foco principal do Módulo 2?",
+        "en": "Which step of the PILOT routine is Module 2 mainly about?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "P · Planear primeiro",
+            "en": "P · Plan first"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "I · Instruir com cuidado",
+            "en": "I · Instruct with care"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "L · Ler com atenção",
+            "en": "L · Look closely"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O · Optar com critério",
+            "en": "O · Own the choice"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Módulo 2 é o I da rotina PILOT: dar à IA uma tarefa e um limite, nunca o trabalho todo.",
+        "en": "Module 2 is the I in PILOT: giving AI one job and a limit, never the whole task."
+      }
+    },
+    {
+      "id": "m2-q2",
+      "prompt": {
+        "pt": "Que duas partes do pedido em quatro partes mais protegem a aprendizagem dos alunos?",
+        "en": "Which two parts of the four-part ask do most to protect students' learning?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Contexto e Formato",
+            "en": "Context and Format"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Contexto e Tarefa",
+            "en": "Context and Job"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Tarefa e Limites",
+            "en": "Job and Limits"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Limites e Formato",
+            "en": "Limits and Format"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Tarefa e os Limites decidem se a IA ajuda o aluno a pensar ou se pensa por ele.",
+        "en": "Job and Limits decide whether AI helps the student think or does the thinking for them."
+      }
+    },
+    {
+      "id": "m2-q3",
+      "prompt": {
+        "pt": "Quais destas linhas são limites? Selecione todas as que se aplicam.",
+        "en": "Which of these lines are limits? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "«Não o reescrevas.»",
+            "en": "“Don't rewrite it.”"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Responde em dois tópicos.»",
+            "en": "“Answer in two bullet points.”"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«Não me dês a resposta.»",
+            "en": "“Don't give the answer.”"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Temos 12 anos e escrevemos este poema.»",
+            "en": "“We are 12 and wrote this poem.”"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os limites dizem onde a ajuda para; «dois tópicos» é Formato e «Temos 12 anos…» é Contexto.",
+        "en": "Limits say where the help stops; “two bullet points” is Format and “We are 12…” is Context."
+      }
+    },
+    {
+      "id": "m2-q4",
+      "prompt": {
+        "pt": "O papel de Faísca de ideias funciona melhor como primeiríssimo passo, antes de os alunos terem ideias próprias.",
+        "en": "The Idea-sparker role works best as the very first step, before students have any ideas of their own."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A Faísca de ideias só entra depois de os alunos terem feito sozinhos a sua chuva de ideias, que é o Planear primeiro na prática.",
+        "en": "Idea-sparker only comes after students have brainstormed on their own, which is Plan first in action."
+      }
+    },
+    {
+      "id": "m2-q5",
+      "prompt": {
+        "pt": "Para a sua turma de alunos de 9 anos, escreveu «um jardim escolar bonito» e recebeu um parque reluzente com palmeiras, mas nenhum caminho sem degraus. O que deve acontecer antes de alguém escrever o pedido seguinte?",
+        "en": "For your class of 9-year-olds, you typed “a beautiful school garden” and got a glossy park with palm trees and no step-free path. What should happen before anyone writes the next prompt?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O professor acrescenta mais adjetivos descritivos e testa outra vez",
+            "en": "The teacher adds more descriptive adjectives and runs it again"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A turma experimenta outra ferramenta de imagem para ver se faz melhor",
+            "en": "The class tries a different image tool to see if it does better"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A turma desiste da ideia, porque as imagens de IA nunca são úteis nesta idade",
+            "en": "The class drops the idea, because AI images are never useful at this age"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os alunos desenham o seu próprio jardim e combinam o que é indispensável; depois, o pedido descreve o esboço deles",
+            "en": "Pupils sketch their own garden and agree must-haves, then the prompt describes their sketch"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O Planear primeiro dá aos alunos algo seu para pôr no pedido, como um caminho sem degraus, um banco à sombra e canteiros de legumes.",
+        "en": "Plan first gives pupils something of their own to put in the prompt, such as a step-free path, a shady bench and vegetable beds."
+      }
+    },
+    {
+      "id": "m2-q11",
+      "prompt": {
+        "en": "A chatbot's answer sounds too sure of itself. Which follow-up from Module 2 fits best?",
+        "pt": "A resposta de um chatbot parece demasiado segura. Que pergunta de seguimento do Módulo 2 se aplica melhor?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "«Reformula isso para alguém de 10 anos, em três frases.»",
+            "en": "“Say that again for a 10-year-old, in three sentences.”"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«O que estás a pressupor? De que parte tens menos certeza?»",
+            "en": "“What are you assuming? Which part are you least sure about?”"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Quem discordaria disto, e porquê?»",
+            "en": "“Who would disagree with this, and why?”"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«Dá-me um exemplo concreto de um dia normal na escola.»",
+            "en": "“Give me one concrete example from a normal school day.”"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Each follow-up answers one problem: too hard, ask it simpler; too vague, ask for an example; too sure, ask for its assumptions and doubts; one-sided, ask who would disagree; doing too much, ask for three options and choose. A conversation with AI is a series of moves, and the student decides the next one.",
+        "pt": "Cada pergunta de seguimento resolve um problema: demasiado difícil, peça mais simples; demasiado vaga, peça um exemplo; demasiado segura, peça os pressupostos e as dúvidas; só mostra um lado, pergunte quem discordaria; demasiado completa, peça três opções e escolha. Uma conversa com a IA é uma série de jogadas, e é o aluno que decide a seguinte."
+      }
+    },
+    {
+      "id": "m2-q6",
+      "prompt": {
+        "pt": "Um aluno de 13 anos entrega uma «entrevista» com Napoleão feita por um chatbot, que mistura acontecimentos reais com citações inventadas. Que limites tornariam esta tarefa melhor? Selecione todos os que se aplicam.",
+        "en": "A 13-year-old hands in a chatbot “interview” with Napoleon that mixes real events with invented quotes. Which limits would make this a better task? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "«Usa só acontecimentos anteriores a 1815.»",
+            "en": "“Only use events before 1815.”"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Não inventes citações; indica se cada citação é documentada ou parafraseada.»",
+            "en": "“Do not invent quotes; mark any quotation as documented or paraphrased.”"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Torna-a o mais divertida possível.»",
+            "en": "“Make it as entertaining as possible.”"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«Diz quando não tens a certeza.»",
+            "en": "“Say when you are unsure.”"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Estes limites mantêm o jogo de papéis e tornam visível o que é inventado, para que os alunos possam verificar as afirmações no manual ou numa fonte primária.",
+        "en": "These limits keep the role-play while making invented content visible, so students can check claims against a textbook or primary source."
+      }
+    },
+    {
+      "id": "m2-q7",
+      "prompt": {
+        "pt": "As notas dos trabalhos de casa de uma aluna de 17 anos subiram enquanto usava resoluções completas de um chatbot, mas as notas dos testes com tempo limitado desceram. Que papel de ajuda melhor a manteria a raciocinar?",
+        "en": "A 17-year-old's homework marks rose while she used full worked solutions from a chatbot, but her timed test marks fell. Which set-up would best keep her reasoning?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Treinador: dar uma pista e esperar pelo passo seguinte dela",
+            "en": "Coach: give one hint, then wait for her next step"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Explicador: mostrar cada resolução com ainda mais pormenor",
+            "en": "Explainer: show every worked solution in more detail"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Crítico: apontar dois pontos fracos no texto dela",
+            "en": "Critic: point out two weak spots in her essay"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Faísca de ideias: sugerir novos temas para estudar",
+            "en": "Idea-sparker: suggest new topics to revise"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Ler uma resolução não é o mesmo que produzir uma; um Treinador (ou um Examinador com problemas parecidos) mantém-na a fazer o trabalho.",
+        "en": "Reading a solution is not the same as producing one; a Coach (or a Quizzer with similar problems) keeps her doing the work."
+      }
+    },
+    {
+      "id": "m2-q12",
+      "prompt": {
+        "en": "How does Module 2 suggest pupils aged 8–11 practise prompting?",
+        "pt": "Como sugere o Módulo 2 que os alunos de 8–11 anos pratiquem a escrita de pedidos?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Cada aluno escreve os seus pedidos num chatbot, em casa.",
+            "en": "Each pupil types their own prompts into a chatbot at home."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A turma combina o pedido, o professor escreve-o e os alunos usam frases-modelo para cada parte.",
+            "en": "The class agrees the prompt, the teacher types it, and pupils use sentence frames for each part."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Os alunos registam os pedidos como prova e criticam a resposta por escrito.",
+            "en": "Pupils keep a prompt log as evidence and critique the answer in writing."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os alunos redigem a pares e testam os pedidos nos seus próprios aparelhos.",
+            "en": "Pupils draft in pairs and run the prompts on their own devices."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Progression is about who holds the keyboard and how much reasoning students record: ages 8–11 write it together, ages 12–14 draft in pairs while the teacher types, ages 15–17 run prompts where tools are approved and keep a prompt log.",
+        "pt": "A progressão tem a ver com quem está ao teclado e com quanto do raciocínio os alunos registam: aos 8–11 anos escreve-se em conjunto, aos 12–14 os pares redigem e o professor escreve, aos 15–17 testam-se pedidos onde há ferramentas aprovadas e registam-se os pedidos."
+      }
+    },
+    {
+      "id": "m2-q8",
+      "prompt": {
+        "pt": "Em que categoria fica «A IA corrige a gramática do meu texto»: impulsiona, atenção ou atalho?",
+        "en": "Where does “AI corrects the grammar in my essay” belong in Boost, Check or Bypass?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Impulsiona sempre, porque a gramática correta ajuda toda a gente",
+            "en": "Always Boost, because correct grammar helps everyone"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É sempre um atalho, porque a IA alterou o texto do aluno",
+            "en": "Always Bypass, because AI changed the student's text"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Depende do que o aluno faz com cada alteração",
+            "en": "It depends on what the student does with each change"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Em nenhuma, porque os corretores de gramática não são IA",
+            "en": "Nowhere, because grammar tools are not AI"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Impulsiona quem está a aprender uma língua e estuda cada correção, mas é um atalho para quem aceita todas as alterações às cegas.",
+        "en": "It is a boost for a language learner who studies each correction and a bypass for a student who accepts all changes blindly."
+      }
+    },
+    {
+      "id": "m2-q9",
+      "prompt": {
+        "pt": "Que pedido de preparação respeita as três regras para os pedidos dos professores?",
+        "en": "Which preparation prompt follows the three rules for teacher prompts?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Colar a lista da turma com os resultados de leitura e pedir um texto para cada aluno",
+            "en": "Pasting your class list with reading scores and asking for a text for each student"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir um texto simplificado e enviá-lo diretamente aos alunos sem o ler",
+            "en": "Asking for a simplified text and sending it straight to students without reading it"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Descrever «uma turma heterogénea de 26 alunos de 12 e 13 anos», pedir dois níveis de leitura, todos os factos iguais e a lista das frases de que a ferramenta não tinha a certeza",
+            "en": "Describing “a mixed-ability class of 26 students aged 12–13”, asking for two reading levels, every fact kept identical and a list of sentences the tool was unsure about"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Usar uma aplicação não aprovada no telemóvel, por ser mais rápida do que a ferramenta da escola",
+            "en": "Using an unapproved app on your phone because it is faster than the school's tool"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Dá contexto útil sem dados dos alunos, junta um limite que evita mudanças subtis e pede as dúvidas, para saber onde verificar primeiro.",
+        "en": "It gives useful context without student data, adds a limit that stops quiet changes, and asks for doubts so you know where to check first."
+      }
+    },
+    {
+      "id": "m2-q13",
+      "prompt": {
+        "en": "A preparation prompt asks for a volcano text at two reading levels for “a mixed-ability class of 26 students aged 12–13”. Which features protect facts and privacy? Select all that apply.",
+        "pt": "Um pedido de preparação pede um texto sobre vulcões em dois níveis de leitura para «uma turma heterogénea de 26 alunos de 12 e 13 anos». Que características protegem os factos e a privacidade? Selecione todas as que se aplicam."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A turma é descrita em termos gerais, sem nomes.",
+            "en": "The class is described in general terms, with no names."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "«Mantém todos os factos iguais» impede alterações discretas.",
+            "en": "“Keep every fact identical” stops quiet changes."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pede à IA que indique as frases de que não tinha a certeza.",
+            "en": "It asks the AI to list the sentences it was unsure about."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Cola as notas de leitura de cada aluno, para os níveis ficarem exatos.",
+            "en": "It pastes in each student's reading score so the levels are exact."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "No names, a clear limit and a self-check. You still compare both versions with the original: did a fact change, did the easier version lose an important idea? That checking step is the teacher's job and cannot be skipped.",
+        "pt": "Sem nomes, um limite claro e uma autoverificação. Mesmo assim, compare as duas versões com o original: mudou algum facto, a versão mais fácil perdeu alguma ideia importante? Essa verificação cabe ao professor e não pode ser saltada."
+      }
+    },
+    {
+      "id": "m2-q10",
+      "prompt": {
+        "pt": "Um bom pedido tem sempre de incluir as quatro partes: contexto, tarefa, limites e formato.",
+        "en": "A good prompt must always include all four parts: context, job, limits and format."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Nem todos os pedidos precisam das quatro partes, mas a Tarefa e os Limites são as duas que protegem a aprendizagem.",
+        "en": "Not every prompt needs all four, but Job and Limits are the two that protect learning."
+      }
+    }
+  ]
+}
