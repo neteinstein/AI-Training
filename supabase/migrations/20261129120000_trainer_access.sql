@@ -114,7 +114,7 @@ security definer
 set search_path = ''
 as $$
   select split_part(object_name, '/', 1)
-    in (select id::text from private.managed_course_ids());
+    in (select m::text from private.managed_course_ids() as m);
 $$;
 
 revoke all on function private.is_global_trainer() from public;
