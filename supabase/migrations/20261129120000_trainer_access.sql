@@ -140,7 +140,7 @@ drop policy course_trainers_read on public.course_trainers;
 drop policy course_trainers_insert on public.course_trainers;
 drop policy course_trainers_delete on public.course_trainers;
 create policy course_trainers_read on public.course_trainers for select to authenticated
-  using (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy course_trainers_insert on public.course_trainers for insert to authenticated
   with check ((select private.is_global_trainer()));
 create policy course_trainers_delete on public.course_trainers for delete to authenticated
@@ -369,14 +369,15 @@ drop policy courses_delete on public.courses;
 create policy courses_read on public.courses for select to authenticated
   using (
     status = 'published'
+    or (select private.is_global_trainer())
     or id in (select private.managed_course_ids())
     or (status = 'unlisted' and id in (select private.enrolled_course_ids()))
   );
 create policy courses_insert on public.courses for insert to authenticated
   with check ((select private.is_global_trainer()));
 create policy courses_update on public.courses for update to authenticated
-  using (id in (select private.managed_course_ids()))
-  with check (id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or id in (select private.managed_course_ids()))
+  with check ((select private.is_global_trainer()) or id in (select private.managed_course_ids()));
 create policy courses_delete on public.courses for delete to authenticated
   using ((select private.is_global_trainer()));
 
@@ -387,12 +388,12 @@ drop policy enrollments_delete on public.enrollments;
 create policy enrollments_read on public.enrollments for select to authenticated
   using (user_id = (select auth.uid()) or course_id in (select private.managed_course_ids()));
 create policy enrollments_insert on public.enrollments for insert to authenticated
-  with check (course_id in (select private.managed_course_ids()));
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy enrollments_update on public.enrollments for update to authenticated
-  using (course_id in (select private.managed_course_ids()))
-  with check (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()))
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy enrollments_delete on public.enrollments for delete to authenticated
-  using (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 
 -- ---------------------------------------------------------------------------------------------
 -- Content
@@ -407,12 +408,12 @@ create policy modules_read on public.modules for select to authenticated
     or course_id in (select private.accessible_course_ids())
   );
 create policy modules_insert on public.modules for insert to authenticated
-  with check (course_id in (select private.managed_course_ids()));
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy modules_update on public.modules for update to authenticated
-  using (course_id in (select private.managed_course_ids()))
-  with check (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()))
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy modules_delete on public.modules for delete to authenticated
-  using (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 
 drop policy materials_read on public.materials;
 drop policy materials_insert on public.materials;
@@ -424,12 +425,12 @@ create policy materials_read on public.materials for select to authenticated
     or id in (select private.visible_material_ids())
   );
 create policy materials_insert on public.materials for insert to authenticated
-  with check (module_id in (select private.managed_module_ids()));
+  with check ((select private.is_global_trainer()) or module_id in (select private.managed_module_ids()));
 create policy materials_update on public.materials for update to authenticated
-  using (module_id in (select private.managed_module_ids()))
-  with check (module_id in (select private.managed_module_ids()));
+  using ((select private.is_global_trainer()) or module_id in (select private.managed_module_ids()))
+  with check ((select private.is_global_trainer()) or module_id in (select private.managed_module_ids()));
 create policy materials_delete on public.materials for delete to authenticated
-  using (module_id in (select private.managed_module_ids()));
+  using ((select private.is_global_trainer()) or module_id in (select private.managed_module_ids()));
 
 -- ---------------------------------------------------------------------------------------------
 -- Editions
@@ -446,22 +447,22 @@ create policy editions_read on public.editions for select to authenticated
       and course_id in (select c.id from public.courses c where c.status = 'published'))
   );
 create policy editions_insert on public.editions for insert to authenticated
-  with check (course_id in (select private.managed_course_ids()));
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy editions_update on public.editions for update to authenticated
-  using (course_id in (select private.managed_course_ids()))
-  with check (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()))
+  with check ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 create policy editions_delete on public.editions for delete to authenticated
-  using (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 
 drop policy edition_hidden_materials_read on public.edition_hidden_materials;
 drop policy edition_hidden_materials_insert on public.edition_hidden_materials;
 drop policy edition_hidden_materials_delete on public.edition_hidden_materials;
 create policy edition_hidden_materials_read on public.edition_hidden_materials
-  for select to authenticated using (edition_id in (select private.managed_edition_ids()));
+  for select to authenticated using ((select private.is_global_trainer()) or edition_id in (select private.managed_edition_ids()));
 create policy edition_hidden_materials_insert on public.edition_hidden_materials
-  for insert to authenticated with check (edition_id in (select private.managed_edition_ids()));
+  for insert to authenticated with check ((select private.is_global_trainer()) or edition_id in (select private.managed_edition_ids()));
 create policy edition_hidden_materials_delete on public.edition_hidden_materials
-  for delete to authenticated using (edition_id in (select private.managed_edition_ids()));
+  for delete to authenticated using ((select private.is_global_trainer()) or edition_id in (select private.managed_edition_ids()));
 
 -- ---------------------------------------------------------------------------------------------
 -- Stored files and their cleanup outbox
@@ -542,8 +543,8 @@ declare
   v_correct uuid[];
   v_saved integer := 0;
 begin
-  if not (target_material_id in (select private.managed_material_ids())) then
-    raise exception 'only trainers of the course can edit its quizzes' using errcode = '42501';
+  if not (select private.is_trainer()) then
+    raise exception 'only trainers can edit quizzes' using errcode = '42501';
   end if;
 
   -- The lock keeps two saves, or a save and a submission, from interleaving.
@@ -552,6 +553,9 @@ begin
   for update of mt;
   if not found then
     raise exception 'quiz not found' using errcode = 'P0002';
+  end if;
+  if not (target_material_id in (select private.managed_material_ids())) then
+    raise exception 'only trainers of the course can edit its quizzes' using errcode = '42501';
   end if;
 
   if questions is null or jsonb_typeof(questions) <> 'array' then
@@ -840,7 +844,7 @@ create policy conversations_read on public.conversations for select to authentic
     or course_id in (select private.managed_course_ids())
   );
 create policy conversations_delete on public.conversations for delete to authenticated
-  using (course_id in (select private.managed_course_ids()));
+  using ((select private.is_global_trainer()) or course_id in (select private.managed_course_ids()));
 -- A message is readable when its conversation is (the inner query runs under the policy above).
 create policy conversation_messages_read on public.conversation_messages
   for select to authenticated
@@ -858,7 +862,13 @@ declare
   v_now timestamptz := clock_timestamp();
   v_message uuid;
 begin
-  if v_user is null or not exists (
+  if v_user is null or not (select private.is_trainer()) then
+    raise exception 'only trainers answer conversations' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.conversations c where c.id = target_conversation_id) then
+    raise exception 'conversation not found' using errcode = 'P0002';
+  end if;
+  if not exists (
     select 1 from public.conversations c
     where c.id = target_conversation_id
       and c.course_id in (select private.managed_course_ids())

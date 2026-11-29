@@ -364,6 +364,17 @@ export type TableResult = {
   alreadyThere: number;
 };
 
+/**
+ * The access a trainer of the backup comes back with. A backup from before there were two kinds
+ * of trainer holds none: every trainer then ran everything.
+ */
+function scopeOf(profile: BackupRow): "global" | "assigned" {
+  if (profile.trainer_scope === "global" || profile.trainer_scope === "assigned") {
+    return profile.trainer_scope;
+  }
+  return profile.role === "trainer" ? "global" : "assigned";
+}
+
 export type RestoredAccount = { id: string; email: string; role: string; locale: string };
 
 export type RestoreReport = {
@@ -582,6 +593,7 @@ export async function restoreBackup(
   const backupProfiles = archive.tables.profiles ?? [];
   const toCreate: BackupRow[] = [];
   const toPromote: string[] = [];
+  const promotedScope = new Map<string, "global" | "assigned">();
   let existingAccounts = 0;
   const merged: RestoreReport["accounts"]["merged"] = [];
   if (backupProfiles.length > 0) {
@@ -602,8 +614,10 @@ export async function restoreBackup(
         merged.push({ email, backupId: id, id: there.id as string });
       }
       // A restore never takes the trainer role away; it gives it back where the backup has it.
-      if (profile.role === "trainer" && there.role !== "trainer")
+      if (profile.role === "trainer" && there.role !== "trainer") {
         toPromote.push(there.id as string);
+        promotedScope.set(there.id as string, scopeOf(profile));
+      }
     }
   }
 
@@ -728,6 +742,7 @@ export async function restoreBackup(
           email: profile.email,
           full_name: profile.full_name,
           role: profile.role,
+          trainer_scope: scopeOf(profile),
           locale: profile.locale,
           created_at: profile.created_at,
           // When they were removed from every course: the year before deletion goes on from
@@ -738,7 +753,10 @@ export async function restoreBackup(
       );
       if (error) throw new Error(`Writing profiles failed: ${explain(error)}`);
     }
-    await updateByIds(db, "profiles", { role: "trainer" }, toPromote);
+    for (const scope of ["global", "assigned"] as const) {
+      const ids = toPromote.filter((id) => promotedScope.get(id) === scope);
+      await updateByIds(db, "profiles", { role: "trainer", trainer_scope: scope }, ids);
+    }
     report.accounts.created = toCreate.map(accountOf);
     report.accounts.promoted = toPromote;
     record("profiles", toCreate.length, tables.profiles.length);
