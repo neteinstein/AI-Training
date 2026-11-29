@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { htmlLang, locales, ogLocale, siteConfig, siteUrl } from "@/config/site";
+import { getClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -55,12 +56,21 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
     },
     twitter: { card: "summary_large_image" },
+    // Static files in public/, so Cloudflare serves them without running the Worker (as
+    // app/icon.svg and friends, each request went through Next.js).
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      ],
+      apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    },
   };
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const t = await getTranslations("Common");
+  const [t, messages] = await Promise.all([getTranslations("Common"), getClientMessages()]);
 
   return (
     <html
@@ -79,7 +89,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

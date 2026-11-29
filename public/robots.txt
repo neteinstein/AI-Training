@@ -1,0 +1,12 @@
+# Search engines may read the public site; everything behind sign-in is kept out.
+# A static file, so Cloudflare serves it without running the Worker.
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*/learn
+Disallow: /*/trainer
+Disallow: /*/auth/
+Disallow: /*/login
+Disallow: /*/forgot-password
+
+Sitemap: https://training.pedrovicente.pt/sitemap.xml

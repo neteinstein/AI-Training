@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
+import { cache } from "react";
 import { publicEnv } from "@/lib/env/public";
 import type { Database } from "./database.types";
 
@@ -9,9 +10,11 @@ import type { Database } from "./database.types";
  * Supabase client bound to the visitor's session cookies. Everything it does runs as that
  * user, under Row Level Security.
  *
- * It reads cookies, so every page that calls it is rendered per request.
+ * It reads cookies, so every page that calls it is rendered per request. While a page renders,
+ * one client serves the whole request: building a client (and its auth client, which parses the
+ * session cookie) is CPU time the Worker plan counts. Outside a render, each call builds its own.
  */
-export async function createSupabaseServerClient() {
+export const createSupabaseServerClient = cache(async () => {
   // Session checks compare token expiry with the current time, so they must wait for a real
   // request: this keeps them out of prerendering and of prefetches.
   await connection();
@@ -32,4 +35,4 @@ export async function createSupabaseServerClient() {
       },
     },
   });
-}
+});
