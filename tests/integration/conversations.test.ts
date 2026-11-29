@@ -202,7 +202,10 @@ describe("the trainers of a course", () => {
         ),
       ).toBe(false);
     } finally {
-      await admin().from("profiles").update({ role: "trainer" }).eq("id", tomas.id);
+      await admin()
+        .from("profiles")
+        .update({ role: "trainer", trainer_scope: "global" })
+        .eq("id", tomas.id);
     }
     // Nothing was deleted, so nothing has to be put back.
     expect(await names()).toEqual(["cv-rita", "cv-tomas"]);

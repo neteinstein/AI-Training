@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { BackupForm } from "@/features/backup/backup-form";
 import { fetchBackupSummary } from "@/lib/dal/backup";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { formatFileSize } from "@/lib/files/rules";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BackupPage() {
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer.backup");
   const summary = await fetchBackupSummary(await createSupabaseServerClient());
 

@@ -63,6 +63,15 @@ CREATE TYPE "public"."request_status" AS ENUM (
 ALTER TYPE "public"."request_status" OWNER TO "postgres";
 
 
+CREATE TYPE "public"."trainer_scope" AS ENUM (
+    'global',
+    'assigned'
+);
+
+
+ALTER TYPE "public"."trainer_scope" OWNER TO "postgres";
+
+
 CREATE TYPE "public"."user_role" AS ENUM (
     'learner',
     'trainer'
@@ -111,6 +120,16 @@ declare
 begin
   if v_user is null or not (select private.is_trainer()) then
     raise exception 'only trainers answer conversations' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.conversations c where c.id = target_conversation_id) then
+    raise exception 'conversation not found' using errcode = 'P0002';
+  end if;
+  if not exists (
+    select 1 from public.conversations c
+    where c.id = target_conversation_id
+      and c.course_id in (select private.managed_course_ids())
+  ) then
+    raise exception 'only trainers of the course answer its conversations' using errcode = '42501';
   end if;
   if v_body = '' or char_length(v_body) > 4000 then
     raise exception 'a message has between 1 and 4000 characters' using errcode = '23514';
@@ -225,7 +244,8 @@ CREATE OR REPLACE FUNCTION "private"."conversation_thread"("target_conversation_
   join public.conversation_messages m on m.conversation_id = c.id
   left join public.profiles p on p.id = m.author_id
   where c.id = target_conversation_id
-    and (c.learner_id = (select auth.uid()) or (select private.is_trainer()))
+    and (c.learner_id = (select auth.uid())
+      or c.course_id in (select private.managed_course_ids()))
   order by m.created_at, m.id;
 $$;
 
@@ -248,7 +268,7 @@ CREATE OR REPLACE FUNCTION "private"."course_progress"("target_course_id" "uuid"
   left join public.material_progress p
     on p.user_id = e.user_id and p.material_id = em.material_id
   where e.course_id = target_course_id
-    and (select private.is_trainer())
+    and private.manages_course(target_course_id)
   group by e.user_id, e.edition_id;
 $$;
 
@@ -266,7 +286,7 @@ CREATE OR REPLACE FUNCTION "private"."course_trainer_names"("target_course_id" "
   where ct.course_id = target_course_id
     and p.role = 'trainer'
     and (
-      (select private.is_trainer())
+      private.manages_course(target_course_id)
       or target_course_id in (select private.accessible_course_ids())
     );
 $$;
@@ -371,6 +391,29 @@ $$;
 ALTER FUNCTION "private"."enrollment_default_edition"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."enrollment_of_trainer"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if exists (select 1 from public.profiles p where p.id = new.user_id and p.role = 'trainer') then
+    if (select auth.uid()) is not null and not (select private.is_global_trainer()) then
+      raise exception 'only a global trainer can give a trainer a course'
+        using errcode = '42501';
+    end if;
+    insert into public.course_trainers (course_id, user_id, created_by)
+    values (new.course_id, new.user_id, coalesce(new.created_by, (select auth.uid())))
+    on conflict do nothing;
+    return null;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."enrollment_of_trainer"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."guard_last_edition"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -404,14 +447,15 @@ CREATE OR REPLACE FUNCTION "private"."guard_last_trainer"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
-  if (tg_op = 'DELETE' and old.role = 'trainer')
-     or (tg_op = 'UPDATE' and old.role = 'trainer' and new.role <> 'trainer') then
-    -- Serialise concurrent demotions so two trainers cannot demote each other at once.
+  if old.role = 'trainer' and old.trainer_scope = 'global'
+     and (tg_op = 'DELETE' or new.role <> 'trainer' or new.trainer_scope <> 'global') then
+    -- Serialise concurrent changes so two global trainers cannot demote each other at once.
     perform pg_advisory_xact_lock(hashtextextended('private.guard_last_trainer', 0));
     if not exists (
-      select 1 from public.profiles p where p.role = 'trainer' and p.id <> old.id
+      select 1 from public.profiles p
+      where p.role = 'trainer' and p.trainer_scope = 'global' and p.id <> old.id
     ) then
-      raise exception 'cannot remove the last trainer'
+      raise exception 'cannot remove the last global trainer'
         using errcode = 'P0001', hint = 'last_trainer';
     end if;
   end if;
@@ -483,6 +527,23 @@ $$;
 ALTER FUNCTION "private"."has_open_access"("target_user" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."is_global_trainer"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from public.profiles p
+    where p.id = (select auth.uid())
+      and p.role = 'trainer'
+      and p.trainer_scope = 'global'
+  );
+$$;
+
+
+ALTER FUNCTION "private"."is_global_trainer"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."is_trainer"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -543,11 +604,93 @@ CREATE OR REPLACE FUNCTION "private"."learner_progress"("target_course_id" "uuid
     on p.user_id = e.user_id and p.material_id = em.material_id
   where e.course_id = target_course_id
     and e.user_id = target_user_id
-    and (select private.is_trainer());
+    and private.manages_course(target_course_id);
 $$;
 
 
 ALTER FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."managed_course_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select c.id
+  from public.courses c
+  where (select private.is_global_trainer())
+  union
+  select ct.course_id
+  from public.course_trainers ct
+  join public.profiles p on p.id = ct.user_id
+  where ct.user_id = (select auth.uid())
+    and p.role = 'trainer';
+$$;
+
+
+ALTER FUNCTION "private"."managed_course_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."managed_edition_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select ed.id
+  from public.editions ed
+  where ed.course_id in (select private.managed_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."managed_edition_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."managed_material_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select mt.id
+  from public.materials mt
+  join public.modules mo on mo.id = mt.module_id
+  where mo.course_id in (select private.managed_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."managed_material_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."managed_module_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select mo.id
+  from public.modules mo
+  where mo.course_id in (select private.managed_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."managed_module_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."manages_course"("target_course_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target_course_id in (select private.managed_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."manages_course"("target_course_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."manages_object"("object_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select split_part(object_name, '/', 1)
+    in (select m::text from private.managed_course_ids() as m);
+$$;
+
+
+ALTER FUNCTION "private"."manages_object"("object_name" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."mark_conversation_answered"("target_conversation_id" "uuid") RETURNS boolean
@@ -561,6 +704,7 @@ begin
   update public.conversations c
   set unanswered_since = null
   where c.id = target_conversation_id
+    and c.course_id in (select private.managed_course_ids())
     and c.unanswered_since is not null;
   return found;
 end;
@@ -687,6 +831,22 @@ $$;
 ALTER FUNCTION "private"."record_material_open"("target_material_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."reset_trainer_scope"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.role <> 'trainer' then
+    new.trainer_scope := 'assigned';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."reset_trainer_scope"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."save_quiz"("target_material_id" "uuid", "questions" "jsonb") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -712,6 +872,9 @@ begin
   for update of mt;
   if not found then
     raise exception 'quiz not found' using errcode = 'P0002';
+  end if;
+  if not (target_material_id in (select private.managed_material_ids())) then
+    raise exception 'only trainers of the course can edit its quizzes' using errcode = '42501';
   end if;
 
   if questions is null or jsonb_typeof(questions) <> 'array' then
@@ -850,6 +1013,26 @@ $$;
 ALTER FUNCTION "private"."send_course_message"("target_course_id" "uuid", "message" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not (select private.is_global_trainer()) then
+    raise exception 'only global trainers can change access' using errcode = '42501';
+  end if;
+
+  update public.profiles set trainer_scope = new_scope where id = target and role = 'trainer';
+  if not found then
+    raise exception 'trainer not found' using errcode = 'P0002';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."set_updated_at"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -869,8 +1052,8 @@ CREATE OR REPLACE FUNCTION "private"."set_user_role"("target" "uuid", "new_role"
     SET "search_path" TO ''
     AS $$
 begin
-  if not (select private.is_trainer()) then
-    raise exception 'only trainers can change roles' using errcode = '42501';
+  if not (select private.is_global_trainer()) then
+    raise exception 'only global trainers can change roles' using errcode = '42501';
   end if;
 
   update public.profiles set role = new_role where id = target;
@@ -917,7 +1100,7 @@ CREATE OR REPLACE FUNCTION "private"."submit_quiz"("target_material_id" "uuid", 
     AS $$
 declare
   v_user uuid := (select auth.uid());
-  v_trainer boolean := (select private.is_trainer());
+  v_trainer boolean := target_material_id in (select private.managed_material_ids());
   v_edition uuid;
   v_total integer;
   v_right integer;
@@ -1330,6 +1513,17 @@ $$;
 ALTER FUNCTION "public"."set_default_edition"("target_edition_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") RETURNS "void"
+    LANGUAGE "sql"
+    SET "search_path" TO ''
+    AS $$
+  select private.set_trainer_scope(target, new_scope);
+$$;
+
+
+ALTER FUNCTION "public"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."set_user_role"("target" "uuid", "new_role" "public"."user_role") RETURNS "void"
     LANGUAGE "sql"
     SET "search_path" TO ''
@@ -1595,7 +1789,8 @@ ALTER TABLE "public"."conversations" OWNER TO "postgres";
 CREATE TABLE IF NOT EXISTS "public"."course_trainers" (
     "course_id" "uuid" NOT NULL,
     "user_id" "uuid" NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "created_by" "uuid"
 );
 
 
@@ -1684,6 +1879,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "unenrolled_at" timestamp with time zone,
+    "trainer_scope" "public"."trainer_scope" DEFAULT 'assigned'::"public"."trainer_scope" NOT NULL,
     CONSTRAINT "profiles_locale_check" CHECK (("locale" = ANY (ARRAY['pt'::"text", 'en'::"text"])))
 );
 
@@ -1915,6 +2111,10 @@ CREATE INDEX "conversations_unanswered_idx" ON "public"."conversations" USING "b
 
 
 
+CREATE INDEX "course_trainers_created_by_idx" ON "public"."course_trainers" USING "btree" ("created_by");
+
+
+
 CREATE INDEX "course_trainers_user_idx" ON "public"."course_trainers" USING "btree" ("user_id");
 
 
@@ -2047,6 +2247,10 @@ CREATE OR REPLACE TRIGGER "enrollments_default_edition" BEFORE INSERT ON "public
 
 
 
+CREATE OR REPLACE TRIGGER "enrollments_of_trainer" BEFORE INSERT ON "public"."enrollments" FOR EACH ROW EXECUTE FUNCTION "private"."enrollment_of_trainer"();
+
+
+
 CREATE OR REPLACE TRIGGER "enrollments_track_unenrolment" AFTER INSERT OR DELETE ON "public"."enrollments" FOR EACH ROW EXECUTE FUNCTION "private"."track_unenrolment"();
 
 
@@ -2079,7 +2283,11 @@ CREATE OR REPLACE TRIGGER "modules_set_updated_at" BEFORE UPDATE ON "public"."mo
 
 
 
-CREATE OR REPLACE TRIGGER "profiles_guard_last_trainer" BEFORE DELETE OR UPDATE OF "role" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "private"."guard_last_trainer"();
+CREATE OR REPLACE TRIGGER "profiles_guard_last_trainer" BEFORE DELETE OR UPDATE OF "role", "trainer_scope" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "private"."guard_last_trainer"();
+
+
+
+CREATE OR REPLACE TRIGGER "profiles_reset_trainer_scope" BEFORE UPDATE OF "role" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "private"."reset_trainer_scope"();
 
 
 
@@ -2117,6 +2325,11 @@ ALTER TABLE ONLY "public"."conversations"
 
 ALTER TABLE ONLY "public"."course_trainers"
     ADD CONSTRAINT "course_trainers_course_id_fkey" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_trainers"
+    ADD CONSTRAINT "course_trainers_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
 
 
 
@@ -2243,11 +2456,11 @@ ALTER TABLE ONLY "public"."quiz_questions"
 ALTER TABLE "public"."areas" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "areas_delete" ON "public"."areas" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "areas_delete" ON "public"."areas" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "areas_insert" ON "public"."areas" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "areas_insert" ON "public"."areas" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
@@ -2259,56 +2472,56 @@ CREATE POLICY "areas_read_anon" ON "public"."areas" FOR SELECT TO "anon" USING (
 
 
 
-CREATE POLICY "areas_update" ON "public"."areas" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "areas_update" ON "public"."areas" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer")) WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
 ALTER TABLE "public"."conversation_messages" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "conversation_messages_read" ON "public"."conversation_messages" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("conversation_id" IN ( SELECT "c"."id"
-   FROM "public"."conversations" "c"))));
+CREATE POLICY "conversation_messages_read" ON "public"."conversation_messages" FOR SELECT TO "authenticated" USING (("conversation_id" IN ( SELECT "c"."id"
+   FROM "public"."conversations" "c")));
 
 
 
 ALTER TABLE "public"."conversations" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "conversations_delete" ON "public"."conversations" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "conversations_delete" ON "public"."conversations" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "conversations_read" ON "public"."conversations" FOR SELECT TO "authenticated" USING ((("learner_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer")));
+CREATE POLICY "conversations_read" ON "public"."conversations" FOR SELECT TO "authenticated" USING ((("learner_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
 ALTER TABLE "public"."course_trainers" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "course_trainers_delete" ON "public"."course_trainers" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "course_trainers_delete" ON "public"."course_trainers" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "course_trainers_insert" ON "public"."course_trainers" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "course_trainers_insert" ON "public"."course_trainers" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "course_trainers_read" ON "public"."course_trainers" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "course_trainers_read" ON "public"."course_trainers" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
 ALTER TABLE "public"."courses" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "courses_delete" ON "public"."courses" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "courses_delete" ON "public"."courses" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "courses_insert" ON "public"."courses" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "courses_insert" ON "public"."courses" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "courses_read" ON "public"."courses" FOR SELECT TO "authenticated" USING ((("status" = 'published'::"public"."course_status") OR ( SELECT "private"."is_trainer"() AS "is_trainer") OR (("status" = 'unlisted'::"public"."course_status") AND ("id" IN ( SELECT "private"."enrolled_course_ids"() AS "enrolled_course_ids")))));
+CREATE POLICY "courses_read" ON "public"."courses" FOR SELECT TO "authenticated" USING ((("status" = 'published'::"public"."course_status") OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR (("status" = 'unlisted'::"public"."course_status") AND ("id" IN ( SELECT "private"."enrolled_course_ids"() AS "enrolled_course_ids")))));
 
 
 
@@ -2316,37 +2529,37 @@ CREATE POLICY "courses_read_anon" ON "public"."courses" FOR SELECT TO "anon" USI
 
 
 
-CREATE POLICY "courses_update" ON "public"."courses" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "courses_update" ON "public"."courses" FOR UPDATE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")))) WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
 ALTER TABLE "public"."edition_hidden_materials" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "edition_hidden_materials_delete" ON "public"."edition_hidden_materials" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "edition_hidden_materials_delete" ON "public"."edition_hidden_materials" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("edition_id" IN ( SELECT "private"."managed_edition_ids"() AS "managed_edition_ids"))));
 
 
 
-CREATE POLICY "edition_hidden_materials_insert" ON "public"."edition_hidden_materials" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "edition_hidden_materials_insert" ON "public"."edition_hidden_materials" FOR INSERT TO "authenticated" WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("edition_id" IN ( SELECT "private"."managed_edition_ids"() AS "managed_edition_ids"))));
 
 
 
-CREATE POLICY "edition_hidden_materials_read" ON "public"."edition_hidden_materials" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "edition_hidden_materials_read" ON "public"."edition_hidden_materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("edition_id" IN ( SELECT "private"."managed_edition_ids"() AS "managed_edition_ids"))));
 
 
 
 ALTER TABLE "public"."editions" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "editions_delete" ON "public"."editions" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "editions_delete" ON "public"."editions" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "editions_insert" ON "public"."editions" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "editions_insert" ON "public"."editions" FOR INSERT TO "authenticated" WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "editions_read" ON "public"."editions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("id" IN ( SELECT "private"."my_edition_ids"() AS "my_edition_ids")) OR ("is_listed" AND ("course_id" IN ( SELECT "c"."id"
+CREATE POLICY "editions_read" ON "public"."editions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("id" IN ( SELECT "private"."my_edition_ids"() AS "my_edition_ids")) OR ("is_listed" AND ("course_id" IN ( SELECT "c"."id"
    FROM "public"."courses" "c"
   WHERE ("c"."status" = 'published'::"public"."course_status"))))));
 
@@ -2358,52 +2571,52 @@ CREATE POLICY "editions_read_anon" ON "public"."editions" FOR SELECT TO "anon" U
 
 
 
-CREATE POLICY "editions_update" ON "public"."editions" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "editions_update" ON "public"."editions" FOR UPDATE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")))) WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
 ALTER TABLE "public"."enrollments" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "enrollments_delete" ON "public"."enrollments" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "enrollments_delete" ON "public"."enrollments" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "enrollments_insert" ON "public"."enrollments" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "enrollments_insert" ON "public"."enrollments" FOR INSERT TO "authenticated" WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "enrollments_read" ON "public"."enrollments" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer")));
+CREATE POLICY "enrollments_read" ON "public"."enrollments" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "enrollments_update" ON "public"."enrollments" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "enrollments_update" ON "public"."enrollments" FOR UPDATE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")))) WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
 ALTER TABLE "public"."info_requests" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "info_requests_delete" ON "public"."info_requests" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "info_requests_delete" ON "public"."info_requests" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "info_requests_read" ON "public"."info_requests" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "info_requests_read" ON "public"."info_requests" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "info_requests_update" ON "public"."info_requests" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "info_requests_update" ON "public"."info_requests" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer")) WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
 ALTER TABLE "public"."levels" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "levels_delete" ON "public"."levels" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "levels_delete" ON "public"."levels" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
-CREATE POLICY "levels_insert" ON "public"."levels" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "levels_insert" ON "public"."levels" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
@@ -2415,52 +2628,52 @@ CREATE POLICY "levels_read_anon" ON "public"."levels" FOR SELECT TO "anon" USING
 
 
 
-CREATE POLICY "levels_update" ON "public"."levels" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "levels_update" ON "public"."levels" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer")) WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
 ALTER TABLE "public"."material_progress" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "material_progress_read" ON "public"."material_progress" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer")));
+CREATE POLICY "material_progress_read" ON "public"."material_progress" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids"))));
 
 
 
 ALTER TABLE "public"."materials" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "materials_delete" ON "public"."materials" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "materials_delete" ON "public"."materials" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids"))));
 
 
 
-CREATE POLICY "materials_insert" ON "public"."materials" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "materials_insert" ON "public"."materials" FOR INSERT TO "authenticated" WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids"))));
 
 
 
-CREATE POLICY "materials_read" ON "public"."materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
+CREATE POLICY "materials_read" ON "public"."materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids")) OR ("id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
 
 
 
-CREATE POLICY "materials_update" ON "public"."materials" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "materials_update" ON "public"."materials" FOR UPDATE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids")))) WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids"))));
 
 
 
 ALTER TABLE "public"."modules" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "modules_delete" ON "public"."modules" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "modules_delete" ON "public"."modules" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "modules_insert" ON "public"."modules" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "modules_insert" ON "public"."modules" FOR INSERT TO "authenticated" WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
-CREATE POLICY "modules_read" ON "public"."modules" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("course_id" IN ( SELECT "private"."accessible_course_ids"() AS "accessible_course_ids"))));
+CREATE POLICY "modules_read" ON "public"."modules" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("course_id" IN ( SELECT "private"."accessible_course_ids"() AS "accessible_course_ids"))));
 
 
 
-CREATE POLICY "modules_update" ON "public"."modules" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer")) WITH CHECK (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "modules_update" ON "public"."modules" FOR UPDATE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")))) WITH CHECK ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
 
 
 
@@ -2471,47 +2684,49 @@ CREATE POLICY "profiles_select" ON "public"."profiles" FOR SELECT TO "authentica
 
 
 
-CREATE POLICY "profiles_update" ON "public"."profiles" FOR UPDATE TO "authenticated" USING ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer"))) WITH CHECK ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer")));
+CREATE POLICY "profiles_update" ON "public"."profiles" FOR UPDATE TO "authenticated" USING ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer"))) WITH CHECK ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer")));
 
 
 
 ALTER TABLE "public"."quiz_attempts" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "quiz_attempts_read" ON "public"."quiz_attempts" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_trainer"() AS "is_trainer")));
+CREATE POLICY "quiz_attempts_read" ON "public"."quiz_attempts" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids"))));
 
 
 
 ALTER TABLE "public"."quiz_options" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "quiz_options_read" ON "public"."quiz_options" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("question_id" IN ( SELECT "q"."id"
-   FROM "public"."quiz_questions" "q"))));
+CREATE POLICY "quiz_options_read" ON "public"."quiz_options" FOR SELECT TO "authenticated" USING (("question_id" IN ( SELECT "q"."id"
+   FROM "public"."quiz_questions" "q")));
 
 
 
 ALTER TABLE "public"."quiz_question_keys" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "quiz_question_keys_read" ON "public"."quiz_question_keys" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "quiz_question_keys_read" ON "public"."quiz_question_keys" FOR SELECT TO "authenticated" USING (("question_id" IN ( SELECT "q"."id"
+   FROM "public"."quiz_questions" "q"
+  WHERE ("q"."material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids")))));
 
 
 
 ALTER TABLE "public"."quiz_questions" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "quiz_questions_read" ON "public"."quiz_questions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_trainer"() AS "is_trainer") OR ("material_id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
+CREATE POLICY "quiz_questions_read" ON "public"."quiz_questions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids")) OR ("material_id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
 
 
 
 ALTER TABLE "public"."storage_deletions" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "storage_deletions_delete" ON "public"."storage_deletions" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "storage_deletions_delete" ON "public"."storage_deletions" FOR DELETE TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR "private"."manages_object"("object_path")));
 
 
 
-CREATE POLICY "storage_deletions_read" ON "public"."storage_deletions" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_trainer"() AS "is_trainer"));
+CREATE POLICY "storage_deletions_read" ON "public"."storage_deletions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR "private"."manages_object"("object_path")));
 
 
 
@@ -2597,6 +2812,10 @@ REVOKE ALL ON FUNCTION "private"."enrollment_default_edition"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "private"."enrollment_of_trainer"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "private"."guard_last_edition"() FROM PUBLIC;
 
 
@@ -2617,6 +2836,12 @@ REVOKE ALL ON FUNCTION "private"."has_open_access"("target_user" "uuid") FROM PU
 
 
 
+REVOKE ALL ON FUNCTION "private"."is_global_trainer"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."is_global_trainer"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."is_global_trainer"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "private"."is_trainer"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."is_trainer"() TO "authenticated";
 GRANT ALL ON FUNCTION "private"."is_trainer"() TO "service_role";
@@ -2634,6 +2859,42 @@ GRANT ALL ON FUNCTION "private"."learner_access"("target_user" "uuid") TO "authe
 
 REVOKE ALL ON FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "private"."managed_course_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."managed_course_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."managed_course_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."managed_edition_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."managed_edition_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."managed_edition_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."managed_material_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."managed_material_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."managed_material_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."managed_module_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."managed_module_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."managed_module_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."manages_course"("target_course_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."manages_course"("target_course_id" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "private"."manages_course"("target_course_id" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."manages_object"("object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."manages_object"("object_name" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "private"."manages_object"("object_name" "text") TO "service_role";
 
 
 
@@ -2666,6 +2927,10 @@ GRANT ALL ON FUNCTION "private"."record_material_open"("target_material_id" "uui
 
 
 
+REVOKE ALL ON FUNCTION "private"."reset_trainer_scope"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "private"."save_quiz"("target_material_id" "uuid", "questions" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."save_quiz"("target_material_id" "uuid", "questions" "jsonb") TO "authenticated";
 
@@ -2673,6 +2938,11 @@ GRANT ALL ON FUNCTION "private"."save_quiz"("target_material_id" "uuid", "questi
 
 REVOKE ALL ON FUNCTION "private"."send_course_message"("target_course_id" "uuid", "message" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."send_course_message"("target_course_id" "uuid", "message" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "private"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") TO "authenticated";
 
 
 
@@ -2800,6 +3070,11 @@ GRANT ALL ON FUNCTION "public"."send_course_message"("target_course_id" "uuid", 
 
 REVOKE ALL ON FUNCTION "public"."set_default_edition"("target_edition_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_default_edition"("target_edition_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_trainer_scope"("target" "uuid", "new_scope" "public"."trainer_scope") TO "authenticated";
 
 
 

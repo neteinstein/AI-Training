@@ -139,17 +139,20 @@ export type Database = {
         Row: {
           course_id: string;
           created_at: string;
+          created_by: string | null;
           user_id: string;
         };
         ComputedFields: never;
         Insert: {
           course_id: string;
           created_at?: string;
+          created_by?: string | null;
           user_id: string;
         };
         Update: {
           course_id?: string;
           created_at?: string;
+          created_by?: string | null;
           user_id?: string;
         };
         Relationships: [
@@ -158,6 +161,13 @@ export type Database = {
             columns: ["course_id"];
             isOneToOne: false;
             referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_trainers_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
@@ -676,6 +686,7 @@ export type Database = {
           id: string;
           locale: string;
           role: Database["public"]["Enums"]["user_role"];
+          trainer_scope: Database["public"]["Enums"]["trainer_scope"];
           unenrolled_at: string | null;
           updated_at: string;
         };
@@ -688,6 +699,7 @@ export type Database = {
           id: string;
           locale?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          trainer_scope?: Database["public"]["Enums"]["trainer_scope"];
           unenrolled_at?: string | null;
           updated_at?: string;
         };
@@ -699,6 +711,7 @@ export type Database = {
           id?: string;
           locale?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          trainer_scope?: Database["public"]["Enums"]["trainer_scope"];
           unenrolled_at?: string | null;
           updated_at?: string;
         };
@@ -1007,6 +1020,10 @@ export type Database = {
       save_quiz: { Args: { questions: Json; target_material_id: string }; Returns: number };
       send_course_message: { Args: { message: string; target_course_id: string }; Returns: string };
       set_default_edition: { Args: { target_edition_id: string }; Returns: undefined };
+      set_trainer_scope: {
+        Args: { new_scope: Database["public"]["Enums"]["trainer_scope"]; target: string };
+        Returns: undefined;
+      };
       set_user_role: {
         Args: { new_role: Database["public"]["Enums"]["user_role"]; target: string };
         Returns: undefined;
@@ -1017,6 +1034,7 @@ export type Database = {
       course_status: "draft" | "published" | "unlisted";
       material_kind: "file" | "video" | "embed" | "link" | "page" | "quiz";
       request_status: "new" | "contacted" | "invited" | "archived";
+      trainer_scope: "global" | "assigned";
       user_role: "learner" | "trainer";
     };
     CompositeTypes: {
@@ -1132,6 +1150,7 @@ export const Constants = {
       course_status: ["draft", "published", "unlisted"],
       material_kind: ["file", "video", "embed", "link", "page", "quiz"],
       request_status: ["new", "contacted", "invited", "archived"],
+      trainer_scope: ["global", "assigned"],
       user_role: ["learner", "trainer"],
     },
   },

@@ -79,7 +79,7 @@ export async function saveCourseTrainers(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const done = await setCourseTrainers(
     supabase,
     text(formData, "course_id"),
@@ -115,7 +115,7 @@ export async function removeCourse(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { locale, supabase, t } = await trainerAction(formData);
+  const { locale, supabase, t } = await trainerAction(formData, { global: true });
   const result = await deleteCourse(supabase, text(formData, "id"));
   switch (result) {
     case "deleted":
@@ -134,7 +134,7 @@ export async function reorderCourse(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const direction: Direction = text(formData, "direction") === "up" ? "up" : "down";
   const done = await moveCourse(supabase, text(formData, "id"), direction);
   refresh();

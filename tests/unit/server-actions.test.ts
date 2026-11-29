@@ -77,6 +77,29 @@ describe("server actions", () => {
     expect(unguarded).toEqual([]);
   });
 
+  // What only a global trainer may do: the catalogue, people, requests, and which courses exist
+  // and who runs them. An assigned trainer runs the courses given and nothing platform-wide.
+  const globalOnly: Record<string, string[] | "all"> = {
+    "features/catalog/actions.ts": "all",
+    "features/users/actions.ts": "all",
+    "features/requests/trainer-actions.ts": "all",
+    "features/courses/actions.ts": ["saveCourseTrainers", "removeCourse", "reorderCourse"],
+    "features/enrollments/actions.ts": ["saveUserCourses", "setTrainerCourseAccess"],
+  };
+
+  test("platform-wide actions are kept to global trainers", () => {
+    const open: string[] = [];
+    for (const [file, names] of Object.entries(globalOnly)) {
+      const source = read(join(root, file));
+      const guarded = reaches(source, /\btrainer(Action|Context)\([^)]*\{\s*global:\s*true\s*\}/);
+      const exported = functionsOf(source).filter((fn) => fn.exported);
+      const wanted = names === "all" ? exported : exported.filter((fn) => names.includes(fn.name));
+      if (names !== "all") expect(wanted.map((fn) => fn.name).sort()).toEqual([...names].sort());
+      for (const fn of wanted) if (!guarded(fn)) open.push(`${file}: ${fn.name}`);
+    }
+    expect(open).toEqual([]);
+  });
+
   test("every account action checks that the caller is signed in", () => {
     const unguarded: string[] = [];
     for (const file of actionFiles) {
@@ -126,6 +149,8 @@ describe("server actions", () => {
       position("createSupabaseServerClient("),
     );
     expect(position('user.role !== "trainer"')).toBeLessThan(position("collectBackup("));
+    // Only a global trainer: an assigned one sees too little for a backup to be whole.
+    expect(handler).toMatch(/user\.trainerScope !== "global"/);
   });
 
   test("actions that use the secret key for people create it after the trainer check", () => {

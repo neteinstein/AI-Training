@@ -5,7 +5,13 @@ import type { ActionState } from "@/lib/actions/state";
 import { failed, succeeded, trainerAction } from "@/lib/actions/trainer";
 import { text, textList } from "@/lib/actions/validation";
 import { chosenEditions } from "./fields";
-import { enrollUsers, moveLearner, setUserCourses, unenrollUser } from "./operations";
+import {
+  enrollUsers,
+  moveLearner,
+  setCourseTrainer,
+  setUserCourses,
+  unenrollUser,
+} from "./operations";
 
 /** Form handlers for who can open which course. Trainers only. */
 
@@ -62,7 +68,7 @@ export async function saveUserCourses(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { user, supabase, t } = await trainerAction(formData);
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
   const courseIds = textList(formData, "course_ids");
   const editions = chosenEditions(formData, courseIds);
   const done = await setUserCourses(
@@ -73,4 +79,23 @@ export async function saveUserCourses(
   );
   refresh();
   return done ? succeeded(t("users.coursesSaved")) : failed(t("common.failed"));
+}
+
+/** Gives a trainer access to a course, or takes it away. Global trainers only. */
+export async function setTrainerCourseAccess(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
+  const give = text(formData, "give") === "true";
+  const done = await setCourseTrainer(
+    supabase,
+    text(formData, "course_id"),
+    text(formData, "user_id"),
+    give,
+    user.id,
+  );
+  refresh();
+  if (!done) return failed(t("common.failed"));
+  return succeeded(give ? t("courseTrainers.given") : t("courseTrainers.taken"));
 }

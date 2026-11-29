@@ -7,7 +7,7 @@ import { CourseFrame } from "@/components/trainer/course-frame";
 import { removeCourse } from "@/features/courses/actions";
 import { CourseForm } from "@/features/courses/course-form";
 import { CourseTrainersForm } from "@/features/courses/trainers-form";
-import { requireTrainer } from "@/lib/dal/session";
+import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { getTrainerAreas, getTrainerCourse, getTrainerLevels } from "@/lib/dal/trainer";
 import { fetchTrainerOptions } from "@/lib/dal/trainer-queries";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -26,6 +26,8 @@ export default async function CourseDetailsPage({ params }: Props) {
   const { courseId } = await params;
   const locale = await getLocale();
   const user = await requireTrainer(locale);
+  // Who teaches the course, and deleting it, are a global trainer's to decide.
+  const global = isGlobalTrainer(user);
   const t = await getTranslations("Trainer");
   const [course, areas, levels, trainers] = await Promise.all([
     getTrainerCourse(courseId),
@@ -44,43 +46,47 @@ export default async function CourseDetailsPage({ params }: Props) {
         levels={levels.map((level) => ({ id: level.id, name: level.name[locale] }))}
       />
 
-      <section
-        aria-labelledby="course-trainers"
-        className="border-border mt-6 flex flex-col gap-3 border-t pt-6"
-      >
-        <div className="flex flex-col gap-2">
-          <h2 id="course-trainers" className="font-heading text-xl leading-tight">
-            {t("courses.trainers")}
-          </h2>
-          <p className="text-muted-foreground max-w-[44em]">{t("courses.trainersHelp")}</p>
-        </div>
-        <CourseTrainersForm courseId={course.id} trainers={trainers} currentUserId={user.id} />
-      </section>
-
-      <section
-        aria-labelledby="delete-course"
-        className="border-border mt-6 flex flex-col items-start gap-2 border-t pt-6"
-      >
-        <h2 id="delete-course" className="font-heading text-xl leading-tight">
-          {t("courses.deleteHeading")}
-        </h2>
-        <p className="text-muted-foreground max-w-[44em]">{t("courses.deleteHelp")}</p>
-        <ActionButton
-          action={removeCourse}
-          fields={{ id: course.id }}
-          look="danger"
-          className="border-destructive border-[1.5px] px-4"
-          confirm={{
-            title: t("courses.deleteTitle", { name }),
-            text: t("courses.deleteText"),
-            confirmLabel: t("common.confirmDelete"),
-            cancelLabel: t("common.cancel"),
-          }}
+      {global ? (
+        <section
+          aria-labelledby="course-trainers"
+          className="border-border mt-6 flex flex-col gap-3 border-t pt-6"
         >
-          <Trash2 aria-hidden="true" className="size-[18px]" />
-          {t("courses.deleteCourse")}
-        </ActionButton>
-      </section>
+          <div className="flex flex-col gap-2">
+            <h2 id="course-trainers" className="font-heading text-xl leading-tight">
+              {t("courses.trainers")}
+            </h2>
+            <p className="text-muted-foreground max-w-[44em]">{t("courses.trainersHelp")}</p>
+          </div>
+          <CourseTrainersForm courseId={course.id} trainers={trainers} currentUserId={user.id} />
+        </section>
+      ) : null}
+
+      {global ? (
+        <section
+          aria-labelledby="delete-course"
+          className="border-border mt-6 flex flex-col items-start gap-2 border-t pt-6"
+        >
+          <h2 id="delete-course" className="font-heading text-xl leading-tight">
+            {t("courses.deleteHeading")}
+          </h2>
+          <p className="text-muted-foreground max-w-[44em]">{t("courses.deleteHelp")}</p>
+          <ActionButton
+            action={removeCourse}
+            fields={{ id: course.id }}
+            look="danger"
+            className="border-destructive border-[1.5px] px-4"
+            confirm={{
+              title: t("courses.deleteTitle", { name }),
+              text: t("courses.deleteText"),
+              confirmLabel: t("common.confirmDelete"),
+              cancelLabel: t("common.cancel"),
+            }}
+          >
+            <Trash2 aria-hidden="true" className="size-[18px]" />
+            {t("courses.deleteCourse")}
+          </ActionButton>
+        </section>
+      ) : null}
     </CourseFrame>
   );
 }

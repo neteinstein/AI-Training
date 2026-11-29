@@ -9,17 +9,23 @@ import { RowMenu, type MenuEntry } from "@/components/trainer/row-menu";
 import { EmptyState, Row, RowList } from "@/components/trainer/rows";
 import { buttonClass } from "@/components/ui/button";
 import { editionLabel } from "@/features/editions/label";
-import { moveLearnerTo, removeLearner } from "@/features/enrollments/actions";
+import {
+  moveLearnerTo,
+  removeLearner,
+  setTrainerCourseAccess,
+} from "@/features/enrollments/actions";
 import { AddLearnersForm } from "@/features/enrollments/add-learners-form";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { getTrainerCourse } from "@/lib/dal/trainer";
 import {
   fetchCourseEditions,
   fetchCourseLearners,
   fetchCourseProgress,
+  fetchCourseTrainers,
   fetchPeopleNotEnrolled,
   type CourseLearner,
+  type CourseTrainer,
 } from "@/lib/dal/trainer-queries";
 import { formatDays } from "@/lib/dates";
 import { routes } from "@/lib/routes";
@@ -39,15 +45,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CourseLearnersPage({ params }: Props) {
   const { courseId } = await params;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  // Who runs the course is a global trainer's to decide, and only they see it.
+  const global = isGlobalTrainer(await requireTrainer(locale));
   const supabase = await createSupabaseServerClient();
-  const [t, format, learners, others, editions, progress] = await Promise.all([
+  const [t, format, learners, others, editions, progress, trainers] = await Promise.all([
     getTranslations("Trainer"),
     getFormatter(),
     fetchCourseLearners(supabase, courseId),
     fetchPeopleNotEnrolled(supabase, courseId),
     fetchCourseEditions(supabase, courseId),
     fetchCourseProgress(supabase, courseId),
+    global ? fetchCourseTrainers(supabase, courseId) : Promise.resolve([]),
   ]);
   const other = locale === "pt" ? "en" : "pt";
   const named = editions.map((edition) => ({
@@ -155,6 +163,63 @@ export default async function CourseLearnersPage({ params }: Props) {
     );
   };
 
+  const trainerRow = (person: CourseTrainer) => {
+    const name = person.fullName || person.email;
+    const ids = { course_id: courseId, user_id: person.id };
+    return (
+      <Row key={person.id}>
+        <span className="flex min-w-0 flex-[1_1_15rem] flex-col">
+          <Link
+            href={routes.trainerUser(person.id)}
+            className="text-foreground self-start font-semibold break-words no-underline hover:underline"
+          >
+            {name}
+          </Link>
+          {person.fullName ? (
+            <span className="text-muted-foreground text-[0.8125rem] wrap-anywhere">
+              {person.email}
+            </span>
+          ) : null}
+        </span>
+        <span className="flex flex-wrap items-center gap-2">
+          <Chip tone={person.scope === "global" ? "good" : "neutral"}>
+            {t(`courseTrainers.scope.${person.scope}`)}
+          </Chip>
+          {person.isPending ? <Chip tone="attention">{t("learners.pending")}</Chip> : null}
+        </span>
+        {person.scope === "global" ? (
+          <span className="text-muted-foreground px-3 text-[0.9375rem]">
+            {t("courseTrainers.allCourses")}
+          </span>
+        ) : person.hasCourse ? (
+          <ActionButton
+            action={setTrainerCourseAccess}
+            fields={{ ...ids, give: "false" }}
+            look="danger"
+            label={t("courseTrainers.takeNamed", { name })}
+            confirm={{
+              title: t("courseTrainers.takeTitle", { name }),
+              text: t("courseTrainers.takeText"),
+              confirmLabel: t("courseTrainers.confirmTake"),
+              cancelLabel: t("common.cancel"),
+            }}
+          >
+            {t("courseTrainers.take")}
+          </ActionButton>
+        ) : (
+          <ActionButton
+            action={setTrainerCourseAccess}
+            fields={{ ...ids, give: "true" }}
+            look="text"
+            label={t("courseTrainers.giveNamed", { name })}
+          >
+            {t("courseTrainers.give")}
+          </ActionButton>
+        )}
+      </Row>
+    );
+  };
+
   const inviteNew = (
     <Link
       href={routes.trainerInviteTo(courseId)}
@@ -167,7 +232,19 @@ export default async function CourseLearnersPage({ params }: Props) {
 
   return (
     <CourseFrame courseId={courseId} tab="learners">
-      <section aria-labelledby="enrolled" className="flex flex-col gap-3">
+      {global ? (
+        <section aria-labelledby="course-trainers" className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <h2 id="course-trainers" className="font-heading text-xl leading-tight">
+              {t("courseTrainers.title")}
+            </h2>
+            <p className="text-muted-foreground max-w-[44em]">{t("courseTrainers.lead")}</p>
+          </div>
+          <RowList label={t("courseTrainers.title")}>{trainers.map(trainerRow)}</RowList>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="enrolled" className="flex flex-col gap-3 not-first:mt-4">
         <h2 id="enrolled" className="font-heading text-xl leading-tight">
           {t("learners.enrolled")}
         </h2>
@@ -225,7 +302,7 @@ export default async function CourseLearnersPage({ params }: Props) {
             }))}
           />
         ) : null}
-        {inviteNew}
+        {global ? inviteNew : null}
       </section>
     </CourseFrame>
   );

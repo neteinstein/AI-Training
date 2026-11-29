@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { AreaForm } from "@/features/catalog/area-form";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { getTrainerAreas } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EditAreaPage({ params }: Props) {
   const { areaId } = await params;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer.areas");
   const area = (await getTrainerAreas()).find((candidate) => candidate.id === areaId);
   if (!area) notFound();

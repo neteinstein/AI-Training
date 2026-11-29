@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { buttonClass } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { fetchConversations, waitingLongestFirst } from "@/lib/dal/conversation-queries";
-import { requireTrainer } from "@/lib/dal/session";
+import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { fetchDashboard } from "@/lib/dal/trainer-queries";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -25,6 +25,8 @@ const panelLink =
 export default async function TrainerDashboardPage() {
   const locale = await getLocale();
   const user = await requireTrainer(locale);
+  // A trainer given only some courses has no platform-wide figures: their courses are home.
+  if (!isGlobalTrainer(user)) return redirect({ href: routes.trainerCourses, locale });
   const t = await getTranslations("Trainer");
   const format = await getFormatter();
   const supabase = await createSupabaseServerClient();
