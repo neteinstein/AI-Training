@@ -27,6 +27,13 @@ describe("the teachers' course content", () => {
     });
   });
 
+  it("keeps every teacher pack, and only those, to trainers", () => {
+    const forTrainers = content.modules.flatMap((chapter) =>
+      chapter.materials.filter((material) => material.kind === "file" && material.trainerOnly),
+    );
+    expect(forTrainers.map((material) => material.title.en)).toEqual(Array(4).fill("Teacher pack"));
+  });
+
   it("offers every file in Portuguese and in English", () => {
     for (const chapter of content.modules) {
       for (const material of chapter.materials) {

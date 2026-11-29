@@ -18,6 +18,8 @@ type FileMaterial = {
   kind: "file";
   title: Bilingual;
   description: Bilingual;
+  /** Only trainers see it (a teacher's guide): learners never do. */
+  trainerOnly?: boolean;
   /** Paths inside the source folder's language subfolder; Portuguese is the default version. */
   files: { pt?: string; en?: string };
 };

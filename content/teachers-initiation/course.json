@@ -91,7 +91,8 @@
             "pt": "Módulo 1 (Semana 1) · Guia do professor.docx",
             "en": "Module 1 (Week 1) · Teacher pack.docx"
           },
-          "id": "0c8d540b-7a3b-59ba-9e56-954342b238b8"
+          "id": "0c8d540b-7a3b-59ba-9e56-954342b238b8",
+          "trainerOnly": true
         },
         {
           "kind": "quiz",
@@ -149,7 +150,8 @@
             "pt": "Módulo 2 (Semana 2) · Guia do professor.docx",
             "en": "Module 2 (Week 2) · Teacher pack.docx"
           },
-          "id": "d6d8ebba-093a-5c47-8647-870a6bf85945"
+          "id": "d6d8ebba-093a-5c47-8647-870a6bf85945",
+          "trainerOnly": true
         },
         {
           "kind": "quiz",
@@ -207,7 +209,8 @@
             "pt": "Módulo 3 (Semana 3) · Guia do professor.docx",
             "en": "Module 3 (Week 3) · Teacher pack.docx"
           },
-          "id": "16e0488e-7fe6-5c2b-bfce-f57cb8d04b40"
+          "id": "16e0488e-7fe6-5c2b-bfce-f57cb8d04b40",
+          "trainerOnly": true
         },
         {
           "kind": "quiz",
@@ -265,7 +268,8 @@
             "pt": "Módulo 4 (Semana 4) · Guia do professor.docx",
             "en": "Module 4 (Week 4) · Teacher pack.docx"
           },
-          "id": "b7d0431e-fae2-5b3a-934b-d3837f0c3e9c"
+          "id": "b7d0431e-fae2-5b3a-934b-d3837f0c3e9c",
+          "trainerOnly": true
         },
         {
           "kind": "quiz",

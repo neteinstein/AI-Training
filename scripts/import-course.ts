@@ -181,6 +181,7 @@ async function main() {
         description_pt: material.description.pt,
         description_en: material.description.en,
         is_published: isPublished,
+        trainer_only: material.kind === "file" ? (material.trainerOnly ?? false) : false,
         sort_order: (materialIndex + 1) * 10,
       };
       let row: Database["public"]["Tables"]["materials"]["Insert"] = base;
