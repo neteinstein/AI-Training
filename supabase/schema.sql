@@ -150,7 +150,7 @@ CREATE OR REPLACE FUNCTION "private"."can_read_material_object"("object_name" "t
     from private.learner_materials lm
     where lm.user_id = (select auth.uid())
       and lm.kind = 'file'
-      and lm.storage_path = object_name
+      and (lm.storage_path = object_name or lm.storage_path_en = object_name)
   );
 $$;
 
@@ -321,6 +321,11 @@ begin
      and (tg_op = 'DELETE' or new.storage_path is distinct from old.storage_path) then
     insert into public.storage_deletions (bucket_id, object_path)
     values ('course-materials', old.storage_path);
+  end if;
+  if old.storage_path_en is not null
+     and (tg_op = 'DELETE' or new.storage_path_en is distinct from old.storage_path_en) then
+    insert into public.storage_deletions (bucket_id, object_path)
+    values ('course-materials', old.storage_path_en);
   end if;
   return null;
 end;
@@ -1390,7 +1395,6 @@ CREATE TABLE IF NOT EXISTS "public"."materials" (
     "title_en" "text",
     "description_pt" "text",
     "description_en" "text",
-    "content_language" "text",
     "is_published" boolean DEFAULT false NOT NULL,
     "url" "text",
     "body_pt" "text",
@@ -1403,13 +1407,20 @@ CREATE TABLE IF NOT EXISTS "public"."materials" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "edition_id" "uuid",
-    CONSTRAINT "materials_content_language_check" CHECK (("content_language" = ANY (ARRAY['pt'::"text", 'en'::"text"]))),
-    CONSTRAINT "materials_embed_host" CHECK ((("kind" <> 'embed'::"public"."material_kind") OR ("url" ~* '^https://(docs|drive)\.google\.com/'::"text"))),
-    CONSTRAINT "materials_payload_matches_kind" CHECK (((("kind" = 'file'::"public"."material_kind") AND ("storage_path" IS NOT NULL) AND ("file_name" IS NOT NULL) AND ("url" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)) OR (("kind" = ANY (ARRAY['video'::"public"."material_kind", 'embed'::"public"."material_kind", 'link'::"public"."material_kind"])) AND ("url" IS NOT NULL) AND ("storage_path" IS NULL) AND ("file_name" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)) OR (("kind" = 'page'::"public"."material_kind") AND (COALESCE(NULLIF("btrim"("body_pt"), ''::"text"), NULLIF("btrim"("body_en"), ''::"text")) IS NOT NULL) AND ("url" IS NULL) AND ("storage_path" IS NULL) AND ("file_name" IS NULL)) OR (("kind" = 'quiz'::"public"."material_kind") AND ("url" IS NULL) AND ("storage_path" IS NULL) AND ("file_name" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)))),
+    "url_en" "text",
+    "storage_path_en" "text",
+    "file_name_en" "text",
+    "mime_type_en" "text",
+    "size_bytes_en" bigint,
+    "trainer_only" boolean DEFAULT false NOT NULL,
+    CONSTRAINT "materials_embed_host" CHECK ((("kind" <> 'embed'::"public"."material_kind") OR ((("url" IS NULL) OR ("url" ~* '^https://(docs|drive)\.google\.com/'::"text")) AND (("url_en" IS NULL) OR ("url_en" ~* '^https://(docs|drive)\.google\.com/'::"text"))))),
+    CONSTRAINT "materials_payload_matches_kind" CHECK (((("kind" = 'file'::"public"."material_kind") AND (("storage_path" IS NOT NULL) OR ("storage_path_en" IS NOT NULL)) AND (("storage_path" IS NULL) = ("file_name" IS NULL)) AND (("storage_path_en" IS NULL) = ("file_name_en" IS NULL)) AND ("url" IS NULL) AND ("url_en" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)) OR (("kind" = ANY (ARRAY['video'::"public"."material_kind", 'embed'::"public"."material_kind", 'link'::"public"."material_kind"])) AND (("url" IS NOT NULL) OR ("url_en" IS NOT NULL)) AND ("storage_path" IS NULL) AND ("file_name" IS NULL) AND ("storage_path_en" IS NULL) AND ("file_name_en" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)) OR (("kind" = 'page'::"public"."material_kind") AND (COALESCE(NULLIF("btrim"("body_pt"), ''::"text"), NULLIF("btrim"("body_en"), ''::"text")) IS NOT NULL) AND ("url" IS NULL) AND ("url_en" IS NULL) AND ("storage_path" IS NULL) AND ("file_name" IS NULL) AND ("storage_path_en" IS NULL) AND ("file_name_en" IS NULL)) OR (("kind" = 'quiz'::"public"."material_kind") AND ("url" IS NULL) AND ("url_en" IS NULL) AND ("storage_path" IS NULL) AND ("file_name" IS NULL) AND ("storage_path_en" IS NULL) AND ("file_name_en" IS NULL) AND ("body_pt" IS NULL) AND ("body_en" IS NULL)))),
     CONSTRAINT "materials_size_bytes_check" CHECK ((("size_bytes" IS NULL) OR ("size_bytes" >= 0))),
+    CONSTRAINT "materials_size_bytes_en_check" CHECK ((("size_bytes_en" IS NULL) OR ("size_bytes_en" >= 0))),
+    CONSTRAINT "materials_storage_paths_differ" CHECK ((("storage_path" IS NULL) OR ("storage_path_en" IS NULL) OR ("storage_path" <> "storage_path_en"))),
     CONSTRAINT "materials_title_required" CHECK ((COALESCE(NULLIF("btrim"("title_pt"), ''::"text"), NULLIF("btrim"("title_en"), ''::"text")) IS NOT NULL)),
-    CONSTRAINT "materials_url_scheme" CHECK ((("url" IS NULL) OR ("url" ~ '^https?://[^[:space:]]+$'::"text"))),
-    CONSTRAINT "materials_video_host" CHECK ((("kind" <> 'video'::"public"."material_kind") OR ("url" ~* '^https://((www\.|m\.)?youtube\.com|youtu\.be|www\.youtube-nocookie\.com|(www\.|player\.)?vimeo\.com)/'::"text")))
+    CONSTRAINT "materials_url_scheme" CHECK (((("url" IS NULL) OR ("url" ~ '^https?://[^[:space:]]+$'::"text")) AND (("url_en" IS NULL) OR ("url_en" ~ '^https?://[^[:space:]]+$'::"text")))),
+    CONSTRAINT "materials_video_host" CHECK ((("kind" <> 'video'::"public"."material_kind") OR ((("url" IS NULL) OR ("url" ~* '^https://((www\.|m\.)?youtube\.com|youtu\.be|www\.youtube-nocookie\.com|(www\.|player\.)?vimeo\.com)/'::"text")) AND (("url_en" IS NULL) OR ("url_en" ~* '^https://((www\.|m\.)?youtube\.com|youtu\.be|www\.youtube-nocookie\.com|(www\.|player\.)?vimeo\.com)/'::"text")))))
 );
 
 
@@ -1453,11 +1464,12 @@ CREATE OR REPLACE VIEW "private"."edition_materials" AS
     "mo"."id" AS "module_id",
     "mt"."id" AS "material_id",
     "mt"."kind",
-    "mt"."storage_path"
+    "mt"."storage_path",
+    "mt"."storage_path_en"
    FROM (("public"."editions" "ed"
      JOIN "public"."modules" "mo" ON (("mo"."course_id" = "ed"."course_id")))
      JOIN "public"."materials" "mt" ON (("mt"."module_id" = "mo"."id")))
-  WHERE ("mt"."is_published" AND (("mt"."edition_id" IS NULL) OR ("mt"."edition_id" = "ed"."id")) AND (NOT (EXISTS ( SELECT 1
+  WHERE ("mt"."is_published" AND (NOT "mt"."trainer_only") AND (("mt"."edition_id" IS NULL) OR ("mt"."edition_id" = "ed"."id")) AND (NOT (EXISTS ( SELECT 1
            FROM "public"."edition_hidden_materials" "h"
           WHERE (("h"."edition_id" = "ed"."id") AND ("h"."material_id" = "mt"."id"))))) AND (("mt"."kind" <> 'quiz'::"public"."material_kind") OR (EXISTS ( SELECT 1
            FROM "public"."quiz_questions" "qq"
@@ -1517,7 +1529,8 @@ CREATE OR REPLACE VIEW "private"."learner_materials" AS
     "em"."module_id",
     "em"."material_id",
     "em"."kind",
-    "em"."storage_path"
+    "em"."storage_path",
+    "em"."storage_path_en"
    FROM (("public"."enrollments" "e"
      JOIN "public"."courses" "c" ON (("c"."id" = "e"."course_id")))
      JOIN "private"."edition_materials" "em" ON (("em"."edition_id" = "e"."edition_id")))
@@ -1970,6 +1983,10 @@ CREATE INDEX "materials_module_idx" ON "public"."materials" USING "btree" ("modu
 
 
 
+CREATE UNIQUE INDEX "materials_storage_path_en_key" ON "public"."materials" USING "btree" ("storage_path_en") WHERE ("storage_path_en" IS NOT NULL);
+
+
+
 CREATE UNIQUE INDEX "materials_storage_path_key" ON "public"."materials" USING "btree" ("storage_path") WHERE ("storage_path" IS NOT NULL);
 
 
@@ -2050,7 +2067,7 @@ CREATE OR REPLACE TRIGGER "materials_clear_hidden" AFTER UPDATE OF "edition_id" 
 
 
 
-CREATE OR REPLACE TRIGGER "materials_enqueue_storage_deletion" AFTER DELETE OR UPDATE OF "storage_path" ON "public"."materials" FOR EACH ROW EXECUTE FUNCTION "private"."enqueue_storage_deletion"();
+CREATE OR REPLACE TRIGGER "materials_enqueue_storage_deletion" AFTER DELETE OR UPDATE OF "storage_path", "storage_path_en" ON "public"."materials" FOR EACH ROW EXECUTE FUNCTION "private"."enqueue_storage_deletion"();
 
 
 

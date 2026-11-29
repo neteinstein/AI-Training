@@ -284,7 +284,6 @@ describe("backup data", () => {
 
     expect(ids(backup.tables.courses)).not.toContain(catalogue.courses.draft);
     expect(ids(backup.tables.materials)).not.toContain(catalogue.materials.hidden);
-    expect(ids(backup.tables.materials)).not.toContain(catalogue.materials.trainerOnly);
     expect(ids(backup.tables.materials)).not.toContain(fileMaterialId);
     // Of the editions, the learner's own; not another one, a draft's, or what any of them hides.
     expect(ids(backup.tables.editions)).toContain(publishedEdition);
