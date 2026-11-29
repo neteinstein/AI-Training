@@ -231,8 +231,12 @@ test.describe("users", () => {
       await expectNotice(page, "Papel alterado.");
       // Once saved, the list shows the new role, so the old one can be chosen again.
       await expect(role).toHaveValue("trainer");
+      // A new trainer is "Pontual": no course until one is given.
+      await expect(page.getByRole("combobox", { name: "Acesso de formador" })).toHaveValue(
+        "assigned",
+      );
       await expect(
-        page.getByText("Os formadores têm acesso a todos os cursos. As inscrições"),
+        page.getByText("Um formador pontual só vê e edita os cursos a que tem acesso."),
       ).toBeVisible();
       await role.selectOption("learner");
       await page.getByRole("button", { name: "Alterar papel" }).click();
