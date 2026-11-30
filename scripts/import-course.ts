@@ -1,9 +1,10 @@
-// Adds a course's modules, files and quizzes, kept in content/<course>/, to that course.
+// Adds a course's modules, files, pages, links and quizzes, kept in content/<course>/, to that
+// course.
 //
 // Usage:
 //   npm run import-course -- <content-dir> <source-folder> [--dry-run] [--allow-remote] [--publish]
 //
-//   <content-dir>     e.g. content/teachers-initiation (course.json and its quizzes)
+//   <content-dir>     e.g. content/teachers-initiation (course.json, its quizzes and pages)
 //   <source-folder>   the folder with the files, one subfolder per language:
 //                     "Português" (the default version) and "English"
 //   --dry-run         check the content, the files and the project, and write nothing
@@ -17,17 +18,19 @@
 // (20261128130000_material_languages.sql).
 //
 // Safe to run again: modules and materials have fixed ids, files go to fixed storage paths
-// (overwritten), and each quiz's questions are replaced. Nothing outside the content's own
+// (overwritten), pages and links are written again, and each quiz's questions are replaced. Nothing outside the content's own
 // ids is changed or removed.
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { isLocalSupabaseUrl } from "../src/features/backup/restore";
+import { parseExternalLink } from "../src/lib/embeds/parse";
 import { fileExtension } from "../src/lib/files/rules";
 import type { Database } from "../src/lib/supabase/database.types";
 import {
   contentProblems,
   quizQuestions,
   readCourseContent,
+  readPage,
   readQuiz,
   resolveSourceFiles,
   stableUuid,
@@ -66,13 +69,20 @@ async function main() {
   content.modules.forEach((chapter) => {
     console.log(`  ${chapter.title.pt} / ${chapter.title.en}`);
     for (const material of chapter.materials) {
-      const detail =
-        material.kind === "quiz"
-          ? `quiz, ${readQuiz(contentDir, material).questions.length} questions`
-          : files
-              .filter((file) => file.materialId === material.id)
-              .map((file) => `${file.language}: ${(file.size / 1024 / 1024).toFixed(1)} MB`)
-              .join(", ");
+      let detail: string;
+      if (material.kind === "quiz") {
+        detail = `quiz, ${readQuiz(contentDir, material).questions.length} questions`;
+      } else if (material.kind === "page") {
+        const body = readPage(contentDir, material);
+        detail = `page, pt: ${body.pt.length} characters, en: ${body.en.length} characters`;
+      } else if (material.kind === "link") {
+        detail = `link, ${material.url.pt ?? material.url.en}`;
+      } else {
+        detail = files
+          .filter((file) => file.materialId === material.id)
+          .map((file) => `${file.language}: ${(file.size / 1024 / 1024).toFixed(1)} MB`)
+          .join(", ");
+      }
       console.log(`    - ${material.title.pt} / ${material.title.en} (${detail})`);
     }
   });
@@ -199,6 +209,15 @@ async function main() {
           mime_type_en: en?.mimeType ?? null,
           size_bytes_en: en?.size ?? null,
         };
+      }
+      if (material.kind === "page") {
+        const body = readPage(contentDir, material);
+        row = { ...base, body_pt: body.pt, body_en: body.en };
+      }
+      if (material.kind === "link") {
+        // Checked by contentProblems above: an address that is written is one the form takes.
+        const stored = (address?: string) => (address ? parseExternalLink(address) : null);
+        row = { ...base, url: stored(material.url.pt), url_en: stored(material.url.en) };
       }
       const savedMaterial = await supabase.from("materials").upsert(row);
       if (savedMaterial.error) {

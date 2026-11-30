@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 3,
+  "questions": [
+    {
+      "id": "m3-q1",
+      "prompt": {
+        "pt": "O que pede a regra das duas fontes antes de usar uma resposta de IA?",
+        "en": "What does the two-source rule ask for before you use an AI answer?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Fazer a mesma pergunta a dois chatbots e ver se as respostas coincidem.",
+            "en": "Put the same question to two chatbots and see whether the answers match."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Verificar que a resposta mostra pelo menos duas referências.",
+            "en": "Check that the answer shows at least two references."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Confirmá-la em duas fontes independentes, uma delas primária.",
+            "en": "Confirm it in two independent sources, one of them primary."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Repetir a pergunta duas vezes e ficar com a resposta mais completa.",
+            "en": "Ask the question twice and keep the fuller answer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma resposta de IA não é uma fonte. Confirma-se em duas fontes independentes, uma delas primária, como uma norma da DGS ou o artigo original. E as referências que a ferramenta mostra têm de ser abertas e lidas.",
+        "en": "An AI answer is not a source. Confirm it in two independent sources, one of them primary, such as a DGS norm or the original article. And the references the tool shows have to be opened and read."
+      }
+    },
+    {
+      "id": "m3-q2",
+      "prompt": {
+        "pt": "A Dra. Filipa, num centro de saúde, pediu a um assistente geral um texto genérico para doentes. A resposta presume um leitor que lê bem português, o que não é o caso de muitos dos seus doentes. Qual das cinco verificações apanha este problema?",
+        "en": "Dr Filipa, at a health centre, asked a general assistant for a generic text for patients. The answer assumes a reader who reads Portuguese well, which many of her patients do not. Which of the five checks catches this problem?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Justo?",
+            "en": "Fair?"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Verdadeiro?",
+            "en": "True?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Seguro?",
+            "en": "Safe?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Meu?",
+            "en": "Mine?"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "«Justo?» pergunta quem ficou de fora: a resposta presume um doente que não é o seu, na idade, no sexo, na gravidez, na cor da pele, na língua ou na literacia?",
+        "en": "\"Fair?\" asks who was left out: does the answer assume a patient who is not yours, in age, sex, pregnancy, skin colour, language or literacy?"
+      }
+    },
+    {
+      "id": "m3-q3",
+      "prompt": {
+        "pt": "O Dr. Bruno, num hospital, recebe de uma ferramenta aprovada uma sugestão que coincide com o seu plano. Antes de decidir, faz a última das cinco verificações, «Meu?». O que pergunta a si próprio?",
+        "en": "Dr Bruno, in a hospital, gets a suggestion from an approved tool that matches his own plan. Before deciding, he runs the last of the five checks, \"Mine?\". What does he ask himself?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Se a sugestão foi escrita a pensar só neste doente.",
+            "en": "Whether the suggestion was written with only this patient in mind."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Se foi ele a escrever o pedido que deu a sugestão.",
+            "en": "Whether it was he who wrote the ask behind the suggestion."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Se a ferramenta guarda a sugestão na conta dele.",
+            "en": "Whether the tool keeps the suggestion in his account."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Se consegue explicar e defender a decisão sem a ferramenta.",
+            "en": "Whether he can explain and defend the decision without the tool."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "«Meu?» pergunta: consigo explicar e defender esta decisão sem a ferramenta? É ao médico que cabe assiná-la, mesmo quando a sugestão coincide com o que ele já pensava.",
+        "en": "\"Mine?\" asks: can I explain and defend this decision without the tool? It falls to the doctor to sign it, even when the suggestion matches what he already thought."
+      }
+    },
+    {
+      "id": "m3-q4",
+      "prompt": {
+        "pt": "A Dra. Margarida, no seu consultório, pede à ferramenta que liste as afirmações factuais da resposta anterior e diga que tipo de fonte primária confirmaria cada uma. O que tem na mão quando a lista chega?",
+        "en": "Dr Margarida, in her private practice, asks the tool to list the factual claims in its previous answer and say what type of primary source would confirm each one. What does she have in hand when the list arrives?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma resposta que a própria ferramenta já verificou, afirmação a afirmação.",
+            "en": "An answer the tool itself has already checked, claim by claim."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma lista do que conferir; a conferência ainda está por fazer.",
+            "en": "A list of what to check; the checking is still to be done."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A prova de que as referências citadas existem.",
+            "en": "Proof that the references cited exist."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A segunda fonte independente que a regra pede.",
+            "en": "The second independent source the rule asks for."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A lista diz-lhe o que conferir, mas não confere por si. Cada afirmação continua a ter de ser confirmada numa fonte primária.",
+        "en": "The list tells her what to check; it does not check for her. Each claim still has to be confirmed in a primary source."
+      }
+    },
+    {
+      "id": "m3-q5",
+      "prompt": {
+        "pt": "Num ensaio com 44 médicos que tinham tido 20 horas de formação em literacia em IA, sugestões erradas de propósito baixaram a exatidão diagnóstica para 73,3%, contra 84,9% de quem recebeu sugestões corretas. O que mostra este resultado, e como responde a rotina PILOT?",
+        "en": "In a trial with 44 physicians who had had 20 hours of AI-literacy training, deliberately wrong suggestions brought diagnostic accuracy down to 73.3%, against 84.9% for those who got correct suggestions. What does this result show, and how does the PILOT routine respond?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O erro da máquina arrasta o médico; a rotina começa por «Planear primeiro».",
+            "en": "The machine's error pulls the doctor along; the routine starts with \"Plan first\"."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A formação resolve o problema; a rotina só serve a quem não a teve.",
+            "en": "Training solves the problem; the routine is only for those who had none."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "As sugestões erradas detetam-se bem; a rotina deixa a leitura para o fim.",
+            "en": "Wrong suggestions are easy to spot; the routine leaves the reading until last."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O risco está na ferramenta, não no médico; a rotina começa por escolher a ferramenta.",
+            "en": "The risk lies in the tool, not the doctor; the routine starts with choosing the tool."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Mesmo médicos com formação foram arrastados pelas sugestões erradas (Qazi et al., NEJM AI, 2026). Registar primeiro a sua impressão dá um termo de comparação antes de ver a sugestão da máquina.",
+        "en": "Even trained physicians were pulled along by the wrong suggestions (Qazi et al., NEJM AI, 2026). Committing to your own impression first gives you something to compare against before you see the machine's suggestion."
+      }
+    },
+    {
+      "id": "m3-q6",
+      "prompt": {
+        "pt": "O hospital da Dra. Carolina aprovou uma ferramenta que redige a nota da consulta. A nota de hoje parece completa e bem escrita. O que faz a médica antes de a validar?",
+        "en": "Dr Carolina's hospital has approved a tool that drafts the consultation note. Today's note looks complete and well written. What does she do before validating it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Valida-a: a organização aprovou a ferramenta.",
+            "en": "Validates it: the organisation approved the tool."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Lê o início e o fim da nota, que é onde os erros costumam aparecer.",
+            "en": "Reads the beginning and the end of the note, which is where mistakes tend to appear."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Lê a nota toda: pode ter frases inventadas e coisas em falta.",
+            "en": "Reads the whole note: it may have invented sentences and things missing."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pede à ferramenta que confirme que a nota está certa.",
+            "en": "Asks the tool to confirm that the note is right."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As notas escritas por IA também erram: num estudo, havia frases inventadas e frases da consulta que ficaram de fora (Asgari et al., npj Digital Medicine, 2025). Cada nota é lida antes de ser validada, porque a nota é do médico, não da ferramenta.",
+        "en": "AI-written notes also get things wrong: one study found invented sentences, and sentences from the consultation that were left out (Asgari et al., npj Digital Medicine, 2025). Every note is read before it is validated, because the note is the doctor's, not the tool's."
+      }
+    },
+    {
+      "id": "m3-q7",
+      "prompt": {
+        "pt": "O Dr. André, num centro de saúde, tem dúvidas sobre um caso e só dispõe de um assistente geral que a organização não aprovou. Qual destas coisas pode lá pôr?",
+        "en": "Dr André, at a health centre, has doubts about a case and only has a general assistant that the organisation has not approved. Which of these may he put into it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A fotografia de um exame, com a identificação visível.",
+            "en": "A photograph of a test result, with the identification showing."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O áudio da consulta, se o nome do doente não for dito.",
+            "en": "The audio of the consultation, if the patient's name is not spoken."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A data de nascimento e o número de utente, sem o nome.",
+            "en": "The date of birth and the SNS user number, without the name."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma pergunta geral sobre o tema, sem dados do doente.",
+            "en": "A general question about the topic, with no patient data."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A lista do «nunca escrever» inclui imagens e gravações, datas e números de documentos, e vale para o que se escreve, cola, dita ou fotografa. Fora de uma ferramenta aprovada, fica-se no Modo 0 ou no Modo 1.",
+        "en": "The never-type list includes images and recordings, dates and document numbers, and it covers whatever you type, paste, dictate or photograph. Outside an approved tool, you stay in Mode 0 or Mode 1."
+      }
+    },
+    {
+      "id": "m3-q8",
+      "prompt": {
+        "pt": "O Dr. Gonçalo, no seu consultório, usa uma ferramenta de transcrição que aprovou depois de ler o contrato. Explica-o à D. Amélia antes de começar a consulta, e ela prefere não ser gravada. O que acontece?",
+        "en": "Dr Gonçalo, in his private practice, uses a transcription tool that he approved after reading the contract. He explains this to Dona Amélia before the consultation starts, and she would rather not be recorded. What happens?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Grava na mesma, porque a ferramenta está aprovada e o contrato o permite.",
+            "en": "He records anyway, because the tool is approved and the contract allows it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A consulta decorre sem gravação, e a recusa não a prejudica.",
+            "en": "The consultation goes ahead with no recording, and refusing does not affect it."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Remarca a consulta para um dia em que ela aceite a gravação.",
+            "en": "He rebooks the consultation for a day when she accepts the recording."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Grava só a parte final, em que resume o plano para o processo clínico.",
+            "en": "He records only the last part, where he sums up the plan for the patient's record."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O doente sabe antes e pode recusar, e recusar não pode prejudicar a consulta. A aprovação da ferramenta não substitui o consentimento de quem é gravado.",
+        "en": "The patient knows beforehand and may refuse, and refusing cannot harm the consultation. Approval of the tool does not replace the consent of the person being recorded."
+      }
+    },
+    {
+      "id": "m3-q9",
+      "prompt": {
+        "pt": "A Dra. Beatriz, médica interna num hospital, percebe que colou dados identificados de um doente numa ferramenta não aprovada. Já parou e anotou o que entrou, quando e em que ferramenta. O responsável pelo tratamento tem 72 horas para notificar a CNPD de uma violação de dados. Em «Parar · Apoiar · Comunicar · Aprender», o que faz ela no passo «Comunicar»?",
+        "en": "Dr Beatriz, a doctor in training in a hospital, realises she pasted a patient's identified data into a tool that is not approved. She has already stopped and noted what went in, when and in which tool. The controller has 72 hours to notify the CNPD of a personal data breach. In \"Pause · Support · Report · Learn\", what does she do at the \"Report\" step?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Espera para ver se há consequências antes de avisar alguém.",
+            "en": "Waits to see whether there are consequences before telling anyone."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Notifica ela própria a CNPD, sem envolver a organização.",
+            "en": "Notifies the CNPD herself, without involving the organisation."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avisa de imediato a organização e o encarregado de proteção de dados (EPD).",
+            "en": "Tells the organisation and the data protection officer (DPO) at once."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Apaga a conversa e só avisa o EPD se o doente reclamar.",
+            "en": "Deletes the conversation and tells the DPO only if the patient complains."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O prazo de 72 horas conta para o responsável pelo tratamento (RGPD, artigo 33.º), que só pode notificar se souber. Por isso o médico avisa de imediato a organização e o EPD.",
+        "en": "The 72 hours run for the controller (GDPR, article 33), which can only notify if it knows. That is why the doctor tells the organisation and the DPO at once."
+      }
+    },
+    {
+      "id": "m3-q10",
+      "prompt": {
+        "pt": "O Dr. Jorge, orientador de formação num hospital, ouve de uma médica interna que uma resposta errada de IA chegou à informação dada a um doente. No passo «Apoiar», qual é a ordem?",
+        "en": "Dr Jorge, a supervisor in a hospital, hears from a doctor in training that a wrong AI answer found its way into the information given to a patient. At the \"Support\" step, what is the order?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Primeiro o doente: corrigir e informar. Depois a colega: apoio, não culpa.",
+            "en": "First the patient: correct and inform. Then the colleague: support, not blame."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Primeiro a colega: apurar a culpa. Depois o doente, se ele perguntar.",
+            "en": "First the colleague: establish blame. Then the patient, if the patient asks."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Primeiro a ferramenta: pedir-lhe que corrija a resposta. Depois o doente.",
+            "en": "First the tool: ask it to correct the answer. Then the patient."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Primeiro o serviço: proibir a IA. Depois a colega: uma advertência.",
+            "en": "First the team: ban AI. Then the colleague: a formal warning."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Se uma resposta errada chegou aos cuidados, corrige-se e informa-se o doente. Quem conta um erro precisa de apoio, não de culpa. No fim vem «Aprender»: perguntar o que tornou o atalho tentador, como a pressa ou uma regra que ninguém conhecia.",
+        "en": "If a wrong answer reached care, correct it and inform the patient. Whoever tells of a mistake needs support, not blame. Last comes \"Learn\": ask what made the shortcut tempting, such as hurry or a rule nobody knew."
+      }
+    }
+  ]
+}

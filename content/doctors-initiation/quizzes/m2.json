@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 2,
+  "questions": [
+    {
+      "id": "m2-q1",
+      "prompt": {
+        "pt": "A Dra. Inês, médica de família num centro de saúde, escreve a um assistente geral: «Sou médica de família. O texto é para adultos com pouca prática de leitura. Reescreve este folheto em linguagem simples, com frases curtas e três títulos.» Que parte do pedido em quatro partes falta?",
+        "en": "Dr Inês, a family doctor at a health centre, writes to a general assistant: \"I am a family doctor. The text is for adults who are not confident readers. Rewrite this leaflet in plain language, with short sentences and three headings.\" Which part of the four-part ask is missing?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O Contexto: quem pede e para quem é o resultado.",
+            "en": "Context: who is asking and who the result is for."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os Limites: onde a IA para e o que não faz.",
+            "en": "Limits: where AI stops and what it does not do."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A Tarefa: uma coisa concreta que a IA faz.",
+            "en": "Job: one concrete thing that AI does."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Formato: como quer receber a resposta.",
+            "en": "Format: how she wants to receive the answer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O pedido diz quem pede e para quem (Contexto), o que fazer (Tarefa) e como entregar (Formato). Falta dizer onde a ferramenta para, por exemplo: «Não acrescentes conselhos que não estejam no original.»",
+        "en": "The ask says who is asking and for whom (Context), what to do (Job) and how to deliver it (Format). It does not say where the tool stops, for example: \"Do not add advice that is not in the original.\""
+      }
+    },
+    {
+      "id": "m2-q2",
+      "prompt": {
+        "pt": "No pedido em quatro partes, que duas partes protegem o raciocínio clínico?",
+        "en": "In the four-part ask, which two parts protect clinical reasoning?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O Contexto e o Formato, porque tornam a resposta mais clara e mais fácil de ler.",
+            "en": "Context and Format, because they make the answer clearer and easier to read."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Contexto e a Tarefa, porque dizem à IA quem é o doente.",
+            "en": "Context and Job, because they tell AI who the patient is."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Formato e os Limites, porque tornam a resposta mais curta.",
+            "en": "Format and Limits, because they make the answer shorter."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A Tarefa e os Limites, porque dão à IA um trabalho, e nunca a decisão.",
+            "en": "Job and Limits, because they give AI a job, and never the decision."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A tarefa diz o que a IA faz, e os limites dizem onde para e o que não faz. Juntas, deixam a decisão com o médico.",
+        "en": "The job says what AI does, and the limits say where it stops and what it does not do. Together they leave the decision with the doctor."
+      }
+    },
+    {
+      "id": "m2-q3",
+      "prompt": {
+        "pt": "O Dr. Paulo, num centro de saúde, guardou o pedido fraco «Faz um folheto sobre a tensão alta» e a sua versão forte, em quatro partes. A segunda resposta saiu melhor. O que explica a diferença, e o que não mudou?",
+        "en": "Dr Paulo, at a health centre, kept the weak ask \"Write a leaflet about high blood pressure\" and its strong version, in four parts. The second answer came out better. What explains the difference, and what has not changed?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O pedido forte deixa menos para adivinhar e diz onde parar; ler a resposta continua a ser com ele.",
+            "en": "The strong ask leaves less to guess and says where to stop; reading the answer is still his job."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O pedido forte torna a resposta fiável; a leitura já pode ser mais rápida.",
+            "en": "The strong ask makes the answer reliable; the reading can now be quicker."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A ferramenta aprendeu com o primeiro pedido; o segundo beneficiou disso.",
+            "en": "The tool learned from the first ask; the second one benefited from that."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um pedido mais longo dá sempre respostas mais rigorosas; o conteúdo conta pouco.",
+            "en": "A longer ask always gives more accurate answers; what it says matters little."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Contexto, tarefa, limites e formato deixam menos para a ferramenta adivinhar. Um bom pedido melhora a resposta, mas não a verifica: a leitura continua a ser do médico.",
+        "en": "Context, job, limits and format leave the tool less to guess. A good ask improves the answer but does not check it: the reading is still the doctor's."
+      }
+    },
+    {
+      "id": "m2-q4",
+      "prompt": {
+        "pt": "A Dra. Catarina, num hospital, escreveu os diapositivos para uma sessão clínica e quer que a IA lhe aponte as fraquezas do texto, sem o reescrever. Que papel de ajuda está a pedir?",
+        "en": "Dr Catarina, in a hospital, has written the slides for a clinical session and wants AI to point out the weaknesses in her text without rewriting it. Which helper role is she asking for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Explicador",
+            "en": "Explainer"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Faísca de ideias",
+            "en": "Idea-sparker"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Crítico",
+            "en": "Critic"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Opositor",
+            "en": "Opponent"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Crítico aponta as fraquezas de um texto seu, sem o reescrever. O Opositor faz outra coisa: defende a posição contrária à sua, para testar o seu raciocínio.",
+        "en": "The Critic points out the weaknesses in a text of yours without rewriting it. The Opponent does something else: it argues the position opposite to yours, to test your reasoning."
+      }
+    },
+    {
+      "id": "m2-q5",
+      "prompt": {
+        "pt": "O Dr. Vasco, no seu consultório, usa o papel de Treinador para ensaiar uma conversa difícil. O pedido manda a ferramenta fazer de doente fictício e termina com «Não avalies as decisões clínicas». Para que servem estas duas escolhas?",
+        "en": "Dr Vasco, in his private practice, uses the Coach role to rehearse a difficult conversation. The ask tells the tool to play a fictional patient and ends with \"Do not assess the clinical decisions\". What are these two choices for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Para a ferramenta responder mais depressa e com menos texto.",
+            "en": "So that the tool answers faster and with less text."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para a conversa ficar igual à que teria com um doente real do consultório.",
+            "en": "So that the conversation matches one he would have with a real patient of his."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para a ferramenta poder propor o plano no fim do ensaio.",
+            "en": "So that the tool can propose the plan at the end of the rehearsal."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para não entrarem dados de doentes e o ensaio ficar pela comunicação.",
+            "en": "So that no patient data goes in and the rehearsal stays on communication."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Um doente fictício mantém o ensaio sem dados de doentes. O limite deixa a ferramenta comentar a comunicação, com duas coisas que correram bem e uma a melhorar, e as decisões clínicas ficam com o médico.",
+        "en": "A fictional patient keeps the rehearsal free of patient data. The limit lets the tool comment on communication, with two things that went well and one to improve, and the clinical decisions stay with the doctor."
+      }
+    },
+    {
+      "id": "m2-q6",
+      "prompt": {
+        "pt": "A Dra. Joana, médica interna num hospital, vai descrever um caso-tipo de manual a um assistente geral e perguntar: «Qual é o diagnóstico?» Antes de enviar, faz o teste: «Este uso ajuda-me a raciocinar ou raciocina por mim?» O que deve fazer?",
+        "en": "Dr Joana, a doctor in training in a hospital, is about to describe a textbook case to a general assistant and ask: \"What is the diagnosis?\" Before sending, she runs the test: \"Does this use help me reason, or does it reason for me?\" What should she do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Enviar o pedido e comparar a resposta com a de um segundo chatbot.",
+            "en": "Send the ask and compare the answer with a second chatbot's."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mudar o pedido: escrever a sua hipótese e pedir os melhores argumentos contra ela.",
+            "en": "Change the ask: write down her own hypothesis and ask for the best arguments against it."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Enviar o pedido tal como está, porque o caso não é de um doente real.",
+            "en": "Send the ask as it is, because the case is not a real patient's."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mudar de ferramenta: escolher uma mais recente, que raciocine melhor.",
+            "en": "Change the tool: choose a newer one that reasons better."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Se o uso raciocina por si, mude o pedido. No papel de Opositor, a ferramenta faz de colega cético e testa a hipótese da médica, sem dar um diagnóstico nem um plano.",
+        "en": "If the use reasons for you, change the ask. In the Opponent role, the tool plays a sceptical colleague and tests the doctor's hypothesis, without giving a diagnosis or a plan."
+      }
+    },
+    {
+      "id": "m2-q7",
+      "prompt": {
+        "pt": "O travão a acrescentar a qualquer pedido é: «Antes de responderes, diz-me se alguma coisa no meu pedido te parece errada ou em falta.» Porque é que ajuda, e até onde?",
+        "en": "The brake to add to any ask is: \"Before you answer, tell me whether anything in my request seems wrong or missing.\" Why does it help, and how far?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Estas ferramentas tendem a aceitar a premissa do pedido; o aviso ajuda, mas não chega.",
+            "en": "These tools tend to accept the premise of the ask; the warning helps, but is not enough."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Estas ferramentas recusam pedidos com erros; o aviso serve para a resposta sair mais depressa.",
+            "en": "These tools refuse asks that contain mistakes; the warning makes the answer come faster."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Estas ferramentas conhecem o processo clínico; com o aviso, corrigem qualquer erro do pedido.",
+            "en": "These tools know the patient's record; with the warning, they correct any mistake in the ask."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Estas ferramentas deixam de inventar depois do aviso; a resposta passa a dispensar uma fonte primária.",
+            "en": "These tools stop inventing after the warning; the answer no longer needs a primary source."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Num estudo com vinhetas clínicas que traziam um pormenor falso, os modelos desenvolveram o pormenor falso em 50% a 82% das respostas (Omar et al., Communications Medicine, 2025). Um aviso no pedido reduziu o problema, mas não o eliminou: a verificação continua a ser sua.",
+        "en": "In a study with clinical vignettes that carried a false detail, the models elaborated on the false detail in 50% to 82% of outputs (Omar et al., Communications Medicine, 2025). A warning in the ask reduced the problem but did not remove it: the checking is still yours."
+      }
+    },
+    {
+      "id": "m2-q8",
+      "prompt": {
+        "pt": "O Dr. Henrique, num centro de saúde, pede a um assistente geral um modelo de carta de referenciação, com os campos a preencher entre parênteses retos. Onde preenche depois o modelo com os dados de um doente?",
+        "en": "Dr Henrique, at a health centre, asks a general assistant for a referral letter template, with the fields to fill in between square brackets. Where does he later fill in the template with a patient's data?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Na mesma conversa, porque a ferramenta já conhece o modelo.",
+            "en": "In the same conversation, because the tool already knows the template."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Na ferramenta de IA, desde que retire o nome do doente.",
+            "en": "In the AI tool, as long as he takes out the patient's name."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "À mão ou no sistema da organização, e não na ferramenta de IA.",
+            "en": "By hand or in the organisation's system, and not in the AI tool."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Numa conversa nova, para a ferramenta não ficar com o histórico.",
+            "en": "In a new conversation, so that the tool does not keep the history."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O pedido produz um modelo vazio e proíbe a ferramenta de inventar dados clínicos. Os dados do doente entram depois, fora da ferramenta de IA: à mão ou no sistema da organização.",
+        "en": "The ask produces an empty template and forbids the tool to invent clinical data. The patient's data goes in afterwards, outside the AI tool: by hand or in the organisation's system."
+      }
+    },
+    {
+      "id": "m2-q9",
+      "prompt": {
+        "pt": "A Dra. Teresa, no seu consultório, quer que um assistente geral, que não é uma ferramenta aprovada, reescreva dois textos em linguagem simples: um folheto genérico que ela própria escreveu e a carta de um doente, já sem o nome. O que pode colar?",
+        "en": "Dr Teresa, in her private practice, wants a general assistant, which is not an approved tool, to rewrite two texts in plain language: a generic leaflet she wrote herself and a patient's letter with the name already removed. What may she paste?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Os dois textos: sem o nome, a carta já não identifica o doente.",
+            "en": "Both texts: without the name, the letter no longer identifies the patient."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só o folheto: é um texto dela e não identifica nenhum doente.",
+            "en": "Only the leaflet: it is her own text and identifies no patient."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só a carta: o folheto, por ser para doentes, não pode passar pela IA.",
+            "en": "Only the letter: the leaflet, being for patients, may not go through AI."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nenhum dos dois: num assistente geral não se cola texto nenhum.",
+            "en": "Neither: no text at all may be pasted into a general assistant."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "«Cole só o que pode colar»: nada que identifique um doente, e só textos que escreveu ou que pode partilhar. Retirar o nome não chega para a carta deixar de identificar o doente.",
+        "en": "\"Paste only what you may paste\": nothing that identifies a patient, and only texts you wrote or may share. Taking the name out is not enough for the letter to stop identifying the patient."
+      }
+    },
+    {
+      "id": "m2-q10",
+      "prompt": {
+        "pt": "O Dr. Nuno, num hospital, usa o papel de Examinador para rever um tema antes de ensinar internos. O pedido manda a ferramenta indicar, em cada pergunta, que tipo de fonte primária confirma a resposta. Porquê?",
+        "en": "Dr Nuno, in a hospital, uses the Quizzer role to revise a topic before teaching doctors in training. The ask tells the tool to say, for each question, what type of primary source confirms the answer. Why?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Porque a ferramenta só responde depois de consultar essa fonte.",
+            "en": "Because the tool only answers after consulting that source."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque assim a resposta fica confirmada e pode ser usada tal como está.",
+            "en": "Because the answer is then confirmed and can be used as it stands."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque os internos confiam mais em respostas com referências.",
+            "en": "Because doctors in training trust answers with references more."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque nenhuma resposta substitui uma fonte primária, e assim sabe onde conferir.",
+            "en": "Because no answer replaces a primary source, and this tells him where to check."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Os oito pedidos da página funcionam sem dados de doentes, e a regra é a mesma para todos: leia sempre a resposta antes de a usar. A indicação da fonte diz onde confirmar; não confirma por si.",
+        "en": "The eight asks on the page all work without patient data, and the rule is the same for each: always read the answer before you use it. Naming the type of source tells you where to confirm; it does not confirm for you."
+      }
+    }
+  ]
+}

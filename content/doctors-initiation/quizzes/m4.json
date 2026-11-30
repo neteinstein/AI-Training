@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 4,
+  "questions": [
+    {
+      "id": "m4-q1",
+      "prompt": {
+        "pt": "A Dra. Luísa, num hospital, seguiu a sugestão de uma ferramenta aprovada pela organização, e a sugestão estava errada. Quem responde pela decisão clínica?",
+        "en": "Dr Luísa, in a hospital, followed a suggestion from a tool the organisation had approved, and the suggestion was wrong. Who answers for the clinical decision?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O fabricante, porque foi a ferramenta que errou.",
+            "en": "The manufacturer, because it was the tool that got it wrong."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A organização, porque foi ela que aprovou a ferramenta para o hospital.",
+            "en": "The organisation, because it was the one that approved the tool for the hospital."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ninguém, porque o erro foi da máquina e não de uma pessoa.",
+            "en": "Nobody, because the mistake was the machine's and not a person's."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A médica: seguir uma sugestão não transfere a responsabilidade.",
+            "en": "The doctor: following a suggestion does not transfer responsibility."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A decisão clínica é do médico, com ou sem IA. A Associação Médica Mundial afirma o mesmo para a IA: os médicos reveem os resultados e mantêm a autoridade final sobre eles.",
+        "en": "The clinical decision is the doctor's, with or without AI. The World Medical Association says the same about AI: physicians review the outputs and retain final authority over them."
+      }
+    },
+    {
+      "id": "m4-q2",
+      "prompt": {
+        "pt": "O que diz uma nota de uso de IA no processo clínico, e quando se aplica?",
+        "en": "What does an AI use note in the patient's record say, and when does it apply?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O pedido e a resposta por extenso, palavra a palavra; aplica-se a qualquer uso de IA.",
+            "en": "The ask and the answer in full, word for word; it applies to any use of AI."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A ferramenta, a tarefa e o que o médico verificou; só com ferramentas aprovadas.",
+            "en": "The tool, the task and what the doctor checked; only with approved tools."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que a ferramenta validou o texto; aplica-se quando o médico não o leu.",
+            "en": "That the tool validated the text; it applies when the doctor has not read it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O fornecedor e a versão da ferramenta; aplica-se só a publicações.",
+            "en": "The tool's vendor and version; it applies only to publications."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A nota só se aplica a ferramentas aprovadas (Modos 2 e 3). Não conhecemos regra que a exija: é uma boa prática, e a política da organização decide a forma. O modelo termina com «Li e validei o texto integral».",
+        "en": "The note applies only to approved tools (Modes 2 and 3). We know of no rule that requires it: it is good practice, and the organisation's policy decides its form. The template ends with \"I read and validated the full text\"."
+      }
+    },
+    {
+      "id": "m4-q3",
+      "prompt": {
+        "pt": "No consultório do Dr. Filipe, o Sr. Manuel pergunta se a carta que recebeu foi escrita com IA. O médico usou uma ferramenta aprovada para o rascunho, e depois leu e validou o texto. O que faz?",
+        "en": "In Dr Filipe's private practice, Mr Manuel asks whether the letter he received was written with AI. The doctor used an approved tool for the draft, then read and validated the text. What does he do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Diz-lhe que sim e explica o que a ferramenta fez e o que ele próprio verificou.",
+            "en": "Tells him yes, and explains what the tool did and what he himself checked."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Diz-lhe que não, porque o texto final foi lido e validado por ele.",
+            "en": "Tells him no, because he read and validated the final text."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não precisa de responder, porque a nota no processo clínico já regista o uso de IA.",
+            "en": "Has no need to answer, because the note in the patient's record already records the use."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só responderia se a ferramenta tivesse gravado a consulta.",
+            "en": "Would only answer if the tool had recorded the consultation."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Ao doente diz-se antes de gravar ou transcrever, e sempre que ele pergunte. «Tornar visível» deixa rasto em quatro sítios: no processo clínico, perante o doente, na equipa e numa publicação. Um não dispensa o outro.",
+        "en": "Patients are told before recording or transcribing, and whenever they ask. \"Tell the story\" leaves a trace in four places: in the patient's record, with the patient, in the team and in a publication. One does not stand in for another."
+      }
+    },
+    {
+      "id": "m4-q4",
+      "prompt": {
+        "pt": "A Dra. Mariana, num hospital, usou um assistente geral para rever a redação de um artigo científico, sem dados de doentes. Como fica isso visível na publicação?",
+        "en": "Dr Mariana, in a hospital, used a general assistant to polish the wording of a scientific article, with no patient data. How is that made visible in the publication?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A IA entra na lista de autores, a seguir à médica.",
+            "en": "AI goes in the list of authors, after the doctor."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A resposta da IA é citada como fonte, nas referências.",
+            "en": "The AI answer is cited as a source, in the references."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os autores declaram o uso; a IA não é autora nem fonte primária.",
+            "en": "The authors disclose the use; AI is neither an author nor a primary source."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Não fica: rever a redação não conta como uso de IA.",
+            "en": "It is not: polishing the wording does not count as AI use."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "É o que dizem as recomendações do ICMJE: os autores declaram o uso de IA, e a IA não é autora nem fonte primária.",
+        "en": "This is what the ICMJE recommendations say: authors disclose AI use, and AI is neither an author nor a primary source."
+      }
+    },
+    {
+      "id": "m4-q5",
+      "prompt": {
+        "pt": "O Dr. Rodrigo, num centro de saúde, encontra uma solução digital que o fabricante destina a apoiar decisões clínicas e que tem marcação CE. Quer começar a usá-la nas suas consultas. A quem cabe a decisão de a adotar?",
+        "en": "Dr Rodrigo, at a health centre, finds a digital solution that its manufacturer intends to support clinical decisions and that has CE marking. He wants to start using it in his consultations. Whose decision is it to adopt it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Dele: com marcação CE, qualquer médico a pode usar nas consultas.",
+            "en": "His: with CE marking, any doctor may use it in consultations."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Da organização: não é decisão de um médico sozinho.",
+            "en": "The organisation's: it is not one doctor's decision alone."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Do fabricante, que decide onde a solução pode ser usada.",
+            "en": "The manufacturer's, which decides where the solution may be used."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dos doentes, que aceitam ou recusam em cada consulta.",
+            "en": "The patients', who accept or refuse at each consultation."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma solução que o fabricante destina a uma finalidade médica é um dispositivo médico e precisa de marcação CE. A marcação não chega para a levar à consulta: adotar um dispositivo é uma decisão da organização.",
+        "en": "A solution its manufacturer intends for a medical purpose is a medical device and needs CE marking. The marking is not enough to bring it into the consultation: adopting a device is the organisation's decision."
+      }
+    },
+    {
+      "id": "m4-q6",
+      "prompt": {
+        "pt": "A Dra. Cristina, orientadora de formação num hospital, recebe de um médico interno a resposta de uma ferramenta aprovada sobre um doente da enfermaria. Que pergunta protege a aprendizagem do interno?",
+        "en": "Dr Cristina, a supervisor in a hospital, is shown by a doctor in training an approved tool's answer about a patient on the ward. Which question protects that doctor's learning?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "«Que ferramenta usaste, e em que versão?»",
+            "en": "\"Which tool did you use, and which version?\""
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«Quanto tempo poupaste com a ferramenta?»",
+            "en": "\"How much time did the tool save you?\""
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«A ferramenta mostrou as fontes em que baseou a sua resposta?»",
+            "en": "\"Did the tool show the sources it based its answer on?\""
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "«Qual era a tua hipótese antes de perguntares à ferramenta?»",
+            "en": "\"What was your hypothesis before you asked the tool?\""
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "As competências dependem do uso. Em quatro centros polacos, a taxa de deteção de adenomas nas colonoscopias feitas sem IA desceu de 28,4% para 22,4% depois de a IA ser introduzida (Budzyń et al., Lancet Gastroenterology & Hepatology, 2025; estudo observacional). Primeiro a hipótese do interno, depois a ferramenta.",
+        "en": "Skills depend on use. In four Polish centres, the adenoma detection rate in colonoscopies done without AI fell from 28.4% to 22.4% after AI was introduced (Budzyń et al., Lancet Gastroenterology & Hepatology, 2025; observational study). First the hypothesis of the doctor in training, then the tool."
+      }
+    },
+    {
+      "id": "m4-q7",
+      "prompt": {
+        "pt": "A equipa de um centro de saúde redige o acordo de serviço sobre IA. Um colega propõe: «Como estamos todos de acordo, passamos a usar dados de doentes num assistente que a organização não aprovou.» Porque é que a proposta não serve?",
+        "en": "The team at a health centre is drafting its team AI agreement. A colleague proposes: \"Since we all agree, we will start using patient data in an assistant the organisation has not approved.\" Why does the proposal not work?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Porque o acordo só pode tratar de textos genéricos e de estudo.",
+            "en": "Because the agreement may only deal with generic texts and study."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque um acordo de serviço precisa da assinatura de cada doente.",
+            "en": "Because a team agreement needs each patient's signature."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque o acordo não substitui a política da organização.",
+            "en": "Because the agreement does not replace the organisation's policy."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Porque o acordo só vale depois de aprovado pelo fornecedor da ferramenta.",
+            "en": "Because the agreement only counts once the tool's vendor has approved it."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O acordo é uma página escrita pela equipa e revista de seis em seis meses, que diz como o serviço põe em prática a política da organização. No ponto dos modos de dados, a regra é clara: sem ferramenta aprovada, só Modo 0 e Modo 1.",
+        "en": "The agreement is one page written by the team and reviewed every six months, which says how the team puts the organisation's policy into practice. On data modes the rule is clear: without an approved tool, only Mode 0 and Mode 1."
+      }
+    },
+    {
+      "id": "m4-q8",
+      "prompt": {
+        "pt": "O que pede o Regulamento Europeu da IA, desde 2 de fevereiro de 2025, a quem usa sistemas de IA?",
+        "en": "What has the EU AI Act asked, since 2 February 2025, of those who use AI systems?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que tome medidas para apoiar a literacia em IA do seu pessoal.",
+            "en": "To take measures to support the AI literacy of their staff."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que obtenha marcação CE para cada ferramenta de IA que usa.",
+            "en": "To obtain CE marking for every AI tool they use."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que notifique a CNPD de cada utilização de uma ferramenta de IA.",
+            "en": "To notify the CNPD of each use of an AI tool."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que registe no processo clínico todos os pedidos feitos à IA.",
+            "en": "To enter in the patient's record every ask made to AI."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "É o artigo 4.º do Regulamento, reformulado em 2026. Este curso é uma dessas medidas; o acordo de serviço sobre IA é outra.",
+        "en": "This is article 4 of the Act, reworded in 2026. This course is one such measure; the team AI agreement is another."
+      }
+    },
+    {
+      "id": "m4-q9",
+      "prompt": {
+        "pt": "A Dra. Sílvia experimentou em casa a versão pessoal de um assistente geral e pensa contratar, para o seu consultório, a versão para organizações. Ao perguntar «Para onde vão os dados?», o que deve ter em conta?",
+        "en": "Dr Sílvia tried the personal version of a general assistant at home and is thinking of contracting the version for organisations for her private practice. When she asks \"Where does the data go?\", what should she bear in mind?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que as condições são iguais nas duas versões, porque o fornecedor é o mesmo.",
+            "en": "That the terms are the same in both versions, because the vendor is the same."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que basta a palavra do vendedor sobre o sítio onde ficam os dados.",
+            "en": "That the salesperson's word on where the data is kept is enough."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que a pergunta só interessa a hospitais, e não a consultórios.",
+            "en": "That the question matters only to hospitals, and not to private practices."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que as duas versões têm condições diferentes, e que os termos atuais se confirmam.",
+            "en": "That the two versions have different terms, and that the current terms need checking."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A pergunta cobre onde ficam os dados, por quanto tempo, quem lhes acede e se servem para treinar modelos. As condições mudam: confirme os termos atuais de cada fornecedor e de cada versão. No consultório próprio, é o médico que aprova, depois de ler o contrato.",
+        "en": "The question covers where the data is kept, for how long, who has access to it and whether it is used to train models. Terms change: check the current terms of each vendor and each version. In a doctor's own practice, it is the doctor who approves, after reading the contract."
+      }
+    },
+    {
+      "id": "m4-q10",
+      "prompt": {
+        "pt": "O plano de ação a 30 dias fecha com três perguntas para o fim do mês. Qual destas é uma delas?",
+        "en": "The 30-day action plan closes with three questions for the end of the month. Which of these is one of them?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que ferramenta de IA dá as respostas mais rigorosas?",
+            "en": "Which AI tool gives the most accurate answers?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Onde é que confiei depressa demais, e o que me fez reparar?",
+            "en": "Where did I trust too quickly, and what made me notice?"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que tarefas posso deixar à IA sem ler o resultado?",
+            "en": "Which tasks can I leave to AI without reading the result?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Quantos pedidos escrevi por semana, em média?",
+            "en": "How many asks did I write a week, on average?"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As outras duas são «Em que tarefa a IA me devolveu tempo, e o que fiz com ele?» e «O que vou propor ao serviço?». As respostas partilham-se com o formador, pela plataforma.",
+        "en": "The other two are \"In which task did AI give me time back, and what did I do with it?\" and \"What will I propose to the team?\". The answers are shared with the trainer, through the platform."
+      }
+    }
+  ]
+}

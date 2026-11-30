@@ -1,5 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
 import {
+  type CourseContent,
   contentProblems,
   readCourseContent,
   readQuiz,
@@ -46,7 +50,7 @@ describe("the teachers' course content", () => {
   });
 });
 
-// The doctors' course is being written: it has its guide and Module 1 so far.
+// The doctors' course: a guide, then one module for each of the four weeks after the session.
 const doctorsDir = "content/doctors-initiation";
 const doctors = readCourseContent(doctorsDir);
 
@@ -55,17 +59,18 @@ describe("the doctors' course content", () => {
     expect(contentProblems(doctorsDir, doctors)).toEqual([]);
   });
 
-  it("ends every chapter with a test on that chapter", () => {
-    const chapters = doctors.modules.filter((chapter) => /^Módulo \d/.test(chapter.title.pt));
-    expect(chapters.length).toBeGreaterThanOrEqual(1);
-    for (const chapter of chapters) {
-      const last = chapter.materials[chapter.materials.length - 1];
+  it("opens every week with a page and ends it with a test on that week", () => {
+    const weeks = doctors.modules.filter((chapter) => /^Semana \d/.test(chapter.title.pt));
+    expect(weeks).toHaveLength(4);
+    weeks.forEach((week, index) => {
+      expect(week.materials[0].kind).toBe("page");
+      const last = week.materials[week.materials.length - 1];
       expect(last.kind).toBe("quiz");
-      if (last.kind !== "quiz") continue;
+      if (last.kind !== "quiz") return;
       const quiz = readQuiz(doctorsDir, last);
-      expect(chapter.title.pt.startsWith(`Módulo ${quiz.module} `)).toBe(true);
+      expect(quiz.module).toBe(index + 1);
       expect(quiz.questions.length).toBeGreaterThanOrEqual(10);
-    }
+    });
   });
 
   it("keeps every trainer pack, and only those, to trainers", () => {
@@ -93,6 +98,65 @@ describe("the doctors' course content", () => {
       course.modules.flatMap((chapter) => [chapter.id, ...chapter.materials.map((m) => m.id)]);
     const teachers = new Set(ids(content));
     expect(ids(doctors).filter((id) => teachers.has(id))).toEqual([]);
+  });
+});
+
+describe("pages and links in course content", () => {
+  const dir = mkdtempSync(join(tmpdir(), "course-content-"));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "pages"));
+  const copyright = "© Test";
+  const text = { pt: "Texto", en: "Text" };
+  const course = (materials: CourseContent["modules"][number]["materials"]): CourseContent => ({
+    course: { slug: "test" },
+    copyright,
+    firstSortOrder: 10,
+    modules: [{ id: stableUuid("module"), title: text, description: text, materials }],
+  });
+  const page = (pt: string, en: string) => {
+    writeFileSync(join(dir, "pages/a.pt.md"), pt);
+    writeFileSync(join(dir, "pages/a.en.md"), en);
+    return course([
+      {
+        id: stableUuid("page"),
+        kind: "page",
+        title: text,
+        description: text,
+        page: { pt: "pages/a.pt.md", en: "pages/a.en.md" },
+      },
+    ]);
+  };
+  const link = (url: { pt?: string; en?: string }) =>
+    course([{ id: stableUuid("link"), kind: "link", title: text, description: text, url }]);
+
+  it("takes a page written in both languages, with the copyright line", () => {
+    const content = page(`Olá\n\n${copyright}\n`, `Hello\n\n${copyright}\n`);
+    expect(contentProblems(dir, content)).toEqual([]);
+  });
+
+  it("refuses a page with a language missing or without the copyright line", () => {
+    expect(contentProblems(dir, page(`Olá\n\n${copyright}`, "Hello"))).toEqual([
+      "module 1, material 1: en page without the copyright line",
+    ]);
+    expect(contentProblems(dir, page(`Olá\n\n${copyright}`, "  \n"))).toContain(
+      "module 1, material 1 page: no en text",
+    );
+  });
+
+  it("says so when a page file is not there", () => {
+    const content = page("Olá", "Hello");
+    rmSync(join(dir, "pages/a.en.md"));
+    expect(contentProblems(dir, content)).toEqual(["module 1, material 1: a page file is missing"]);
+  });
+
+  it("takes a link with an address in one language, and refuses one the form would not", () => {
+    expect(contentProblems(dir, link({ en: "https://example.org/reading" }))).toEqual([]);
+    expect(contentProblems(dir, link({ pt: "ftp://example.org/file" }))).toEqual([
+      "module 1, material 1: not accepted by the link form",
+    ]);
+    expect(contentProblems(dir, link({}))).toEqual([
+      "module 1, material 1: not accepted by the link form",
+    ]);
   });
 });
 

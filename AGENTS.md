@@ -22,3 +22,11 @@ and rebuilding from scratch"). Whenever the database changes:
   `database-schema` and `database-types` artifacts.
 - Update TECH.md ("Database and access rules") and `supabase/seed.sql` when what they describe
   changed.
+
+## Course materials
+
+Before building or extending the materials of a training:
+
+- Ask how long the training is. Never assume it: a training normally lasts 4 to 8 hours.
+- Then build the materials that consolidate it: what learners find on the platform after the
+  session to go over what they learned (see README, "What it is"), sized to that length.
