@@ -39,6 +39,9 @@ const pendingEmail = `tq-pending-${runId}@example.test`;
 const requestEmail = `tq-request-${runId}@example.test`;
 let videoId: string;
 
+/** The trainer of these tests runs the whole back-office. */
+const asGlobal = (user: TestUser) => ({ id: user.id, trainerScope: "global" as const });
+
 beforeAll(async () => {
   await ensureKeeperTrainer();
   const service = admin();
@@ -124,7 +127,7 @@ describe("catalogue lists", () => {
   });
 
   test("the course list shows every status, learner counts and missing translations", async () => {
-    const courses = await fetchTrainerCourses(trainer.client, "en");
+    const courses = await fetchTrainerCourses(trainer.client, asGlobal(trainer), "en");
     const ours = new Map(
       courses.filter((course) => course.slug.endsWith(runId)).map((course) => [course.id, course]),
     );
@@ -168,7 +171,9 @@ describe("catalogue lists", () => {
   });
 
   test("one course, with everything its form edits", async () => {
-    expect(await fetchTrainerCourse(trainer.client, catalogue.courses.published)).toMatchObject({
+    expect(
+      await fetchTrainerCourse(trainer.client, asGlobal(trainer), catalogue.courses.published),
+    ).toMatchObject({
       id: catalogue.courses.published,
       slug: `course-published-${runId}`,
       status: "published",
@@ -180,8 +185,8 @@ describe("catalogue lists", () => {
       durationHours: null,
       learnerCount: 2,
     });
-    expect(await fetchTrainerCourse(trainer.client, randomUUID())).toBeNull();
-    expect(await fetchTrainerCourse(trainer.client, "not-an-id")).toBeNull();
+    expect(await fetchTrainerCourse(trainer.client, asGlobal(trainer), randomUUID())).toBeNull();
+    expect(await fetchTrainerCourse(trainer.client, asGlobal(trainer), "not-an-id")).toBeNull();
   });
 });
 
@@ -332,10 +337,16 @@ describe("the same queries with a learner's session", () => {
   test("show nothing beyond what that learner may see anyway", async () => {
     const client = outsider.client;
 
-    expect(await fetchTrainerCourse(client, catalogue.courses.draft)).toBeNull();
-    const courses = await fetchTrainerCourses(client, "pt");
+    // Even taken for a global trainer, the session gets no more than the database gives it.
+    const claimed = asGlobal(outsider);
+    expect(await fetchTrainerCourse(client, claimed, catalogue.courses.draft)).toBeNull();
+    const courses = await fetchTrainerCourses(client, claimed, "pt");
     expect(courses.some((course) => course.status !== "published")).toBe(false);
     expect(courses.every((course) => course.learnerCount === 0)).toBe(true);
+    // Taken for what they are, they run no course: not even the published ones they can read.
+    const asLearner = { id: outsider.id, trainerScope: null };
+    expect(await fetchTrainerCourses(client, asLearner, "pt")).toEqual([]);
+    expect(await fetchTrainerCourse(client, asLearner, catalogue.courses.published)).toBeNull();
 
     expect(await fetchCourseBuilder(client, catalogue.courses.published)).toEqual([]);
     expect(await fetchEditableMaterial(client, catalogue.materials.visible)).toBeNull();

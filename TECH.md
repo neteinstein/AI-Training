@@ -167,8 +167,9 @@ And one more for the back-office:
 
 Trainers sign in at the same address as learners and land on the back-office (`/trainer`). A
 global trainer sees all of it; an assigned trainer only the Courses list, with the courses
-given to them. Who runs a course is set at the top of its "Pessoas inscritas" page, or on a
-trainer's own page under People:
+given to them, and a course's pages answer "not found" to a trainer who does not run it. Who
+runs a course is set at the top of its "Pessoas inscritas" page, or on a trainer's own page
+under People:
 
 - **Courses**: create and describe a course in both languages, order the list (it is the order
   of the public site), and set its status. A course needs both summaries before it can leave
@@ -550,7 +551,10 @@ All access rules live in the database, in `supabase/migrations`:
   new trainer starts assigned, with no course; `bootstrap-trainer` makes a global one. Enrolling a
   trainer gives them the course instead. An assigned trainer reads and answers only the
   conversations of their courses. Course rules read
-  `private.managed_course_ids()`; platform-wide ones `private.is_global_trainer()`.
+  `private.managed_course_ids()`; platform-wide ones `private.is_global_trainer()`. Anyone
+  signed in may read a published course, so being able to read one does not mean running it:
+  code that lists or opens courses for a trainer narrows them with `coursesRunBy`
+  (`src/lib/dal/course-access.ts`).
 
 The app also sends a Content Security Policy and related headers with every response
 (`src/lib/security/headers.ts`): scripts only from the site itself, frames only from the video
