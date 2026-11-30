@@ -140,16 +140,46 @@ export async function fetchMyCourses(
   return cards.map((card) => ({ ...card, progress: progress.get(card.id) ?? null }));
 }
 
+/** Who is asking for the learner area: the signed-in user, as `getCurrentUser` gives them. */
+export type Viewer = {
+  id: string;
+  role: "learner" | "trainer";
+  /** For a trainer: "global" runs every course, "assigned" only the ones given to them. */
+  trainerScope: "global" | "assigned" | null;
+};
+
 /**
- * Every course a learner could be enrolled in, for a trainer looking at the learner area as a
- * learner would. Drafts come too, since a trainer may open them; a trainer has no progress.
+ * The courses a trainer runs, or null for a global trainer, who runs them all. Being able to
+ * read a course's row proves nothing: anyone signed in can read a published course.
  */
-export async function fetchCoursesToPreview(client: Client, locale: Locale): Promise<MyCourse[]> {
-  const { data, error } = await client.from("courses").select("*");
+async function coursesRunBy(client: Client, viewer: Viewer): Promise<Set<string> | null> {
+  if (viewer.trainerScope === "global") return null;
+  const { data, error } = await client
+    .from("course_trainers")
+    .select("course_id")
+    .eq("user_id", viewer.id);
+  if (error) throw new Error(`course trainers: ${error.message}`);
+  return new Set(data.map((row) => row.course_id));
+}
+
+/**
+ * The courses a trainer runs, for them to look at the learner area as a learner would: every
+ * course for a global trainer, the ones given to them for an assigned one. Drafts come too,
+ * since a trainer may open them; a trainer has no progress.
+ */
+export async function fetchCoursesToPreview(
+  client: Client,
+  viewer: Viewer,
+  locale: Locale,
+): Promise<MyCourse[]> {
+  const [{ data, error }, run] = await Promise.all([
+    client.from("courses").select("*"),
+    coursesRunBy(client, viewer),
+  ]);
   if (error) throw new Error(`courses: ${error.message}`);
-  const rows = [...data].sort(
-    (a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug),
-  );
+  const rows = data
+    .filter((row) => !run || run.has(row.id))
+    .sort((a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug));
   const cards = await toCourseCards(client, rows, locale);
   return cards.map((card) => ({ ...card, progress: null }));
 }
@@ -177,12 +207,13 @@ export type Preview = {
  * may not open it.
  *
  * A learner gets what their edition shows: Row Level Security decides, this function only
- * asks. A trainer gets every material, hidden ones included, or with `preview.editionId` what
- * falls to that edition: the course's materials it does not hide, and its own.
+ * asks. A trainer gets every material of a course they run, hidden ones included, or with
+ * `preview.editionId` what falls to that edition: the course's materials it does not hide, and
+ * its own.
  */
 export async function fetchCourseContent(
   client: Client,
-  viewer: { id: string; role: "learner" | "trainer" },
+  viewer: Viewer,
   slug: string,
   locale: Locale,
   preview: Preview = {},
@@ -226,6 +257,11 @@ export async function fetchCourseContent(
     if (editionError) throw new Error(`edition: ${editionError.message}`);
     edition = editionRow ? toEditionSummary(editionRow, locale) : null;
   } else {
+    // An assigned trainer looks at the courses given to them. Of any other, the database
+    // shows them no more than a visitor sees: the course would look empty.
+    const run = await coursesRunBy(client, viewer);
+    if (run && !run.has(courseRow.id)) return null;
+
     const { data: editionRows, error: editionsError } = await client
       .from("editions")
       .select(`${EDITION_SUMMARY}, created_at, edition_hidden_materials(material_id)`)
@@ -292,7 +328,7 @@ export async function fetchCourseContent(
 /** One material with its course, module and neighbours, or null when it is out of reach. */
 export async function fetchMaterialPage(
   client: Client,
-  viewer: { id: string; role: "learner" | "trainer" },
+  viewer: Viewer,
   slug: string,
   materialId: string,
   locale: Locale,

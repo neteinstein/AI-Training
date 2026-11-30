@@ -77,7 +77,11 @@ const evens: EditableQuestion = {
   ],
 };
 
-const asLearner = (user: TestUser) => ({ id: user.id, role: "learner" as const });
+const asLearner = (user: TestUser) => ({
+  id: user.id,
+  role: "learner" as const,
+  trainerScope: null,
+});
 
 /** The answers a form would send: for each question (by its text), the options chosen. */
 function answers(questions: QuizQuestion[], chosen: Record<string, string[]>) {

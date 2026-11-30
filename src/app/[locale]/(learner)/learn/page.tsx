@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, MessagesSquare } from "lucide-react";
+import { ArrowLeft, ArrowRight, EyeOff, MessagesSquare } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/catalog/course-card";
@@ -41,9 +41,9 @@ export default async function LearnPage() {
     ? [[], new Set<string>()]
     : await Promise.all([
         // A trainer is enrolled in nothing: they come here to see the area as a learner would, so
-        // they get every course, each as a learner of it would see it.
+        // they get the courses they run, each as a learner of it would see it.
         isTrainer
-          ? fetchCoursesToPreview(supabase, locale)
+          ? fetchCoursesToPreview(supabase, user, locale)
           : fetchMyCourses(supabase, user.id, locale),
         // The courses whose trainers have answered since the learner last looked. (A trainer has
         // no conversation of their own: they answer in the back-office.)
@@ -109,6 +109,13 @@ export default async function LearnPage() {
                   className="w-full"
                   footer={
                     <>
+                      {course.status === "draft" ? (
+                        // Only a trainer gets here: no learner can open a draft.
+                        <span className="bg-highlight-tint text-highlight-foreground inline-flex min-h-6.5 items-center gap-1.5 self-start rounded-full px-2.5 text-xs font-semibold">
+                          <EyeOff aria-hidden="true" className="size-3.5" />
+                          {t("draft")}
+                        </span>
+                      ) : null}
                       {newAnswers.has(course.id) ? (
                         <span className="bg-highlight-tint text-highlight-foreground inline-flex min-h-6.5 items-center gap-1.5 self-start rounded-full px-2.5 text-xs font-semibold">
                           <MessagesSquare aria-hidden="true" className="size-3.5" />

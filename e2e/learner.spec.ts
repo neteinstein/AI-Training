@@ -44,6 +44,10 @@ test.describe("my courses", () => {
         .getByRole("listitem")
         .getByRole("heading", { level: 2, name: "IA na sala de aula", exact: true }),
     ).toBeVisible();
+    // A draft is there too, marked: no learner sees it.
+    const card = (title: string) => page.getByRole("listitem").filter({ hasText: title });
+    await expect(card("IA para direções escolares").getByText("Rascunho")).toBeVisible();
+    await expect(card("IA na prática clínica").getByText("Rascunho")).toHaveCount(0);
     await page.getByRole("link", { name: "Voltar ao back-office" }).click();
     await expect(page).toHaveURL(/\/pt\/trainer$/);
   });
