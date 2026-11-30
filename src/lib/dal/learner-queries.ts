@@ -10,6 +10,7 @@ import {
   toEditionSummary,
   toLevelSummaries,
 } from "./catalog-queries";
+import { coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
 import { byEditionOrder, bySortOrder } from "./order";
 import type {
   Client,
@@ -141,26 +142,7 @@ export async function fetchMyCourses(
 }
 
 /** Who is asking for the learner area: the signed-in user, as `getCurrentUser` gives them. */
-export type Viewer = {
-  id: string;
-  role: "learner" | "trainer";
-  /** For a trainer: "global" runs every course, "assigned" only the ones given to them. */
-  trainerScope: "global" | "assigned" | null;
-};
-
-/**
- * The courses a trainer runs, or null for a global trainer, who runs them all. Being able to
- * read a course's row proves nothing: anyone signed in can read a published course.
- */
-async function coursesRunBy(client: Client, viewer: Viewer): Promise<Set<string> | null> {
-  if (viewer.trainerScope === "global") return null;
-  const { data, error } = await client
-    .from("course_trainers")
-    .select("course_id")
-    .eq("user_id", viewer.id);
-  if (error) throw new Error(`course trainers: ${error.message}`);
-  return new Set(data.map((row) => row.course_id));
-}
+export type Viewer = CourseViewer & { role: "learner" | "trainer" };
 
 /**
  * The courses a trainer runs, for them to look at the learner area as a learner would: every
@@ -178,7 +160,7 @@ export async function fetchCoursesToPreview(
   ]);
   if (error) throw new Error(`courses: ${error.message}`);
   const rows = data
-    .filter((row) => !run || run.has(row.id))
+    .filter((row) => runsCourse(run, row.id))
     .sort((a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug));
   const cards = await toCourseCards(client, rows, locale);
   return cards.map((card) => ({ ...card, progress: null }));
@@ -260,7 +242,7 @@ export async function fetchCourseContent(
     // An assigned trainer looks at the courses given to them. Of any other, the database
     // shows them no more than a visitor sees: the course would look empty.
     const run = await coursesRunBy(client, viewer);
-    if (run && !run.has(courseRow.id)) return null;
+    if (!runsCourse(run, courseRow.id)) return null;
 
     const { data: editionRows, error: editionsError } = await client
       .from("editions")
