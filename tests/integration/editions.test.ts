@@ -75,8 +75,16 @@ let generalOnly: string;
 
 const sorted = (ids: string[]) => [...ids].sort();
 const idsOf = (rows: Array<{ id: string }> | null) => sorted((rows ?? []).map((row) => row.id));
-const asLearner = (user: TestUser) => ({ id: user.id, role: "learner" as const });
-const asTrainer = (user: TestUser) => ({ id: user.id, role: "trainer" as const });
+const asLearner = (user: TestUser) => ({
+  id: user.id,
+  role: "learner" as const,
+  trainerScope: null,
+});
+const asTrainer = (user: TestUser) => ({
+  id: user.id,
+  role: "trainer" as const,
+  trainerScope: "global" as const,
+});
 
 /** The materials of the published course's module that a client can read. */
 async function seenMaterials(client: Client): Promise<string[]> {

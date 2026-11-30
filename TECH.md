@@ -202,6 +202,13 @@ trainer's own page under People:
   with what they wrote (name, address, language, course).
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
+"Ver como formando", at the top right of every page, opens the learner area. A trainer is
+enrolled in nothing, so there they get the courses they run (every course for a global
+trainer, the ones given to them for an assigned one), drafts marked as such, with a note and a
+way back. On a course's pages it opens that course instead, in the edition being looked at.
+An assigned trainer cannot open a course they do not run there: the database would show them
+nothing of its content.
+
 ## Sign-in and invitations
 
 The platform is closed: there is no public sign-up. Accounts are created by trainers.

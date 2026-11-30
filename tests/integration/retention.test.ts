@@ -85,6 +85,7 @@ describe("access expiry", () => {
       return lia.id;
     },
     role: "learner" as const,
+    trainerScope: null,
   };
 
   test("access is open up to and including two months after the last training day", async () => {
