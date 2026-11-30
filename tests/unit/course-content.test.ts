@@ -46,6 +46,56 @@ describe("the teachers' course content", () => {
   });
 });
 
+// The doctors' course is being written: it has its guide and Module 1 so far.
+const doctorsDir = "content/doctors-initiation";
+const doctors = readCourseContent(doctorsDir);
+
+describe("the doctors' course content", () => {
+  it("has no problems", () => {
+    expect(contentProblems(doctorsDir, doctors)).toEqual([]);
+  });
+
+  it("ends every chapter with a test on that chapter", () => {
+    const chapters = doctors.modules.filter((chapter) => /^Módulo \d/.test(chapter.title.pt));
+    expect(chapters.length).toBeGreaterThanOrEqual(1);
+    for (const chapter of chapters) {
+      const last = chapter.materials[chapter.materials.length - 1];
+      expect(last.kind).toBe("quiz");
+      if (last.kind !== "quiz") continue;
+      const quiz = readQuiz(doctorsDir, last);
+      expect(chapter.title.pt.startsWith(`Módulo ${quiz.module} `)).toBe(true);
+      expect(quiz.questions.length).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it("keeps every trainer pack, and only those, to trainers", () => {
+    for (const chapter of doctors.modules) {
+      for (const material of chapter.materials) {
+        if (material.kind !== "file") continue;
+        expect(material.trainerOnly ?? false).toBe(material.title.en === "Trainer pack");
+      }
+    }
+  });
+
+  it("offers every file in Portuguese and in English", () => {
+    for (const chapter of doctors.modules) {
+      for (const material of chapter.materials) {
+        if (material.kind === "file") {
+          expect(material.files.pt).toBeTruthy();
+          expect(material.files.en).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it("shares no id with the teachers' course", () => {
+    const ids = (course: typeof content) =>
+      course.modules.flatMap((chapter) => [chapter.id, ...chapter.materials.map((m) => m.id)]);
+    const teachers = new Set(ids(content));
+    expect(ids(doctors).filter((id) => teachers.has(id))).toEqual([]);
+  });
+});
+
 describe("stableUuid", () => {
   it("gives the same well-formed uuid for the same name", () => {
     const id = stableUuid("a/pt");

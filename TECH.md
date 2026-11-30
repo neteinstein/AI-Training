@@ -311,8 +311,10 @@ Choices worth knowing:
 
 `content/<course>/course.json` describes modules and their materials (titles and descriptions
 in both languages, the Portuguese and English file of each, and a quiz file per chapter, last
-in its module). `npm test` checks it against the same rules as the back-office forms. To add it
-to its course (found by slug):
+in its module). `npm test` checks it against the same rules as the back-office forms. Two courses
+are kept this way: `content/teachers-initiation`, which is complete, and
+`content/doctors-initiation`, which has its course guide and Module 1 so far. To add a course's
+content to its course (found by slug):
 
 ```bash
 npm run import-course -- content/teachers-initiation "<folder with Português/ and English/>" --dry-run

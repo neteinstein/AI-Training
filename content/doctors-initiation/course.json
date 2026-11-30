@@ -1,0 +1,97 @@
+{
+  "course": {
+    "slug": "doctors-initiation"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "5abb8a8a-c74c-5e90-bd78-320795b8f6a3",
+      "title": {
+        "pt": "Guia do curso",
+        "en": "Course guide"
+      },
+      "description": {
+        "pt": "O guia do curso IA na prática clínica: as quatro semanas, a rotina PILOT, os modos de dados e as regras mínimas de segurança.",
+        "en": "The guide to the course AI in clinical practice: the four weeks, the PILOT routine, the data modes and the minimum safety rules."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "Documento Word.",
+            "en": "Word document."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · IA na prática clínica.docx",
+            "en": "00 · Course guide · AI in clinical practice.docx"
+          },
+          "id": "394393c4-2f70-5557-80cf-2d1faa7ff136"
+        }
+      ]
+    },
+    {
+      "id": "cf5588dc-b68d-5df1-a358-b5d74f82965e",
+      "title": {
+        "pt": "Módulo 1 · Como funciona a IA generativa e o que muda na consulta",
+        "en": "Module 1 · How generative AI works, and what changes in the consultation"
+      },
+      "description": {
+        "pt": "O que estas ferramentas fazem de facto, como médicos e doentes já as usam e uma rotina que mantém o médico aos comandos.",
+        "en": "What these tools really do, how doctors and patients already use them, and a routine that keeps the doctor at the controls."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos",
+            "en": "Slides"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa e o que muda na consulta.pptx",
+            "en": "Module 1 (Week 1) · How generative AI works, and what changes in the consultation.pptx"
+          },
+          "id": "dc345478-eff5-5276-ace3-13546913256d"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do formador",
+            "en": "Trainer pack"
+          },
+          "description": {
+            "pt": "Passo a passo da sessão, materiais para imprimir e cenários adicionais, em Word.",
+            "en": "The session step by step, printable materials and extra scenarios, in Word."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Guia do formador.docx",
+            "en": "Module 1 (Week 1) · Trainer pack.docx"
+          },
+          "id": "653af44f-b53e-5d6e-8c66-a1fc587bfe77",
+          "trainerOnly": true
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste do Módulo 1",
+            "en": "Module 1 test"
+          },
+          "description": {
+            "pt": "13 perguntas sobre todo o Módulo 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "13 questions on the whole of Module 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "16a2adf1-79b1-5ebe-bb9f-cefee695d268"
+        }
+      ]
+    }
+  ]
+}
