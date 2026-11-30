@@ -141,7 +141,7 @@
         },
         {
           "label": {
-            "pt": "Uma lista do que conferir; a conferência ainda está por fazer.",
+            "pt": "Uma lista do que conferir; falta ainda conferir cada ponto.",
             "en": "A list of what to check; the checking is still to be done."
           },
           "correct": true
