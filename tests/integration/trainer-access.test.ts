@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { answerConversation, sendCourseMessage } from "@/features/conversations/operations";
+import { fetchTrainerCourse, fetchTrainerCourses } from "@/lib/dal/trainer-queries";
 import {
   admin,
   createCatalogue,
@@ -37,6 +38,11 @@ afterAll(async () => {
   await deleteUsers([global, assigned, learner]);
 });
 
+const asGlobal = () => ({ id: global.id, trainerScope: "global" as const });
+const asAssigned = () => ({ id: assigned.id, trainerScope: "assigned" as const });
+const listed = async () =>
+  (await fetchTrainerCourses(assigned.client, asAssigned(), "pt")).map((course) => course.id);
+
 const draftTitle = async (user: TestUser) =>
   (await user.client.from("courses").select("id").eq("id", catalogue.courses.draft)).data ?? [];
 
@@ -54,6 +60,8 @@ describe("trainer access", () => {
       .select("user_id")
       .eq("course_id", catalogue.courses.draft);
     expect(enrolments).toEqual([]);
+    // Their list of courses is empty, published courses and all.
+    expect(await listed()).toEqual([]);
   });
 
   test("an assigned trainer cannot give themselves a course or change their access", async () => {
@@ -94,6 +102,33 @@ describe("trainer access", () => {
       .eq("id", catalogue.modules.published)
       .select("id");
     expect(other.data).toEqual([]);
+  });
+
+  test("the back-office lists and opens only the courses given, though published ones are readable", async () => {
+    // The database shows anyone signed in a published course, run or not: the back-office has
+    // to narrow it down itself.
+    const { data: readable } = await assigned.client
+      .from("courses")
+      .select("id")
+      .eq("id", catalogue.courses.published);
+    expect(readable).toEqual([{ id: catalogue.courses.published }]);
+
+    expect(await listed()).toEqual([catalogue.courses.draft]);
+    expect(
+      await fetchTrainerCourse(assigned.client, asAssigned(), catalogue.courses.published),
+    ).toBeNull();
+    expect(
+      await fetchTrainerCourse(assigned.client, asAssigned(), catalogue.courses.draft),
+    ).toMatchObject({ id: catalogue.courses.draft, status: "draft" });
+
+    // A global trainer runs every course, whatever its status.
+    const all = (await fetchTrainerCourses(global.client, asGlobal(), "pt")).map(
+      (course) => course.id,
+    );
+    expect(all).toEqual(expect.arrayContaining(Object.values(catalogue.courses)));
+    for (const id of Object.values(catalogue.courses)) {
+      expect(await fetchTrainerCourse(global.client, asGlobal(), id)).toMatchObject({ id });
+    }
   });
 
   test("an assigned trainer sees nothing platform-wide", async () => {
@@ -191,6 +226,11 @@ describe("trainer access", () => {
       .eq("user_id", assigned.id)
       .eq("course_id", catalogue.courses.draft);
     expect(await draftTitle(assigned)).toEqual([]);
+    // What is left is the published course given by enrolling them; the other one stays out.
+    expect(await listed()).toEqual([catalogue.courses.other]);
+    expect(
+      await fetchTrainerCourse(assigned.client, asAssigned(), catalogue.courses.draft),
+    ).toBeNull();
   });
 
   test("there is always a global trainer", async () => {

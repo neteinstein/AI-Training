@@ -4,6 +4,7 @@ import { isUuid } from "@/lib/ids";
 import { pickLocalized, translationGaps } from "@/lib/i18n/localized";
 import { pickResource, resourceIn, resourceLanguages } from "@/lib/i18n/resource";
 import { levelStep } from "./catalog-queries";
+import { coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
 import type { Bilingual } from "./mutations";
 import { byEditionOrder, bySortOrder } from "./order";
 import type { Client, CourseStatus, MaterialKind, RequestStatus, Tables, UserRole } from "./types";
@@ -116,12 +117,16 @@ export type TrainerCourseRow = {
   updatedAt: string;
 };
 
-/** Every course, in the order the public site shows them. */
+/**
+ * The courses the trainer runs, in the order the public site shows them: every course for a
+ * global trainer, the ones given to them for an assigned one.
+ */
 export async function fetchTrainerCourses(
   client: Client,
+  viewer: CourseViewer,
   locale: Locale,
 ): Promise<TrainerCourseRow[]> {
-  const [courses, areas, levels, teaching] = await Promise.all([
+  const [courses, areas, levels, teaching, run] = await Promise.all([
     client.from("courses").select("*, enrollments(count)").order("sort_order").order("slug"),
     client.from("areas").select("*"),
     client.from("levels").select("*").order("sort_order").order("slug"),
@@ -130,6 +135,7 @@ export async function fetchTrainerCourses(
       .from("course_trainers")
       .select("course_id, profiles!course_trainers_user_id_fkey!inner(full_name, email, role)")
       .eq("profiles.role", "trainer"),
+    coursesRunBy(client, viewer),
   ]);
   check("courses", courses.error);
   check("areas", areas.error);
@@ -148,7 +154,9 @@ export async function fetchTrainerCourses(
     levelRows.map((row, index) => [row.id, { row, step: levelStep(index, levelRows.length) }]),
   );
 
+  // The database shows anyone signed in the published courses, run or not.
   return (courses.data ?? []).flatMap((row) => {
+    if (!runsCourse(run, row.id)) return [];
     const area = areaById.get(row.area_id);
     const level = levelById.get(row.level_id);
     if (!area || !level) return [];
@@ -200,18 +208,22 @@ export type TrainerCourse = {
   learnerCount: number;
 };
 
+/**
+ * One course, or null when the trainer does not run it: a published course is readable by
+ * anyone signed in, but an assigned trainer has no business with one not given to them.
+ */
 export async function fetchTrainerCourse(
   client: Client,
+  viewer: CourseViewer,
   id: string,
 ): Promise<TrainerCourse | null> {
   if (!isUuid(id)) return null;
-  const { data: row, error } = await client
-    .from("courses")
-    .select("*, enrollments(count)")
-    .eq("id", id)
-    .maybeSingle();
+  const [{ data: row, error }, run] = await Promise.all([
+    client.from("courses").select("*, enrollments(count)").eq("id", id).maybeSingle(),
+    coursesRunBy(client, viewer),
+  ]);
   check("course", error);
-  if (!row) return null;
+  if (!row || !runsCourse(run, row.id)) return null;
   return {
     id: row.id,
     slug: row.slug,
@@ -257,7 +269,10 @@ export type CourseOption = {
   editions: EditionOption[];
 };
 
-/** Courses to choose from when inviting or enrolling someone, each with its editions. */
+/**
+ * Courses to choose from when inviting or enrolling someone, each with its editions. Every
+ * course the client may read, published ones included: for a global trainer's pages only.
+ */
 export async function fetchCourseOptions(client: Client, locale: Locale): Promise<CourseOption[]> {
   const [courses, editions] = await Promise.all([
     client
@@ -834,6 +849,10 @@ export type Dashboard = {
   pendingPeople: TrainerUserRow[];
 };
 
+/**
+ * Platform-wide figures, for a global trainer. The courses are every course the client may
+ * read, published ones included, so an assigned trainer is sent to their courses instead.
+ */
 export async function fetchDashboard(client: Client, locale: Locale): Promise<Dashboard> {
   const [courses, learners, pending, pendingPeople, newRequests, latestRequests] =
     await Promise.all([

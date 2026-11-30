@@ -3,15 +3,19 @@ import {
   admin,
   alertWith,
   confirmation,
+  DEMO_PASSWORD,
+  deleteUserByEmail,
   demoConversations,
   demoCourses,
   demoUsers,
   expectNotice,
   field,
   fillBoth,
+  freshCourse,
   signIn,
   signInAsTrainer,
   unique,
+  uniqueEmail,
 } from "./helpers";
 
 const rowNames = (page: Page, list: string) =>
@@ -234,6 +238,48 @@ test.describe("course details", () => {
     await expect(rows.nth(4)).toContainText("IA para direções escolares");
     await expect(rows.nth(4)).toContainText("Rascunho");
     await expect(rows.nth(5)).toContainText("Não listado");
+  });
+
+  test("a trainer given some courses sees and opens only those", async ({ page }) => {
+    const service = admin();
+    const course = await freshCourse("Curso dado");
+    const email = uniqueEmail("pontual");
+    try {
+      const created = await service.auth.admin.createUser({
+        email,
+        password: DEMO_PASSWORD,
+        email_confirm: true,
+        user_metadata: { full_name: "Paulo Pontual", locale: "pt" },
+      });
+      expect(created.error).toBeNull();
+      const id = created.data.user!.id;
+      // A new trainer is "Pontual": only the courses given. This one is given a draft.
+      const promoted = await service.from("profiles").update({ role: "trainer" }).eq("id", id);
+      expect(promoted.error).toBeNull();
+      const given = await service
+        .from("course_trainers")
+        .insert({ course_id: course.id, user_id: id });
+      expect(given.error).toBeNull();
+
+      await signIn(page, email);
+      await expect(page).toHaveURL(/\/pt\/trainer\/courses$/);
+      const rows = page.getByRole("list", { name: "Cursos" }).locator("> li");
+      await expect(rows).toHaveCount(1);
+      await expect(rows.nth(0)).toContainText(course.title);
+      await page.goto(course.content);
+      await expect(page.getByRole("heading", { level: 1, name: course.title })).toBeVisible();
+
+      // A published course not given does not open, though anyone signed in may read it.
+      for (const tab of ["", "/content", "/editions", "/learners"]) {
+        await page.goto(`/pt/trainer/courses/${demoCourses.classroom.id}${tab}`);
+        await expect(
+          page.getByRole("heading", { level: 1, name: "Página não encontrada" }),
+        ).toBeVisible();
+      }
+    } finally {
+      await deleteUserByEmail(email);
+      await course.remove();
+    }
   });
 
   test("a new course goes from draft to the public site, and off it again", async ({ page }) => {

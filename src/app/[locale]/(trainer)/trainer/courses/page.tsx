@@ -22,10 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CoursesPage() {
   const locale = await getLocale();
   // A trainer given only some courses sees those, and neither creates nor reorders courses.
-  const global = isGlobalTrainer(await requireTrainer(locale));
+  const user = await requireTrainer(locale);
+  const global = isGlobalTrainer(user);
   const t = await getTranslations("Trainer");
   const format = await getFormatter();
-  const courses = await fetchTrainerCourses(await createSupabaseServerClient(), locale);
+  const courses = await fetchTrainerCourses(await createSupabaseServerClient(), user, locale);
 
   const newCourse = (label: string) => (
     <Link href={routes.trainerCourseNew} className={buttonClass({ size: "sm" })}>

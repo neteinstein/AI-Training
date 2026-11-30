@@ -75,6 +75,9 @@ async function messagesOf(conversationId: string) {
   return data ?? [];
 }
 
+/** Rita and Tomás run the whole back-office. */
+const asGlobal = (user: TestUser) => ({ id: user.id, trainerScope: "global" as const });
+
 beforeAll(async () => {
   await ensureKeeperTrainer();
   catalogue = await createCatalogue();
@@ -192,7 +195,7 @@ describe("the trainers of a course", () => {
     try {
       await admin().from("profiles").update({ role: "learner" }).eq("id", tomas.id);
       expect(await names()).toEqual(["cv-rita"]);
-      const course = (await fetchTrainerCourses(rita.client, "pt")).find(
+      const course = (await fetchTrainerCourses(rita.client, asGlobal(rita), "pt")).find(
         (row) => row.id === published,
       );
       expect(course?.trainers).toEqual(["cv-rita"]);
@@ -223,7 +226,7 @@ describe("the trainers of a course", () => {
     // For a course that does not exist yet, nobody teaches.
     expect((await fetchTrainerOptions(rita.client)).every((option) => !option.teaches)).toBe(true);
 
-    const courses = await fetchTrainerCourses(rita.client, "pt");
+    const courses = await fetchTrainerCourses(rita.client, asGlobal(rita), "pt");
     expect(courses.find((course) => course.id === published)?.trainers).toEqual(["cv-rita"]);
     expect(courses.find((course) => course.id === other)?.trainers).toEqual([]);
   });
