@@ -317,8 +317,8 @@ back-office forms. Two courses are kept this way:
 
 - `content/teachers-initiation`: the guide and four modules, each with slides, a teacher pack
   and a quiz.
-- `content/doctors-initiation`: the guide and the four weeks of follow-up after a four-hour
-  session, each with pages, readings and a quiz. Its slides for the session are still to come.
+- `content/doctors-initiation`: the guide with the slides and trainer pack of the four-hour
+  session, then the four weeks of follow-up, each with pages, readings and a quiz.
 
 Before building a course's materials, ask how long its training is (see AGENTS.md, "Course
 materials"). To add a course's content to its course (found by slug):

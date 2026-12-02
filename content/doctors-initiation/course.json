@@ -8,12 +8,12 @@
     {
       "id": "5abb8a8a-c74c-5e90-bd78-320795b8f6a3",
       "title": {
-        "pt": "Guia do curso",
-        "en": "Course guide"
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
       },
       "description": {
-        "pt": "O guia do curso IA na prática clínica: a sessão de 4 horas, o mês de consolidação, a rotina PILOT, os modos de dados e as regras mínimas de segurança.",
-        "en": "The guide to the course AI in clinical practice: the four-hour session, the month of follow-up, the PILOT routine, the data modes and the minimum safety rules."
+        "pt": "O guia do curso IA na prática clínica e os diapositivos da sessão de 4 horas que percorre os Módulos 1 a 4. O mês de consolidação vem a seguir, uma semana por módulo.",
+        "en": "The guide to the course AI in clinical practice and the slides of the four-hour session that runs through Modules 1 to 4. The month of follow-up comes next, one week for each module."
       },
       "materials": [
         {
@@ -31,6 +31,39 @@
             "en": "00 · Course guide · AI in clinical practice.docx"
           },
           "id": "394393c4-2f70-5557-80cf-2d1faa7ff136"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Módulos 1–4",
+            "en": "Four-hour session · Modules 1–4"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Módulos 1–4 · IA na prática clínica.pptx",
+            "en": "Four-hour session · Modules 1–4 · AI in clinical practice.pptx"
+          },
+          "id": "c218541f-a391-5b56-ab57-ef6c90d27b7b"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Guia do formador",
+            "en": "Four-hour session · Trainer pack"
+          },
+          "description": {
+            "pt": "Passo a passo da sessão e todos os materiais para imprimir, em Word.",
+            "en": "The session step by step and every sheet to print, in Word."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Módulos 1–4 · Guia do formador.docx",
+            "en": "Four-hour session · Modules 1–4 · Trainer pack.docx"
+          },
+          "id": "b0b927f3-d867-5dc5-8a4a-f1c0c4d138ce",
+          "trainerOnly": true
         }
       ]
     },

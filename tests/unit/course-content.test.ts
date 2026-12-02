@@ -77,7 +77,7 @@ describe("the doctors' course content", () => {
     for (const chapter of doctors.modules) {
       for (const material of chapter.materials) {
         if (material.kind !== "file") continue;
-        expect(material.trainerOnly ?? false).toBe(material.title.en === "Trainer pack");
+        expect(material.trainerOnly ?? false).toBe(/trainer pack$/i.test(material.title.en));
       }
     }
   });
