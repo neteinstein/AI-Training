@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Building trainings
+
+- Before planning or building any training course or training materials, always ask how long the training is. Trainings are normally 4 to 8 hours.
+- Then build the materials consolidated to that length: one agenda, deck, facilitator notes and handouts that fit the stated hours, not a multi-week series.
