@@ -12,3 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Before planning or building any training course or training materials, always ask how long the training is. Trainings are normally 4 to 8 hours.
 - Then build the materials consolidated to that length: one agenda, deck, facilitator notes and handouts that fit the stated hours, not a multi-week series.
+
+## Competitor research
+
+- Only courses held in Portugal, or online in European Portuguese. Never add Brazilian courses.

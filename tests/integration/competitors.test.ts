@@ -83,8 +83,8 @@ describe("competitors", () => {
           .eq("checked_on", "2026-12-02")
           .eq("sector", sector)
       ).count;
-    expect(await count("education")).toBe(17);
-    expect(await count("law")).toBe(20);
+    expect(await count("education")).toBe(15);
+    expect(await count("law")).toBe(17);
   });
 
   test("a trainer adds one, reads it back and edits it", async () => {
