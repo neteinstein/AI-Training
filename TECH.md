@@ -176,8 +176,9 @@ Trainers sign in at the same address as learners and land on the back-office (`/
   with what they wrote (name, address, language, course).
 - **Competitors**: other courses on the same subjects (provider, hours, format, price,
   funding, certification, audience, topics, next edition, and which subjects each one says it
-  covers), with a tab per provider; add, edit and delete. Trainers only. The courses found on
-  30 November 2026 come with the migration that creates the table.
+  covers), with a tab per sector (health, education, law); add, edit and delete. Trainers only. The
+  courses found in Portugal or online in Portuguese (30 November and 2 December 2026) come with
+  the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
 "View as a learner", at the top right of every page, opens the learner area. A trainer is
