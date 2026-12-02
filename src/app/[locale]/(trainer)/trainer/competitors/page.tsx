@@ -8,7 +8,12 @@ import { PageFrame, TabLinks } from "@/components/trainer/page-frame";
 import { EmptyState } from "@/components/trainer/rows";
 import { buttonClass } from "@/components/ui/button";
 import { removeCompetitor } from "@/features/competitors/actions";
-import { competitorTextFields, coverageFields } from "@/features/competitors/constants";
+import {
+  competitorSectors,
+  competitorTextFields,
+  coverageFields,
+  type CompetitorSector,
+} from "@/features/competitors/constants";
 import { Link } from "@/i18n/navigation";
 import { getTrainerCompetitors } from "@/lib/dal/competitors";
 import { formatDays } from "@/lib/dates";
@@ -34,17 +39,16 @@ export default async function CompetitorsPage({ searchParams }: Props) {
     getTrainerCompetitors(),
   ]);
 
-  // One tab per provider, in the order of the list (which is by provider).
-  const providers = [...new Set(everything.map((competitor) => competitor.provider))];
-  const current =
-    typeof asked.provider === "string" && providers.includes(asked.provider)
-      ? asked.provider
-      : null;
+  // One tab per sector that has courses, in the order sectors are listed everywhere.
+  const sectors = competitorSectors.filter((sector) =>
+    everything.some((competitor) => competitor.sector === sector),
+  );
+  const current = competitorSectors.find((sector) => sector === asked.sector) ?? null;
   const competitors = current
-    ? everything.filter((competitor) => competitor.provider === current)
+    ? everything.filter((competitor) => competitor.sector === current)
     : everything;
-  const inTab = (provider: string) =>
-    `${routes.trainerCompetitors}?provider=${encodeURIComponent(provider)}`;
+  const inSector = (sector: CompetitorSector) =>
+    everything.filter((competitor) => competitor.sector === sector).length;
 
   return (
     <PageFrame
@@ -52,13 +56,13 @@ export default async function CompetitorsPage({ searchParams }: Props) {
       title={t("competitors.title")}
       meta={<p className="text-muted-foreground max-w-[44em]">{t("competitors.lead")}</p>}
       headerAside={
-        <Link href={routes.trainerCompetitorNew} className={buttonClass({ size: "sm" })}>
+        <Link href={routes.trainerCompetitorNewIn(current)} className={buttonClass({ size: "sm" })}>
           <Plus aria-hidden="true" />
           {t("competitors.new")}
         </Link>
       }
       tabs={
-        providers.length > 1 ? (
+        sectors.length > 1 ? (
           <TabLinks
             label={t("competitors.tabsLabel")}
             tabs={[
@@ -67,13 +71,13 @@ export default async function CompetitorsPage({ searchParams }: Props) {
                 label: t("competitors.all", { count: everything.length }),
                 current: current === null,
               },
-              ...providers.map((provider) => ({
-                href: inTab(provider),
-                label: t("competitors.providerTab", {
-                  name: provider,
-                  count: everything.filter((competitor) => competitor.provider === provider).length,
+              ...sectors.map((sector) => ({
+                href: routes.trainerCompetitorsIn(sector),
+                label: t("competitors.sectorTab", {
+                  name: t(`competitors.sectors.${sector}`),
+                  count: inSector(sector),
                 }),
-                current: current === provider,
+                current: current === sector,
               })),
             ]}
           />

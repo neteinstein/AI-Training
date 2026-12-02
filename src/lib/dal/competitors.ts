@@ -1,12 +1,17 @@
 import "server-only";
 import { cache } from "react";
 import type {
+  CompetitorSector,
   CompetitorSource,
   CompetitorTextField,
   Coverage,
   CoverageField,
 } from "@/features/competitors/constants";
-import { competitorTextFields, coverageFields } from "@/features/competitors/constants";
+import {
+  competitorSectors,
+  competitorTextFields,
+  coverageFields,
+} from "@/features/competitors/constants";
 import { isUuid } from "@/lib/ids";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Client } from "./types";
@@ -14,6 +19,7 @@ import type { Client } from "./types";
 /** A competitor as the back-office shows and edits it. */
 export type TrainerCompetitor = {
   id: string;
+  sector: CompetitorSector;
   provider: string;
   title: string;
   url: string | null;
@@ -27,6 +33,7 @@ export type TrainerCompetitor = {
 
 type Row = Record<string, unknown> & {
   id: string;
+  sector: string;
   provider: string;
   title: string;
   url: string | null;
@@ -42,6 +49,7 @@ const isCoverage = (value: unknown): value is Coverage =>
 function toCompetitor(row: Row): TrainerCompetitor {
   return {
     id: row.id,
+    sector: competitorSectors.find((sector) => sector === row.sector) ?? "other",
     provider: row.provider,
     title: row.title,
     url: row.url,
@@ -58,11 +66,12 @@ function toCompetitor(row: Row): TrainerCompetitor {
   };
 }
 
-/** Every competitor, by provider and then title. Empty for anyone but a trainer. */
+/** Every competitor, by sector, provider and then title. Empty for anyone but a trainer. */
 export async function fetchTrainerCompetitors(client: Client): Promise<TrainerCompetitor[]> {
   const { data, error } = await client
     .from("competitors")
     .select("*")
+    .order("sector")
     .order("provider")
     .order("title");
   if (error) throw error;

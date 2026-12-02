@@ -717,9 +717,8 @@
       "deleted": "Curso eliminado.",
       "deleteTitle": "Eliminar {name}?",
       "deleteText": "Isto remove o curso e tudo o que foi registado sobre ele. Não pode ser desfeito.",
-      "tabsLabel": "Entidades",
+      "tabsLabel": "Setores",
       "all": "Todas ({count})",
-      "providerTab": "{name} ({count})",
       "provider": "Entidade",
       "courseTitle": "Curso",
       "url": "Página do curso",
@@ -767,7 +766,15 @@
         "partial": "Em parte",
         "no": "Não",
         "notStated": "Não indicado"
-      }
+      },
+      "sector": "Setor",
+      "sectors": {
+        "health": "Saúde",
+        "education": "Educação",
+        "law": "Direito",
+        "other": "Outro"
+      },
+      "sectorTab": "{name} ({count})"
     }
   },
   "Nav": {

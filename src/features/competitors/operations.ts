@@ -1,7 +1,13 @@
 import { PG } from "@/lib/dal/mutations";
 import type { Client } from "@/lib/dal/types";
 import { isUuid } from "@/lib/ids";
-import type { CompetitorSource, CompetitorTextField, Coverage, CoverageField } from "./constants";
+import type {
+  CompetitorSector,
+  CompetitorSource,
+  CompetitorTextField,
+  Coverage,
+  CoverageField,
+} from "./constants";
 
 /**
  * Competitors: other courses on the same subjects, kept for trainers to compare against.
@@ -11,6 +17,7 @@ import type { CompetitorSource, CompetitorTextField, Coverage, CoverageField } f
  */
 
 export type CompetitorInput = {
+  sector: CompetitorSector;
   provider: string;
   title: string;
   url: string | null;
@@ -28,6 +35,7 @@ export type DeleteResult = "deleted" | "not_found" | "failed";
 
 function columns(input: CompetitorInput) {
   return {
+    sector: input.sector,
     provider: input.provider,
     title: input.title,
     url: input.url,

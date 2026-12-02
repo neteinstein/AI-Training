@@ -16,14 +16,22 @@ import { routes } from "@/lib/routes";
 import { saveCompetitor } from "./actions";
 import {
   COMPETITOR_TEXT_MAX,
+  competitorSectors,
   competitorSources,
   competitorTextFields,
   coverageFields,
   coverageValues,
+  type CompetitorSector,
 } from "./constants";
 
-/** Adds a competitor, or edits the one given. */
-export function CompetitorForm({ competitor }: { competitor?: TrainerCompetitor }) {
+/** Adds a competitor, or edits the one given. A new one starts in `defaultSector`. */
+export function CompetitorForm({
+  competitor,
+  defaultSector = "health",
+}: {
+  competitor?: TrainerCompetitor;
+  defaultSector?: CompetitorSector;
+}) {
   const t = useTranslations("Trainer");
   const [state, formAction] = useActionState(saveCompetitor, idleState);
   const values = state.values;
@@ -37,6 +45,19 @@ export function CompetitorForm({ competitor }: { competitor?: TrainerCompetitor 
       {competitor ? <input type="hidden" name="id" value={competitor.id} /> : null}
       <FormMessage state={state} />
 
+      <SelectField
+        label={t("competitors.sector")}
+        name="sector"
+        defaultValue={value("sector", competitor?.sector ?? defaultSector)}
+        error={errors?.sector}
+        fieldClassName="max-w-md"
+      >
+        {competitorSectors.map((sector) => (
+          <option key={sector} value={sector}>
+            {t(`competitors.sectors.${sector}`)}
+          </option>
+        ))}
+      </SelectField>
       <TextField
         label={t("competitors.provider")}
         name="provider"

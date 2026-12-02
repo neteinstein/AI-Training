@@ -717,9 +717,8 @@
       "deleted": "Competitor deleted.",
       "deleteTitle": "Delete {name}?",
       "deleteText": "This removes the course and everything written about it. It cannot be undone.",
-      "tabsLabel": "Providers",
+      "tabsLabel": "Sectors",
       "all": "All ({count})",
-      "providerTab": "{name} ({count})",
       "provider": "Provider",
       "courseTitle": "Course",
       "url": "Course page",
@@ -767,7 +766,15 @@
         "partial": "Partly",
         "no": "No",
         "notStated": "Not stated"
-      }
+      },
+      "sector": "Sector",
+      "sectors": {
+        "health": "Health",
+        "education": "Education",
+        "law": "Law",
+        "other": "Other"
+      },
+      "sectorTab": "{name} ({count})"
     }
   },
   "Nav": {

@@ -68,6 +68,7 @@ export type Database = {
           price: string | null;
           provider: string;
           schedule: string | null;
+          sector: string;
           source: string;
           title: string;
           topics: string | null;
@@ -97,6 +98,7 @@ export type Database = {
           price?: string | null;
           provider: string;
           schedule?: string | null;
+          sector: string;
           source?: string;
           title: string;
           topics?: string | null;
@@ -125,6 +127,7 @@ export type Database = {
           price?: string | null;
           provider?: string;
           schedule?: string | null;
+          sector?: string;
           source?: string;
           title?: string;
           topics?: string | null;

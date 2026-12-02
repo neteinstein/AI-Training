@@ -35,6 +35,7 @@ const blankText = {
 };
 
 const input: CompetitorInput = {
+  sector: "education",
   provider: `Provider ${runId}`,
   title: "IA na Saúde",
   url: "https://example.test/course",

@@ -88,7 +88,11 @@ export const routes = {
   trainerInviteTo: (courseId: string) => `/trainer/users/invite?course=${courseId}`,
   trainerBackup: "/trainer/backup",
   trainerCompetitors: "/trainer/competitors",
+  trainerCompetitorsIn: (sector: string) => `/trainer/competitors?sector=${sector}`,
   trainerCompetitorNew: "/trainer/competitors/new",
+  /** A new competitor, starting in the sector being looked at (none: health). */
+  trainerCompetitorNewIn: (sector: string | null) =>
+    sector ? `/trainer/competitors/new?sector=${sector}` : "/trainer/competitors/new",
   trainerCompetitor: (competitorId: string) => `/trainer/competitors/${competitorId}`,
   /** Not under a language: the backup page's form posts here and gets a ZIP file back. */
   backupDownload: "/api/trainer/backup",

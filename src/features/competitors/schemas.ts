@@ -3,6 +3,7 @@ import { isIsoDate } from "@/lib/dates";
 import { optionalText, requiredText } from "@/lib/validation/rules";
 import {
   COMPETITOR_TEXT_MAX,
+  competitorSectors,
   competitorSources,
   competitorTextFields,
   coverageFields,
@@ -15,6 +16,7 @@ import type { CompetitorInput } from "./operations";
 
 /** Field names of the competitor form, in the order they appear. */
 export const competitorFields = [
+  "sector",
   "provider",
   "title",
   "url",
@@ -59,6 +61,7 @@ const coverageShape = Object.fromEntries(coverageFields.map((name) => [name, cov
 
 export const competitorSchema = z
   .object({
+    sector: z.enum(competitorSectors, "choose"),
     provider: requiredText(200),
     title: requiredText(300),
     url: optionalUrl,
@@ -69,6 +72,7 @@ export const competitorSchema = z
     ...coverageShape,
   })
   .transform((value): CompetitorInput => ({
+    sector: value.sector,
     provider: value.provider,
     title: value.title,
     url: value.url || null,

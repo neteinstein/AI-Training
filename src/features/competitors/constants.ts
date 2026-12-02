@@ -37,6 +37,11 @@ export const coverageValues = ["yes", "partial", "no"] as const;
 
 export type Coverage = (typeof coverageValues)[number];
 
+/** Which kind of professional a course is for. */
+export const competitorSectors = ["health", "education", "law", "other"] as const;
+
+export type CompetitorSector = (typeof competitorSectors)[number];
+
 export const competitorSources = ["page", "notes"] as const;
 
 export type CompetitorSource = (typeof competitorSources)[number];
