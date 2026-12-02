@@ -50,6 +50,7 @@ describe("server actions", () => {
     "features/account/actions.ts": "signed-in", // a person's own details
     "features/quizzes/actions.ts": "signed-in", // handing in a quiz; the database decides whose
     "features/catalog/actions.ts": "trainer",
+    "features/competitors/actions.ts": "trainer",
     "features/courses/actions.ts": "trainer",
     "features/materials/actions.ts": "trainer",
     "features/editions/actions.ts": "trainer",

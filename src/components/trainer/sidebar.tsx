@@ -5,6 +5,7 @@ import {
   Layers,
   LayoutDashboard,
   Signal,
+  Telescope,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -44,6 +45,7 @@ export async function Sidebar() {
     { href: routes.trainerLevels, label: t("levels"), icon: Signal },
     { href: routes.trainerUsers, label: t("users"), icon: Users },
     { href: routes.trainerRequests, label: t("requests"), icon: Inbox, badge: newRequests },
+    { href: routes.trainerCompetitors, label: t("competitors"), icon: Telescope },
     { href: routes.trainerBackup, label: t("backup"), icon: DatabaseBackup },
   ];
 

@@ -77,6 +77,8 @@ const trainerPages = [
   `/pt/trainer/users/${demoUsers.ana.id}`,
   "/pt/trainer/requests",
   "/pt/trainer/backup",
+  "/pt/trainer/competitors",
+  "/pt/trainer/competitors/new",
   "/en/trainer/courses",
 ];
 

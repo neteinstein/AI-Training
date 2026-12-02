@@ -20,6 +20,7 @@ const CONTENT_TABLES = [
   { name: "quiz_questions", order: ["material_id", "sort_order", "id"] },
   { name: "quiz_options", order: ["question_id", "sort_order", "id"] },
   { name: "quiz_question_keys", order: ["question_id"] },
+  { name: "competitors", order: ["provider", "title", "id"] },
 ] as const;
 
 /** The tables about people: personal data, only exported when the trainer asks for it. */

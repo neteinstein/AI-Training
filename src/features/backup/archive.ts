@@ -172,6 +172,7 @@ data/     Uma lista JSON por tabela da base de dados, com todas as colunas, tal 
           cada edição esconde.
           quiz_questions, quiz_options, quiz_question_keys: as perguntas dos questionários,
           as respostas possíveis, e quais estão certas, com as explicações.
+          competitors: os cursos da concorrência registados no back-office.
           profiles, enrollments, info_requests, material_progress, quiz_attempts: as
           pessoas, as inscrições, os pedidos de informação, o que cada pessoa já abriu e
           os questionários que entregou, quando foram incluídos. São dados pessoais:
@@ -197,6 +198,7 @@ data/     One JSON list per database table, with every column, exactly as stored
           materials each edition hides.
           quiz_questions, quiz_options, quiz_question_keys: the questions of the quizzes,
           their possible answers, and which of them are right, with the explanations.
+          competitors: the competing courses recorded in the back-office.
           profiles, enrollments, info_requests, material_progress, quiz_attempts: people,
           enrolments, information requests, what each person has opened and the quizzes
           they handed in, when they were included. This is personal data: keep the backup
