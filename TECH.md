@@ -205,11 +205,11 @@ under People:
 - **Competitors**: other courses on the same subjects (provider, hours, delivery (e-learning,
   b-learning or in person), location, format, price, funding, certification, audience, topics,
   next edition, and which subjects each one says it covers), with a tab per sector (health,
-  education, law). The list is a table (name, delivery, workload, price, location, certification,
-  last update); "Open" shows everything about one course, with edit and delete. Global trainers
-  only. The
-  courses found in Portugal or online in Portuguese (30 November and 2 December 2026) come with
-  the migrations.
+  education, law, general); the All tab marks each row with its sector's colour. The list is a
+  table (name, delivery, workload, price, location, certification, last update); "Open" shows
+  everything about one course, with edit and delete. Global trainers only. The courses found in
+  Portugal or online in Portuguese (30 November, 2 and 3 December 2026) come with the
+  migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
 A trainer switches between the back-office and the learner area with the mode switch, and

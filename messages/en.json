@@ -899,7 +899,7 @@
         "health": "Health",
         "education": "Education",
         "law": "Law",
-        "other": "Other"
+        "general": "General"
       },
       "sectorTab": "{name} ({count})",
       "delivery": "Delivery",
@@ -918,7 +918,8 @@
       "tableLabel": "Competitor courses",
       "details": "Details",
       "notStated": "—",
-      "notStatedLabel": "Not stated"
+      "notStatedLabel": "Not stated",
+      "sectorOf": "Sector: {name}"
     }
   },
   "Nav": {
