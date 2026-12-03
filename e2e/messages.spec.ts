@@ -324,11 +324,14 @@ test.describe("messages between a learner and the trainers of a course", () => {
         `/pt/trainer/courses/${course.id}`,
       );
 
-      // Looking at the course as a learner, a trainer is shown where learners write, and is
-      // taken to that course's messages in the back-office instead.
+      // Looking at the course as a learner, a trainer is shown where learners write, as a note:
+      // the mode switch is their only way to the back-office. The learners' page for it takes
+      // them to that course's messages there instead.
       await page.goto(`/pt/learn/courses/${course.slug}`);
-      const ask = page.getByRole("link", { name: /Dúvidas sobre o curso\?/ });
-      await expect(ask).toContainText("É aqui que os formandos escrevem aos formadores.");
+      await expect(
+        page.getByText("É aqui que os formandos escrevem aos formadores.", { exact: false }),
+      ).toBeVisible();
+      await expect(page.getByRole("link", { name: /Dúvidas sobre o curso\?/ })).toHaveCount(0);
       await page.goto(`/pt/learn/courses/${course.slug}/messages`);
       await expect(page).toHaveURL(
         new RegExp(`/pt/trainer/messages\\?show=all&course=${course.id}$`),

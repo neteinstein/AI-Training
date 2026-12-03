@@ -51,6 +51,11 @@ test.describe("my courses", () => {
     const card = (title: string) => page.getByRole("listitem").filter({ hasText: title });
     await expect(card("IA para direções escolares").getByText("Rascunho")).toBeVisible();
     await expect(card("IA na prática clínica").getByText("Rascunho")).toHaveCount(0);
+    // The mode switch is the only way across: the account menu has none.
+    await page.getByRole("button", { name: "Conta" }).click();
+    await expect(page.getByRole("link", { name: "A minha conta" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back-office" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
     await mode.click();
     await expect(page.getByRole("menuitemradio", { name: "Modo formando" })).toBeChecked();
     await page.getByRole("menuitemradio", { name: "Modo formador" }).click();

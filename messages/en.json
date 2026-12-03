@@ -126,7 +126,6 @@
     "hidden": "Hidden",
     "draft": "Draft",
     "previewNote": "You are viewing this course as a learner would. Materials marked as hidden are only shown to trainers.",
-    "editCourse": "Edit in the back-office",
     "previous": "Previous",
     "next": "Next",
     "firstMaterial": "First material",
@@ -496,7 +495,6 @@
         "missing": "The uploaded file is no longer available. Please upload it again."
       },
       "addMaterialTo": "Add material to {name}",
-      "viewAsLearner": "View as learner",
       "editionView": "Show",
       "wholeCourse": "Whole course",
       "editionNote": "You are looking at what the edition “{name}” shows. Use the switch to hide one of the course's materials in this edition only, and add the materials only it should see. Order and modules are changed under “Whole course”.",
@@ -1278,7 +1276,6 @@
     "title": "My account",
     "menu": "Account",
     "signedInAs": "Signed in as",
-    "backOffice": "Back-office",
     "learnerArea": "My courses",
     "mode": {
       "label": "Mode",

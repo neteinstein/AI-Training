@@ -208,13 +208,15 @@ under People:
   the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
-A trainer switches between the back-office and the learner area with the mode switch: "Modo
-formador" at the top right of every back-office page, "Modo formando" beneath the language and
-account buttons of every learner page. Trainee mode opens the learner area. A trainer is
+A trainer switches between the back-office and the learner area with the mode switch, and
+only with it: "Modo formador" at the top right of every back-office page, "Modo formando"
+beneath the language and account buttons of every learner page. No other link crosses over
+(the account menu, a course's note for trainers and the messages card have none). Trainee mode
+opens the learner area. A trainer is
 enrolled in nothing, so there they get the courses they run (every course for a global
 trainer, the ones given to them for an assigned one), drafts marked as such. On a course's
 pages each mode opens that course in the other side (in the back-office, its content; as a
-learner, the edition being looked at).
+learner, the edition being looked at), and on a material's pages, that material.
 An assigned trainer cannot open a course they do not run there: the database would show them
 nothing of its content.
 

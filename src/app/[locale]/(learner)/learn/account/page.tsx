@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/layout/app-header";
 import { PasswordForm, ProfileForm } from "@/features/account/account-forms";
 import { requireUser } from "@/lib/dal/session";
-import { homeForRole, routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account");
@@ -14,16 +14,14 @@ export default async function AccountPage() {
   const locale = await getLocale();
   const user = await requireUser(locale);
   const t = await getTranslations("Account");
-  const home = homeForRole(user.role);
 
   return (
     <>
       <AppHeader
         user={user}
-        back={{
-          href: home,
-          label: home === routes.trainer ? t("backOffice") : t("learnerArea"),
-        }}
+        // The page belongs to the learner area, so that is where it leads back to. A trainer
+        // goes to the back-office with the mode switch.
+        back={{ href: routes.learn, label: t("learnerArea") }}
       />
       <main
         id="content"

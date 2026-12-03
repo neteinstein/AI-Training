@@ -51,7 +51,7 @@ export function AppHeader({
         )}
         <div className="flex flex-none items-center gap-1.5">
           <LocaleSwitcher />
-          <UserMenu name={user.fullName} email={user.email} role={user.role} area="learner" />
+          <UserMenu name={user.fullName} email={user.email} />
         </div>
       </div>
       {user.role === "trainer" ? (

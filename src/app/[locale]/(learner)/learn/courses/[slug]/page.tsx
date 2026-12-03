@@ -7,7 +7,6 @@ import {
   EyeOff,
   LockKeyhole,
   MessagesSquare,
-  Pencil,
   UsersRound,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -129,16 +128,7 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
       >
         {isTrainer ? (
           <div className="bg-highlight-tint mb-2 flex flex-col gap-2 rounded-2xl px-4 py-3 text-[0.9375rem]">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <p>{edition ? t("previewNoteEdition", { name: edition.name }) : t("previewNote")}</p>
-              <Link
-                href={routes.trainerCourseContent(course.id, previewEdition)}
-                className="text-highlight-foreground inline-flex min-h-11 items-center gap-1.5 font-semibold no-underline hover:underline"
-              >
-                <Pencil aria-hidden="true" className="size-4" />
-                {t("editCourse")}
-              </Link>
-            </div>
+            <p>{edition ? t("previewNoteEdition", { name: edition.name }) : t("previewNote")}</p>
             {/* With a single edition every learner sees the same. */}
             {editions.length > 1 ? (
               <nav aria-label={t("previewEdition")} className="flex flex-wrap items-center gap-2">
@@ -165,45 +155,59 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
           </div>
         ) : null}
 
-        {/* The way to the trainers: a learner's own conversation, or for a trainer the back-office. */}
-        <Link
-          href={
-            isTrainer
-              ? routes.trainerConversationsWith({ show: "all", course: course.id })
-              : routes.learnConversation(slug)
-          }
-          className="group border-border bg-card text-foreground hover:border-input mb-2 flex items-center gap-3 rounded-2xl border py-3 pr-2 pl-4 no-underline transition-colors"
-        >
-          <span
-            aria-hidden="true"
-            className="bg-accent text-accent-foreground flex size-10 flex-none items-center justify-center rounded-xl"
-          >
-            <MessagesSquare className="size-5" strokeWidth={1.75} />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="group-hover:text-primary text-[0.9375rem] leading-[1.35] font-semibold transition-colors">
-              {t("askTitle")}
+        {/*
+          The way to the trainers: a learner's own conversation. A trainer gets the same card as
+          a note, with no link: they answer in the back-office, which the mode switch opens.
+        */}
+        {isTrainer ? (
+          <div className="border-border bg-card mb-2 flex items-center gap-3 rounded-2xl border px-4 py-3">
+            <span
+              aria-hidden="true"
+              className="bg-accent text-accent-foreground flex size-10 flex-none items-center justify-center rounded-xl"
+            >
+              <MessagesSquare className="size-5" strokeWidth={1.75} />
             </span>
-            <span className="text-muted-foreground text-[0.8125rem] break-words">
-              {isTrainer
-                ? t("askPreview")
-                : trainers.length > 0
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-[0.9375rem] leading-[1.35] font-semibold">{t("askTitle")}</span>
+              <span className="text-muted-foreground text-[0.8125rem] break-words">
+                {t("askPreview")}
+              </span>
+            </span>
+          </div>
+        ) : (
+          <Link
+            href={routes.learnConversation(slug)}
+            className="group border-border bg-card text-foreground hover:border-input mb-2 flex items-center gap-3 rounded-2xl border py-3 pr-2 pl-4 no-underline transition-colors"
+          >
+            <span
+              aria-hidden="true"
+              className="bg-accent text-accent-foreground flex size-10 flex-none items-center justify-center rounded-xl"
+            >
+              <MessagesSquare className="size-5" strokeWidth={1.75} />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="group-hover:text-primary text-[0.9375rem] leading-[1.35] font-semibold transition-colors">
+                {t("askTitle")}
+              </span>
+              <span className="text-muted-foreground text-[0.8125rem] break-words">
+                {trainers.length > 0
                   ? t("askTrainers", { count: trainers.length, names: trainerNames })
                   : t("askTeam")}
+              </span>
             </span>
-          </span>
-          {newAnswers.has(course.id) ? (
-            <span className="bg-highlight text-on-highlight inline-flex min-h-6.5 flex-none items-center rounded-full px-2.5 text-xs font-semibold">
-              {t("askNew")}
+            {newAnswers.has(course.id) ? (
+              <span className="bg-highlight text-on-highlight inline-flex min-h-6.5 flex-none items-center rounded-full px-2.5 text-xs font-semibold">
+                {t("askNew")}
+              </span>
+            ) : null}
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground flex size-11 flex-none items-center justify-center"
+            >
+              <ChevronRight className="size-[18px]" />
             </span>
-          ) : null}
-          <span
-            aria-hidden="true"
-            className="text-muted-foreground flex size-11 flex-none items-center justify-center"
-          >
-            <ChevronRight className="size-[18px]" />
-          </span>
-        </Link>
+          </Link>
+        )}
 
         <h2 className="text-muted-foreground mx-1 text-[0.8125rem] font-semibold tracking-[0.06em] uppercase">
           {t("modules")}
