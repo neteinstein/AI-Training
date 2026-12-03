@@ -82,7 +82,14 @@ export default async function EditMaterialPage({ params, searchParams }: Props) 
     format.number(score, { style: "percent", maximumFractionDigits: 0 });
 
   return (
-    <CourseFrame courseId={courseId} tab="content" trail={[{ label: title }]} narrow>
+    <CourseFrame
+      courseId={courseId}
+      tab="content"
+      trail={[{ label: title }]}
+      narrow
+      previewEdition={view?.id}
+      previewMaterial={material.id}
+    >
       <h2 className="font-heading text-2xl leading-tight">{t(`edit.${material.kind}`)}</h2>
       <MaterialForm
         courseId={courseId}

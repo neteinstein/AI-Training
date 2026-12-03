@@ -357,7 +357,7 @@ test.describe("with the keyboard alone", () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("menuitem", { name: "Editar" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
-    await expect(menu.getByRole("menuitem", { name: "Ver como formando" })).toBeFocused();
+    await expect(menu.getByRole("menuitem").nth(1)).toBeFocused();
     await page.keyboard.press("End");
     await expect(menu.getByRole("menuitem", { name: "Eliminar" })).toBeFocused();
     await page.keyboard.press("Escape");

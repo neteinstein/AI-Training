@@ -12,19 +12,11 @@ import { ThemeSwitch } from "./theme-switch";
 const itemClass =
   "text-foreground hover:bg-muted flex min-h-11 items-center rounded-lg px-3 font-medium no-underline transition-colors";
 
-/** The account button of the signed-in areas: who is signed in, their pages, and sign out. */
-export function UserMenu({
-  name,
-  email,
-  role,
-  area,
-}: {
-  name: string;
-  email: string;
-  role: "learner" | "trainer";
-  /** Which area the menu is shown in, so it can offer the way to the other one. */
-  area: "learner" | "trainer";
-}) {
+/**
+ * The account button of the learner area: who is signed in, their account, and sign out. (A
+ * trainer moves between the learner area and the back-office with the mode switch only.)
+ */
+export function UserMenu({ name, email }: { name: string; email: string }) {
   const t = useTranslations("Account");
   const tTheme = useTranslations("Theme");
   const [open, setOpen] = useState(false);
@@ -48,15 +40,6 @@ export function UserMenu({
               {name ? <span className="font-semibold break-words">{name}</span> : null}
               <span className="text-muted-foreground text-sm break-all">{email}</span>
             </div>
-            {role === "trainer" ? (
-              <Link
-                href={area === "trainer" ? routes.learn : routes.trainer}
-                onClick={close}
-                className={itemClass}
-              >
-                {area === "trainer" ? t("learnerArea") : t("backOffice")}
-              </Link>
-            ) : null}
             <Link href={routes.account} onClick={close} className={itemClass}>
               {t("title")}
             </Link>
