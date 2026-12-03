@@ -344,6 +344,21 @@ $$;
 ALTER FUNCTION "private"."course_progress"("target_course_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."course_registrations_taken"("p_course_id" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select count(*)::integer
+  from public.info_requests r
+  where r.course_id = p_course_id
+    and r.kind = 'registration'
+    and r.status <> 'archived';
+$$;
+
+
+ALTER FUNCTION "private"."course_registrations_taken"("p_course_id" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."course_trainer_names"("target_course_id" "uuid") RETURNS TABLE("user_id" "uuid", "full_name" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -361,6 +376,21 @@ $$;
 
 
 ALTER FUNCTION "private"."course_trainer_names"("target_course_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."courses_set_fully_booked"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  new.is_fully_booked := new.max_registrations is not null
+    and private.course_registrations_taken(new.id) >= new.max_registrations;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."courses_set_fully_booked"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."create_default_edition"() RETURNS "trigger"
@@ -618,6 +648,35 @@ $$;
 
 
 ALTER FUNCTION "private"."has_open_access"("target_user" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."info_requests_refresh_fully_booked"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_course_ids uuid[] := '{}';
+begin
+  if tg_op in ('UPDATE', 'DELETE') and old.kind = 'registration' and old.course_id is not null then
+    v_course_ids := v_course_ids || old.course_id;
+  end if;
+  if tg_op in ('INSERT', 'UPDATE') and new.kind = 'registration' and new.course_id is not null then
+    v_course_ids := v_course_ids || new.course_id;
+  end if;
+
+  update public.courses c
+  set is_fully_booked = not c.is_fully_booked
+  where c.id = any (v_course_ids)
+    and c.is_fully_booked is distinct from (
+      c.max_registrations is not null
+      and private.course_registrations_taken(c.id) >= c.max_registrations
+    );
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."info_requests_refresh_fully_booked"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."is_global_trainer"() RETURNS boolean
@@ -1467,6 +1526,45 @@ $$;
 ALTER FUNCTION "private"."visible_material_ids"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."add_course_registration"("p_course_id" "uuid", "p_name" "text", "p_email" "text", "p_birth_date" "date", "p_phone" "text", "p_school" "text", "p_locale" "text") RETURNS "text"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_max integer;
+begin
+  select c.max_registrations into v_max
+  from public.courses c
+  where c.id = p_course_id and c.status = 'published'
+  for update;
+  if not found then
+    return 'closed';
+  end if;
+
+  if v_max is not null and private.course_registrations_taken(p_course_id) >= v_max then
+    return 'full';
+  end if;
+
+  insert into public.info_requests
+    (kind, course_id, name, email, birth_date, phone, organisation, locale)
+  values (
+    'registration',
+    p_course_id,
+    btrim(p_name),
+    lower(btrim(p_email)),
+    p_birth_date,
+    btrim(p_phone),
+    nullif(btrim(coalesce(p_school, '')), ''),
+    p_locale
+  );
+  return 'stored';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."add_course_registration"("p_course_id" "uuid", "p_name" "text", "p_email" "text", "p_birth_date" "date", "p_phone" "text", "p_school" "text", "p_locale" "text") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."answer_conversation"("target_conversation_id" "uuid", "message" "text") RETURNS "uuid"
     LANGUAGE "sql"
     SET "search_path" TO ''
@@ -1879,8 +1977,11 @@ CREATE TABLE IF NOT EXISTS "public"."courses" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "starts_on" "date",
     "location" "text",
+    "max_registrations" integer,
+    "is_fully_booked" boolean DEFAULT false NOT NULL,
     CONSTRAINT "courses_duration_hours_check" CHECK ((("duration_hours" IS NULL) OR ("duration_hours" > (0)::numeric))),
     CONSTRAINT "courses_location_check" CHECK ((("location" IS NULL) OR ("btrim"("location") <> ''::"text"))),
+    CONSTRAINT "courses_max_registrations_check" CHECK ((("max_registrations" IS NULL) OR (("max_registrations" >= 1) AND ("max_registrations" <= 10000)))),
     CONSTRAINT "courses_slug_check" CHECK (("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text")),
     CONSTRAINT "courses_summaries_before_leaving_draft" CHECK ((("status" = 'draft'::"public"."course_status") OR ((NULLIF("btrim"("summary_pt"), ''::"text") IS NOT NULL) AND (NULLIF("btrim"("summary_en"), ''::"text") IS NOT NULL)))),
     CONSTRAINT "courses_title_en_check" CHECK (("btrim"("title_en") <> ''::"text")),
@@ -2094,11 +2195,18 @@ CREATE TABLE IF NOT EXISTS "public"."info_requests" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "area_id" "uuid",
+    "kind" "text" DEFAULT 'info'::"text" NOT NULL,
+    "birth_date" "date",
+    "phone" "text",
+    CONSTRAINT "info_requests_birth_date_check" CHECK ((("birth_date" IS NULL) OR ("birth_date" >= '1900-01-01'::"date"))),
     CONSTRAINT "info_requests_email_check" CHECK ((("char_length"("email") >= 3) AND ("char_length"("email") <= 320))),
+    CONSTRAINT "info_requests_kind_check" CHECK (("kind" = ANY (ARRAY['info'::"text", 'registration'::"text"]))),
     CONSTRAINT "info_requests_locale_check" CHECK (("locale" = ANY (ARRAY['pt'::"text", 'en'::"text"]))),
     CONSTRAINT "info_requests_message_check" CHECK ((("message" IS NULL) OR ("char_length"("message") <= 4000))),
     CONSTRAINT "info_requests_name_check" CHECK ((("char_length"("btrim"("name")) >= 1) AND ("char_length"("btrim"("name")) <= 200))),
-    CONSTRAINT "info_requests_organisation_check" CHECK ((("organisation" IS NULL) OR ("char_length"("organisation") <= 200)))
+    CONSTRAINT "info_requests_organisation_check" CHECK ((("organisation" IS NULL) OR ("char_length"("organisation") <= 200))),
+    CONSTRAINT "info_requests_phone_check" CHECK ((("phone" IS NULL) OR (("char_length"("phone") >= 6) AND ("char_length"("phone") <= 40)))),
+    CONSTRAINT "info_requests_registration_details" CHECK ((("kind" <> 'registration'::"text") OR (("birth_date" IS NOT NULL) AND ("phone" IS NOT NULL))))
 );
 
 
@@ -2498,6 +2606,10 @@ CREATE INDEX "info_requests_handled_by_idx" ON "public"."info_requests" USING "b
 
 
 
+CREATE INDEX "info_requests_registrations_idx" ON "public"."info_requests" USING "btree" ("course_id", "status") WHERE ("kind" = 'registration'::"text");
+
+
+
 CREATE INDEX "info_requests_status_idx" ON "public"."info_requests" USING "btree" ("status", "created_at" DESC);
 
 
@@ -2554,6 +2666,10 @@ CREATE OR REPLACE TRIGGER "courses_create_default_edition" AFTER INSERT ON "publ
 
 
 
+CREATE OR REPLACE TRIGGER "courses_set_fully_booked" BEFORE INSERT OR UPDATE ON "public"."courses" FOR EACH ROW EXECUTE FUNCTION "private"."courses_set_fully_booked"();
+
+
+
 CREATE OR REPLACE TRIGGER "courses_set_updated_at" BEFORE UPDATE ON "public"."courses" FOR EACH ROW EXECUTE FUNCTION "private"."set_updated_at"();
 
 
@@ -2591,6 +2707,10 @@ CREATE OR REPLACE TRIGGER "enrollments_of_trainer" BEFORE INSERT ON "public"."en
 
 
 CREATE OR REPLACE TRIGGER "enrollments_track_unenrolment" AFTER INSERT OR DELETE ON "public"."enrollments" FOR EACH ROW EXECUTE FUNCTION "private"."track_unenrolment"();
+
+
+
+CREATE OR REPLACE TRIGGER "info_requests_refresh_fully_booked" AFTER INSERT OR DELETE OR UPDATE OF "kind", "status", "course_id" ON "public"."info_requests" FOR EACH ROW EXECUTE FUNCTION "private"."info_requests_refresh_fully_booked"();
 
 
 
@@ -3239,8 +3359,17 @@ GRANT ALL ON FUNCTION "private"."course_progress"("target_course_id" "uuid") TO 
 
 
 
+REVOKE ALL ON FUNCTION "private"."course_registrations_taken"("p_course_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."course_registrations_taken"("p_course_id" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "private"."course_trainer_names"("target_course_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."course_trainer_names"("target_course_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "private"."courses_set_fully_booked"() FROM PUBLIC;
 
 
 
@@ -3291,6 +3420,10 @@ REVOKE ALL ON FUNCTION "private"."handle_user_updated"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "private"."has_open_access"("target_user" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "private"."info_requests_refresh_fully_booked"() FROM PUBLIC;
 
 
 
@@ -3453,6 +3586,11 @@ REVOKE ALL ON FUNCTION "private"."track_unenrolment"() FROM PUBLIC;
 REVOKE ALL ON FUNCTION "private"."visible_material_ids"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."visible_material_ids"() TO "authenticated";
 GRANT ALL ON FUNCTION "private"."visible_material_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."add_course_registration"("p_course_id" "uuid", "p_name" "text", "p_email" "text", "p_birth_date" "date", "p_phone" "text", "p_school" "text", "p_locale" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."add_course_registration"("p_course_id" "uuid", "p_name" "text", "p_email" "text", "p_birth_date" "date", "p_phone" "text", "p_school" "text", "p_locale" "text") TO "service_role";
 
 
 
