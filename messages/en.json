@@ -776,7 +776,8 @@
       "updated": "Request updated.",
       "deleted": "Request deleted.",
       "deleteTitle": "Delete the request from {name}?",
-      "deleteText": "The request and the details the person sent are erased. This cannot be undone."
+      "deleteText": "The request and the details the person sent are erased. This cannot be undone.",
+      "area": "Field of interest"
     },
     "conversations": {
       "title": "Messages",
@@ -947,7 +948,9 @@
       "courseCount": "{count, plural, =0 {Courses coming soon} one {# course} other {# courses}}",
       "missingTitle": "Is your field not here?",
       "missingText": "You can check whether we have a future course planned for your field, or whether the \"Generalist\" course is the best fit.",
-      "missingAction": "Contact us."
+      "missingAction": "Contact us.",
+      "comingSoon": "Coming soon",
+      "registerInterest": "Register your interest"
     },
     "levels": {
       "title": "{count, plural, =2 {Two levels, at your own pace} other {A level for every stage}}",
@@ -1080,7 +1083,18 @@
     "another": "Send another request",
     "tooMany": "We are receiving many requests right now. Please try again later.",
     "failed": "The request could not be sent. Please try again in a moment.",
-    "checkFields": "Please check the fields marked below."
+    "checkFields": "Please check the fields marked below.",
+    "interest": {
+      "title": "{area}: courses coming soon",
+      "lead": "We are preparing courses for this field. Leave your details and a trainer will get in touch with you.",
+      "formLabel": "Register your interest",
+      "area": "Field of interest",
+      "messageHelp": "For example, what you would like to learn or where you are based.",
+      "submit": "Register interest",
+      "sentTitle": "Thank you for your interest",
+      "sentText": "A trainer will get in touch with you as soon as there is news about courses for this field.",
+      "close": "Close"
+    }
   },
   "Privacy": {
     "title": "Privacy policy",
@@ -1092,7 +1106,7 @@
       },
       "data": {
         "title": "What we collect",
-        "text": "When you request information: your name, your email and, if you give them, your organisation, the course you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
+        "text": "When you request information: your name, your email and, if you give them, your organisation, the course or field you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
       },
       "purpose": {
         "title": "What we use it for",

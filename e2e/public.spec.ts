@@ -262,6 +262,99 @@ test.describe("course page", () => {
   });
 });
 
+test.describe("interest in a field with no course yet", () => {
+  let areaId: string;
+
+  test.beforeAll(async ({}, testInfo) => {
+    const { data, error } = await admin()
+      .from("areas")
+      .insert({
+        slug: `soon-${testInfo.project.name}-${Date.now()}`,
+        name_pt: "Enfermeiros",
+        name_en: "Nurses",
+        description_pt: "Registos, triagem e educação para a saúde com o apoio da IA.",
+        description_en: "Records, triage and health education with the help of AI.",
+        color: "rose",
+        icon: "heart-pulse",
+        sort_order: 90,
+      })
+      .select("id")
+      .single();
+    if (error || !data) throw new Error(`Area insert failed: ${error?.message}`);
+    areaId = data.id;
+  });
+
+  test.afterAll(async () => {
+    await admin().from("info_requests").delete().eq("area_id", areaId);
+    await admin().from("areas").delete().eq("id", areaId);
+  });
+
+  test.beforeEach(async () => {
+    // Earlier runs must not use up the form's hourly limit.
+    await admin().from("info_requests").delete().like("email", "%@example.test");
+  });
+
+  test("its card opens a form whose message reaches the trainers", async ({ page }, testInfo) => {
+    const email = `interesse-${testInfo.project.name}-${Date.now()}@example.test`;
+    await page.goto("/pt");
+    const card = page.getByRole("button", { name: /Enfermeiros[\s\S]*Manifestar interesse/ });
+    await expect(card).toContainText("Em breve");
+    await card.click();
+
+    const dialog = page.getByRole("dialog", { name: "Enfermeiros: cursos em breve" });
+    await expect(dialog).toBeVisible();
+    const form = dialog.getByRole("form", { name: "Manifestar interesse" });
+    // The field of the card pressed is already chosen.
+    await expect(form.getByLabel("Área de interesse")).toHaveValue(areaId);
+
+    await form.getByRole("button", { name: "Registar interesse" }).click();
+    await expect(form.getByRole("alert")).toContainText("Verifique os campos assinalados.");
+    await expect(form.getByText("Preencha este campo.")).toHaveCount(2);
+
+    await form.getByLabel("Nome", { exact: true }).fill("Ana Costa");
+    await form.getByLabel("Email", { exact: true }).fill(email);
+    await form.getByLabel("Mensagem (opcional)").fill("Sou enfermeira em Coimbra.");
+    await form.getByRole("checkbox").check();
+
+    // Closing by accident keeps what was typed.
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await card.click();
+    await expect(form.getByLabel("Nome", { exact: true })).toHaveValue("Ana Costa");
+
+    await form.getByRole("button", { name: "Registar interesse" }).click();
+    await expect(
+      dialog.getByRole("heading", { name: "Obrigado pelo seu interesse" }),
+    ).toBeVisible();
+    const { data } = await admin().from("info_requests").select("*").eq("email", email);
+    expect(data).toMatchObject([
+      {
+        name: "Ana Costa",
+        email,
+        area_id: areaId,
+        course_id: null,
+        message: "Sou enfermeira em Coimbra.",
+        locale: "pt",
+        status: "new",
+      },
+    ]);
+
+    // Once sent, the next opening starts afresh.
+    await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await card.click();
+    await expect(form.getByLabel("Nome", { exact: true })).toHaveValue("");
+  });
+
+  test("fields with courses still lead to their courses", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.getByRole("link", { name: /Teachers[\s\S]*2 courses/ })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Nurses[\s\S]*Register your interest/ }),
+    ).toBeVisible();
+  });
+});
+
 test.describe("request form", () => {
   const stored = async (email: string) => {
     const { data } = await admin().from("info_requests").select("*").eq("email", email);

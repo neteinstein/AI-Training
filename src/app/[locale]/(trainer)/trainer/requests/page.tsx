@@ -111,6 +111,12 @@ export default async function RequestsPage({ searchParams }: Props) {
                     <dd className="font-medium break-words">{request.course.title}</dd>
                   </>
                 ) : null}
+                {request.area ? (
+                  <>
+                    <dt className="text-muted-foreground">{t("requests.area")}</dt>
+                    <dd className="font-medium break-words">{request.area.name}</dd>
+                  </>
+                ) : null}
                 {request.organisation ? (
                   <>
                     <dt className="text-muted-foreground">{t("requests.organisation")}</dt>

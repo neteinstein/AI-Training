@@ -79,9 +79,9 @@ beforeAll(async () => {
     .single();
   videoId = video!.id;
 
-  for (const [email, courseId] of [
-    [enrolled.email, catalogue.courses.published],
-    [requestEmail, undefined],
+  for (const [email, courseId, areaId] of [
+    [enrolled.email, catalogue.courses.published, undefined],
+    [requestEmail, undefined, catalogue.areaId],
   ] as const) {
     await submitInfoRequest(service, {
       name: "Pessoa Interessada",
@@ -89,6 +89,7 @@ beforeAll(async () => {
       message: "Olá",
       locale: "pt",
       courseId,
+      areaId,
     });
   }
 });
@@ -280,7 +281,7 @@ describe("people", () => {
 });
 
 describe("information requests and the dashboard", () => {
-  test("requests show the course asked about and whether the person already has an account", async () => {
+  test("requests show the course or field asked about and whether the person already has an account", async () => {
     const requests = await fetchTrainerRequests(trainer.client, "en");
     const known = requests.find((request) => request.email === enrolled.email);
     const unknown = requests.find((request) => request.email === requestEmail);
@@ -292,9 +293,15 @@ describe("information requests and the dashboard", () => {
       status: "new",
       locale: "pt",
       course: { id: catalogue.courses.published, title: `Course published ${runId}` },
+      area: null,
       account: { id: enrolled.id, isPending: false },
     });
-    expect(unknown).toMatchObject({ course: null, account: null });
+    // Interest in a field, from a "courses coming soon" card.
+    expect(unknown).toMatchObject({
+      course: null,
+      area: { id: catalogue.areaId, name: `Area ${runId}` },
+      account: null,
+    });
 
     await admin().from("info_requests").update({ status: "archived" }).eq("email", requestEmail);
     const stillNew = await fetchTrainerRequests(trainer.client, "en", { status: "new" });

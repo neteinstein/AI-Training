@@ -6,13 +6,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { type CSSProperties, Suspense } from "react";
-import { AreaCard } from "@/components/catalog/area-card";
+import { AreaCard, AreaCardBody, areaCardClass } from "@/components/catalog/area-card";
 import { CourseBrowser, CourseBrowserFallback } from "@/components/catalog/course-browser";
 import { LevelGlyph } from "@/components/catalog/level-glyph";
 import { HeroOrbit } from "@/components/illustrations/hero-orbit";
 import { container, sectionTitle } from "@/components/layout/container";
 import { buttonClass } from "@/components/ui/button";
 import { siteConfig, trainers } from "@/config/site";
+import { InterestDialog } from "@/features/requests/interest-dialog";
 import { RequestForm } from "@/features/requests/request-form";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/dal/catalog";
@@ -52,6 +53,7 @@ export default async function HomePage() {
       </div>
     ),
   };
+  const interestAreas = areas.map(({ id, name }) => ({ id, name }));
   const steps = [1, 2, 3] as const;
   const faqs = [
     "experience",
@@ -180,14 +182,32 @@ export default async function HomePage() {
           <ul className="grid list-none grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 md:gap-6">
             {areas.map((area) => (
               <li key={area.id} className="flex [&>a]:w-full">
-                <AreaCard
-                  href={routes.coursesIn(area.slug)}
-                  title={area.name}
-                  description={area.description}
-                  icon={area.icon}
-                  color={area.color}
-                  action={t("areas.courseCount", { count: area.courseCount })}
-                />
+                {area.courseCount > 0 ? (
+                  <AreaCard
+                    href={routes.coursesIn(area.slug)}
+                    title={area.name}
+                    description={area.description}
+                    icon={area.icon}
+                    color={area.color}
+                    action={t("areas.courseCount", { count: area.courseCount })}
+                  />
+                ) : (
+                  // No course yet: the card asks for the visitor's interest instead.
+                  <InterestDialog
+                    area={{ id: area.id, name: area.name }}
+                    areas={interestAreas}
+                    className={areaCardClass({ color: area.color })}
+                  >
+                    <AreaCardBody
+                      title={area.name}
+                      description={area.description}
+                      icon={area.icon}
+                      color={area.color}
+                      badge={t("areas.comingSoon")}
+                      action={t("areas.registerInterest")}
+                    />
+                  </InterestDialog>
+                )}
               </li>
             ))}
             <li className="flex [&>a]:w-full">

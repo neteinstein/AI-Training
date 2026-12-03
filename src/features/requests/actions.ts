@@ -1,20 +1,30 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
+import type { z } from "zod";
 import type { ActionState } from "@/lib/actions/state";
 import { checked, fieldErrors, fields, text } from "@/lib/actions/validation";
 import { localeFromForm } from "@/lib/i18n/action-locale";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { submitInfoRequest } from "./operations";
-import { infoRequestFields, infoRequestSchema, TRAP_FIELD } from "./schemas";
+import { type InfoRequestInput, submitInfoRequest } from "./operations";
+import {
+  infoRequestFields,
+  infoRequestSchema,
+  interestFields,
+  interestSchema,
+  TRAP_FIELD,
+} from "./schemas";
 
 /**
- * The public "request information" form. Visitors cannot write to the database themselves:
+ * The public forms that reach the trainers: "request information", and "register your
+ * interest" on a field with no course yet. Visitors cannot write to the database themselves:
  * this validates the request, applies the limits, and stores it with the secret key.
  */
-export async function sendInfoRequest(
-  _previous: ActionState,
+
+async function storeRequest(
   formData: FormData,
+  names: readonly string[],
+  schema: z.ZodType<InfoRequestInput>,
 ): Promise<ActionState> {
   const locale = localeFromForm(formData);
   const t = await getTranslations({ locale, namespace: "Request" });
@@ -24,9 +34,9 @@ export async function sendInfoRequest(
   if (text(formData, TRAP_FIELD) !== "") return { status: "success" };
 
   const consent = checked(formData, "consent");
-  const values = { ...fields(formData, infoRequestFields), consent: consent ? "on" : "" };
+  const values = { ...fields(formData, names), consent: consent ? "on" : "" };
 
-  const parsed = infoRequestSchema.safeParse({ ...values, locale, consent });
+  const parsed = schema.safeParse({ ...values, locale, consent });
   if (!parsed.success) {
     return {
       status: "error",
@@ -40,4 +50,18 @@ export async function sendInfoRequest(
   if (result === "rate_limited") return { status: "error", message: t("tooMany"), values };
   if (result === "failed") return { status: "error", message: t("failed"), values };
   return { status: "success" };
+}
+
+export async function sendInfoRequest(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  return storeRequest(formData, infoRequestFields, infoRequestSchema);
+}
+
+export async function sendInterest(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  return storeRequest(formData, interestFields, interestSchema);
 }

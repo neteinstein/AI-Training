@@ -199,8 +199,9 @@ under People:
   answer from the trainer looking; a conversation's page shows it as a chat, with a box to
   answer in, "needs no answer" to take it off the list, and deletion. The dashboard lists the
   ones that have waited longest.
-- **Requests** from the public form: mark as contacted, archive, delete, or invite the person
-  with what they wrote (name, address, language, course).
+- **Requests** from the public site: the request form, and "register your interest" on the card
+  of a field that has no course yet, which records that field. Mark as contacted, archive,
+  delete, or invite the person with what they wrote (name, address, language, course).
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
 "Ver como formando", at the top right of every page, opens the learner area. A trainer is
