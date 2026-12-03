@@ -20,7 +20,7 @@ type BrowserProps = {
   levels: Option[];
   /** Heading shown beside the filters. */
   heading?: ReactNode;
-  /** Show at most this many courses, with a link to the full catalogue. */
+  /** Show at most this many courses, with a link to the full catalogue when some are left out. */
   limit?: number;
   headingLevel?: "h2" | "h3";
 };
@@ -145,7 +145,8 @@ function CourseBrowserView({
         </div>
       )}
 
-      {limit && matching.length > 0 ? (
+      {/* Only when the limit hides some of the matching courses. */}
+      {matching.length > shown.length ? (
         <Link
           href={`${routes.courses}${query ? `?${query}` : ""}`}
           className="text-primary hover:text-primary-hover group inline-flex min-h-11 items-center gap-2 self-start font-semibold no-underline"
