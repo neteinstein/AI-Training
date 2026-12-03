@@ -20,9 +20,10 @@ import {
   quizSchema,
   sameQuestions,
 } from "@/features/quizzes/schemas";
-import { infoRequestSchema, interestSchema } from "@/features/requests/schemas";
+import { infoRequestSchema, interestSchema, registrationSchema } from "@/features/requests/schemas";
 import { inviteSchema, profileSchema, splitEmails } from "@/features/users/schemas";
 import { checked, fieldErrors, fields, textList } from "@/lib/actions/validation";
+import { today } from "@/lib/dates";
 import en from "../../messages/en.json";
 import pt from "../../messages/pt.json";
 
@@ -83,6 +84,8 @@ describe("every validation message exists in both languages", () => {
       ],
       [inviteSchema, { emails: "a, b@", locale: "fr", role: "admin", mode: "sms" }],
       [infoRequestSchema, { name: "", email: "x", course_id: "1" }],
+      [registrationSchema, { name: "", birth_date: "2999-01-01", phone: "ab", course_id: "1" }],
+      [courseSchema, { max_registrations: "muitos" }],
       [passwordChangeSchema, { current: "a", password: "a", confirm: "b" }],
       [messageSchema, {}],
       [messageSchema, { body: "x".repeat(MESSAGE_MAX + 1) }],
@@ -149,6 +152,7 @@ describe("courses", () => {
     duration_hours: "",
     starts_on: "2027-02-13",
     location: " Lisboa ",
+    max_registrations: "",
   };
 
   test("hours are read the way people type them", () => {
@@ -162,6 +166,20 @@ describe("courses", () => {
     for (const bad of ["0", "0,2", "1000", "-3", "oito", "7,55", "1e3"]) {
       expect(problems(courseSchema, { ...course, duration_hours: bad }), bad).toEqual({
         duration_hours: "Indique as horas com um número entre 0,5 e 999 (por exemplo, 8 ou 7,5).",
+      });
+    }
+  });
+
+  test("the maximum number of registrations is a whole number from 1 to 10 000, or none", () => {
+    const max = (value: string) =>
+      courseSchema.parse({ ...course, max_registrations: value }).maxRegistrations;
+    expect(max("")).toBeNull();
+    expect(max(" 25 ")).toBe(25);
+    expect(max("10000")).toBe(10_000);
+
+    for (const bad of ["0", "-1", "2,5", "10001", "vinte", "1e3"]) {
+      expect(problems(courseSchema, { ...course, max_registrations: bad }), bad).toEqual({
+        max_registrations: "Indique um número inteiro entre 1 e 10 000, ou deixe vazio.",
       });
     }
   });
@@ -711,6 +729,84 @@ describe("interest in a field with no course yet", () => {
     });
     expect(problems(interestSchema, { ...interest, area_id: "teachers" }, "en")).toEqual({
       area_id: "Choose an option.",
+    });
+  });
+});
+
+describe("registering for a course", () => {
+  const COURSE_ID = "c1000000-0000-4000-8000-000000000001";
+  const registration = {
+    name: " Maria Santos ",
+    birth_date: "1984-05-17",
+    email: " Maria@Example.org ",
+    phone: " +351 912 345 678 ",
+    school: " Escola Básica de Ramalde ",
+    course_id: COURSE_ID,
+    locale: "pt",
+    consent: true,
+  };
+
+  test("becomes a tidy registration for the course", () => {
+    expect(registrationSchema.parse(registration)).toEqual({
+      courseId: COURSE_ID,
+      name: "Maria Santos",
+      birthDate: "1984-05-17",
+      email: "maria@example.org",
+      phone: "+351 912 345 678",
+      school: "Escola Básica de Ramalde",
+      locale: "pt",
+    });
+    expect(registrationSchema.parse({ ...registration, school: "" }).school).toBeUndefined();
+  });
+
+  test("name, date of birth, email, phone and consent are required; the school is not", () => {
+    expect(
+      problems(registrationSchema, {
+        ...registration,
+        name: "",
+        birth_date: "",
+        email: "",
+        phone: "",
+        school: "",
+        consent: false,
+      }),
+    ).toEqual({
+      name: "Preencha este campo.",
+      birth_date: "Preencha este campo.",
+      email: "Preencha este campo.",
+      phone: "Preencha este campo.",
+      consent: "Assinale esta caixa para podermos responder ao seu pedido.",
+    });
+  });
+
+  test("the date of birth is a real day, not in the future", () => {
+    for (const bad of ["17/05/1984", "1984-02-30", "1899-12-31", "2999-01-01"]) {
+      expect(problems(registrationSchema, { ...registration, birth_date: bad }), bad).toEqual({
+        birth_date:
+          bad.includes("/") || bad === "1984-02-30"
+            ? "Indique uma data válida."
+            : "Indique uma data de nascimento válida.",
+      });
+    }
+    expect(registrationSchema.parse({ ...registration, birth_date: today() }).birthDate).toBe(
+      today(),
+    );
+  });
+
+  test("a phone number has 6 to 15 digits and only the usual signs", () => {
+    for (const good of ["912345678", "+351 912 345 678", "(+351) 22-123-4567", "22.123.45.67"]) {
+      expect(registrationSchema.parse({ ...registration, phone: good }).phone, good).toBe(good);
+    }
+    for (const bad of ["12345", "912 345 678 ext. 2", "+351 912 345 678 999 999", "telemóvel"]) {
+      expect(problems(registrationSchema, { ...registration, phone: bad }, "en"), bad).toEqual({
+        phone: "Enter a valid phone number (for example, +351 912 345 678).",
+      });
+    }
+  });
+
+  test("the course is required", () => {
+    expect(problems(registrationSchema, { ...registration, course_id: "" }, "en")).toEqual({
+      course_id: "Choose an option.",
     });
   });
 });

@@ -34,6 +34,8 @@ export const routes = {
   coursesIn: (areaSlug: string) => `/courses?area=${areaSlug}`,
   courses: "/courses",
   course: (slug: string) => `/courses/${slug}`,
+  /** The registration form of a published course. */
+  courseRegister: (slug: string) => `/courses/${slug}/register`,
   privacy: "/privacy",
 
   login: "/login",

@@ -158,6 +158,21 @@ export function CourseForm({
           error={errors?.location}
           fieldClassName="lg:col-span-2"
         />
+        <TextField
+          label={t("courses.maxRegistrations")}
+          name="max_registrations"
+          hint={t("common.optional")}
+          help={
+            course?.isFullyBooked
+              ? `${t("courses.maxRegistrationsHelp")} ${t("courses.fullyBookedNow")}`
+              : t("courses.maxRegistrationsHelp")
+          }
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={5}
+          defaultValue={values?.max_registrations ?? course?.maxRegistrations?.toString() ?? ""}
+          error={errors?.max_registrations}
+        />
       </div>
 
       <TextField

@@ -8,6 +8,19 @@ export const infoRequestFields = ["name", "email", "organisation", "course_id", 
 /** The "register your interest" form of a field with no course yet. */
 export const interestFields = ["name", "email", "area_id", "message"] as const;
 
+/** The registration form of a course. The school is optional. */
+export const registrationFields = [
+  "name",
+  "birth_date",
+  "email",
+  "phone",
+  "school",
+  "course_id",
+] as const;
+
+/** The longest phone number the form and the database accept, spaces and signs included. */
+export const PHONE_MAX = 40;
+
 /**
  * Name of the form's hidden trap field. People never see it; programs that fill in every field
  * do, and their submission is quietly dropped.

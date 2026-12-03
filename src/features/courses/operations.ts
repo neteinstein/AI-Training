@@ -11,6 +11,7 @@ import type { Client, CourseStatus } from "@/lib/dal/types";
 import { isIsoDate } from "@/lib/dates";
 import { isUuid } from "@/lib/ids";
 import { isSlug } from "@/lib/slug";
+import { MAX_REGISTRATIONS_LIMIT } from "./constants";
 
 /**
  * Courses: details, status and order. Runs with the caller's own client, so Row Level
@@ -29,6 +30,11 @@ export type CourseInput = {
   /** The day it takes place (or starts), as YYYY-MM-DD. */
   startsOn: string;
   location: string;
+  /**
+   * The most registrations the course takes (archived ones do not count), or null for no limit.
+   * Left out, the course keeps the limit it has.
+   */
+  maxRegistrations?: number | null;
 };
 
 export type CourseSaveResult =
@@ -63,6 +69,14 @@ function courseColumns(input: CourseInput) {
   if (!isIsoDate(input.startsOn) || input.location.trim() === "") return null;
   const hours = input.durationHours;
   if (hours !== null && !(Number.isFinite(hours) && hours > 0 && hours < 10_000)) return null;
+  const max = input.maxRegistrations;
+  if (
+    max !== undefined &&
+    max !== null &&
+    !(Number.isInteger(max) && max >= 1 && max <= MAX_REGISTRATIONS_LIMIT)
+  ) {
+    return null;
+  }
   return {
     slug: input.slug,
     area_id: input.areaId,
@@ -76,6 +90,7 @@ function courseColumns(input: CourseInput) {
     duration_hours: hours === null ? null : Math.round(hours * 10) / 10,
     starts_on: input.startsOn,
     location: input.location.trim(),
+    ...(max === undefined ? {} : { max_registrations: max }),
   };
 }
 

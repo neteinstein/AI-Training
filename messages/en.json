@@ -109,7 +109,10 @@
     "quizOptionText": "Write every answer in at least one of the languages.",
     "quizTwoOptions": "Every question needs at least two answers.",
     "quizTooManyOptions": "Use at most {max} answers per question.",
-    "quizRightAnswer": "Mark at least one answer as right."
+    "quizRightAnswer": "Mark at least one answer as right.",
+    "birthDate": "Enter a valid date of birth.",
+    "phone": "Enter a valid phone number (for example, +351 912 345 678).",
+    "maxRegistrations": "Enter a whole number from 1 to 10,000, or leave it empty."
   },
   "Learn": {
     "title": "My courses",
@@ -386,6 +389,9 @@
       "startsOnHelp": "The day the course takes place (or starts, if it runs over several days). Shown on the course cards.",
       "location": "Location",
       "locationHelp": "Where it takes place: for example, Lisbon, the name of a school, or Online.",
+      "maxRegistrations": "Maximum registrations",
+      "maxRegistrationsHelp": "Once registrations reach this number, the course shows as fully booked and takes no more. Archived registrations don't count. Leave it empty for no limit.",
+      "fullyBookedNow": "It is fully booked now.",
       "slug": "Address",
       "slugHelp": "Used in the address of the course page. Leave empty to create it from the English title.",
       "slugTaken": "A course with this address already exists.",
@@ -782,8 +788,8 @@
       "consultedCoursesHelp": "A consultant sees all the content of the courses given to them, changes nothing, and writes feedback for their trainers. They see nothing about learners."
     },
     "requests": {
-      "title": "Information requests",
-      "lead": "Requests sent through the form on the public site.",
+      "title": "Requests and registrations",
+      "lead": "Information requests and registrations sent through the forms on the public site.",
       "tabsLabel": "Request status",
       "tabs": {
         "new": "New ({count})",
@@ -817,7 +823,11 @@
       "deleted": "Request deleted.",
       "deleteTitle": "Delete the request from {name}?",
       "deleteText": "The request and the details the person sent are erased. This cannot be undone.",
-      "area": "Field of interest"
+      "area": "Field of interest",
+      "registration": "Registration",
+      "birthDate": "Date of birth",
+      "phone": "Phone",
+      "school": "School"
     },
     "conversations": {
       "title": "Messages",
@@ -1203,14 +1213,17 @@
     "empty": "No courses have been published yet. Please come back soon.",
     "noMatch": "No course matches this combination of field and level.",
     "clearFilters": "Clear filters",
-    "detailsCue": "View details"
+    "detailsCue": "View details",
+    "fullyBooked": "Fully booked"
   },
   "Course": {
     "breadcrumb": "You are here",
     "joinLabel": "Take part in this course",
     "joinTitle": "Want to take part?",
-    "joinText": "Register through the form and we will get in touch to complete your registration. You can also use it to ask us about the course.",
+    "joinText": "Fill in the registration form and we will get in touch to confirm your place.",
     "joinAction": "Register",
+    "fullyBooked": "Fully booked",
+    "fullyBookedText": "There are no places left on this course.",
     "haveInvite": "Already have an invitation?",
     "signIn": "Sign in",
     "area": "Field",
@@ -1257,6 +1270,31 @@
       "close": "Close"
     }
   },
+  "Register": {
+    "title": "Register for {course}",
+    "metaTitle": "Register: {course}",
+    "lead": "Fill in your details. Once we receive your registration, we will get in touch with you to confirm it.",
+    "formLabel": "Registration form",
+    "name": "Name",
+    "birthDate": "Date of birth",
+    "email": "Email",
+    "phone": "Phone number",
+    "school": "School",
+    "optional": "(optional)",
+    "trap": "Do not fill in this field",
+    "consent": "I have read the <link>privacy policy</link> and agree to be contacted about this registration.",
+    "submit": "Send registration",
+    "sentTitle": "Registration received",
+    "sentText": "Thank you. We will get in touch with you soon to confirm your place.",
+    "backToCourse": "Back to the course",
+    "fullyBookedTitle": "Course fully booked",
+    "fullyBookedText": "There are no places left on this course.",
+    "checkFields": "Please check the fields marked below.",
+    "tooMany": "We are receiving many requests right now. Please try again later.",
+    "failed": "The registration could not be sent. Please try again in a moment.",
+    "full": "This course has just become fully booked: there are no places left.",
+    "closed": "This course no longer takes registrations."
+  },
   "Privacy": {
     "title": "Privacy policy",
     "description": "How the platform handles personal data.",
@@ -1267,11 +1305,11 @@
       },
       "data": {
         "title": "What we collect",
-        "text": "When you request information: your name, your email and, if you give them, your organisation, the course or field you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
+        "text": "When you request information: your name, your email and, if you give them, your organisation, the course or field you are interested in and your message. When you register for a course: your name, date of birth, email, phone number and, if you give it, your school. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
       },
       "purpose": {
         "title": "What we use it for",
-        "text": "To answer your request, send you an invitation and give you access to the materials of your courses. We do not sell your data or pass it on for other purposes."
+        "text": "To answer your request, handle your registration, send you an invitation and give you access to the materials of your courses. We do not sell your data or pass it on for other purposes."
       },
       "cookies": {
         "title": "Cookies",
@@ -1287,7 +1325,7 @@
       },
       "retention": {
         "title": "For how long",
-        "text": "We keep information requests for one year. Your account and its data are deleted one year after your last training day; if you are in no course, one year after you leave your last course or, if you never join one, one year after the account is created. Access to the materials ends two months after your last training day."
+        "text": "We keep information requests and registrations for one year. Your account and its data are deleted one year after your last training day; if you are in no course, one year after you leave your last course or, if you never join one, one year after the account is created. Access to the materials ends two months after your last training day."
       },
       "rights": {
         "title": "Your rights",

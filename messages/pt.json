@@ -109,7 +109,10 @@
     "quizOptionText": "Escreva cada resposta em pelo menos um dos idiomas.",
     "quizTwoOptions": "Cada pergunta precisa de pelo menos duas respostas.",
     "quizTooManyOptions": "Use no máximo {max} respostas por pergunta.",
-    "quizRightAnswer": "Assinale pelo menos uma resposta certa."
+    "quizRightAnswer": "Assinale pelo menos uma resposta certa.",
+    "birthDate": "Indique uma data de nascimento válida.",
+    "phone": "Indique um número de telefone válido (por exemplo, 912 345 678 ou +351 912 345 678).",
+    "maxRegistrations": "Indique um número inteiro entre 1 e 10 000, ou deixe vazio."
   },
   "Learn": {
     "title": "Os meus cursos",
@@ -386,6 +389,9 @@
       "startsOnHelp": "O dia em que o curso decorre (ou começa, se durar vários dias). Aparece nos cartões do curso.",
       "location": "Local",
       "locationHelp": "Onde decorre: por exemplo, Lisboa, o nome de uma escola, ou Online.",
+      "maxRegistrations": "Máximo de inscrições",
+      "maxRegistrationsHelp": "Quando as inscrições chegam a este número, o curso aparece como esgotado e deixa de aceitar inscrições. As inscrições arquivadas não contam. Deixe vazio para não haver limite.",
+      "fullyBookedNow": "Neste momento está esgotado.",
       "slug": "Endereço",
       "slugHelp": "Usado no endereço da página do curso. Deixe em branco para o criar a partir do título em inglês.",
       "slugTaken": "Já existe um curso com este endereço.",
@@ -782,8 +788,8 @@
       "consultedCoursesHelp": "Um consultor vê todo o conteúdo dos cursos que lhe forem dados, não altera nada e escreve comentários para os formadores. Não vê nada sobre os formandos."
     },
     "requests": {
-      "title": "Pedidos de informação",
-      "lead": "Pedidos enviados pelo formulário do sítio público.",
+      "title": "Pedidos e inscrições",
+      "lead": "Pedidos de informação e inscrições enviados pelos formulários do sítio público.",
       "tabsLabel": "Estado dos pedidos",
       "tabs": {
         "new": "Novos ({count})",
@@ -817,7 +823,11 @@
       "deleted": "Pedido eliminado.",
       "deleteTitle": "Eliminar o pedido de {name}?",
       "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito.",
-      "area": "Área de interesse"
+      "area": "Área de interesse",
+      "registration": "Inscrição",
+      "birthDate": "Data de nascimento",
+      "phone": "Telefone",
+      "school": "Escola"
     },
     "conversations": {
       "title": "Mensagens",
@@ -1203,14 +1213,17 @@
     "empty": "Ainda não há cursos publicados. Volte em breve.",
     "noMatch": "Não há cursos com esta combinação de área e nível.",
     "clearFilters": "Limpar filtros",
-    "detailsCue": "Ver detalhes"
+    "detailsCue": "Ver detalhes",
+    "fullyBooked": "Esgotado"
   },
   "Course": {
     "breadcrumb": "Localização",
     "joinLabel": "Participar neste curso",
     "joinTitle": "Quer participar?",
-    "joinText": "Inscreva-se através do formulário e entraremos em contacto consigo para concluir a inscrição. Também o pode usar para pedir informações.",
+    "joinText": "Preencha o formulário de inscrição e entraremos em contacto consigo para a confirmar.",
     "joinAction": "Inscrever-me",
+    "fullyBooked": "Esgotado",
+    "fullyBookedText": "Já não há lugares disponíveis neste curso.",
     "haveInvite": "Já tem convite?",
     "signIn": "Entrar",
     "area": "Área",
@@ -1257,6 +1270,31 @@
       "close": "Fechar"
     }
   },
+  "Register": {
+    "title": "Inscrição em {course}",
+    "metaTitle": "Inscrição: {course}",
+    "lead": "Preencha os seus dados. Depois de recebermos a sua inscrição, entraremos em contacto consigo para a confirmar.",
+    "formLabel": "Formulário de inscrição",
+    "name": "Nome",
+    "birthDate": "Data de nascimento",
+    "email": "Email",
+    "phone": "Telefone",
+    "school": "Escola",
+    "optional": "(opcional)",
+    "trap": "Não preencha este campo",
+    "consent": "Li a <link>política de privacidade</link> e aceito ser contactado(a) a propósito desta inscrição.",
+    "submit": "Enviar inscrição",
+    "sentTitle": "Inscrição recebida",
+    "sentText": "Obrigado. Entraremos em contacto consigo em breve para confirmar a sua inscrição.",
+    "backToCourse": "Voltar ao curso",
+    "fullyBookedTitle": "Curso esgotado",
+    "fullyBookedText": "Já não há lugares disponíveis neste curso.",
+    "checkFields": "Verifique os campos assinalados.",
+    "tooMany": "Recebemos muitos pedidos neste momento. Tente novamente mais tarde.",
+    "failed": "Não foi possível enviar a inscrição. Tente novamente dentro de momentos.",
+    "full": "Este curso ficou esgotado entretanto: já não há lugares disponíveis.",
+    "closed": "Este curso já não aceita inscrições."
+  },
   "Privacy": {
     "title": "Política de privacidade",
     "description": "Como a plataforma trata os dados pessoais.",
@@ -1267,11 +1305,11 @@
       },
       "data": {
         "title": "Que dados recolhemos",
-        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso ou a área de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
+        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso ou a área de interesse e a mensagem. Quando se inscreve num curso: o seu nome, a data de nascimento, o email, o telefone e, se a indicar, a escola. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
       },
       "purpose": {
         "title": "Para que os usamos",
-        "text": "Para responder ao seu pedido, enviar-lhe o convite e dar-lhe acesso aos materiais dos seus cursos. Não vendemos nem cedemos os seus dados para outros fins."
+        "text": "Para responder ao seu pedido, tratar da sua inscrição, enviar-lhe o convite e dar-lhe acesso aos materiais dos seus cursos. Não vendemos nem cedemos os seus dados para outros fins."
       },
       "cookies": {
         "title": "Cookies",
@@ -1287,7 +1325,7 @@
       },
       "retention": {
         "title": "Durante quanto tempo",
-        "text": "Guardamos os pedidos de informação durante um ano. A sua conta e os respetivos dados são apagados um ano após o seu último dia de formação; se não estiver em nenhum curso, um ano após sair do último ou, se nunca tiver sido inscrito(a), um ano após a criação da conta. O acesso aos materiais termina dois meses após o seu último dia de formação."
+        "text": "Guardamos os pedidos de informação e as inscrições durante um ano. A sua conta e os respetivos dados são apagados um ano após o seu último dia de formação; se não estiver em nenhum curso, um ano após sair do último ou, se nunca tiver sido inscrito(a), um ano após a criação da conta. O acesso aos materiais termina dois meses após o seu último dia de formação."
       },
       "rights": {
         "title": "Os seus direitos",

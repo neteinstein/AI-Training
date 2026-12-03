@@ -214,10 +214,99 @@ test.describe("catalogue", () => {
   });
 });
 
+test.describe("registering for a course", () => {
+  const course = demoCourses.classroom;
+  const stored = async (email: string) => {
+    const { data } = await admin().from("info_requests").select("*").eq("email", email);
+    return data ?? [];
+  };
+
+  test.beforeEach(async () => {
+    // Earlier runs must not use up the form's hourly limit.
+    await admin().from("info_requests").delete().like("email", "%@example.test");
+  });
+
+  test.afterEach(async () => {
+    await admin().from("info_requests").delete().like("email", "%@example.test");
+    await admin().from("courses").update({ max_registrations: null }).eq("id", course.id);
+  });
+
+  test("explains what is missing, then stores the registration", async ({ page }, testInfo) => {
+    const email = `inscricao-${testInfo.project.name}-${Date.now()}@example.test`;
+    await page.goto(`/pt/courses/${course.slug}/register`);
+    await expect(page.getByText("entraremos em contacto consigo para a confirmar")).toBeVisible();
+    const form = page.getByRole("form", { name: "Formulário de inscrição" });
+
+    await form.getByRole("button", { name: "Enviar inscrição" }).click();
+    await expect(form.getByRole("alert")).toContainText("Verifique os campos assinalados.");
+    await expect(form.getByText("Preencha este campo.")).toHaveCount(4);
+
+    await field(page, "Nome").fill("Maria Santos");
+    await field(page, "Data de nascimento").fill("1984-05-17");
+    await field(page, "Telefone").fill("91 234");
+    await field(page, "Email").fill(email.toUpperCase());
+    await form.getByRole("checkbox").check();
+    await form.getByRole("button", { name: "Enviar inscrição" }).click();
+    await expect(form.getByText(/^Indique um número de telefone válido/)).toBeVisible();
+    // What was typed is still there.
+    await expect(field(page, "Nome")).toHaveValue("Maria Santos");
+    await expect(field(page, "Data de nascimento")).toHaveValue("1984-05-17");
+
+    await field(page, "Telefone").fill("912 345 678");
+    await field(page, "Escola (opcional)").fill("Escola Básica de Ramalde");
+    await form.getByRole("button", { name: "Enviar inscrição" }).click();
+
+    await expect(page.getByRole("heading", { name: "Inscrição recebida" })).toBeVisible();
+    await expect(
+      page.getByText("Entraremos em contacto consigo em breve para confirmar a sua inscrição."),
+    ).toBeVisible();
+    expect(await stored(email)).toMatchObject([
+      {
+        kind: "registration",
+        name: "Maria Santos",
+        email,
+        birth_date: "1984-05-17",
+        phone: "912 345 678",
+        organisation: "Escola Básica de Ramalde",
+        course_id: course.id,
+        locale: "pt",
+        status: "new",
+      },
+    ]);
+  });
+
+  test("a full course says so on its card and page, and shows no form", async ({ page }) => {
+    // One place, and it is taken.
+    await admin().from("courses").update({ max_registrations: 1 }).eq("id", course.id);
+    const { data } = await admin().rpc("add_course_registration", {
+      p_course_id: course.id,
+      p_name: "Ana Lopes",
+      p_email: "ana-lotacao@example.test",
+      p_birth_date: "1980-01-01",
+      p_phone: "912345678",
+      p_school: "",
+      p_locale: "pt",
+    });
+    expect(data).toBe("stored");
+
+    await page.goto("/pt/courses");
+    const card = page.getByRole("link", { name: /^Professores[\s\S]*IA na sala de aula/ });
+    await expect(card.getByText("Esgotado", { exact: true })).toBeVisible();
+
+    await page.goto(`/pt/courses/${course.slug}`);
+    const aside = page.getByRole("complementary", { name: "Participar neste curso" });
+    await expect(aside.getByText("Já não há lugares disponíveis neste curso.")).toBeVisible();
+    await expect(aside.getByRole("button", { name: "Esgotado" })).toBeDisabled();
+    await expect(aside.getByRole("link", { name: "Inscrever-me" })).toHaveCount(0);
+
+    await page.goto(`/pt/courses/${course.slug}/register`);
+    await expect(page.getByRole("heading", { name: "Curso esgotado" })).toBeVisible();
+    await expect(page.getByRole("form", { name: "Formulário de inscrição" })).toHaveCount(0);
+  });
+});
+
 test.describe("course page", () => {
-  test("describes the course and leads to the request form with the course chosen", async ({
-    page,
-  }) => {
+  test("describes the course and leads to its registration form", async ({ page }) => {
     await page.goto(`/pt/courses/${demoCourses.classroom.slug}`);
     await expect(page.getByRole("heading", { level: 1, name: "IA na sala de aula" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Programa" })).toBeVisible();
@@ -227,8 +316,10 @@ test.describe("course page", () => {
     await expect(aside.getByText("8 horas")).toBeVisible();
     await aside.getByRole("link", { name: "Inscrever-me" }).click();
 
-    await expect(page).toHaveURL(new RegExp(`/pt\\?course=${demoCourses.classroom.id}#contact$`));
-    await expect(field(page, "Curso de interesse")).toHaveValue(demoCourses.classroom.id);
+    await expect(page).toHaveURL(new RegExp(`/pt/courses/${demoCourses.classroom.slug}/register$`));
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Inscrição em IA na sala de aula" }),
+    ).toBeVisible();
   });
 
   test("tells search engines about its translation", async ({ page }) => {

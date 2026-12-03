@@ -45,6 +45,8 @@ export type CourseCard = {
   startsOn: string | null;
   /** Where it takes place, as the trainer wrote it. */
   location: string | null;
+  /** Every place is taken: the course takes no more registrations. */
+  isFullyBooked: boolean;
   area: AreaSummary;
   level: LevelSummary;
 };
