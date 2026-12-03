@@ -5,19 +5,24 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
+import { ModeSwitch } from "./mode-switch";
 import { UserMenu } from "./user-menu";
 
 /**
  * Header of the learner area. On inner pages it shows the way back (to the course list, or
- * to the course) instead of the logo, as on the phone mockups.
+ * to the course) instead of the logo, as on the phone mockups. A trainer gets the mode switch
+ * beneath the language and account buttons: here they are in trainee mode.
  */
 export function AppHeader({
   user,
   back,
+  trainerView = routes.trainer,
   className,
 }: {
   user: CurrentUser;
   back?: { href: string; label: string };
+  /** Where trainer mode opens: the back-office, or what this page shows as it is edited there. */
+  trainerView?: string;
   className?: string;
 }) {
   return (
@@ -49,6 +54,16 @@ export function AppHeader({
           <UserMenu name={user.fullName} email={user.email} role={user.role} area="learner" />
         </div>
       </div>
+      {user.role === "trainer" ? (
+        <div
+          className={cn(
+            "mx-auto flex w-full max-w-3xl justify-end pr-2 pb-2 pl-2 sm:pr-4",
+            className,
+          )}
+        >
+          <ModeSwitch mode="trainee" to={trainerView} />
+        </div>
+      ) : null}
     </header>
   );
 }

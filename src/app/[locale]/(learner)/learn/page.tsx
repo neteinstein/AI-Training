@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, EyeOff, MessagesSquare } from "lucide-react";
+import { ArrowRight, EyeOff, MessagesSquare } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/catalog/course-card";
@@ -57,18 +57,6 @@ export default async function LearnPage() {
         id="content"
         className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10"
       >
-        {isTrainer ? (
-          <div className="bg-highlight-tint flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl px-4 py-3 text-[0.9375rem]">
-            <p>{t("trainerNote")}</p>
-            <Link
-              href={routes.trainer}
-              className="text-highlight-foreground inline-flex min-h-11 items-center gap-1.5 font-semibold no-underline hover:underline"
-            >
-              <ArrowLeft aria-hidden="true" className="size-4" />
-              {t("backToBackOffice")}
-            </Link>
-          </div>
-        ) : null}
         <div className="flex flex-col gap-1">
           <p className="text-muted-foreground">
             {t("greeting", { name: user.fullName || user.email })}

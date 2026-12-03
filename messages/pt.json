@@ -147,8 +147,6 @@
     "askTeam": "Escreva à equipa de formação.",
     "askNew": "Resposta nova",
     "askPreview": "É aqui que os formandos escrevem aos formadores. Como formador, vê as mensagens deste curso no back-office.",
-    "trainerNote": "Está a ver a área de formando como um formando a vê. Aqui aparecem os cursos que gere; cada formando só vê aqueles em que está inscrito, e nenhum vê os rascunhos.",
-    "backToBackOffice": "Voltar ao back-office",
     "accessUntil": "Pode abrir os seus cursos até {date}, dois meses após o seu último dia de formação.",
     "accessEndedTitle": "O seu acesso terminou",
     "accessEndedText": "O acesso aos materiais dos cursos terminou a {date}, dois meses após o seu último dia de formação. Para fazer outro curso, contacte a equipa de formação.",
@@ -194,7 +192,6 @@
       "toAnswer": "{count, plural, one {# conversa por responder} other {# conversas por responder}}",
       "role": "Formador",
       "account": "A minha conta",
-      "learnerArea": "Ver como formando",
       "backup": "Cópia de segurança",
       "competitors": "Concorrência"
     },
@@ -1283,6 +1280,13 @@
     "signedInAs": "Sessão iniciada como",
     "backOffice": "Back-office",
     "learnerArea": "Os meus cursos",
+    "mode": {
+      "label": "Modo",
+      "trainee": "Modo formando",
+      "traineeHint": "A área de formando, como um formando a vê",
+      "trainer": "Modo formador",
+      "trainerHint": "O back-office, onde gere os seus cursos"
+    },
     "profile": "Dados pessoais",
     "name": "Nome",
     "email": "Email",

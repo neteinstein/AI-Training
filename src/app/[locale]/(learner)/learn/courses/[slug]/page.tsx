@@ -86,7 +86,11 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
 
   return (
     <>
-      <AppHeader user={user} back={{ href: routes.learn, label: t("backToCourses") }} />
+      <AppHeader
+        user={user}
+        back={{ href: routes.learn, label: t("backToCourses") }}
+        trainerView={routes.trainerCourseContent(course.id, previewEdition)}
+      />
 
       <div className="bg-muted">
         <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-3 px-5 py-5 sm:py-8">

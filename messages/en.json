@@ -147,8 +147,6 @@
     "askTeam": "Write to the training team.",
     "askNew": "New answer",
     "askPreview": "This is where learners write to the trainers. As a trainer, you see this course's messages in the back-office.",
-    "trainerNote": "You are viewing the learner area as a learner would. The courses you run are listed here; each learner only sees the ones they are enrolled in, and none sees drafts.",
-    "backToBackOffice": "Back to the back-office",
     "accessUntil": "You can open your courses until {date}, two months after your last training day.",
     "accessEndedTitle": "Your access has ended",
     "accessEndedText": "Access to the course materials ended on {date}, two months after your last training day. To take another course, get in touch with the training team.",
@@ -194,7 +192,6 @@
       "toAnswer": "{count, plural, one {# conversation to answer} other {# conversations to answer}}",
       "role": "Trainer",
       "account": "My account",
-      "learnerArea": "View as a learner",
       "backup": "Backup",
       "competitors": "Competitors"
     },
@@ -1283,6 +1280,13 @@
     "signedInAs": "Signed in as",
     "backOffice": "Back-office",
     "learnerArea": "My courses",
+    "mode": {
+      "label": "Mode",
+      "trainee": "Trainee mode",
+      "traineeHint": "The learner area, as a learner sees it",
+      "trainer": "Trainer mode",
+      "trainerHint": "The back-office, where you manage your courses"
+    },
     "profile": "Personal details",
     "name": "Name",
     "email": "Email",
