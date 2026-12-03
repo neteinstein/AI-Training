@@ -164,6 +164,7 @@ describe("backup data", () => {
       "quiz_questions",
       "quiz_options",
       "quiz_question_keys",
+      "competitors",
     ]);
     expect(ids(backup.tables.areas)).toContain(catalogue.areaId);
     expect(ids(backup.tables.levels)).toContain(catalogue.levelId);

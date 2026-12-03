@@ -22,3 +22,12 @@ and rebuilding from scratch"). Whenever the database changes:
   `database-schema` and `database-types` artifacts.
 - Update TECH.md ("Database and access rules") and `supabase/seed.sql` when what they describe
   changed.
+
+## Building trainings
+
+- Before planning or building any training course or training materials, always ask how long the training is. Trainings are normally 4 to 8 hours.
+- Then build the materials consolidated to that length: one agenda, deck, facilitator notes and handouts that fit the stated hours, not a multi-week series.
+
+## Competitor research
+
+- Only courses held in Portugal, or online in European Portuguese. Never add Brazilian courses.

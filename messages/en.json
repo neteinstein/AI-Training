@@ -195,7 +195,8 @@
       "role": "Trainer",
       "account": "My account",
       "learnerArea": "View as a learner",
-      "backup": "Backup"
+      "backup": "Backup",
+      "competitors": "Competitors"
     },
     "breadcrumb": "You are here",
     "common": {
@@ -836,6 +837,75 @@
       "preparing": "Preparing the backup. The download starts in a moment and carries on in your browser.",
       "failed": "The backup could not be made. Please try again.",
       "tooLarge": "With the uploaded files, the backup would be over 4 GB. Download it without the files."
+    },
+    "competitors": {
+      "title": "Competitors",
+      "lead": "Other courses on the same subjects, with what each one's page says. Use it to compare length, price, certification and what each course covers.",
+      "new": "Add competitor",
+      "edit": "Edit competitor",
+      "empty": "No competitors yet. Add the first one.",
+      "created": "Competitor added.",
+      "deleted": "Competitor deleted.",
+      "deleteTitle": "Delete {name}?",
+      "deleteText": "This removes the course and everything written about it. It cannot be undone.",
+      "tabsLabel": "Sectors",
+      "all": "All ({count})",
+      "provider": "Provider",
+      "courseTitle": "Course",
+      "url": "Course page",
+      "urlHelp": "The address the details were taken from.",
+      "openPage": "Open the course page",
+      "source": "Where the details come from",
+      "sources": {
+        "page": "The course's own page",
+        "notes": "Notes (the page could not be read)"
+      },
+      "fromNotes": "From notes: check the page",
+      "checkedOn": "Checked on",
+      "checkedOnHelp": "The day the details were read.",
+      "checkedOnValue": "Checked on {date}",
+      "hours": "Total hours",
+      "hoursHelp": "A number, for comparing (for example, 7 or 7.5). Details go under Workload.",
+      "hoursValue": "{hours, plural, one {# hour} other {# hours}}",
+      "detailsTitle": "What the page says",
+      "detailsHelp": "Write what the course's page says. Leave a field empty when it does not say.",
+      "fields": {
+        "format": "Format",
+        "workload": "Workload",
+        "schedule": "Schedule",
+        "price": "Price",
+        "funding": "Funding",
+        "certification": "Certification",
+        "audience": "Audience and entry requirements",
+        "topics": "Topics",
+        "approach": "Teaching approach",
+        "assessment": "Assessment",
+        "next_edition": "Next edition"
+      },
+      "coverageTitle": "What it covers",
+      "coverageHelp": "Whether the course's page says it covers each subject.",
+      "coverage": {
+        "covers_data_protection": "Data protection (GDPR)",
+        "covers_ai_act": "EU AI Act",
+        "covers_medical_devices": "Medical device rules",
+        "covers_patient_communication": "Talking with patients",
+        "covers_hands_on_prompting": "Hands-on prompting",
+        "covers_workflow": "Putting AI into everyday work"
+      },
+      "coverageValues": {
+        "yes": "Yes",
+        "partial": "Partly",
+        "no": "No",
+        "notStated": "Not stated"
+      },
+      "sector": "Sector",
+      "sectors": {
+        "health": "Health",
+        "education": "Education",
+        "law": "Law",
+        "other": "Other"
+      },
+      "sectorTab": "{name} ({count})"
     }
   },
   "Nav": {
