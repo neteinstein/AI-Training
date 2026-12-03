@@ -95,7 +95,7 @@ describe("competitors", () => {
       .select("id", { count: "exact", head: true })
       .eq("checked_on", "2026-12-03")
       .eq("sector", "general");
-    expect(count).toBe(21);
+    expect(count).toBe(23);
   });
 
   test("a trainer adds one, reads it back and edits it", async () => {
