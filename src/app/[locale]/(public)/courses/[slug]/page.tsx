@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AreaChip } from "@/components/catalog/area-chip";
 import { CourseCard } from "@/components/catalog/course-card";
+import { FullyBookedBadge } from "@/components/catalog/fully-booked-badge";
 import { LevelGlyph } from "@/components/catalog/level-glyph";
 import { container } from "@/components/layout/container";
 import { Markdown } from "@/components/markdown/markdown";
@@ -76,6 +77,7 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
       <header className="mb-4 flex flex-col gap-4 md:mb-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           <AreaChip area={course.area} size="md" />
+          {course.isFullyBooked ? <FullyBookedBadge /> : null}
           <span className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold">
             <LevelGlyph step={course.level.step} />
             {course.level.name}
@@ -135,7 +137,9 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
         >
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-2xl leading-tight">{t("joinTitle")}</h2>
-            <p className="text-muted-foreground text-[0.9375rem] leading-[1.55]">{t("joinText")}</p>
+            <p className="text-muted-foreground text-[0.9375rem] leading-[1.55]">
+              {course.isFullyBooked ? t("fullyBookedText") : t("joinText")}
+            </p>
           </div>
           {course.upcomingEditions.length > 0 ? (
             <div className="flex flex-col gap-2">
@@ -162,9 +166,15 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
               </ul>
             </div>
           ) : null}
-          <Link href={routes.requestInfo(course.id)} className={buttonClass()}>
-            {t("joinAction")}
-          </Link>
+          {course.isFullyBooked ? (
+            <button type="button" disabled className={buttonClass()}>
+              {t("fullyBooked")}
+            </button>
+          ) : (
+            <Link href={routes.courseRegister(course.slug)} className={buttonClass()}>
+              {t("joinAction")}
+            </Link>
+          )}
           <div className="border-border flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t pt-4 text-[0.9375rem]">
             <span className="text-muted-foreground">{t("haveInvite")}</span>
             <Link

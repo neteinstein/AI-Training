@@ -351,7 +351,7 @@ test.describe("information requests", () => {
 
       // Back among the requests, it is now under "invited", linked to the new account.
       await page
-        .getByRole("link", { name: "Pedidos de informação" })
+        .getByRole("link", { name: "Pedidos e inscrições" })
         .filter({ visible: true })
         .first()
         .click();

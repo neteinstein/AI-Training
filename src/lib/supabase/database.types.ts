@@ -391,8 +391,10 @@ export type Database = {
           description_pt: string | null;
           duration_hours: number | null;
           id: string;
+          is_fully_booked: boolean;
           level_id: string;
           location: string | null;
+          max_registrations: number | null;
           published_at: string | null;
           slug: string;
           sort_order: number;
@@ -412,8 +414,10 @@ export type Database = {
           description_pt?: string | null;
           duration_hours?: number | null;
           id?: string;
+          is_fully_booked?: boolean;
           level_id: string;
           location?: string | null;
+          max_registrations?: number | null;
           published_at?: string | null;
           slug: string;
           sort_order?: number;
@@ -432,8 +436,10 @@ export type Database = {
           description_pt?: string | null;
           duration_hours?: number | null;
           id?: string;
+          is_fully_booked?: boolean;
           level_id?: string;
           location?: string | null;
+          max_registrations?: number | null;
           published_at?: string | null;
           slug?: string;
           sort_order?: number;
@@ -601,47 +607,56 @@ export type Database = {
       info_requests: {
         Row: {
           area_id: string | null;
+          birth_date: string | null;
           course_id: string | null;
           created_at: string;
           email: string;
           handled_at: string | null;
           handled_by: string | null;
           id: string;
+          kind: string;
           locale: string;
           message: string | null;
           name: string;
           organisation: string | null;
+          phone: string | null;
           status: Database["public"]["Enums"]["request_status"];
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           area_id?: string | null;
+          birth_date?: string | null;
           course_id?: string | null;
           created_at?: string;
           email: string;
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          kind?: string;
           locale?: string;
           message?: string | null;
           name: string;
           organisation?: string | null;
+          phone?: string | null;
           status?: Database["public"]["Enums"]["request_status"];
           updated_at?: string;
         };
         Update: {
           area_id?: string | null;
+          birth_date?: string | null;
           course_id?: string | null;
           created_at?: string;
           email?: string;
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          kind?: string;
           locale?: string;
           message?: string | null;
           name?: string;
           organisation?: string | null;
+          phone?: string | null;
           status?: Database["public"]["Enums"]["request_status"];
           updated_at?: string;
         };
@@ -1168,6 +1183,18 @@ export type Database = {
       };
     };
     Functions: {
+      add_course_registration: {
+        Args: {
+          p_birth_date: string;
+          p_course_id: string;
+          p_email: string;
+          p_locale: string;
+          p_name: string;
+          p_phone: string;
+          p_school: string;
+        };
+        Returns: string;
+      };
       answer_conversation: {
         Args: { message: string; target_conversation_id: string };
         Returns: string;

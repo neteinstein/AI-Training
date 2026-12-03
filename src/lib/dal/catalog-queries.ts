@@ -90,6 +90,7 @@ export function toCourseCard(
     durationHours: row.duration_hours,
     startsOn: row.starts_on,
     location: row.location,
+    isFullyBooked: row.is_fully_booked,
     area,
     level,
   };

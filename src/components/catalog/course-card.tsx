@@ -6,6 +6,7 @@ import type { CourseCard as Course } from "@/lib/dal/types";
 import { cn } from "@/lib/utils";
 import { AreaChip } from "./area-chip";
 import { CourseWhenWhere } from "./course-when-where";
+import { FullyBookedBadge } from "./fully-booked-badge";
 import { LevelGlyph } from "./level-glyph";
 
 /** Level and duration, as shown at the bottom of a card and in a course header. */
@@ -53,7 +54,10 @@ export function CourseCard({
         className,
       )}
     >
-      <AreaChip area={course.area} className="self-start" />
+      <span className="flex flex-wrap items-center justify-between gap-2">
+        <AreaChip area={course.area} />
+        {course.isFullyBooked ? <FullyBookedBadge /> : null}
+      </span>
       <span className="flex flex-col gap-2">
         <Heading className="font-heading group-hover:text-primary text-[1.375rem] leading-tight transition-colors">
           {course.title}

@@ -11,6 +11,7 @@ import { htmlLang } from "@/config/site";
 import { changeRequestStatus, removeRequest } from "@/features/requests/trainer-actions";
 import { Link } from "@/i18n/navigation";
 import { requireGlobalTrainer } from "@/lib/dal/session";
+import { dayToDate } from "@/lib/dates";
 import { fetchTrainerRequests } from "@/lib/dal/trainer-queries";
 import type { RequestStatus } from "@/lib/dal/types";
 import { routes } from "@/lib/routes";
@@ -89,6 +90,9 @@ export default async function RequestsPage({ searchParams }: Props) {
                   </a>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  {request.kind === "registration" ? (
+                    <Chip tone="good">{t("requests.registration")}</Chip>
+                  ) : null}
                   {request.account ? (
                     <Chip tone={request.account.isPending ? "attention" : "good"}>
                       {t(
@@ -117,9 +121,36 @@ export default async function RequestsPage({ searchParams }: Props) {
                     <dd className="font-medium break-words">{request.area.name}</dd>
                   </>
                 ) : null}
+                {request.birthDate ? (
+                  <>
+                    <dt className="text-muted-foreground">{t("requests.birthDate")}</dt>
+                    <dd>
+                      <time dateTime={request.birthDate}>
+                        {format.dateTime(dayToDate(request.birthDate), {
+                          dateStyle: "long",
+                          timeZone: "UTC",
+                        })}
+                      </time>
+                    </dd>
+                  </>
+                ) : null}
+                {request.phone ? (
+                  <>
+                    <dt className="text-muted-foreground">{t("requests.phone")}</dt>
+                    <dd>
+                      <a href={`tel:${request.phone.replace(/[^\d+]/g, "")}`}>{request.phone}</a>
+                    </dd>
+                  </>
+                ) : null}
                 {request.organisation ? (
                   <>
-                    <dt className="text-muted-foreground">{t("requests.organisation")}</dt>
+                    <dt className="text-muted-foreground">
+                      {t(
+                        request.kind === "registration"
+                          ? "requests.school"
+                          : "requests.organisation",
+                      )}
+                    </dt>
                     <dd className="break-words">{request.organisation}</dd>
                   </>
                 ) : null}

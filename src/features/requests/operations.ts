@@ -27,11 +27,26 @@ export type InfoRequestInput = {
 
 export type SubmitResult = "stored" | "rate_limited" | "failed";
 
-export async function submitInfoRequest(
+/** A registration for a course, from the course's registration form. */
+export type RegistrationInput = {
+  courseId: string;
+  name: string;
+  /** YYYY-MM-DD. */
+  birthDate: string;
+  email: string;
+  phone: string;
+  school?: string;
+  locale: Locale;
+};
+
+/** "full": every place is taken. "closed": the course is not on the public site. */
+export type RegistrationResult = SubmitResult | "full" | "closed";
+
+/** The limits every public form shares, counted over requests and registrations together. */
+async function withinLimits(
   admin: Client,
-  input: InfoRequestInput,
-): Promise<SubmitResult> {
-  const email = input.email.trim().toLowerCase();
+  email: string,
+): Promise<"ok" | "rate_limited" | "failed"> {
   const now = Date.now();
   const dayAgo = new Date(now - 24 * 60 * 60 * 1000).toISOString();
   const hourAgo = new Date(now - 60 * 60 * 1000).toISOString();
@@ -50,6 +65,16 @@ export async function submitInfoRequest(
   if (sameEmail.error || everyone.error) return "failed";
   if ((sameEmail.count ?? 0) >= MAX_REQUESTS_PER_EMAIL_PER_DAY) return "rate_limited";
   if ((everyone.count ?? 0) >= MAX_REQUESTS_PER_HOUR) return "rate_limited";
+  return "ok";
+}
+
+export async function submitInfoRequest(
+  admin: Client,
+  input: InfoRequestInput,
+): Promise<SubmitResult> {
+  const email = input.email.trim().toLowerCase();
+  const limits = await withinLimits(admin, email);
+  if (limits !== "ok") return limits;
 
   // Only keep a course reference that points at a course on the public site.
   let courseId: string | null = null;
@@ -80,6 +105,33 @@ export async function submitInfoRequest(
     locale: input.locale,
   });
   return error ? "failed" : "stored";
+}
+
+/**
+ * Stores a registration, with the secret-key client. The database counts the places and stores
+ * it in one step (add_course_registration), so two people cannot both take the last place.
+ */
+export async function submitRegistration(
+  admin: Client,
+  input: RegistrationInput,
+): Promise<RegistrationResult> {
+  if (!isUuid(input.courseId)) return "closed";
+  const email = input.email.trim().toLowerCase();
+  const limits = await withinLimits(admin, email);
+  if (limits !== "ok") return limits;
+
+  const { data, error } = await admin.rpc("add_course_registration", {
+    p_course_id: input.courseId,
+    p_name: input.name,
+    p_email: email,
+    p_birth_date: input.birthDate,
+    p_phone: input.phone,
+    p_school: input.school ?? "",
+    p_locale: input.locale,
+  });
+  if (error) return "failed";
+  if (data === "stored" || data === "full" || data === "closed") return data;
+  return "failed";
 }
 
 /**

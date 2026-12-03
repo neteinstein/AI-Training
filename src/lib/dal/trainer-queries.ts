@@ -203,6 +203,9 @@ export type TrainerCourse = {
   /** YYYY-MM-DD. Null only for courses created before the field existed. */
   startsOn: string | null;
   location: string | null;
+  /** The most registrations the course takes, or null for no limit. */
+  maxRegistrations: number | null;
+  isFullyBooked: boolean;
   publishedAt: string | null;
   updatedAt: string;
   learnerCount: number;
@@ -236,6 +239,8 @@ export async function fetchTrainerCourse(
     durationHours: row.duration_hours,
     startsOn: row.starts_on,
     location: row.location,
+    maxRegistrations: row.max_registrations,
+    isFullyBooked: row.is_fully_booked,
     publishedAt: row.published_at,
     updatedAt: row.updated_at,
     learnerCount: countOf(row.enrollments),
@@ -809,9 +814,16 @@ export async function fetchTrainerUser(client: Client, id: string): Promise<Trai
 
 export type TrainerRequest = {
   id: string;
+  /** "registration": sent from a course's registration form; "info": any other request. */
+  kind: "info" | "registration";
   name: string;
   email: string;
+  /** For a registration: the school, when given. */
   organisation: string;
+  /** Registrations only: YYYY-MM-DD. */
+  birthDate: string | null;
+  /** Registrations only. */
+  phone: string | null;
   message: string;
   /** Language the person used on the site: invitations to them default to it. */
   locale: Locale;
@@ -859,9 +871,12 @@ export async function fetchTrainerRequests(
 
   return rows.map((row) => ({
     id: row.id,
+    kind: row.kind === "registration" ? "registration" : "info",
     name: row.name,
     email: row.email,
     organisation: row.organisation ?? "",
+    birthDate: row.birth_date,
+    phone: row.phone,
     message: row.message ?? "",
     locale: toLocale(row.locale),
     status: row.status,

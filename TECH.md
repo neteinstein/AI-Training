@@ -533,6 +533,19 @@ All access rules live in the database, in `supabase/migrations`:
   be deleted, only unlisted.
 - `competitors` (other courses on the same subjects, by sector) is read and changed by global
   trainers only; assigned trainers, learners and visitors get nothing.
+- **Information requests and registrations** are rows of `info_requests`, which only the
+  server writes, with the secret key, after validating the form and applying its rate limits
+  (`src/features/requests`). Global trainers read and handle them; nobody else reads them. A
+  registration (`kind = 'registration'`) comes from a course's registration form
+  (`/courses/[slug]/register`) and also holds a date of birth and a phone number, and the school
+  in `organisation`. It is stored through `add_course_registration`, which the server alone may
+  call: it locks the course's row, counts the places taken and stores the registration, or
+  answers `full` (or `closed` for a course that is not published), so two people cannot take the
+  last place. A course may set `max_registrations`; the registrations that count are those not
+  archived, so archiving or deleting one gives its place back. `courses.is_fully_booked` says
+  whether a course is full: triggers on `courses` and `info_requests` keep it up to date and
+  nobody can set it by hand. Visitors read it with the rest of a published course, which is how
+  the public site shows "fully booked" without reading any request.
 - Uploaded files sit in a private bucket; a learner can only fetch files that belong to a
   published material of a course they may open.
 - What a learner has opened is kept in `material_progress`, one row per person and material.

@@ -20,6 +20,7 @@ const CLIENT_NAMESPACES = [
   "Catalog",
   "Materials",
   "Request",
+  "Register",
   "Account",
 ] as const;
 
