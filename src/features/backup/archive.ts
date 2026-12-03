@@ -180,6 +180,8 @@ data/     Uma lista JSON por tabela da base de dados, com todas as colunas, tal 
           curso, e as mensagens trocadas entre formandos e formadores, também só quando
           as pessoas foram incluídas. São dados pessoais: guarde a cópia num lugar seguro
           e apague-a quando já não for precisa.
+          course_consultants, course_feedback: os consultores que reveem cada curso e os
+          comentários que escreveram sobre o conteúdo, também só com as pessoas.
 files/    Os ficheiros carregados, numa pasta por curso, com o nome original. Em
           manifest.json, "files" diz a que material pertence cada um (storagePath é o
           materials.storage_path), e "missingFiles" os que faltavam no armazenamento.
@@ -209,6 +211,8 @@ data/     One JSON list per database table, with every column, exactly as stored
           course, and the messages between learners and trainers, also only when people
           were included. This is personal data: keep the backup somewhere safe and delete
           it once it is no longer needed.
+          course_consultants, course_feedback: the consultants who review each course and
+          the feedback they wrote on its content, also only with the people.
 files/    The uploaded files, one folder per course, under their original names. In
           manifest.json, "files" says which material each one belongs to (storagePath is
           materials.storage_path), and "missingFiles" lists any that storage did not have.

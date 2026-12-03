@@ -26,6 +26,19 @@ export async function coursesRunBy(
   return new Set(data.map((row) => row.course_id));
 }
 
+/**
+ * The courses a consultant was given to look at and comment on. Only meant for someone who is a
+ * consultant now: a row of someone who is not counts for nothing in the database's rules.
+ */
+export async function coursesConsultedBy(client: Client, userId: string): Promise<Set<string>> {
+  const { data, error } = await client
+    .from("course_consultants")
+    .select("course_id")
+    .eq("user_id", userId);
+  if (error) throw new Error(`course consultants: ${error.message}`);
+  return new Set(data.map((row) => row.course_id));
+}
+
 /** Whether a course is among those `coursesRunBy` gave. */
 export const runsCourse = (run: Set<string> | null, courseId: string): boolean =>
   run === null || run.has(courseId);

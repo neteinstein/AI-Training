@@ -52,6 +52,8 @@ export const PRIMARY_KEYS: Record<BackupTable, readonly string[]> = {
   course_trainers: ["course_id", "user_id"],
   conversations: ["id"],
   conversation_messages: ["id"],
+  course_consultants: ["course_id", "user_id"],
+  course_feedback: ["id"],
 };
 
 export type Reference = {
@@ -141,6 +143,18 @@ export const REFERENCES: readonly Reference[] = [
     parent: "profiles",
     onDelete: "set null",
   },
+  { table: "course_consultants", columns: ["course_id"], parent: "courses", onDelete: "cascade" },
+  { table: "course_consultants", columns: ["user_id"], parent: "profiles", onDelete: "cascade" },
+  {
+    table: "course_consultants",
+    columns: ["created_by"],
+    parent: "profiles",
+    onDelete: "set null",
+  },
+  { table: "course_feedback", columns: ["course_id"], parent: "courses", onDelete: "cascade" },
+  { table: "course_feedback", columns: ["material_id"], parent: "materials", onDelete: "cascade" },
+  { table: "course_feedback", columns: ["author_id"], parent: "profiles", onDelete: "set null" },
+  { table: "course_feedback", columns: ["resolved_by"], parent: "profiles", onDelete: "set null" },
 ];
 
 export type Tables = Partial<Record<BackupTable, BackupRow[]>>;
@@ -389,7 +403,7 @@ export type RestoreReport = {
     existing: number;
     /** Already there under another id: the backup's rows for them were attached to it. */
     merged: Array<{ email: string; backupId: string; id: string }>;
-    /** Existing accounts made trainers, because the backup says they were. */
+    /** Existing accounts made trainers or consultants, because the backup says they were. */
     promoted: string[];
   };
   /** Starter levels with the slug of one in the backup, replaced by it (they were unused). */
@@ -425,6 +439,8 @@ const PEOPLE_ROWS = [
   "course_trainers",
   "conversations",
   "conversation_messages",
+  "course_consultants",
+  "course_feedback",
 ] as const;
 
 /** Rows per request, and roughly the most text per request, so no request grows too large. */
@@ -596,6 +612,8 @@ export async function restoreBackup(
   const toCreate: BackupRow[] = [];
   const toPromote: string[] = [];
   const promotedScope = new Map<string, "global" | "assigned">();
+  /** Existing learners the backup has as consultants. */
+  const toConsultants: string[] = [];
   let existingAccounts = 0;
   const merged: RestoreReport["accounts"]["merged"] = [];
   if (backupProfiles.length > 0) {
@@ -619,6 +637,10 @@ export async function restoreBackup(
       if (profile.role === "trainer" && there.role !== "trainer") {
         toPromote.push(there.id as string);
         promotedScope.set(there.id as string, scopeOf(profile));
+      }
+      // Nor a consultant's: only a learner is made one again.
+      if (profile.role === "consultant" && there.role === "learner") {
+        toConsultants.push(there.id as string);
       }
     }
   }
@@ -693,7 +715,7 @@ export async function restoreBackup(
       record(table, writable, rows.length);
     }
     report.accounts.created = toCreate.map(accountOf);
-    report.accounts.promoted = toPromote;
+    report.accounts.promoted = [...toPromote, ...toConsultants];
     report.files.uploaded = manifest.files.filter((file) => restorable.has(file.materialId)).length;
     return report;
   }
@@ -759,8 +781,9 @@ export async function restoreBackup(
       const ids = toPromote.filter((id) => promotedScope.get(id) === scope);
       await updateByIds(db, "profiles", { role: "trainer", trainer_scope: scope }, ids);
     }
+    await updateByIds(db, "profiles", { role: "consultant" }, toConsultants);
     report.accounts.created = toCreate.map(accountOf);
-    report.accounts.promoted = toPromote;
+    report.accounts.promoted = [...toPromote, ...toConsultants];
     record("profiles", toCreate.length, tables.profiles.length);
   }
 

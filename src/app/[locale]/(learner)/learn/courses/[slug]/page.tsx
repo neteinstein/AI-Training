@@ -20,12 +20,14 @@ import { MaterialIcon } from "@/components/materials/kind";
 import { ProgressBar } from "@/components/materials/progress-bar";
 import { materialMeta } from "@/components/materials/meta";
 import { htmlLang } from "@/config/site";
+import { FeedbackPanel } from "@/features/feedback/feedback-panel";
 import { Link } from "@/i18n/navigation";
 import {
   fetchCourseTrainerNames,
   fetchCoursesWithNewAnswers,
 } from "@/lib/dal/conversation-queries";
-import { fetchCourseContent } from "@/lib/dal/learner-queries";
+import { fetchMyFeedback } from "@/lib/dal/feedback-queries";
+import { fetchCourseContent, isPreviewer } from "@/lib/dal/learner-queries";
 import { requireUser } from "@/lib/dal/session";
 import type { MaterialItem } from "@/lib/dal/types";
 import { formatDays } from "@/lib/dates";
@@ -35,7 +37,7 @@ import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[locale]/learn/courses/[slug]">;
 
-/** `asked` is the page's query: a trainer may name the edition whose view they want. */
+/** `asked` is the page's query: a trainer or consultant may name the edition whose view they want. */
 async function loadCourse(params: Props["params"], asked?: Props["searchParams"]) {
   const { slug } = await params;
   const locale = await getLocale();
@@ -61,16 +63,20 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
   const tm = await getTranslations("Materials");
   const format = await getFormatter();
   const { course, modules, edition, editions, progress } = content;
+  // A trainer or consultant looks at the course; a consultant also writes feedback on it.
+  const previewing = isPreviewer(user);
   const isTrainer = user.role === "trainer";
-  // A trainer's links keep the edition being previewed; a learner's never name one.
-  const previewEdition = isTrainer ? edition?.id : undefined;
+  const isConsultant = user.role === "consultant";
+  // A previewer's links keep the edition being previewed; a learner's never name one.
+  const previewEdition = previewing ? edition?.id : undefined;
   const editionDays = edition ? formatDays(format, edition.startsOn, edition.endsOn) : null;
   const editionName = (id: string) => editions.find((entry) => entry.id === id)?.name ?? "";
   // Who teaches the course, and whether they have answered since the learner last looked.
-  // (A trainer has no conversation of their own: they answer in the back-office.)
-  const [trainers, newAnswers] = await Promise.all([
-    fetchCourseTrainerNames(supabase, course.id),
-    isTrainer ? new Set<string>() : fetchCoursesWithNewAnswers(supabase, user.id),
+  // (A trainer or consultant has no conversation of their own.) A consultant's own feedback.
+  const [trainers, newAnswers, feedback] = await Promise.all([
+    previewing ? [] : fetchCourseTrainerNames(supabase, course.id),
+    previewing ? new Set<string>() : fetchCoursesWithNewAnswers(supabase, user.id),
+    isConsultant ? fetchMyFeedback(supabase, user.id, course.id, locale) : [],
   ]);
   const trainerNames = format.list(
     trainers.map((trainer) => trainer.name),
@@ -126,9 +132,22 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
         id="content"
         className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 pt-5 pb-8"
       >
-        {isTrainer ? (
+        {previewing ? (
           <div className="bg-highlight-tint mb-2 flex flex-col gap-2 rounded-2xl px-4 py-3 text-[0.9375rem]">
-            <p>{edition ? t("previewNoteEdition", { name: edition.name }) : t("previewNote")}</p>
+            <p>
+              {isConsultant
+                ? edition
+                  ? t("reviewNoteEdition", { name: edition.name })
+                  : t("reviewNote")
+                : edition
+                  ? t("previewNoteEdition", { name: edition.name })
+                  : t("previewNote")}
+            </p>
+            {isConsultant ? (
+              <a href="#feedback" className="text-primary self-start font-semibold">
+                {t("reviewFeedbackLink")}
+              </a>
+            ) : null}
             {/* With a single edition every learner sees the same. */}
             {editions.length > 1 ? (
               <nav aria-label={t("previewEdition")} className="flex flex-wrap items-center gap-2">
@@ -157,9 +176,10 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
 
         {/*
           The way to the trainers: a learner's own conversation. A trainer gets the same card as
-          a note, with no link: they answer in the back-office, which the mode switch opens.
+          a note, with no link: they answer in the back-office, which the mode switch opens. A
+          consultant has none: they write feedback, below the modules.
         */}
-        {isTrainer ? (
+        {isConsultant ? null : isTrainer ? (
           <div className="border-border bg-card mb-2 flex items-center gap-3 rounded-2xl border px-4 py-3">
             <span
               aria-hidden="true"
@@ -259,8 +279,8 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                       href={routes.learnMaterial(slug, material.id, previewEdition)}
                       material={material}
                       onlyIn={
-                        // Looking at the whole course, a trainer is told what only one edition has.
-                        isTrainer && !edition && material.editionId
+                        // Looking at the whole course, a previewer is told what only one edition has.
+                        previewing && !edition && material.editionId
                           ? t("onlyIn", { name: editionName(material.editionId) })
                           : undefined
                       }
@@ -281,6 +301,12 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
             ) : null}
           </details>
         ))}
+
+        {isConsultant ? (
+          <div className="mt-4">
+            <FeedbackPanel courseId={course.id} slug={slug} items={feedback} />
+          </div>
+        ) : null}
       </main>
     </>
   );

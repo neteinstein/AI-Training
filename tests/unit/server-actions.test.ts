@@ -50,6 +50,7 @@ describe("server actions", () => {
     "features/account/actions.ts": "signed-in", // a person's own details
     "features/quizzes/actions.ts": "signed-in", // handing in a quiz; the database decides whose
     "features/conversations/actions.ts": "signed-in", // a learner's message; the database decides whose course
+    "features/feedback/actions.ts": "signed-in", // a consultant's feedback; the database decides whose course
     "features/catalog/actions.ts": "trainer",
     "features/competitors/actions.ts": "trainer",
     "features/courses/actions.ts": "trainer",
@@ -59,6 +60,7 @@ describe("server actions", () => {
     "features/users/actions.ts": "trainer",
     "features/requests/trainer-actions.ts": "trainer",
     "features/conversations/trainer-actions.ts": "trainer",
+    "features/feedback/trainer-actions.ts": "trainer",
   };
 
   test("every file of actions has a declared audience", () => {
@@ -84,8 +86,17 @@ describe("server actions", () => {
     "features/catalog/actions.ts": "all",
     "features/users/actions.ts": "all",
     "features/requests/trainer-actions.ts": "all",
-    "features/courses/actions.ts": ["saveCourseTrainers", "removeCourse", "reorderCourse"],
-    "features/enrollments/actions.ts": ["saveUserCourses", "setTrainerCourseAccess"],
+    "features/courses/actions.ts": [
+      "saveCourseTrainers",
+      "saveCourseConsultants",
+      "removeCourse",
+      "reorderCourse",
+    ],
+    "features/enrollments/actions.ts": [
+      "saveUserCourses",
+      "setTrainerCourseAccess",
+      "setConsultantCourseAccess",
+    ],
   };
 
   test("platform-wide actions are kept to global trainers", () => {

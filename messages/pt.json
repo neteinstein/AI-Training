@@ -152,7 +152,15 @@
     "dataKeptUntil": "A sua conta e os respetivos dados serão apagados depois de {date}, um ano após o seu último dia de formação.",
     "dataKeptUntilRemoved": "A sua conta e os respetivos dados serão apagados depois de {date}, a menos que entretanto seja inscrito(a) num curso.",
     "trainerOnly": "Só para formadores",
-    "trainerOnlyNote": "Os formandos não veem este material. Aparece-lhe por ser formador."
+    "trainerOnlyNote": "Os formandos não veem este material. Aparece-lhe por ser formador.",
+    "reviewTitle": "Cursos para rever",
+    "reviewIntro": "Pediram-lhe que revisse estes cursos. Abra um para ver todo o conteúdo, incluindo rascunhos e materiais para formadores, e escreva o que pensa: sobre o curso inteiro ou sobre cada material.",
+    "reviewEmptyTitle": "Ainda não tem cursos para rever",
+    "reviewEmptyText": "Quando a equipa de formação lhe der um curso para rever, aparece aqui.",
+    "reviewNote": "Está a rever este curso: vê todo o conteúdo, incluindo o que os formandos ainda não veem. Nada do que fizer aqui o altera.",
+    "reviewNoteEdition": "Está a rever este curso como o vê um formando da edição «{name}», mais o que ainda está oculto. Nada do que fizer aqui o altera.",
+    "reviewFeedbackLink": "Escrever comentários sobre o curso",
+    "trainerOnlyNoteConsultant": "Os formandos não veem este material. Aparece-lhe por estar a rever este curso."
   },
   "Conversation": {
     "title": "Mensagens",
@@ -173,6 +181,25 @@
     "failed": "Não foi possível enviar a mensagem. Tente novamente.",
     "gone": "Já não é possível escrever sobre este curso.",
     "trainersAnswer": "Os formadores respondem às mensagens no back-office."
+  },
+  "Feedback": {
+    "headingCourse": "Comentários sobre o curso",
+    "headingMaterial": "Comentários sobre este material",
+    "whoSees": "Só os formadores do curso leem o que escrever aqui. Marcam cada comentário quando o tiverem tratado.",
+    "labelCourse": "O que pensa do curso?",
+    "labelMaterial": "O que pensa deste material?",
+    "send": "Enviar comentário",
+    "sent": "Comentário enviado. Obrigado.",
+    "failed": "Não foi possível enviar o comentário. Tente novamente.",
+    "gone": "Já não é possível rever este curso ou material.",
+    "denied": "Só os consultores escrevem comentários sobre um curso.",
+    "yours": "{count, plural, one {Os seus comentários (#)} other {Os seus comentários (#)}}",
+    "open": "Por tratar",
+    "resolved": "Tratado",
+    "aboutCourse": "Sobre o curso inteiro",
+    "takeBack": "Retirar",
+    "takenBack": "Comentário retirado.",
+    "cannotTakeBack": "Já não é possível retirar este comentário: os formadores já o trataram."
   },
   "Trainer": {
     "title": "Back-office",
@@ -340,7 +367,9 @@
         "details": "Detalhes",
         "content": "Conteúdo",
         "editions": "Edições",
-        "learners": "Formandos ({count})"
+        "learners": "Formandos ({count})",
+        "feedback": "Comentários",
+        "feedbackOpen": "Comentários ({count})"
       },
       "viewPublic": "Ver página pública",
       "titleField": "Título",
@@ -384,7 +413,16 @@
       "trainersSaved": "Formadores do curso atualizados.",
       "noTrainer": "Sem formador",
       "taughtBy": "Formadores: {names}",
-      "noneGiven": "Ainda não tem nenhum curso. Um formador global pode dar-lhe acesso aos cursos que vai acompanhar."
+      "noneGiven": "Ainda não tem nenhum curso. Um formador global pode dar-lhe acesso aos cursos que vai acompanhar.",
+      "consultants": "Consultores",
+      "consultantsHelp": "Quem revê este curso. Os consultores veem todo o conteúdo, não alteram nada, não veem nada sobre os formandos e escrevem comentários que aparecem no separador Comentários.",
+      "consultantsFeedbackLink": "Ver os comentários",
+      "consultantsLegend": "Consultores deste curso",
+      "saveConsultants": "Guardar consultores",
+      "consultantsSaved": "Consultores do curso atualizados.",
+      "noConsultants": "Ainda ninguém tem o papel de consultor.",
+      "inviteConsultant": "Convidar um consultor",
+      "openFeedback": "{count, plural, one {# comentário por tratar} other {# comentários por tratar}}"
     },
     "content": {
       "empty": "Este curso ainda não tem conteúdo. Comece por criar um módulo: os materiais ficam dentro de módulos.",
@@ -611,7 +649,8 @@
       "nothingToOpen": "A edição desta pessoa ainda não mostra nenhum material.",
       "inEdition": "Edição: {name}",
       "handedIn": "Entregue a {date} · melhor {best} · {attempts, plural, one {# tentativa} other {# tentativas}}",
-      "notHandedIn": "Por entregar"
+      "notHandedIn": "Por entregar",
+      "consultant": "Consultor"
     },
     "courseTrainers": {
       "title": "Formadores",
@@ -652,7 +691,8 @@
       "count": "{count, plural, one {# utilizador} other {# utilizadores}}",
       "role": {
         "learner": "Formando",
-        "trainer": "Formador"
+        "trainer": "Formador",
+        "consultant": "Consultor"
       },
       "pending": "Convite por aceitar",
       "courseCount": "{count, plural, =0 {Sem cursos} one {# curso} other {# cursos}}",
@@ -666,7 +706,7 @@
       "language": "Idioma",
       "languageHelp": "O email do convite e a plataforma aparecem neste idioma. A pessoa pode mudá-lo depois.",
       "roleLabel": "Papel",
-      "roleHelp": "Os formadores têm acesso ao back-office: os globais a tudo, os pontuais só aos cursos que lhes forem dados.",
+      "roleHelp": "Os formadores têm acesso ao back-office: os globais a tudo, os pontuais só aos cursos que lhes forem dados. Os consultores só reveem os cursos que lhes forem dados e escrevem comentários sobre eles.",
       "scopeLabel": "Acesso de formador",
       "scope": {
         "global": "Global",
@@ -735,7 +775,10 @@
       "accessUntil": "Acesso até {date}",
       "accessEnded": "Acesso terminado a {date}",
       "retention": "O acesso termina dois meses após o último dia de formação da pessoa, e a conta e todos os seus dados são apagados um ano depois desse dia: com as inscrições atuais, depois de {date}. Inscrevê-la numa edição posterior adia as duas datas.",
-      "retentionRemoved": "Esta pessoa não está em nenhum curso: a conta e todos os seus dados são apagados depois de {date}, um ano após ter sido retirada do seu último curso (ou, se nunca teve nenhum, um ano após a criação da conta). Inscrevê-la cancela-o."
+      "retentionRemoved": "Esta pessoa não está em nenhum curso: a conta e todos os seus dados são apagados depois de {date}, um ano após ter sido retirada do seu último curso (ou, se nunca teve nenhum, um ano após a criação da conta). Inscrevê-la cancela-o.",
+      "showConsultants": "Consultores",
+      "reviewCount": "{count, plural, =0 {Não revê cursos} one {Revê # curso} other {Revê # cursos}}",
+      "consultedCoursesHelp": "Um consultor vê todo o conteúdo dos cursos que lhe forem dados, não altera nada e escreve comentários para os formadores. Não vê nada sobre os formandos."
     },
     "requests": {
       "title": "Pedidos de informação",
@@ -920,6 +963,39 @@
       "notStated": "—",
       "notStatedLabel": "Não indicado",
       "sectorOf": "Setor: {name}"
+    },
+    "feedback": {
+      "title": "Comentários",
+      "lead": "O que os consultores deste curso escreveram sobre o conteúdo. Marque cada comentário como tratado depois de agir; o consultor vê que foi tratado.",
+      "whoReviews": "Escolher quem revê o curso",
+      "filter": "Que comentários mostrar",
+      "showOpen": "Por tratar",
+      "showAll": "Todos",
+      "empty": "Não há comentários por tratar.",
+      "emptyAll": "Ainda ninguém escreveu comentários sobre este curso.",
+      "listLabel": "Comentários sobre este curso",
+      "aboutCourse": "O curso inteiro",
+      "open": "Por tratar",
+      "resolved": "Tratado",
+      "byline": "{name}, {date}",
+      "removedAccount": "Conta removida",
+      "resolvedOn": "tratado a {date} por {name}",
+      "markResolved": "Marcar como tratado",
+      "reopen": "Voltar a abrir",
+      "deleteTitle": "Apagar este comentário?",
+      "deleteText": "O comentário sobre «{about}» é apagado de vez, também para o consultor que o escreveu.",
+      "resolvedNotice": "Marcado como tratado.",
+      "reopenedNotice": "Voltou a ficar por tratar.",
+      "deleted": "Comentário apagado."
+    },
+    "courseConsultants": {
+      "reviews": "Revê",
+      "give": "Dar para rever",
+      "take": "Retirar",
+      "giveCourse": "Dar «{course}» para rever",
+      "takeCourse": "Retirar «{course}»",
+      "given": "Curso dado para rever.",
+      "taken": "Curso retirado."
     }
   },
   "Nav": {
@@ -1301,7 +1377,8 @@
       "questions": "Perguntas",
       "missing": "Falta responder a esta pergunta.",
       "scoreNote": "Em baixo vê, pergunta a pergunta, o que escolheu e o que estava certo.",
-      "count": "{count, plural, one {# pergunta} other {# perguntas}}"
+      "count": "{count, plural, one {# pergunta} other {# perguntas}}",
+      "trialConsultant": "Como revisor, pode experimentar o questionário e ver as respostas: nada fica registado."
     }
   },
   "Account": {

@@ -11,6 +11,7 @@ import {
   fetchCoursesToPreview,
   fetchLearnerAccess,
   fetchMyCourses,
+  isPreviewer,
 } from "@/lib/dal/learner-queries";
 import { requireUser } from "@/lib/dal/session";
 import { dayToDate } from "@/lib/dates";
@@ -27,10 +28,12 @@ export default async function LearnPage() {
   const user = await requireUser(locale);
   const t = await getTranslations("Learn");
   const supabase = await createSupabaseServerClient();
-  const isTrainer = user.role === "trainer";
+  // A trainer or a consultant: they look at courses rather than take them.
+  const previewing = isPreviewer(user);
+  const isConsultant = user.role === "consultant";
   const format = await getFormatter();
   // Two months after their last training day, a learner's access ends (the database decides).
-  const access = isTrainer ? null : await fetchLearnerAccess(supabase, user.id);
+  const access = previewing ? null : await fetchLearnerAccess(supabase, user.id);
   // Access only closes on a known day, so an ended access always has one.
   const endedOn = access && !access.isOpen ? access.endsOn : null;
   const hasEnded = endedOn !== null;
@@ -40,13 +43,14 @@ export default async function LearnPage() {
     ? [[], new Set<string>()]
     : await Promise.all([
         // A trainer is enrolled in nothing: they come here to see the area as a learner would, so
-        // they get the courses they run, each as a learner of it would see it.
-        isTrainer
+        // they get the courses they run, each as a learner of it would see it. A consultant gets
+        // the courses they were given to review.
+        previewing
           ? fetchCoursesToPreview(supabase, user, locale)
           : fetchMyCourses(supabase, user.id, locale),
-        // The courses whose trainers have answered since the learner last looked. (A trainer has
-        // no conversation of their own: they answer in the back-office.)
-        isTrainer ? new Set<string>() : fetchCoursesWithNewAnswers(supabase, user.id),
+        // The courses whose trainers have answered since the learner last looked. (A trainer or
+        // consultant has no conversation of their own.)
+        previewing ? new Set<string>() : fetchCoursesWithNewAnswers(supabase, user.id),
       ]);
 
   return (
@@ -60,8 +64,14 @@ export default async function LearnPage() {
           <p className="text-muted-foreground">
             {t("greeting", { name: user.fullName || user.email })}
           </p>
-          <h1 className="font-heading text-[1.75rem] leading-tight sm:text-4xl">{t("title")}</h1>
+          <h1 className="font-heading text-[1.75rem] leading-tight sm:text-4xl">
+            {isConsultant ? t("reviewTitle") : t("title")}
+          </h1>
         </div>
+
+        {isConsultant && courses.length > 0 ? (
+          <p className="text-muted-foreground max-w-[44em] text-[0.9375rem]">{t("reviewIntro")}</p>
+        ) : null}
 
         {access?.isOpen && access.endsOn ? (
           <p className="text-muted-foreground text-[0.9375rem]">
@@ -97,7 +107,7 @@ export default async function LearnPage() {
                   footer={
                     <>
                       {course.status === "draft" ? (
-                        // Only a trainer gets here: no learner can open a draft.
+                        // Only a trainer or consultant gets here: no learner can open a draft.
                         <span className="bg-highlight-tint text-highlight-foreground inline-flex min-h-6.5 items-center gap-1.5 self-start rounded-full px-2.5 text-xs font-semibold">
                           <EyeOff aria-hidden="true" className="size-3.5" />
                           {t("draft")}
@@ -124,15 +134,19 @@ export default async function LearnPage() {
           </ul>
         ) : (
           <div className="border-input flex flex-col items-start gap-3 rounded-2xl border-[1.5px] border-dashed p-6 sm:p-8">
-            <h2 className="font-heading text-2xl leading-tight">{t("emptyTitle")}</h2>
-            <p className="text-muted-foreground max-w-[34em]">{t("emptyText")}</p>
+            <h2 className="font-heading text-2xl leading-tight">
+              {isConsultant ? t("reviewEmptyTitle") : t("emptyTitle")}
+            </h2>
+            <p className="text-muted-foreground max-w-[34em]">
+              {isConsultant ? t("reviewEmptyText") : t("emptyText")}
+            </p>
             {access?.keptUntil ? (
               <p className="text-muted-foreground max-w-[34em]">
                 {t("dataKeptUntilRemoved", { date: day(access.keptUntil) })}
               </p>
             ) : null}
             {/* A trainer goes to the back-office with the mode switch, in the header. */}
-            {isTrainer ? null : (
+            {previewing ? null : (
               <Link
                 href={routes.courses}
                 className={buttonClass({ variant: "outline", size: "sm" })}

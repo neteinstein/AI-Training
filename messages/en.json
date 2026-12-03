@@ -152,7 +152,15 @@
     "dataKeptUntil": "Your account and its data will be deleted after {date}, a year after your last training day.",
     "dataKeptUntilRemoved": "Your account and its data will be deleted after {date} unless you are enrolled in a course by then.",
     "trainerOnly": "Trainers only",
-    "trainerOnlyNote": "Learners do not see this material. It is shown to you because you are a trainer."
+    "trainerOnlyNote": "Learners do not see this material. It is shown to you because you are a trainer.",
+    "reviewTitle": "Courses to review",
+    "reviewIntro": "You were asked to review these courses. Open one to see all its content, drafts and materials for trainers included, and write what you think of it: about the whole course, or about each material.",
+    "reviewEmptyTitle": "No courses to review yet",
+    "reviewEmptyText": "When the training team gives you a course to review, it appears here.",
+    "reviewNote": "You are reviewing this course: you see all of its content, including what learners do not see yet. Nothing you do here changes it.",
+    "reviewNoteEdition": "You are reviewing this course as a learner of the edition “{name}” would see it, plus what is still hidden. Nothing you do here changes it.",
+    "reviewFeedbackLink": "Write feedback on the course",
+    "trainerOnlyNoteConsultant": "Learners do not see this material. It is shown to you because you are reviewing this course."
   },
   "Conversation": {
     "title": "Messages",
@@ -173,6 +181,25 @@
     "failed": "The message could not be sent. Please try again.",
     "gone": "It is no longer possible to write about this course.",
     "trainersAnswer": "Trainers answer messages in the back-office."
+  },
+  "Feedback": {
+    "headingCourse": "Feedback on the course",
+    "headingMaterial": "Feedback on this material",
+    "whoSees": "Only the trainers of the course read what you write here. They mark each piece as dealt with.",
+    "labelCourse": "What do you think of the course?",
+    "labelMaterial": "What do you think of this material?",
+    "send": "Send feedback",
+    "sent": "Feedback sent. Thank you.",
+    "failed": "The feedback could not be sent. Please try again.",
+    "gone": "This course or material can no longer be reviewed.",
+    "denied": "Only consultants write feedback on a course.",
+    "yours": "{count, plural, one {Your feedback (#)} other {Your feedback (#)}}",
+    "open": "Waiting",
+    "resolved": "Dealt with",
+    "aboutCourse": "About the whole course",
+    "takeBack": "Take back",
+    "takenBack": "Feedback taken back.",
+    "cannotTakeBack": "This feedback can no longer be taken back: the trainers have dealt with it."
   },
   "Trainer": {
     "title": "Back-office",
@@ -340,7 +367,9 @@
         "details": "Details",
         "content": "Content",
         "editions": "Editions",
-        "learners": "Learners ({count})"
+        "learners": "Learners ({count})",
+        "feedback": "Feedback",
+        "feedbackOpen": "Feedback ({count})"
       },
       "viewPublic": "View public page",
       "titleField": "Title",
@@ -384,7 +413,16 @@
       "trainersSaved": "The course's trainers were updated.",
       "noTrainer": "No trainer",
       "taughtBy": "Trainers: {names}",
-      "noneGiven": "You have no courses yet. A global trainer can give you access to the courses you will run."
+      "noneGiven": "You have no courses yet. A global trainer can give you access to the courses you will run.",
+      "consultants": "Consultants",
+      "consultantsHelp": "Who reviews this course. Consultants see all of its content, change nothing, see nothing about learners, and write feedback that shows on the Feedback tab.",
+      "consultantsFeedbackLink": "See the feedback",
+      "consultantsLegend": "Consultants of this course",
+      "saveConsultants": "Save consultants",
+      "consultantsSaved": "The course’s consultants were updated.",
+      "noConsultants": "Nobody has the consultant role yet.",
+      "inviteConsultant": "Invite a consultant",
+      "openFeedback": "{count, plural, one {# piece of feedback} other {# pieces of feedback}}"
     },
     "content": {
       "empty": "This course has no content yet. Start by creating a module: materials live inside modules.",
@@ -611,7 +649,8 @@
       "nothingToOpen": "This person's edition does not show any material yet.",
       "inEdition": "Edition: {name}",
       "handedIn": "Handed in on {date} · best {best} · {attempts, plural, one {# attempt} other {# attempts}}",
-      "notHandedIn": "Not handed in"
+      "notHandedIn": "Not handed in",
+      "consultant": "Consultant"
     },
     "courseTrainers": {
       "title": "Trainers",
@@ -652,7 +691,8 @@
       "count": "{count, plural, one {# user} other {# users}}",
       "role": {
         "learner": "Learner",
-        "trainer": "Trainer"
+        "trainer": "Trainer",
+        "consultant": "Consultant"
       },
       "pending": "Invitation not yet accepted",
       "courseCount": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
@@ -666,7 +706,7 @@
       "language": "Language",
       "languageHelp": "The invitation email and the platform appear in this language. The person can change it later.",
       "roleLabel": "Role",
-      "roleHelp": "Trainers use the back-office: global ones all of it, assigned ones only the courses they are given.",
+      "roleHelp": "Trainers use the back-office: global ones all of it, assigned ones only the courses they are given. Consultants only review the courses they are given, and write feedback on them.",
       "scopeLabel": "Trainer access",
       "scope": {
         "global": "Global",
@@ -735,7 +775,10 @@
       "accessUntil": "Access until {date}",
       "accessEnded": "Access ended on {date}",
       "retention": "Access ends two months after the person's last training day, and the account and all its data are deleted a year after it: on this person's current enrolments, after {date}. Enrolling them in a later edition moves both dates.",
-      "retentionRemoved": "This person is in no course: the account and all its data are deleted after {date}, a year after they were removed from their last course (or, if they never had one, a year after the account was created). Enrolling them cancels it."
+      "retentionRemoved": "This person is in no course: the account and all its data are deleted after {date}, a year after they were removed from their last course (or, if they never had one, a year after the account was created). Enrolling them cancels it.",
+      "showConsultants": "Consultants",
+      "reviewCount": "{count, plural, =0 {Reviews no course} one {Reviews # course} other {Reviews # courses}}",
+      "consultedCoursesHelp": "A consultant sees all the content of the courses given to them, changes nothing, and writes feedback for their trainers. They see nothing about learners."
     },
     "requests": {
       "title": "Information requests",
@@ -920,6 +963,39 @@
       "notStated": "—",
       "notStatedLabel": "Not stated",
       "sectorOf": "Sector: {name}"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "lead": "What the consultants of this course wrote about its content. Mark each piece as dealt with once you have acted on it; the consultant sees that it was.",
+      "whoReviews": "Choose who reviews the course",
+      "filter": "Which feedback to show",
+      "showOpen": "Waiting",
+      "showAll": "All",
+      "empty": "No feedback is waiting.",
+      "emptyAll": "No feedback has been written on this course yet.",
+      "listLabel": "Feedback on this course",
+      "aboutCourse": "The whole course",
+      "open": "Waiting",
+      "resolved": "Dealt with",
+      "byline": "{name}, {date}",
+      "removedAccount": "Removed account",
+      "resolvedOn": "dealt with on {date} by {name}",
+      "markResolved": "Mark as dealt with",
+      "reopen": "Open again",
+      "deleteTitle": "Delete this feedback?",
+      "deleteText": "The feedback on “{about}” is deleted for good, also for the consultant who wrote it.",
+      "resolvedNotice": "Marked as dealt with.",
+      "reopenedNotice": "Open again.",
+      "deleted": "Feedback deleted."
+    },
+    "courseConsultants": {
+      "reviews": "Reviews it",
+      "give": "Give to review",
+      "take": "Take away",
+      "giveCourse": "Give “{course}” to review",
+      "takeCourse": "Take “{course}” away",
+      "given": "Course given to review.",
+      "taken": "Course taken away."
     }
   },
   "Nav": {
@@ -1301,7 +1377,8 @@
       "questions": "Questions",
       "missing": "This question still needs an answer.",
       "scoreNote": "Below, question by question, what you chose and what was right.",
-      "count": "{count, plural, one {# question} other {# questions}}"
+      "count": "{count, plural, one {# question} other {# questions}}",
+      "trialConsultant": "As a reviewer you can try the quiz and see the answers: nothing is recorded."
     }
   },
   "Account": {

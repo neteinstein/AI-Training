@@ -8,7 +8,7 @@ import { Chip } from "@/components/trainer/chips";
 import { Row, RowList } from "@/components/trainer/rows";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { editionLines } from "@/features/editions/label";
-import { setTrainerCourseAccess } from "@/features/enrollments/actions";
+import { setConsultantCourseAccess, setTrainerCourseAccess } from "@/features/enrollments/actions";
 import { deleteUser } from "@/features/users/actions";
 import {
   AccessPanel,
@@ -126,6 +126,46 @@ export default async function UserPage({ params }: Props) {
           ) : null}
           {user.trainerScope === "global" ? (
             <p className="text-muted-foreground max-w-[44em]">{t("courseTrainers.allCourses")}</p>
+          ) : user.role === "consultant" ? (
+            <>
+              <p className="text-muted-foreground max-w-[44em]">
+                {t("users.consultedCoursesHelp")}
+              </p>
+              <RowList label={t("users.courses")}>
+                {courses.map((course) => {
+                  const has = user.consultedCourseIds.includes(course.id);
+                  const fields = { course_id: course.id, user_id: user.id };
+                  return (
+                    <Row key={course.id}>
+                      <span className="flex min-w-0 flex-[1_1_15rem] flex-col">
+                        <Link
+                          href={routes.trainerCourseFeedback(course.id)}
+                          className="text-foreground self-start font-semibold break-words no-underline hover:underline"
+                        >
+                          {course.title}
+                        </Link>
+                        <span className="text-muted-foreground text-[0.8125rem]">
+                          {course.areaName}
+                        </span>
+                      </span>
+                      {has ? <Chip tone="good">{t("courseConsultants.reviews")}</Chip> : null}
+                      <ActionButton
+                        action={setConsultantCourseAccess}
+                        fields={{ ...fields, give: has ? "false" : "true" }}
+                        look={has ? "danger" : "text"}
+                        label={
+                          has
+                            ? t("courseConsultants.takeCourse", { course: course.title })
+                            : t("courseConsultants.giveCourse", { course: course.title })
+                        }
+                      >
+                        {has ? t("courseConsultants.take") : t("courseConsultants.give")}
+                      </ActionButton>
+                    </Row>
+                  );
+                })}
+              </RowList>
+            </>
           ) : user.trainerScope === "assigned" ? (
             <>
               <p className="text-muted-foreground max-w-[44em]">{t("users.givenCoursesHelp")}</p>

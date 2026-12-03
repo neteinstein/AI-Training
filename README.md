@@ -220,6 +220,17 @@ next come by, and nobody has to be there at the same time. A learner finds a new
 on their course; a trainer finds what is waiting in **Messages**, with a count in the menu.
 Trainers share each conversation, so any of them can answer, and the learner sees who did.
 
+### Consultants who review the content
+
+A **consultant** is someone asked to check a course before or while it runs: a subject expert,
+a coordinator, a client. A global trainer gives them courses, as they give an assigned trainer
+theirs. The consultant signs in where learners do and sees every material of those courses,
+drafts, hidden ones and those for trainers included; they can try the quizzes and see the
+answers, and they change nothing and see nothing about learners. Below the course and each
+material they **write feedback**, which the course's trainers find on its **Feedback** tab
+(counted there and in the list of courses) and mark as dealt with. The consultant sees which of
+theirs were.
+
 ### Quizzes for practice
 
 A trainer writes questions in Portuguese, English or both: two or more answers each, one or

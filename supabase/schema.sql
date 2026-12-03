@@ -74,7 +74,8 @@ ALTER TYPE "public"."trainer_scope" OWNER TO "postgres";
 
 CREATE TYPE "public"."user_role" AS ENUM (
     'learner',
-    'trainer'
+    'trainer',
+    'consultant'
 );
 
 
@@ -235,6 +236,73 @@ $$;
 ALTER FUNCTION "private"."clear_hidden_of_edition_material"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "private"."consulted_course_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select cc.course_id
+  from public.course_consultants cc
+  join public.profiles p on p.id = cc.user_id
+  where cc.user_id = (select auth.uid())
+    and p.role = 'consultant';
+$$;
+
+
+ALTER FUNCTION "private"."consulted_course_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."consulted_edition_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select ed.id
+  from public.editions ed
+  where ed.course_id in (select private.consulted_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."consulted_edition_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."consulted_material_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select mt.id
+  from public.materials mt
+  join public.modules mo on mo.id = mt.module_id
+  where mo.course_id in (select private.consulted_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."consulted_material_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."consulted_module_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select mo.id
+  from public.modules mo
+  where mo.course_id in (select private.consulted_course_ids());
+$$;
+
+
+ALTER FUNCTION "private"."consulted_module_ids"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."consults_object"("object_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select split_part(object_name, '/', 1)
+    in (select c::text from private.consulted_course_ids() as c);
+$$;
+
+
+ALTER FUNCTION "private"."consults_object"("object_name" "text") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "private"."conversation_thread"("target_conversation_id" "uuid") RETURNS TABLE("id" "uuid", "from_trainer" boolean, "author_id" "uuid", "author_name" "text", "body" "text", "created_at" timestamp with time zone)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -389,6 +457,31 @@ $$;
 
 
 ALTER FUNCTION "private"."enrollment_default_edition"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."enrollment_of_consultant"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if exists (
+    select 1 from public.profiles p where p.id = new.user_id and p.role = 'consultant'
+  ) then
+    if (select auth.uid()) is not null and not (select private.is_global_trainer()) then
+      raise exception 'only a global trainer can give a consultant a course'
+        using errcode = '42501';
+    end if;
+    insert into public.course_consultants (course_id, user_id, created_by)
+    values (new.course_id, new.user_id, coalesce(new.created_by, (select auth.uid())))
+    on conflict do nothing;
+    return null;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."enrollment_of_consultant"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."enrollment_of_trainer"() RETURNS "trigger"
@@ -609,6 +702,48 @@ $$;
 
 
 ALTER FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid" DEFAULT NULL::"uuid") RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_user uuid := (select auth.uid());
+  v_body text := btrim(coalesce(message, ''), E' \t\n\r');
+  v_id uuid;
+begin
+  if v_user is null or not exists (
+    select 1 from public.profiles p where p.id = v_user and p.role = 'consultant'
+  ) then
+    raise exception 'only consultants leave feedback' using errcode = '42501';
+  end if;
+  -- One answer for "does not exist" and "not yours".
+  if target_course_id is null
+     or not (target_course_id in (select private.consulted_course_ids())) then
+    raise exception 'course not found' using errcode = 'P0002';
+  end if;
+  if target_material_id is not null and not exists (
+    select 1
+    from public.materials mt
+    join public.modules mo on mo.id = mt.module_id
+    where mt.id = target_material_id and mo.course_id = target_course_id
+  ) then
+    raise exception 'material not found' using errcode = 'P0002';
+  end if;
+  if v_body = '' or char_length(v_body) > 4000 then
+    raise exception 'feedback has between 1 and 4000 characters' using errcode = '23514';
+  end if;
+
+  insert into public.course_feedback (course_id, material_id, author_id, body)
+  values (target_course_id, target_material_id, v_user, v_body)
+  returning id into v_id;
+  return v_id;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."managed_course_ids"() RETURNS SETOF "uuid"
@@ -845,6 +980,35 @@ $$;
 
 
 ALTER FUNCTION "private"."reset_trainer_scope"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "private"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not (select private.is_trainer()) then
+    raise exception 'only trainers resolve feedback' using errcode = '42501';
+  end if;
+  if resolved then
+    update public.course_feedback f
+    set resolved_at = now(), resolved_by = (select auth.uid())
+    where f.id = target_feedback_id
+      and f.course_id in (select private.managed_course_ids())
+      and f.resolved_at is null;
+  else
+    update public.course_feedback f
+    set resolved_at = null, resolved_by = null
+    where f.id = target_feedback_id
+      and f.course_id in (select private.managed_course_ids())
+      and f.resolved_at is not null;
+  end if;
+  return found;
+end;
+$$;
+
+
+ALTER FUNCTION "private"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "private"."save_quiz"("target_material_id" "uuid", "questions" "jsonb") RETURNS integer
@@ -1100,7 +1264,8 @@ CREATE OR REPLACE FUNCTION "private"."submit_quiz"("target_material_id" "uuid", 
     AS $$
 declare
   v_user uuid := (select auth.uid());
-  v_trainer boolean := target_material_id in (select private.managed_material_ids());
+  v_trying boolean := target_material_id in (select private.managed_material_ids())
+    or target_material_id in (select private.consulted_material_ids());
   v_edition uuid;
   v_total integer;
   v_right integer;
@@ -1112,7 +1277,7 @@ begin
   end if;
 
   -- The same rule as reading. One answer for "does not exist" and "not yours".
-  if v_trainer then
+  if v_trying then
     perform 1 from public.materials mt
     where mt.id = target_material_id and mt.kind = 'quiz';
   else
@@ -1202,7 +1367,7 @@ begin
     raise exception 'this quiz has no questions yet' using errcode = 'P0002';
   end if;
 
-  if not v_trainer then
+  if not v_trying then
     insert into public.quiz_attempts
       (user_id, material_id, edition_id, correct_count, question_count, detail)
     values (v_user, target_material_id, v_edition, v_right, v_total, v_detail)
@@ -1252,7 +1417,7 @@ CREATE OR REPLACE FUNCTION "private"."track_demotion"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
-  if old.role = 'trainer' and new.role = 'learner'
+  if old.role <> 'learner' and new.role = 'learner'
      and not exists (select 1 from public.enrollments e where e.user_id = new.id) then
     new.unenrolled_at := now();
   end if;
@@ -1368,6 +1533,17 @@ $$;
 ALTER FUNCTION "public"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid" DEFAULT NULL::"uuid") RETURNS "uuid"
+    LANGUAGE "sql"
+    SET "search_path" TO ''
+    AS $$
+  select private.leave_course_feedback(target_course_id, message, target_material_id);
+$$;
+
+
+ALTER FUNCTION "public"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."mark_conversation_answered"("target_conversation_id" "uuid") RETURNS boolean
     LANGUAGE "sql"
     SET "search_path" TO ''
@@ -1471,6 +1647,17 @@ $$;
 
 
 ALTER FUNCTION "public"."reorder_modules"("target_course_id" "uuid", "ordered_ids" "uuid"[]) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) RETURNS boolean
+    LANGUAGE "sql"
+    SET "search_path" TO ''
+    AS $$
+  select private.resolve_course_feedback(target_feedback_id, resolved);
+$$;
+
+
+ALTER FUNCTION "public"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."save_quiz"("target_material_id" "uuid", "questions" "jsonb") RETURNS integer
@@ -1855,6 +2042,33 @@ CREATE TABLE IF NOT EXISTS "public"."conversations" (
 ALTER TABLE "public"."conversations" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."course_consultants" (
+    "course_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "created_by" "uuid",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."course_consultants" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."course_feedback" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "course_id" "uuid" NOT NULL,
+    "material_id" "uuid",
+    "author_id" "uuid",
+    "body" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "resolved_at" timestamp with time zone,
+    "resolved_by" "uuid",
+    CONSTRAINT "course_feedback_body_length" CHECK ((("body" ~ '[^[:space:]]'::"text") AND ("char_length"("body") <= 4000)))
+);
+
+
+ALTER TABLE "public"."course_feedback" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."course_trainers" (
     "course_id" "uuid" NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -2065,6 +2279,16 @@ ALTER TABLE ONLY "public"."conversations"
 
 
 
+ALTER TABLE ONLY "public"."course_consultants"
+    ADD CONSTRAINT "course_consultants_pkey" PRIMARY KEY ("course_id", "user_id");
+
+
+
+ALTER TABLE ONLY "public"."course_feedback"
+    ADD CONSTRAINT "course_feedback_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."course_trainers"
     ADD CONSTRAINT "course_trainers_pkey" PRIMARY KEY ("course_id", "user_id");
 
@@ -2187,6 +2411,30 @@ CREATE INDEX "conversations_learner_idx" ON "public"."conversations" USING "btre
 
 
 CREATE INDEX "conversations_unanswered_idx" ON "public"."conversations" USING "btree" ("unanswered_since") WHERE ("unanswered_since" IS NOT NULL);
+
+
+
+CREATE INDEX "course_consultants_created_by_idx" ON "public"."course_consultants" USING "btree" ("created_by");
+
+
+
+CREATE INDEX "course_consultants_user_idx" ON "public"."course_consultants" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "course_feedback_author_idx" ON "public"."course_feedback" USING "btree" ("author_id");
+
+
+
+CREATE INDEX "course_feedback_course_idx" ON "public"."course_feedback" USING "btree" ("course_id", "created_at");
+
+
+
+CREATE INDEX "course_feedback_material_idx" ON "public"."course_feedback" USING "btree" ("material_id");
+
+
+
+CREATE INDEX "course_feedback_resolved_by_idx" ON "public"."course_feedback" USING "btree" ("resolved_by");
 
 
 
@@ -2334,6 +2582,10 @@ CREATE OR REPLACE TRIGGER "enrollments_default_edition" BEFORE INSERT ON "public
 
 
 
+CREATE OR REPLACE TRIGGER "enrollments_of_consultant" BEFORE INSERT ON "public"."enrollments" FOR EACH ROW EXECUTE FUNCTION "private"."enrollment_of_consultant"();
+
+
+
 CREATE OR REPLACE TRIGGER "enrollments_of_trainer" BEFORE INSERT ON "public"."enrollments" FOR EACH ROW EXECUTE FUNCTION "private"."enrollment_of_trainer"();
 
 
@@ -2407,6 +2659,41 @@ ALTER TABLE ONLY "public"."conversations"
 
 ALTER TABLE ONLY "public"."conversations"
     ADD CONSTRAINT "conversations_learner_id_fkey" FOREIGN KEY ("learner_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_consultants"
+    ADD CONSTRAINT "course_consultants_course_id_fkey" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_consultants"
+    ADD CONSTRAINT "course_consultants_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."course_consultants"
+    ADD CONSTRAINT "course_consultants_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_feedback"
+    ADD CONSTRAINT "course_feedback_author_id_fkey" FOREIGN KEY ("author_id") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."course_feedback"
+    ADD CONSTRAINT "course_feedback_course_id_fkey" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_feedback"
+    ADD CONSTRAINT "course_feedback_material_id_fkey" FOREIGN KEY ("material_id") REFERENCES "public"."materials"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."course_feedback"
+    ADD CONSTRAINT "course_feedback_resolved_by_fkey" FOREIGN KEY ("resolved_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
 
 
 
@@ -2606,6 +2893,32 @@ CREATE POLICY "conversations_read" ON "public"."conversations" FOR SELECT TO "au
 
 
 
+ALTER TABLE "public"."course_consultants" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "course_consultants_delete" ON "public"."course_consultants" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+CREATE POLICY "course_consultants_insert" ON "public"."course_consultants" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+CREATE POLICY "course_consultants_read" ON "public"."course_consultants" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
+
+
+
+ALTER TABLE "public"."course_feedback" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "course_feedback_delete" ON "public"."course_feedback" FOR DELETE TO "authenticated" USING (((("author_id" = ( SELECT "auth"."uid"() AS "uid")) AND ("resolved_at" IS NULL)) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
+
+
+
+CREATE POLICY "course_feedback_read" ON "public"."course_feedback" FOR SELECT TO "authenticated" USING ((("author_id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids"))));
+
+
+
 ALTER TABLE "public"."course_trainers" ENABLE ROW LEVEL SECURITY;
 
 
@@ -2632,7 +2945,7 @@ CREATE POLICY "courses_insert" ON "public"."courses" FOR INSERT TO "authenticate
 
 
 
-CREATE POLICY "courses_read" ON "public"."courses" FOR SELECT TO "authenticated" USING ((("status" = 'published'::"public"."course_status") OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR (("status" = 'unlisted'::"public"."course_status") AND ("id" IN ( SELECT "private"."enrolled_course_ids"() AS "enrolled_course_ids")))));
+CREATE POLICY "courses_read" ON "public"."courses" FOR SELECT TO "authenticated" USING ((("status" = 'published'::"public"."course_status") OR ( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("id" IN ( SELECT "private"."consulted_course_ids"() AS "consulted_course_ids")) OR (("status" = 'unlisted'::"public"."course_status") AND ("id" IN ( SELECT "private"."enrolled_course_ids"() AS "enrolled_course_ids")))));
 
 
 
@@ -2655,7 +2968,7 @@ CREATE POLICY "edition_hidden_materials_insert" ON "public"."edition_hidden_mate
 
 
 
-CREATE POLICY "edition_hidden_materials_read" ON "public"."edition_hidden_materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("edition_id" IN ( SELECT "private"."managed_edition_ids"() AS "managed_edition_ids"))));
+CREATE POLICY "edition_hidden_materials_read" ON "public"."edition_hidden_materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("edition_id" IN ( SELECT "private"."managed_edition_ids"() AS "managed_edition_ids")) OR ("edition_id" IN ( SELECT "private"."consulted_edition_ids"() AS "consulted_edition_ids"))));
 
 
 
@@ -2670,7 +2983,7 @@ CREATE POLICY "editions_insert" ON "public"."editions" FOR INSERT TO "authentica
 
 
 
-CREATE POLICY "editions_read" ON "public"."editions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("id" IN ( SELECT "private"."my_edition_ids"() AS "my_edition_ids")) OR ("is_listed" AND ("course_id" IN ( SELECT "c"."id"
+CREATE POLICY "editions_read" ON "public"."editions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("course_id" IN ( SELECT "private"."consulted_course_ids"() AS "consulted_course_ids")) OR ("id" IN ( SELECT "private"."my_edition_ids"() AS "my_edition_ids")) OR ("is_listed" AND ("course_id" IN ( SELECT "c"."id"
    FROM "public"."courses" "c"
   WHERE ("c"."status" = 'published'::"public"."course_status"))))));
 
@@ -2761,7 +3074,7 @@ CREATE POLICY "materials_insert" ON "public"."materials" FOR INSERT TO "authenti
 
 
 
-CREATE POLICY "materials_read" ON "public"."materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids")) OR ("id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
+CREATE POLICY "materials_read" ON "public"."materials" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("module_id" IN ( SELECT "private"."managed_module_ids"() AS "managed_module_ids")) OR ("module_id" IN ( SELECT "private"."consulted_module_ids"() AS "consulted_module_ids")) OR ("id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
 
 
 
@@ -2780,7 +3093,7 @@ CREATE POLICY "modules_insert" ON "public"."modules" FOR INSERT TO "authenticate
 
 
 
-CREATE POLICY "modules_read" ON "public"."modules" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("course_id" IN ( SELECT "private"."accessible_course_ids"() AS "accessible_course_ids"))));
+CREATE POLICY "modules_read" ON "public"."modules" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("course_id" IN ( SELECT "private"."managed_course_ids"() AS "managed_course_ids")) OR ("course_id" IN ( SELECT "private"."consulted_course_ids"() AS "consulted_course_ids")) OR ("course_id" IN ( SELECT "private"."accessible_course_ids"() AS "accessible_course_ids"))));
 
 
 
@@ -2826,7 +3139,7 @@ CREATE POLICY "quiz_question_keys_read" ON "public"."quiz_question_keys" FOR SEL
 ALTER TABLE "public"."quiz_questions" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "quiz_questions_read" ON "public"."quiz_questions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids")) OR ("material_id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
+CREATE POLICY "quiz_questions_read" ON "public"."quiz_questions" FOR SELECT TO "authenticated" USING ((( SELECT "private"."is_global_trainer"() AS "is_global_trainer") OR ("material_id" IN ( SELECT "private"."managed_material_ids"() AS "managed_material_ids")) OR ("material_id" IN ( SELECT "private"."consulted_material_ids"() AS "consulted_material_ids")) OR ("material_id" IN ( SELECT "private"."visible_material_ids"() AS "visible_material_ids"))));
 
 
 
@@ -2886,6 +3199,36 @@ REVOKE ALL ON FUNCTION "private"."clear_hidden_of_edition_material"() FROM PUBLI
 
 
 
+REVOKE ALL ON FUNCTION "private"."consulted_course_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."consulted_course_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."consulted_course_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."consulted_edition_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."consulted_edition_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."consulted_edition_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."consulted_material_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."consulted_material_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."consulted_material_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."consulted_module_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."consulted_module_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "private"."consulted_module_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "private"."consults_object"("object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."consults_object"("object_name" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "private"."consults_object"("object_name" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "private"."conversation_thread"("target_conversation_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."conversation_thread"("target_conversation_id" "uuid") TO "authenticated";
 
@@ -2920,6 +3263,10 @@ GRANT ALL ON FUNCTION "private"."enrolled_course_ids"() TO "service_role";
 
 
 REVOKE ALL ON FUNCTION "private"."enrollment_default_edition"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "private"."enrollment_of_consultant"() FROM PUBLIC;
 
 
 
@@ -2970,6 +3317,11 @@ GRANT ALL ON FUNCTION "private"."learner_access"("target_user" "uuid") TO "authe
 
 REVOKE ALL ON FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "private"."learner_progress"("target_course_id" "uuid", "target_user_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "private"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") TO "authenticated";
 
 
 
@@ -3039,6 +3391,11 @@ GRANT ALL ON FUNCTION "private"."record_material_open"("target_material_id" "uui
 
 
 REVOKE ALL ON FUNCTION "private"."reset_trainer_scope"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "private"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "private"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) TO "authenticated";
 
 
 
@@ -3129,6 +3486,11 @@ GRANT ALL ON FUNCTION "public"."learner_progress"("target_course_id" "uuid", "ta
 
 
 
+REVOKE ALL ON FUNCTION "public"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."leave_course_feedback"("target_course_id" "uuid", "message" "text", "target_material_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."mark_conversation_answered"("target_conversation_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."mark_conversation_answered"("target_conversation_id" "uuid") TO "authenticated";
 
@@ -3166,6 +3528,11 @@ GRANT ALL ON FUNCTION "public"."reorder_materials"("target_module_id" "uuid", "o
 
 REVOKE ALL ON FUNCTION "public"."reorder_modules"("target_course_id" "uuid", "ordered_ids" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reorder_modules"("target_course_id" "uuid", "ordered_ids" "uuid"[]) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."resolve_course_feedback"("target_feedback_id" "uuid", "resolved" boolean) TO "authenticated";
 
 
 
@@ -3278,6 +3645,16 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."conversation_messages" TO "
 
 GRANT SELECT,DELETE ON TABLE "public"."conversations" TO "authenticated";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."conversations" TO "service_role";
+
+
+
+GRANT SELECT,INSERT,DELETE ON TABLE "public"."course_consultants" TO "authenticated";
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."course_consultants" TO "service_role";
+
+
+
+GRANT SELECT,DELETE ON TABLE "public"."course_feedback" TO "authenticated";
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."course_feedback" TO "service_role";
 
 
 

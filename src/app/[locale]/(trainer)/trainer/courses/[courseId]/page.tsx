@@ -6,10 +6,13 @@ import { ActionButton } from "@/components/trainer/action-button";
 import { CourseFrame } from "@/components/trainer/course-frame";
 import { removeCourse } from "@/features/courses/actions";
 import { CourseForm } from "@/features/courses/course-form";
+import { CourseConsultantsForm } from "@/features/courses/consultants-form";
 import { CourseTrainersForm } from "@/features/courses/trainers-form";
+import { Link } from "@/i18n/navigation";
 import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { getTrainerAreas, getTrainerCourse, getTrainerLevels } from "@/lib/dal/trainer";
-import { fetchTrainerOptions } from "@/lib/dal/trainer-queries";
+import { fetchConsultantOptions, fetchTrainerOptions } from "@/lib/dal/trainer-queries";
+import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Props = PageProps<"/[locale]/trainer/courses/[courseId]">;
@@ -26,14 +29,16 @@ export default async function CourseDetailsPage({ params }: Props) {
   const { courseId } = await params;
   const locale = await getLocale();
   const user = await requireTrainer(locale);
-  // Who teaches the course, and deleting it, are a global trainer's to decide.
+  // Who teaches the course, who reviews it, and deleting it are a global trainer's to decide.
   const global = isGlobalTrainer(user);
   const t = await getTranslations("Trainer");
-  const [course, areas, levels, trainers] = await Promise.all([
+  const supabase = await createSupabaseServerClient();
+  const [course, areas, levels, trainers, consultants] = await Promise.all([
     getTrainerCourse(courseId),
     getTrainerAreas(),
     getTrainerLevels(),
-    fetchTrainerOptions(await createSupabaseServerClient(), courseId),
+    fetchTrainerOptions(supabase, courseId),
+    global ? fetchConsultantOptions(supabase, courseId) : [],
   ]);
   if (!course) notFound();
   const name = course.title[locale];
@@ -58,6 +63,35 @@ export default async function CourseDetailsPage({ params }: Props) {
             <p className="text-muted-foreground max-w-[44em]">{t("courses.trainersHelp")}</p>
           </div>
           <CourseTrainersForm courseId={course.id} trainers={trainers} currentUserId={user.id} />
+        </section>
+      ) : null}
+
+      {global ? (
+        <section
+          aria-labelledby="course-consultants"
+          className="border-border mt-6 flex flex-col gap-3 border-t pt-6"
+        >
+          <div className="flex flex-col gap-2">
+            <h2 id="course-consultants" className="font-heading text-xl leading-tight">
+              {t("courses.consultants")}
+            </h2>
+            <p className="text-muted-foreground max-w-[44em]">
+              {t("courses.consultantsHelp")}{" "}
+              <Link href={routes.trainerCourseFeedback(course.id)} className="font-semibold">
+                {t("courses.consultantsFeedbackLink")}
+              </Link>
+            </p>
+          </div>
+          {consultants.length > 0 ? (
+            <CourseConsultantsForm courseId={course.id} consultants={consultants} />
+          ) : (
+            <p className="text-muted-foreground border-input max-w-[44em] rounded-xl border border-dashed px-4 py-3">
+              {t("courses.noConsultants")}{" "}
+              <Link href={routes.trainerUserInvite} className="font-semibold">
+                {t("courses.inviteConsultant")}
+              </Link>
+            </p>
+          )}
         </section>
       ) : null}
 

@@ -8,6 +8,7 @@ import { chosenEditions } from "./fields";
 import {
   enrollUsers,
   moveLearner,
+  setCourseConsultant,
   setCourseTrainer,
   setUserCourses,
   unenrollUser,
@@ -98,4 +99,23 @@ export async function setTrainerCourseAccess(
   refresh();
   if (!done) return failed(t("common.failed"));
   return succeeded(give ? t("courseTrainers.given") : t("courseTrainers.taken"));
+}
+
+/** Gives a consultant a course to review, or takes it away. Global trainers only. */
+export async function setConsultantCourseAccess(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
+  const give = text(formData, "give") === "true";
+  const done = await setCourseConsultant(
+    supabase,
+    text(formData, "course_id"),
+    text(formData, "user_id"),
+    give,
+    user.id,
+  );
+  refresh();
+  if (!done) return failed(t("common.failed"));
+  return succeeded(give ? t("courseConsultants.given") : t("courseConsultants.taken"));
 }
