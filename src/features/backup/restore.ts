@@ -112,6 +112,7 @@ export const REFERENCES: readonly Reference[] = [
     onDelete: "restrict",
   },
   { table: "info_requests", columns: ["course_id"], parent: "courses", onDelete: "set null" },
+  { table: "info_requests", columns: ["area_id"], parent: "areas", onDelete: "set null" },
   { table: "info_requests", columns: ["handled_by"], parent: "profiles", onDelete: "set null" },
   { table: "material_progress", columns: ["user_id"], parent: "profiles", onDelete: "cascade" },
   {
