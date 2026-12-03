@@ -75,8 +75,16 @@ let generalOnly: string;
 
 const sorted = (ids: string[]) => [...ids].sort();
 const idsOf = (rows: Array<{ id: string }> | null) => sorted((rows ?? []).map((row) => row.id));
-const asLearner = (user: TestUser) => ({ id: user.id, role: "learner" as const });
-const asTrainer = (user: TestUser) => ({ id: user.id, role: "trainer" as const });
+const asLearner = (user: TestUser) => ({
+  id: user.id,
+  role: "learner" as const,
+  trainerScope: null,
+});
+const asTrainer = (user: TestUser) => ({
+  id: user.id,
+  role: "trainer" as const,
+  trainerScope: "global" as const,
+});
 
 /** The materials of the published course's module that a client can read. */
 async function seenMaterials(client: Client): Promise<string[]> {
@@ -121,7 +129,6 @@ const page = (title: string) => ({
   title: { pt: title, en: "" },
   description: none,
   body: { pt: "Texto", en: "" },
-  contentLanguage: null,
   isPublished: true,
 });
 
@@ -443,11 +450,9 @@ describe("editions: what trainers do with them", () => {
     expect(upload.error).toBeNull();
     const file = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "marco.pdf",
+      files: { pt: { storagePath: path, originalName: "marco.pdf" } },
       title: { pt: "Ficheiro de março", en: "" },
       description: none,
-      contentLanguage: null,
       isPublished: true,
       editionId: created.id,
     });
@@ -734,11 +739,9 @@ describe("editions: what each learner sees", () => {
     expect(upload.error).toBeNull();
     const file = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "janeiro.pdf",
+      files: { pt: { storagePath: path, originalName: "janeiro.pdf" } },
       title: { pt: "Ficheiro de janeiro", en: "" },
       description: none,
-      contentLanguage: null,
       isPublished: true,
       editionId: january,
     });

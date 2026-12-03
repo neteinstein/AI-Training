@@ -3,14 +3,19 @@ import {
   admin,
   alertWith,
   confirmation,
+  DEMO_PASSWORD,
+  deleteUserByEmail,
+  demoConversations,
   demoCourses,
   demoUsers,
   expectNotice,
   field,
   fillBoth,
+  freshCourse,
   signIn,
   signInAsTrainer,
   unique,
+  uniqueEmail,
 } from "./helpers";
 
 const rowNames = (page: Page, list: string) =>
@@ -26,41 +31,25 @@ test.describe("back-office frame", () => {
     await expect(page.getByText("Olá, Formador Demo")).toBeVisible();
     await expect(page.getByRole("link", { name: /Cursos publicados/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Formandos ativos/ })).toBeVisible();
+    // What needs the trainer: here, Ana's question about the demo course.
+    const toAnswer = page.getByRole("region", { name: "Mensagens por responder" });
+    await expect(toAnswer.getByRole("link", { name: "Ana Santos" })).toHaveAttribute(
+      "href",
+      `/pt/trainer/messages/${demoConversations[0].id}`,
+    );
+    await expect(toAnswer).toContainText("IA na sala de aula");
 
     if (isMobile) await page.getByRole("button", { name: "Abrir menu" }).click();
     const menu = isMobile ? page.getByRole("dialog") : page.getByRole("complementary");
     for (const name of ["Painel", "Cursos", "Áreas", "Níveis", "Utilizadores", "Pedidos"]) {
       await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
+    // Ana's question about the demo course is waiting, and the menu counts it.
+    await expect(menu.getByRole("link", { name: /^Mensagens/ })).toBeVisible();
+    await expect(menu.getByLabel(/^\d+ conversas? por responder$/)).toBeVisible();
     await menu.getByRole("link", { name: "Áreas", exact: true }).click();
     await expect(page).toHaveURL(/\/pt\/trainer\/areas$/);
     await expect(page.getByRole("heading", { level: 1, name: "Áreas" })).toBeVisible();
-  });
-
-  test("a trainer looks at the learner area as a learner, and comes back", async ({ page }) => {
-    await signInAsTrainer(page);
-
-    // From any page of the back-office, at the top: the learner area, with every course.
-    await page.getByRole("link", { name: "Ver como formando" }).click();
-    await expect(page).toHaveURL(/\/pt\/learn$/);
-    await expect(
-      page.getByText("Está a ver a área dos formandos como um formando.", { exact: false }),
-    ).toBeVisible();
-    const card = (title: string) => page.getByRole("link").filter({ hasText: title });
-    await expect(card("IA na prática clínica")).toBeVisible();
-    await expect(card("IA na sala de aula (edição interna)")).toBeVisible();
-    // A draft is there too, marked: no learner sees it.
-    await expect(card("IA para direções escolares").getByText("Rascunho")).toBeVisible();
-    await expect(card("IA na prática clínica").getByText("Rascunho")).toHaveCount(0);
-
-    await page.getByRole("link", { name: "Voltar ao back-office" }).click();
-    await expect(page).toHaveURL(/\/pt\/trainer$/);
-
-    // On a course's pages it opens that course.
-    await page.goto(`/pt/trainer/courses/${demoCourses.classroom.id}`);
-    await page.getByRole("link", { name: "Ver como formando" }).click();
-    await expect(page).toHaveURL(new RegExp(`/pt/learn/courses/${demoCourses.classroom.slug}$`));
-    await expect(page.getByRole("heading", { level: 1, name: "IA na sala de aula" })).toBeVisible();
   });
 
   test("a learner cannot open the back-office", async ({ page }) => {
@@ -251,6 +240,48 @@ test.describe("course details", () => {
     await expect(rows.nth(5)).toContainText("Não listado");
   });
 
+  test("a trainer given some courses sees and opens only those", async ({ page }) => {
+    const service = admin();
+    const course = await freshCourse("Curso dado");
+    const email = uniqueEmail("pontual");
+    try {
+      const created = await service.auth.admin.createUser({
+        email,
+        password: DEMO_PASSWORD,
+        email_confirm: true,
+        user_metadata: { full_name: "Paulo Pontual", locale: "pt" },
+      });
+      expect(created.error).toBeNull();
+      const id = created.data.user!.id;
+      // A new trainer is "Pontual": only the courses given. This one is given a draft.
+      const promoted = await service.from("profiles").update({ role: "trainer" }).eq("id", id);
+      expect(promoted.error).toBeNull();
+      const given = await service
+        .from("course_trainers")
+        .insert({ course_id: course.id, user_id: id });
+      expect(given.error).toBeNull();
+
+      await signIn(page, email);
+      await expect(page).toHaveURL(/\/pt\/trainer\/courses$/);
+      const rows = page.getByRole("list", { name: "Cursos" }).locator("> li");
+      await expect(rows).toHaveCount(1);
+      await expect(rows.nth(0)).toContainText(course.title);
+      await page.goto(course.content);
+      await expect(page.getByRole("heading", { level: 1, name: course.title })).toBeVisible();
+
+      // A published course not given does not open, though anyone signed in may read it.
+      for (const tab of ["", "/content", "/editions", "/learners"]) {
+        await page.goto(`/pt/trainer/courses/${demoCourses.classroom.id}${tab}`);
+        await expect(
+          page.getByRole("heading", { level: 1, name: "Página não encontrada" }),
+        ).toBeVisible();
+      }
+    } finally {
+      await deleteUserByEmail(email);
+      await course.remove();
+    }
+  });
+
   test("a new course goes from draft to the public site, and off it again", async ({ page }) => {
     const title = unique("Curso novo");
     try {
@@ -287,8 +318,11 @@ test.describe("course details", () => {
       await page.getByRole("button", { name: "Fechar mensagem" }).click();
 
       await page.getByRole("link", { name: "Detalhes", exact: true }).click();
+      // Whoever creates a course teaches it, until its trainers are chosen here.
+      await expect(page.getByRole("heading", { level: 2, name: "Formadores" })).toBeVisible();
+      await expect(page.getByRole("checkbox", { name: /Formador Demo/ })).toBeChecked();
       await fillBoth(page, "Resumo", "Resumo para o público.", "Summary for the public.");
-      await page.getByRole("button", { name: "Guardar" }).click();
+      await page.getByRole("button", { name: "Guardar", exact: true }).click();
       await expect(confirmation(page, "Alterações guardadas.")).toBeVisible();
 
       await page.getByRole("combobox", { name: "Estado" }).selectOption("published");
@@ -344,7 +378,7 @@ test.describe("course details", () => {
       await field(page, "Duração em horas (opcional)").fill("7,5");
       await field(page, "Data").fill("2027-10-09");
       await field(page, "Local").fill("  Online  ");
-      await page.getByRole("button", { name: "Guardar" }).click();
+      await page.getByRole("button", { name: "Guardar", exact: true }).click();
       await expect(confirmation(page, "Alterações guardadas.")).toBeVisible();
 
       await page.reload();
@@ -360,13 +394,13 @@ test.describe("course details", () => {
 
       // A number that is not a duration is refused, with the reason.
       await field(page, "Duração em horas (opcional)").fill("muitas");
-      await page.getByRole("button", { name: "Guardar" }).click();
+      await page.getByRole("button", { name: "Guardar", exact: true }).click();
       await expect(page.getByText("Indique as horas com um número entre 0,5 e 999")).toBeVisible();
 
       // The place cannot be emptied.
       await field(page, "Duração em horas (opcional)").fill("7,5");
       await field(page, "Local").fill(" ");
-      await page.getByRole("button", { name: "Guardar" }).click();
+      await page.getByRole("button", { name: "Guardar", exact: true }).click();
       await expect(page.getByText("Preencha este campo.").filter({ visible: true })).toHaveCount(1);
     } finally {
       if (before) {

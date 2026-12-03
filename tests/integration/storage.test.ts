@@ -26,6 +26,7 @@ let trainer: TestUser;
 
 let visiblePath: string;
 let hiddenPath: string;
+let trainerOnlyPath: string;
 let visibleMaterialId: string;
 
 beforeAll(async () => {
@@ -38,12 +39,13 @@ beforeAll(async () => {
 
   visiblePath = `${catalogue.courses.published}/${randomUUID()}.pdf`;
   hiddenPath = `${catalogue.courses.published}/${randomUUID()}.pdf`;
+  trainerOnlyPath = `${catalogue.courses.published}/${randomUUID()}.pdf`;
 });
 
 afterAll(async () => {
   await deleteCatalogue(catalogue);
   await drainStorageDeletions();
-  await admin().storage.from(BUCKET).remove([visiblePath, hiddenPath]);
+  await admin().storage.from(BUCKET).remove([visiblePath, hiddenPath, trainerOnlyPath]);
   await deleteUsers([enrolled, outsider, trainer]);
 });
 
@@ -117,6 +119,36 @@ describe("stored files", () => {
 
     const direct = await enrolled.client.storage.from(BUCKET).download(hiddenPath);
     expect(direct.error).not.toBeNull();
+  });
+
+  test("a published file for trainers only is out of reach for learners, not for trainers", async () => {
+    const upload = await trainer.client.storage
+      .from(BUCKET)
+      .upload(trainerOnlyPath, pdf, { contentType: "application/pdf" });
+    expect(upload.error).toBeNull();
+    const material = await trainer.client.from("materials").insert({
+      module_id: catalogue.modules.published,
+      kind: "file",
+      title_pt: "Guia do professor",
+      storage_path: trainerOnlyPath,
+      file_name: "Guia do professor.pdf",
+      mime_type: "application/pdf",
+      size_bytes: pdf.byteLength,
+      is_published: true,
+      trainer_only: true,
+    });
+    expect(material.error).toBeNull();
+
+    const signed = await enrolled.client.storage.from(BUCKET).createSignedUrl(trainerOnlyPath, 60);
+    expect(signed.data).toBeNull();
+    expect(signed.error).not.toBeNull();
+    const direct = await enrolled.client.storage.from(BUCKET).download(trainerOnlyPath);
+    expect(direct.error).not.toBeNull();
+
+    const forTrainer = await trainer.client.storage
+      .from(BUCKET)
+      .createSignedUrl(trainerOnlyPath, 60);
+    expect(forTrainer.error).toBeNull();
   });
 
   test("a learner who is not enrolled, and a visitor, get nothing", async () => {

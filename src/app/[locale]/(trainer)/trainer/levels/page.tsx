@@ -9,7 +9,7 @@ import { EmptyState, MoveButtons, Row, RowList, RowTile } from "@/components/tra
 import { buttonClass } from "@/components/ui/button";
 import { removeLevel, reorderLevel } from "@/features/catalog/actions";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { getTrainerLevels } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
 
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LevelsPage() {
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer");
   const levels = await getTrainerLevels();
   const other = locale === "pt" ? "en" : "pt";

@@ -5,6 +5,8 @@ import {
   Download,
   ExternalLink,
   EyeOff,
+  LockKeyhole,
+  MessagesSquare,
   Pencil,
   UsersRound,
 } from "lucide-react";
@@ -20,6 +22,10 @@ import { ProgressBar } from "@/components/materials/progress-bar";
 import { materialMeta } from "@/components/materials/meta";
 import { htmlLang } from "@/config/site";
 import { Link } from "@/i18n/navigation";
+import {
+  fetchCourseTrainerNames,
+  fetchCoursesWithNewAnswers,
+} from "@/lib/dal/conversation-queries";
 import { fetchCourseContent } from "@/lib/dal/learner-queries";
 import { requireUser } from "@/lib/dal/session";
 import type { MaterialItem } from "@/lib/dal/types";
@@ -40,7 +46,7 @@ async function loadCourse(params: Props["params"], asked?: Props["searchParams"]
   const content = await fetchCourseContent(supabase, user, slug, locale, {
     editionId: typeof edition === "string" ? edition : null,
   });
-  return { slug, locale, user, content };
+  return { slug, locale, user, supabase, content };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -49,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LearnCoursePage({ params, searchParams }: Props) {
-  const { slug, locale, user, content } = await loadCourse(params, searchParams);
+  const { slug, locale, user, supabase, content } = await loadCourse(params, searchParams);
   if (!content) notFound();
 
   const t = await getTranslations("Learn");
@@ -61,6 +67,16 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
   const previewEdition = isTrainer ? edition?.id : undefined;
   const editionDays = edition ? formatDays(format, edition.startsOn, edition.endsOn) : null;
   const editionName = (id: string) => editions.find((entry) => entry.id === id)?.name ?? "";
+  // Who teaches the course, and whether they have answered since the learner last looked.
+  // (A trainer has no conversation of their own: they answer in the back-office.)
+  const [trainers, newAnswers] = await Promise.all([
+    fetchCourseTrainerNames(supabase, course.id),
+    isTrainer ? new Set<string>() : fetchCoursesWithNewAnswers(supabase, user.id),
+  ]);
+  const trainerNames = format.list(
+    trainers.map((trainer) => trainer.name),
+    { type: "conjunction" },
+  );
   const labels = {
     kind: (kind: MaterialItem["kind"]) => tm(`kind.${kind}`),
     provider: (provider: NonNullable<MaterialItem["embed"]>["provider"]) =>
@@ -145,6 +161,46 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
           </div>
         ) : null}
 
+        {/* The way to the trainers: a learner's own conversation, or for a trainer the back-office. */}
+        <Link
+          href={
+            isTrainer
+              ? routes.trainerConversationsWith({ show: "all", course: course.id })
+              : routes.learnConversation(slug)
+          }
+          className="group border-border bg-card text-foreground hover:border-input mb-2 flex items-center gap-3 rounded-2xl border py-3 pr-2 pl-4 no-underline transition-colors"
+        >
+          <span
+            aria-hidden="true"
+            className="bg-accent text-accent-foreground flex size-10 flex-none items-center justify-center rounded-xl"
+          >
+            <MessagesSquare className="size-5" strokeWidth={1.75} />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="group-hover:text-primary text-[0.9375rem] leading-[1.35] font-semibold transition-colors">
+              {t("askTitle")}
+            </span>
+            <span className="text-muted-foreground text-[0.8125rem] break-words">
+              {isTrainer
+                ? t("askPreview")
+                : trainers.length > 0
+                  ? t("askTrainers", { count: trainers.length, names: trainerNames })
+                  : t("askTeam")}
+            </span>
+          </span>
+          {newAnswers.has(course.id) ? (
+            <span className="bg-highlight text-on-highlight inline-flex min-h-6.5 flex-none items-center rounded-full px-2.5 text-xs font-semibold">
+              {t("askNew")}
+            </span>
+          ) : null}
+          <span
+            aria-hidden="true"
+            className="text-muted-foreground flex size-11 flex-none items-center justify-center"
+          >
+            <ChevronRight className="size-[18px]" />
+          </span>
+        </Link>
+
         <h2 className="text-muted-foreground mx-1 text-[0.8125rem] font-semibold tracking-[0.06em] uppercase">
           {t("modules")}
         </h2>
@@ -183,11 +239,13 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                 {module.materials.map((material, position) => (
                   <li
                     key={material.id}
-                    className={
-                      position === 0
-                        ? "flex items-center gap-1 pr-2 pl-4"
-                        : "border-border/60 flex items-center gap-1 border-t pr-2 pl-4"
-                    }
+                    className={cn(
+                      "flex items-center gap-1 pr-2 pl-4",
+                      position > 0 && "border-border/60 border-t",
+                      // Only trainers ever get this far with one: amber, with a bar down its side.
+                      material.trainerOnly &&
+                        "bg-trainer-tint border-l-trainer-border border-l-[6px] pl-2.5",
+                    )}
                   >
                     <MaterialRow
                       href={routes.learnMaterial(slug, material.id, previewEdition)}
@@ -202,7 +260,9 @@ export default async function LearnCoursePage({ params, searchParams }: Props) {
                       lang={
                         material.titleLang === locale ? undefined : htmlLang[material.titleLang]
                       }
+                      locale={locale}
                       hiddenLabel={t("hidden")}
+                      trainerOnlyLabel={t("trainerOnly")}
                       openedLabel={material.kind === "quiz" ? t("handedIn") : t("opened")}
                       downloadLabel={t("download", { title: material.title })}
                       newTabLabel={tm("newTab")}
@@ -225,7 +285,9 @@ function MaterialRow({
   onlyIn,
   meta,
   lang,
+  locale,
   hiddenLabel,
+  trainerOnlyLabel,
   openedLabel,
   downloadLabel,
   newTabLabel,
@@ -237,7 +299,10 @@ function MaterialRow({
   onlyIn?: string;
   meta: string;
   lang?: string;
+  /** The language the reader uses: it picks the version of a file or link that opens. */
+  locale: string;
   hiddenLabel: string;
+  trainerOnlyLabel: string;
   openedLabel: string;
   downloadLabel: string;
   newTabLabel: string;
@@ -253,10 +318,18 @@ function MaterialRow({
         </span>
         <span className="text-muted-foreground text-[0.8125rem]">{meta}</span>
       </span>
-      {onlyIn || !material.isPublished || material.isDone ? (
+      {onlyIn || !material.isPublished || material.trainerOnly || material.isDone ? (
         <span className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
+          {material.trainerOnly ? (
+            <span
+              className={cn(tag, "bg-trainer text-on-trainer flex-none tracking-wide uppercase")}
+            >
+              <LockKeyhole aria-hidden="true" className="size-3.5" />
+              {trainerOnlyLabel}
+            </span>
+          ) : null}
           {onlyIn ? <span className={cn(tag, "min-w-0 break-words")}>{onlyIn}</span> : null}
-          {material.isPublished ? null : (
+          {material.isPublished || material.trainerOnly ? null : (
             <span className={cn(tag, "flex-none")}>
               <EyeOff aria-hidden="true" className="size-3.5" />
               {hiddenLabel}
@@ -281,7 +354,7 @@ function MaterialRow({
     return (
       // Through the site, which notes the opening and sends the browser on.
       <a
-        href={routes.materialOpen(material.id)}
+        href={routes.materialOpen(material.id, locale)}
         target="_blank"
         rel="noopener noreferrer"
         className={rowClass}
@@ -303,7 +376,7 @@ function MaterialRow({
       {material.kind === "file" ? (
         // A plain link: the answer is a file, not a page of the app.
         <a
-          href={routes.materialDownload(material.id)}
+          href={routes.materialDownload(material.id, locale)}
           aria-label={downloadLabel}
           className="text-primary hover:bg-accent flex size-11 flex-none items-center justify-center rounded-lg transition-colors"
         >

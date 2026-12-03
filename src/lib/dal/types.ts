@@ -90,10 +90,15 @@ export type MaterialItem = {
   /** Language the title is written in (it may be the fallback language). */
   titleLang: Locale;
   description: string;
-  /** Language of the resource itself, when the trainer set one. */
+  /**
+   * Language of the resource, when the material has it in one language only (a video in
+   * English, say). Null when it has both, or none: the reader then gets their own.
+   */
   contentLanguage: Locale | null;
   isPublished: boolean;
-  /** External address, for links. */
+  /** Only trainers see it (a learner is never sent one): shown to them marked as such. */
+  trainerOnly: boolean;
+  /** External address, for links (in the reader's language, else the other one). */
   url: string | null;
   /** Frame details, for videos and Google documents. Null when the address is not usable. */
   embed: ParsedEmbed | null;

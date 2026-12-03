@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { CompetitorForm } from "@/features/competitors/competitor-form";
 import { fetchTrainerCompetitor } from "@/lib/dal/competitors";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EditCompetitorPage({ params }: Props) {
   const { competitorId } = await params;
-  await requireTrainer(await getLocale());
+  await requireGlobalTrainer(await getLocale());
   const t = await getTranslations("Trainer.competitors");
   const competitor = await fetchTrainerCompetitor(await createSupabaseServerClient(), competitorId);
   if (!competitor) notFound();

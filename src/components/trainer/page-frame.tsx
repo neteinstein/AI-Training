@@ -9,14 +9,10 @@ import { cn } from "@/lib/utils";
 
 export type Crumb = { label: string; href?: string };
 
-/** A link in the top bar of a back-office page. */
-export const barLink =
-  "text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-2 font-semibold no-underline";
-
 /**
- * The shape every back-office page shares: a bar with where you are, "view as learner", the
- * language switch and (on wide screens) the theme switch, then the page's heading, then its
- * content.
+ * The shape every back-office page shares: a bar with where you are, the way to see the
+ * platform as a learner, the language switch and (on wide screens) the theme switch, then the
+ * page's heading, then its content.
  */
 export async function PageFrame({
   crumbs,
@@ -30,9 +26,12 @@ export async function PageFrame({
   children,
 }: {
   crumbs: Crumb[];
-  /** Links shown in the top bar, before "view as learner" and the language switch. */
+  /** Links shown in the top bar, before the language switch. */
   barActions?: ReactNode;
-  /** Where "view as learner" leads: the learner area, or the course a page is about. */
+  /**
+   * Where "view as learner" leads: the learner area, or what is being edited as a learner
+   * sees it (one course, say).
+   */
   learnerView?: string;
   title: ReactNode;
   /** A line under the title: chips, counts, a short explanation. */
@@ -69,9 +68,12 @@ export async function PageFrame({
         </nav>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {barActions}
-          <Link href={learnerView} className={barLink}>
+          <Link
+            href={learnerView}
+            className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-2 font-semibold no-underline"
+          >
             <Eye aria-hidden="true" className="size-[18px]" />
-            {t("viewAsLearner")}
+            {t("nav.learnerArea")}
           </Link>
           <span className="flex items-center gap-1">
             <LocaleSwitcher />

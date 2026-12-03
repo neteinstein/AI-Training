@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "AI Training — formação em inteligência artificial",
+    "title": "Formação em IA — cursos de inteligência artificial",
     "description": "Cursos práticos de inteligência artificial, pensados para a sua profissão."
   },
   "Common": {
@@ -126,9 +126,7 @@
     "hidden": "Oculto",
     "draft": "Rascunho",
     "previewNote": "Está a ver este curso como um formando. Os materiais marcados como ocultos só aparecem aos formadores.",
-    "previewNoteAll": "Está a ver a área dos formandos como um formando. Aparecem aqui todos os cursos: cada formando só vê aqueles em que está inscrito, e os rascunhos só aparecem aos formadores.",
     "editCourse": "Editar no back-office",
-    "backToBackOffice": "Voltar ao back-office",
     "previous": "Anterior",
     "next": "Seguinte",
     "firstMaterial": "Primeiro material",
@@ -142,14 +140,49 @@
     "onlyIn": "Só: {name}",
     "progress": "{done} de {total, plural, one {# material aberto} other {# materiais abertos}}",
     "opened": "Aberto",
-    "handedIn": "Entregue"
+    "handedIn": "Entregue",
+    "newAnswer": "Resposta nova dos formadores",
+    "askTitle": "Dúvidas sobre o curso?",
+    "askTrainers": "{count, plural, one {Escreva ao formador} other {Escreva aos formadores}}: {names}.",
+    "askTeam": "Escreva à equipa de formação.",
+    "askNew": "Resposta nova",
+    "askPreview": "É aqui que os formandos escrevem aos formadores. Como formador, vê as mensagens deste curso no back-office.",
+    "trainerNote": "Está a ver a área de formando como um formando a vê. Aqui aparecem os cursos que gere; cada formando só vê aqueles em que está inscrito, e nenhum vê os rascunhos.",
+    "backToBackOffice": "Voltar ao back-office",
+    "accessUntil": "Pode abrir os seus cursos até {date}, dois meses após o seu último dia de formação.",
+    "accessEndedTitle": "O seu acesso terminou",
+    "accessEndedText": "O acesso aos materiais dos cursos terminou a {date}, dois meses após o seu último dia de formação. Para fazer outro curso, contacte a equipa de formação.",
+    "dataKeptUntil": "A sua conta e os respetivos dados serão apagados depois de {date}, um ano após o seu último dia de formação.",
+    "dataKeptUntilRemoved": "A sua conta e os respetivos dados serão apagados depois de {date}, a menos que entretanto seja inscrito(a) num curso.",
+    "trainerOnly": "Só para formadores",
+    "trainerOnlyNote": "Os formandos não veem este material. Aparece-lhe por ser formador."
+  },
+  "Conversation": {
+    "title": "Mensagens",
+    "heading": "Fale com os formadores",
+    "toTrainers": "{count, plural, one {O formador deste curso, {names}, responde} other {Os formadores deste curso, {names}, respondem}} aqui às suas dúvidas.",
+    "toTeam": "A equipa de formação responde aqui às suas dúvidas.",
+    "notLive": "Não é uma conversa em direto: a resposta pode demorar. Quando chegar, fica aqui, e o curso aparece assinalado na sua lista.",
+    "whoSees": "Só os formadores veem o que escreve aqui.",
+    "empty": "Ainda não escreveu nada. Tem uma dúvida sobre o curso? Escreva-a em baixo.",
+    "messages": "Mensagens desta conversa",
+    "you": "Eu",
+    "trainer": "Formador",
+    "new": "Nova",
+    "earlier": "Só são mostradas as {count} mensagens mais recentes.",
+    "label": "A sua mensagem",
+    "send": "Enviar",
+    "sent": "Mensagem enviada.",
+    "failed": "Não foi possível enviar a mensagem. Tente novamente.",
+    "gone": "Já não é possível escrever sobre este curso.",
+    "trainersAnswer": "Os formadores respondem às mensagens no back-office."
   },
   "Trainer": {
     "title": "Back-office",
     "loading": "A carregar…",
-    "viewAsLearner": "Ver como formando",
     "nav": {
       "label": "Secções",
+      "website": "Página principal",
       "dashboard": "Painel",
       "courses": "Cursos",
       "areas": "Áreas",
@@ -157,8 +190,11 @@
       "users": "Utilizadores",
       "requests": "Pedidos",
       "newRequests": "{count, plural, one {# pedido novo} other {# pedidos novos}}",
+      "conversations": "Mensagens",
+      "toAnswer": "{count, plural, one {# conversa por responder} other {# conversas por responder}}",
       "role": "Formador",
       "account": "A minha conta",
+      "learnerArea": "Ver como formando",
       "backup": "Cópia de segurança",
       "competitors": "Concorrência"
     },
@@ -207,7 +243,10 @@
       "noPending": "Não há convites por aceitar.",
       "seeAll": "Ver todos",
       "newCourse": "Novo curso",
-      "invite": "Convidar pessoas"
+      "invite": "Convidar pessoas",
+      "toAnswer": "Mensagens por responder",
+      "noMessages": "Não há mensagens por responder.",
+      "seeAllMessages": "Ver todas"
     },
     "areas": {
       "title": "Áreas",
@@ -340,7 +379,16 @@
       "hours": "{hours} h",
       "open": "Abrir {name}",
       "emptyAction": "Criar o primeiro curso",
-      "summariesWhilePublic": "Um curso publicado ou não listado tem de manter o resumo nos dois idiomas."
+      "summariesWhilePublic": "Um curso publicado ou não listado tem de manter o resumo nos dois idiomas.",
+      "trainers": "Formadores",
+      "trainersHelp": "Quem dá este curso. Os formandos veem estes nomes, e é a estas pessoas que chegam primeiro as mensagens que escrevem sobre o curso.",
+      "trainersLegend": "Formadores deste curso",
+      "trainerYou": "Eu",
+      "saveTrainers": "Guardar formadores",
+      "trainersSaved": "Formadores do curso atualizados.",
+      "noTrainer": "Sem formador",
+      "taughtBy": "Formadores: {names}",
+      "noneGiven": "Ainda não tem nenhum curso. Um formador global pode dar-lhe acesso aos cursos que vai acompanhar."
     },
     "content": {
       "empty": "Este curso ainda não tem conteúdo. Comece por criar um módulo: os materiais ficam dentro de módulos.",
@@ -408,9 +456,7 @@
       "title": "Título",
       "description": "Descrição",
       "descriptionHelp": "Uma frase que ajude o formando a decidir se abre o material.",
-      "contentLanguage": "Idioma do conteúdo",
-      "contentLanguageHelp": "O idioma do próprio vídeo, documento ou ficheiro. Aparece como etiqueta (PT ou EN).",
-      "notSet": "Não indicar",
+      "urlOneLanguage": "O português é o idioma por omissão; acrescente também uma versão em inglês, se existir. Basta um idioma: quem usa o outro recebe a que existe.",
       "visibleLabel": "Visível para os formandos",
       "visibleHelp": "Sem esta opção, o material fica oculto até decidir mostrá-lo.",
       "url": {
@@ -432,6 +478,9 @@
       "previewOf": "Pré-visualização em {language}",
       "file": {
         "label": "Ficheiro",
+        "oneLanguage": "O português é o idioma por omissão; acrescente também uma versão em inglês, se existir. Basta um ficheiro: quem usa o outro idioma recebe o que existe.",
+        "removeVersion": "Remover a versão em {language} (a outra mantém-se)",
+        "last": "Esta é a única versão: envie outra antes de a remover.",
         "choose": "Escolher ficheiro",
         "replace": "Substituir por outro ficheiro",
         "help": "PDF, PowerPoint, Word, Excel, imagens, ZIP, MP3 ou MP4, até {max}.",
@@ -490,7 +539,11 @@
         "attempts": "{count, plural, one {# tentativa} other {# tentativas}}",
         "lastAttempt": "Última: {date}",
         "moved": "A pergunta passou para a posição {number}."
-      }
+      },
+      "trainerOnly": "Só para formadores",
+      "trainerOnlyLabel": "Só para formadores",
+      "trainerOnlyHelp": "Os formandos nunca veem este material, esteja visível ou não: não aparece no curso, não abre por ligação e não conta para o progresso. Os formadores veem-no marcado a âmbar.",
+      "trainerOnlyCount": "{count, plural, one {# só para formadores} other {# só para formadores}}"
     },
     "editions": {
       "title": "Edições",
@@ -503,7 +556,7 @@
       "nameHelp": "Por exemplo, «Turma de janeiro de 2027». É necessário nos dois idiomas, porque uma edição pode aparecer no site público.",
       "startsOn": "Primeiro dia",
       "endsOn": "Último dia",
-      "datesHelp": "As datas são apenas informação para as pessoas: não abrem nem fecham o acesso aos materiais.",
+      "datesHelp": "O último dia (ou, na falta dele, o primeiro) também define durante quanto tempo os formandos mantêm o acesso: dois meses após o seu último dia de formação. Um ano depois desse dia, a conta e os dados são apagados.",
       "listed": "Mostrar na página pública do curso",
       "listedHelp": "A edição aparece em «Próximas edições» enquanto o curso estiver publicado e ainda não tiver começado. Precisa de um primeiro dia.",
       "default": "Predefinida",
@@ -565,6 +618,27 @@
       "handedIn": "Entregue a {date} · melhor {best} · {attempts, plural, one {# tentativa} other {# tentativas}}",
       "notHandedIn": "Por entregar"
     },
+    "courseTrainers": {
+      "title": "Formadores",
+      "lead": "Os formadores globais têm acesso a todos os cursos. Os pontuais só aos cursos que lhes der.",
+      "scope": {
+        "global": "Global",
+        "assigned": "Pontual"
+      },
+      "allCourses": "Acesso a todos os cursos",
+      "hasAccess": "Com acesso",
+      "give": "Dar acesso",
+      "take": "Retirar acesso",
+      "giveNamed": "Dar a {name} acesso a este curso",
+      "takeNamed": "Retirar a {name} o acesso a este curso",
+      "giveCourse": "Dar acesso a «{course}»",
+      "takeCourse": "Retirar o acesso a «{course}»",
+      "takeTitle": "Retirar a {name} o acesso a este curso?",
+      "takeText": "Deixa de ver e de editar este curso no back-office. Pode voltar a dar-lhe acesso quando quiser.",
+      "confirmTake": "Sim, retirar",
+      "given": "Acesso dado.",
+      "taken": "Acesso retirado."
+    },
     "users": {
       "title": "Utilizadores",
       "lead": "Todas as pessoas com conta ou com um convite por aceitar.",
@@ -597,7 +671,17 @@
       "language": "Idioma",
       "languageHelp": "O email do convite e a plataforma aparecem neste idioma. A pessoa pode mudá-lo depois.",
       "roleLabel": "Papel",
-      "roleHelp": "Os formadores têm acesso ao back-office e a todos os cursos.",
+      "roleHelp": "Os formadores têm acesso ao back-office: os globais a tudo, os pontuais só aos cursos que lhes forem dados.",
+      "scopeLabel": "Acesso de formador",
+      "scope": {
+        "global": "Global",
+        "assigned": "Pontual"
+      },
+      "changeScope": "Alterar acesso",
+      "scopeHelp": "Global: todos os cursos, as pessoas, os pedidos e as definições. Pontual: só os cursos que lhe der, e mais nada.",
+      "scopeChanged": "Acesso alterado.",
+      "lastGlobalTrainer": "Tem de haver sempre pelo menos um formador global.",
+      "givenCoursesHelp": "Um formador pontual só vê e edita os cursos a que tem acesso.",
       "courses": "Cursos",
       "coursesHelp": "Pode também inscrever as pessoas mais tarde.",
       "noCourses": "Ainda não há cursos.",
@@ -629,7 +713,7 @@
       "changeRole": "Alterar papel",
       "roleChanged": "Papel alterado.",
       "roleSelf": "Não pode retirar a si próprio o papel de formador. Peça a outro formador.",
-      "lastTrainer": "Tem de existir pelo menos um formador.",
+      "lastTrainer": "Tem de existir pelo menos um formador global.",
       "coursesOf": "Cursos desta pessoa",
       "trainerCourses": "Os formadores têm acesso a todos os cursos. As inscrições abaixo só contam se a pessoa voltar a ser formanda.",
       "saveCourses": "Guardar cursos",
@@ -652,7 +736,11 @@
       "removeSelf": "Não pode eliminar a sua própria conta.",
       "you": "É a sua conta.",
       "edition": "Edição",
-      "editionOf": "Edição do curso {course}"
+      "editionOf": "Edição do curso {course}",
+      "accessUntil": "Acesso até {date}",
+      "accessEnded": "Acesso terminado a {date}",
+      "retention": "O acesso termina dois meses após o último dia de formação da pessoa, e a conta e todos os seus dados são apagados um ano depois desse dia: com as inscrições atuais, depois de {date}. Inscrevê-la numa edição posterior adia as duas datas.",
+      "retentionRemoved": "Esta pessoa não está em nenhum curso: a conta e todos os seus dados são apagados depois de {date}, um ano após ter sido retirada do seu último curso (ou, se nunca teve nenhum, um ano após a criação da conta). Inscrevê-la cancela-o."
     },
     "requests": {
       "title": "Pedidos de informação",
@@ -691,6 +779,49 @@
       "deleteTitle": "Eliminar o pedido de {name}?",
       "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito."
     },
+    "conversations": {
+      "title": "Mensagens",
+      "lead": "O que os formandos perguntam aos formadores dos seus cursos. Não é uma conversa em direto: cada mensagem fica à espera de quem a vai ler.",
+      "tabsLabel": "Mensagens a mostrar",
+      "tabs": {
+        "waiting": "Por responder ({count})",
+        "all": "Todas ({count})"
+      },
+      "scopeMine": "Dos cursos de que é formador e dos que ainda não têm nenhum.",
+      "scopeAll": "De todos os cursos.",
+      "scopeCourse": "Só do curso «{course}».",
+      "showAllCourses": "Ver todos os cursos",
+      "showMine": "Ver só os meus cursos",
+      "emptyWaiting": "Não há mensagens por responder.",
+      "emptyAll": "Ainda ninguém escreveu.",
+      "list": "Conversas",
+      "waiting": "Por responder",
+      "unread": "Resposta por ler",
+      "notMine": "Curso de outros formadores",
+      "answerExcerpt": "Resposta: {text}",
+      "waitingSince": "À espera desde {date}",
+      "lastMessage": "Última mensagem a {date}",
+      "course": "Curso",
+      "courseTrainers": "Formadores do curso",
+      "noTrainers": "Este curso ainda não tem formadores: as mensagens dos seus formandos aparecem a todos.",
+      "chooseTrainers": "Escolher formadores",
+      "seeProgress": "Ver progresso",
+      "seeUser": "Ver utilizador",
+      "noAccess": "Esta pessoa já não tem acesso ao curso: só verá uma resposta se voltar a ter.",
+      "messages": "Mensagens desta conversa",
+      "you": "Eu",
+      "trainer": "Formador",
+      "earlier": "Só são mostradas as {count} mensagens mais recentes.",
+      "replyLabel": "A sua resposta",
+      "reply": "Responder",
+      "answered": "Resposta enviada.",
+      "setAsideAction": "Não precisa de resposta",
+      "setAside": "A conversa já não está à espera de resposta.",
+      "delete": "Eliminar conversa",
+      "deleteTitle": "Eliminar a conversa com {name}?",
+      "deleteText": "São apagadas todas as mensagens desta conversa: as do formando e as dos formadores. Não pode ser desfeito.",
+      "deleted": "Conversa eliminada."
+    },
     "backup": {
       "title": "Cópia de segurança",
       "intro": "Descarregue uma cópia de tudo o que está na plataforma, num ficheiro ZIP, para guardar num lugar seguro.",
@@ -700,7 +831,7 @@
       "optionsTitle": "Incluir também",
       "includeFiles": "Ficheiros carregados ({count, plural, one {# ficheiro} other {# ficheiros}}, {size})",
       "includeFilesHint": "Desmarque para um ficheiro pequeno, só com os textos e a estrutura.",
-      "includePeople": "Pessoas: contas, inscrições, progresso, questionários entregues e pedidos de informação ({people, plural, one {# pessoa} other {# pessoas}}, {requests, plural, one {# pedido} other {# pedidos}})",
+      "includePeople": "Pessoas: contas, inscrições, progresso, questionários entregues, mensagens, pedidos de informação e os formadores de cada curso ({people, plural, one {# pessoa} other {# pessoas}}, {requests, plural, one {# pedido} other {# pedidos}})",
       "includePeopleHint": "São dados pessoais. Guarde a cópia num lugar seguro e apague-a quando já não for precisa.",
       "download": "Descarregar cópia",
       "preparing": "A preparar a cópia. A transferência começa dentro de momentos e continua no seu navegador.",
@@ -801,15 +932,92 @@
     "requestInfo": "Pedir informações",
     "orbit": {
       "assistant": "Assistente de IA",
-      "prompt": "Transforma os meus apontamentos num teste de 10 perguntas para o 8.º ano.",
-      "reply": "Aqui está o teste, com as soluções e os critérios de correção."
+      "pause": "Pausar a animação",
+      "play": "Retomar a animação",
+      "fields": {
+        "teaching": "Ensino",
+        "medicine": "Medicina"
+      },
+      "examples": {
+        "quiz": {
+          "prompt": "Transforma os meus apontamentos num teste de 10 perguntas para o 8.º ano.",
+          "reply": "Aqui está o teste, com as soluções e os critérios de correção.",
+          "item1": "10 perguntas de escolha múltipla",
+          "item2": "Soluções",
+          "item3": "Critérios de correção"
+        },
+        "literature": {
+          "prompt": "Resume as principais conclusões destes três ensaios sobre hipertensão.",
+          "reply": "Aqui está o resumo, com as limitações de cada ensaio.",
+          "item1": "Desenho e amostra",
+          "item2": "Resultados principais",
+          "item3": "Limitações"
+        },
+        "lessonPlan": {
+          "prompt": "Planifica uma aula de 50 minutos sobre o ciclo da água para o 5.º ano.",
+          "reply": "Aqui está o plano, com o tempo de cada momento.",
+          "item1": "Objetivos de aprendizagem",
+          "item2": "3 atividades práticas",
+          "item3": "Ficha de consolidação"
+        },
+        "patientLeaflet": {
+          "prompt": "Explica a preparação para uma colonoscopia em linguagem simples, para um doente.",
+          "reply": "Aqui está um folheto que o doente pode seguir passo a passo.",
+          "item1": "Na véspera",
+          "item2": "No dia do exame",
+          "item3": "Quando nos contactar"
+        },
+        "rubric": {
+          "prompt": "Cria uma rubrica para avaliar uma apresentação oral de História.",
+          "reply": "Feito: quatro critérios, cada um com quatro níveis.",
+          "item1": "Rigor do conteúdo",
+          "item2": "Estrutura",
+          "item3": "Expressão oral"
+        },
+        "referralLetter": {
+          "prompt": "Redige uma carta de referenciação para cardiologia com estas notas anonimizadas.",
+          "reply": "Aqui está o rascunho, pronto para rever.",
+          "item1": "Motivo da referenciação",
+          "item2": "Antecedentes relevantes",
+          "item3": "Medicação atual"
+        },
+        "adaptedText": {
+          "prompt": "Adapta este texto sobre vulcões para um aluno com dislexia.",
+          "reply": "Aqui está: frases mais curtas, o mesmo conteúdo.",
+          "item1": "Frases curtas e claras",
+          "item2": "Glossário de termos",
+          "item3": "Letra maior e mais espaçada"
+        },
+        "guidelines": {
+          "prompt": "Compara estas duas normas sobre diabetes tipo 2 numa tabela.",
+          "reply": "Aqui está a tabela, com as diferenças assinaladas.",
+          "item1": "Objetivos terapêuticos",
+          "item2": "Tratamento de primeira linha",
+          "item3": "Calendário de seguimento"
+        },
+        "parentsNote": {
+          "prompt": "Escreve um aviso aos pais sobre a visita de estudo ao museu, na próxima semana.",
+          "reply": "Aqui está o aviso, pronto a enviar.",
+          "item1": "Data, hora e ponto de encontro",
+          "item2": "O que levar",
+          "item3": "Autorização a assinar"
+        },
+        "caseSlides": {
+          "prompt": "Transforma este caso clínico num guião de 5 diapositivos para a reunião de serviço.",
+          "reply": "Aqui está o guião, com uma ideia por diapositivo.",
+          "item1": "Apresentação do caso",
+          "item2": "Exames e diagnóstico",
+          "item3": "Mensagens a reter"
+        }
+      }
     },
     "areas": {
       "title": "Para a sua área",
       "lead": "Cada curso parte dos desafios concretos de uma profissão.",
       "courseCount": "{count, plural, =0 {Cursos em breve} one {# curso} other {# cursos}}",
       "missingTitle": "A sua área não está aqui?",
-      "missingText": "Diga-nos qual é a sua profissão através do pedido de informações."
+      "missingText": "Pode validar se temos planeado uma futura formação na sua área ou se a formação \"Generalista\" será a mais adequada.",
+      "missingAction": "Contacte-nos."
     },
     "levels": {
       "title": "{count, plural, =2 {Dois níveis, ao seu ritmo} other {Um nível para cada etapa}}",
@@ -831,8 +1039,8 @@
       "title": "Como funciona",
       "step1Title": "Peça informações",
       "step1Text": "Use o formulário abaixo e indique o curso que lhe interessa.",
-      "step2Title": "Participe nas sessões",
-      "step2Text": "A formação começa com sessões dadas por um formador. Nessa altura, enviamos-lhe por email um convite pessoal para criar a sua conta.",
+      "step2Title": "Sessão presencial",
+      "step2Text": "A formação começa com uma sessão presencial dada por um formador. Nesse dia é-lhe dado o acesso a esta plataforma.",
       "step3Title": "Consolide o que aprendeu",
       "step3Text": "Na plataforma tem até um mês de materiais para rever e pôr em prática o que viu nas sessões. O acesso é individual."
     },
@@ -874,7 +1082,7 @@
         },
         "materials": {
           "question": "Tenho acesso aos materiais do curso?",
-          "answer": "Sim. Cada formando recebe um acesso individual aos materiais, durante um mês após as sessões."
+          "answer": "Sim. Cada formando recebe um acesso individual aos materiais, durante dois meses após a última sessão."
         },
         "certified": {
           "question": "O formador é certificado?",
@@ -884,7 +1092,7 @@
     },
     "contact": {
       "title": "Pedir informações",
-      "lead": "Indique o curso que lhe interessa e como o podemos contactar. As inscrições são feitas por convite."
+      "lead": "Indique o curso que lhe interessa e como o podemos contactar. Caso se pretenda inscrever contacte-nos também."
     }
   },
   "Catalog": {
@@ -907,7 +1115,7 @@
     "breadcrumb": "Localização",
     "joinLabel": "Participar neste curso",
     "joinTitle": "Quer participar?",
-    "joinText": "As inscrições são feitas por convite. Peça informações sobre este curso.",
+    "joinText": "Peça informações sobre este curso. Caso se pretenda inscrever contacte-nos também.",
     "joinAction": "Pedir informações",
     "haveInvite": "Já tem convite?",
     "signIn": "Entrar",
@@ -954,7 +1162,7 @@
       },
       "data": {
         "title": "Que dados recolhemos",
-        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
+        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
       },
       "purpose": {
         "title": "Para que os usamos",
@@ -974,7 +1182,7 @@
       },
       "retention": {
         "title": "Durante quanto tempo",
-        "text": "Guardamos os pedidos de informação e os dados das contas durante um ano."
+        "text": "Guardamos os pedidos de informação durante um ano. A sua conta e os respetivos dados são apagados um ano após o seu último dia de formação; se não estiver em nenhum curso, um ano após sair do último ou, se nunca tiver sido inscrito(a), um ano após a criação da conta. O acesso aos materiais termina dois meses após o seu último dia de formação."
       },
       "rights": {
         "title": "Os seus direitos",
@@ -1026,6 +1234,10 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "prompt": "Prompt",
+    "resourceOnlyIn": {
+      "pt": "Este material só está disponível em português.",
+      "en": "Este material só está disponível em inglês."
+    },
     "onlyIn": {
       "pt": "Este texto só está disponível em português.",
       "en": "Este texto só está disponível em inglês."

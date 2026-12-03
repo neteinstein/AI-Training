@@ -137,6 +137,139 @@ export type Database = {
         };
         Relationships: [];
       };
+      conversation_messages: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          conversation_id: string;
+          created_at: string;
+          from_trainer: boolean;
+          id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          conversation_id: string;
+          created_at?: string;
+          from_trainer: boolean;
+          id?: string;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          conversation_id?: string;
+          created_at?: string;
+          from_trainer?: boolean;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversation_messages_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversation_messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      conversations: {
+        Row: {
+          course_id: string;
+          created_at: string;
+          id: string;
+          last_message_at: string;
+          learner_id: string;
+          unanswered_since: string | null;
+          unread_since: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          created_at?: string;
+          id?: string;
+          last_message_at?: string;
+          learner_id: string;
+          unanswered_since?: string | null;
+          unread_since?: string | null;
+        };
+        Update: {
+          course_id?: string;
+          created_at?: string;
+          id?: string;
+          last_message_at?: string;
+          learner_id?: string;
+          unanswered_since?: string | null;
+          unread_since?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversations_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_learner_id_fkey";
+            columns: ["learner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      course_trainers: {
+        Row: {
+          course_id: string;
+          created_at: string;
+          created_by: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          user_id: string;
+        };
+        Update: {
+          course_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "course_trainers_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_trainers_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_trainers_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       courses: {
         Row: {
           area_id: string;
@@ -494,69 +627,84 @@ export type Database = {
         Row: {
           body_en: string | null;
           body_pt: string | null;
-          content_language: string | null;
           created_at: string;
           description_en: string | null;
           description_pt: string | null;
           edition_id: string | null;
           file_name: string | null;
+          file_name_en: string | null;
           id: string;
           is_published: boolean;
           kind: Database["public"]["Enums"]["material_kind"];
           mime_type: string | null;
+          mime_type_en: string | null;
           module_id: string;
           size_bytes: number | null;
+          size_bytes_en: number | null;
           sort_order: number;
           storage_path: string | null;
+          storage_path_en: string | null;
           title_en: string | null;
           title_pt: string | null;
+          trainer_only: boolean;
           updated_at: string;
           url: string | null;
+          url_en: string | null;
         };
         ComputedFields: never;
         Insert: {
           body_en?: string | null;
           body_pt?: string | null;
-          content_language?: string | null;
           created_at?: string;
           description_en?: string | null;
           description_pt?: string | null;
           edition_id?: string | null;
           file_name?: string | null;
+          file_name_en?: string | null;
           id?: string;
           is_published?: boolean;
           kind: Database["public"]["Enums"]["material_kind"];
           mime_type?: string | null;
+          mime_type_en?: string | null;
           module_id: string;
           size_bytes?: number | null;
+          size_bytes_en?: number | null;
           sort_order?: number;
           storage_path?: string | null;
+          storage_path_en?: string | null;
           title_en?: string | null;
           title_pt?: string | null;
+          trainer_only?: boolean;
           updated_at?: string;
           url?: string | null;
+          url_en?: string | null;
         };
         Update: {
           body_en?: string | null;
           body_pt?: string | null;
-          content_language?: string | null;
           created_at?: string;
           description_en?: string | null;
           description_pt?: string | null;
           edition_id?: string | null;
           file_name?: string | null;
+          file_name_en?: string | null;
           id?: string;
           is_published?: boolean;
           kind?: Database["public"]["Enums"]["material_kind"];
           mime_type?: string | null;
+          mime_type_en?: string | null;
           module_id?: string;
           size_bytes?: number | null;
+          size_bytes_en?: number | null;
           sort_order?: number;
           storage_path?: string | null;
+          storage_path_en?: string | null;
           title_en?: string | null;
           title_pt?: string | null;
+          trainer_only?: boolean;
           updated_at?: string;
           url?: string | null;
+          url_en?: string | null;
         };
         Relationships: [
           {
@@ -629,6 +777,8 @@ export type Database = {
           id: string;
           locale: string;
           role: Database["public"]["Enums"]["user_role"];
+          trainer_scope: Database["public"]["Enums"]["trainer_scope"];
+          unenrolled_at: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -640,6 +790,8 @@ export type Database = {
           id: string;
           locale?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          trainer_scope?: Database["public"]["Enums"]["trainer_scope"];
+          unenrolled_at?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -650,6 +802,8 @@ export type Database = {
           id?: string;
           locale?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          trainer_scope?: Database["public"]["Enums"]["trainer_scope"];
+          unenrolled_at?: string | null;
           updated_at?: string;
         };
         Relationships: [];
@@ -891,6 +1045,21 @@ export type Database = {
       };
     };
     Functions: {
+      answer_conversation: {
+        Args: { message: string; target_conversation_id: string };
+        Returns: string;
+      };
+      conversation_thread: {
+        Args: { target_conversation_id: string };
+        Returns: {
+          author_id: string;
+          author_name: string;
+          body: string;
+          created_at: string;
+          from_trainer: boolean;
+          id: string;
+        }[];
+      };
       course_progress: {
         Args: { target_course_id: string };
         Returns: {
@@ -899,6 +1068,21 @@ export type Database = {
           last_activity_at: string;
           total_materials: number;
           user_id: string;
+        }[];
+      };
+      course_trainer_names: {
+        Args: { target_course_id: string };
+        Returns: {
+          full_name: string;
+          user_id: string;
+        }[];
+      };
+      learner_access: {
+        Args: { target_user: string };
+        Returns: {
+          ends_on: string;
+          is_open: boolean;
+          kept_until: string;
         }[];
       };
       learner_progress: {
@@ -910,6 +1094,8 @@ export type Database = {
           opened_at: string;
         }[];
       };
+      mark_conversation_answered: { Args: { target_conversation_id: string }; Returns: boolean };
+      mark_conversation_read: { Args: { target_conversation_id: string }; Returns: boolean };
       record_material_open: { Args: { target_material_id: string }; Returns: boolean };
       reorder_areas: { Args: { ordered_ids: string[] }; Returns: undefined };
       reorder_courses: { Args: { ordered_ids: string[] }; Returns: undefined };
@@ -923,7 +1109,12 @@ export type Database = {
         Returns: undefined;
       };
       save_quiz: { Args: { questions: Json; target_material_id: string }; Returns: number };
+      send_course_message: { Args: { message: string; target_course_id: string }; Returns: string };
       set_default_edition: { Args: { target_edition_id: string }; Returns: undefined };
+      set_trainer_scope: {
+        Args: { new_scope: Database["public"]["Enums"]["trainer_scope"]; target: string };
+        Returns: undefined;
+      };
       set_user_role: {
         Args: { new_role: Database["public"]["Enums"]["user_role"]; target: string };
         Returns: undefined;
@@ -934,6 +1125,7 @@ export type Database = {
       course_status: "draft" | "published" | "unlisted";
       material_kind: "file" | "video" | "embed" | "link" | "page" | "quiz";
       request_status: "new" | "contacted" | "invited" | "archived";
+      trainer_scope: "global" | "assigned";
       user_role: "learner" | "trainer";
     };
     CompositeTypes: {
@@ -1049,6 +1241,7 @@ export const Constants = {
       course_status: ["draft", "published", "unlisted"],
       material_kind: ["file", "video", "embed", "link", "page", "quiz"],
       request_status: ["new", "contacted", "invited", "archived"],
+      trainer_scope: ["global", "assigned"],
       user_role: ["learner", "trainer"],
     },
   },

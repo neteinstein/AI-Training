@@ -1,0 +1,566 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 4,
+  "questions": [
+    {
+      "id": "m4-q1",
+      "prompt": {
+        "pt": "No estudo de Stanford de Liang et al. (Patterns, 2023), que percentagem de textos de autores não nativos de inglês foi erradamente dada como escrita por IA, em média, por sete detetores?",
+        "en": "In the Stanford study by Liang et al. (Patterns, 2023), what share of essays by non-native English writers did AI detectors wrongly flag as AI-written, on average across seven detectors?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "6%",
+            "en": "6%"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "26%",
+            "en": "26%"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "61%",
+            "en": "61%"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "97%",
+            "en": "97%"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Em média, os sete detetores assinalaram erradamente 61% destes textos escritos por pessoas; 97% (89 de 91) é a percentagem assinalada por pelo menos um dos sete.",
+        "en": "On average across seven detectors, 61% of these human-written essays were wrongly flagged; 97% (89 of 91) is the share flagged by at least one of the seven."
+      }
+    },
+    {
+      "id": "m4-q2",
+      "prompt": {
+        "pt": "O detetor de IA da escola assinala o texto de uma aluna que escreve na sua segunda língua. O que deve acontecer primeiro?",
+        "en": "Your school's AI detector flags an essay by a student who writes in her second language. What should happen first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Dar zero ao trabalho, porque a pontuação é alta",
+            "en": "Give the essay a zero, because the score is high"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Passar o texto por um segundo detetor e agir só se ambos concordarem",
+            "en": "Run it through a second detector and act only if both agree"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Tratar o alerta como motivo para conversar: ver rascunhos, notas e o registo de uso de IA, e falar brevemente com a aluna sobre o trabalho",
+            "en": "Treat the flag as a reason to talk: look at drafts, notes and any AI use log, and have a short conversation about the work"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pedir à aluna que o reescreva em condições de teste, como consequência",
+            "en": "Ask the student to rewrite it under exam conditions as a consequence"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A pontuação de um detetor não pode sustentar uma acusação, sobretudo com quem escreve numa segunda língua; decidem os rascunhos, a conversa e as provas do processo.",
+        "en": "A detector score cannot carry the weight of an accusation, especially for second-language writers, so drafts, conversation and process evidence decide."
+      }
+    },
+    {
+      "id": "m4-q3",
+      "prompt": {
+        "pt": "Uma professora muda «Faz um trabalho sobre os rios» para «Compara os dados do rio que o teu grupo mediu junto à ponte com um resumo feito pela IA e assinala o que a IA errou ou deixou de fora.» Que formas de redesenhar usou? Selecione todas as opções corretas.",
+        "en": "A teacher changes “Write a report on rivers” to “Compare the river data your group measured at the bridge with an AI summary, and mark what the AI got wrong or missed.” Which redesign moves has she used? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Torná-la local",
+            "en": "Make it local"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Avaliar o processo",
+            "en": "Mark the process"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Juntar um momento presencial",
+            "en": "Add a live moment"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Fazer da IA o objeto",
+            "en": "Make AI the object"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Usar dados recolhidos pelos próprios alunos torna a tarefa local, e criticar uma resposta da IA faz da IA o objeto; ainda não há avaliação do processo nem momento presencial.",
+        "en": "Using data students collected themselves makes it local, and critiquing an AI answer makes AI the object; there is no process marking or live moment yet."
+      }
+    },
+    {
+      "id": "m4-q11",
+      "prompt": {
+        "en": "On the PILOT rubric for AI-supported work, what does “Secure” look like for L, Look closely?",
+        "pt": "Na rubrica PILOT para trabalhos com apoio de IA, como é o nível «Consolidado» no L, Ler com atenção?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Aceita a resposta sem verificar.",
+            "en": "Accepts the output unchecked."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Verifica factos, lacunas e equidade, com provas.",
+            "en": "Checks facts, gaps and fairness with evidence."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pede um tipo de ajuda, com limites claros.",
+            "en": "Asks for one kind of help with clear limits."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Regista e explica a sua ideia antes da IA.",
+            "en": "Records and explains their own idea before AI."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "“Accepts the output unchecked” is Look closely at “Not yet”; asking for one kind of help is Instruct with care; recording one's own idea first is Plan first. Use the rubric formatively: pause after each step and look for one piece of evidence.",
+        "pt": "«Aceita a resposta sem verificar» é o Ler com atenção no nível «Ainda não»; pedir um tipo de ajuda é Instruir com cuidado; registar primeiro a sua ideia é Planear primeiro. Use a rubrica de forma formativa: pare depois de cada passo e procure uma prova."
+      }
+    },
+    {
+      "id": "m4-q4",
+      "prompt": {
+        "pt": "O registo de uso de IA em cinco linhas segue a rotina PILOT. Que linha corresponde ao O, Optar com critério?",
+        "en": "The five-line AI use log mirrors PILOT. Which line matches O, Own the choice?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A minha primeira ideia",
+            "en": "My first idea"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O que pedi",
+            "en": "What I asked"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O que verifiquei",
+            "en": "What I checked"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O que mantive ou mudei",
+            "en": "What I kept or changed"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O passo O trata das decisões: o que o aluno manteve ou mudou, e a razão de cada uma.",
+        "en": "O is about decisions: what the student kept or changed, and the reason for each."
+      }
+    },
+    {
+      "id": "m4-q5",
+      "prompt": {
+        "pt": "Um aluno que usa bem a IA e o diz numa declaração de uso de IA deve perder alguns pontos, porque uma parte menor do trabalho é sua.",
+        "en": "A student who uses AI well and says so in a disclosure statement should lose some marks, because less of the work is their own."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Usar bem a IA e dizê-lo nunca deve ser penalizado; o que quebra a confiança é esconder o uso.",
+        "en": "Using AI well and saying so should never be penalised; hiding AI use is what breaks trust."
+      }
+    },
+    {
+      "id": "m4-q6",
+      "prompt": {
+        "pt": "Um grupo de alunos de 10 anos apresenta um cartaz impecável sobre reciclagem. Quando lhes pergunta porque escolheram o lema, um aluno diz: «Foi o computador que disse que era o melhor.» Para que passo da rotina PILOT é esta a melhor oportunidade?",
+        "en": "A group of 10-year-olds presents a polished recycling poster. Asked why they chose their slogan, one pupil says, “The computer said it was the best one.” Which PILOT step is this the best teaching moment for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "P · Planear primeiro",
+            "en": "P · Plan first"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "I · Instruir com cuidado",
+            "en": "I · Instruct with care"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "L · Ler com atenção",
+            "en": "L · Look closely"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O · Optar com critério",
+            "en": "O · Own the choice"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A IA sugere, as pessoas decidem: o grupo precisa de dar as suas próprias razões para a escolha.",
+        "en": "AI suggests, people decide: the group needs to give its own reasons for the choice."
+      }
+    },
+    {
+      "id": "m4-q7",
+      "prompt": {
+        "pt": "Dois alunos de 14 anos usam o mesmo chatbot num trabalho de Geografia. Um pede-lhe que escreva o trabalho; a outra usa-o como examinador e crítico e reescreve duas secções. Os dois têm a mesma nota. Que mudança permitiria à sua avaliação distingui-los melhor?",
+        "en": "Two 14-year-olds use the same chatbot for a geography report. One has it write the report; the other uses it as a quizzer and critic, then rewrites two sections. Both get the same grade. Which change would best let your marking tell them apart?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Passar os dois trabalhos por um detetor de IA",
+            "en": "Run both reports through an AI detector"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avaliar o registo de uso de IA e uma conversa breve, além do trabalho, por exemplo, 30% processo e 70% produto",
+            "en": "Mark the AI use log and a short conversation alongside the report, for example 30% process and 70% product"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Proibir os chatbots nos trabalhos de casa",
+            "en": "Ban chatbots for homework"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Baixar a nota a quem usou IA",
+            "en": "Lower the grade of anyone who used AI"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Avaliar só o produto não os distingue; avaliar o processo e uma conversa de dois minutos valoriza a segunda abordagem.",
+        "en": "Product-only marking cannot separate them; marking the process and a two-minute conversation rewards the second approach."
+      }
+    },
+    {
+      "id": "m4-q8",
+      "prompt": {
+        "pt": "Uma aluna de 17 anos pergunta se pode usar IA na carta de motivação de uma candidatura ao ensino superior. Que conselho sugere o módulo?",
+        "en": "A 17-year-old asks whether she can use AI on her university personal statement. What does the module suggest you advise?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Deixar a IA reescrever tudo, desde que as ideias sejam dela, para não ficar em desvantagem",
+            "en": "Let AI rewrite it fully if the ideas are hers, so she is not at a disadvantage"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Evitar totalmente a IA, porque qualquer uso conta como cópia",
+            "en": "Avoid AI entirely, because any use counts as cheating"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Escrevê-la ela própria, usar a IA só para pedir comentários, como «que parágrafo é o menos específico?», e confirmar as orientações atuais das entidades responsáveis pela candidatura",
+            "en": "Write it herself, use AI only for feedback questions such as “Which paragraph is least specific?”, and check the admissions body's current guidance"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Escrevê-la ela própria e passá-la por um detetor antes de a enviar",
+            "en": "Write it herself, then run it through a detector before sending"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A IA como crítico ou treinador do rascunho dela é ajuda; a IA a escrever a carta é escrever no lugar dela; e as regras a confirmar são as orientações atuais das entidades responsáveis pela candidatura.",
+        "en": "AI as critic or coach on her own draft is help, AI writing it is ghost-writing, and the rules to check are the admissions body's current ones."
+      }
+    },
+    {
+      "id": "m4-q9",
+      "prompt": {
+        "pt": "O que deve constar de uma boa declaração de uso de IA? Selecione todas as opções corretas.",
+        "en": "Which of these belong in a strong disclosure statement? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O que a IA fez, indicando o papel",
+            "en": "What AI did, named as a role"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma decisão real que o aluno tomou por causa disso",
+            "en": "A real decision the student made because of it"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O que é claramente do aluno",
+            "en": "What is clearly the student's own"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A pontuação do trabalho final num detetor",
+            "en": "The detector score of the final piece"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um pedido de desculpa por ter usado IA",
+            "en": "An apology for using AI"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma declaração diz o que a IA fez, o que mudou por causa disso e o que é do aluno; pontuações de detetores e pedidos de desculpa não fazem parte dela.",
+        "en": "A disclosure says what AI did, what changed because of it and what is the student's own; detector scores and apologies do not belong."
+      }
+    },
+    {
+      "id": "m4-q10",
+      "prompt": {
+        "pt": "O módulo recomenda que o professor escreva antecipadamente o acordo de turma sobre IA, para que os alunos recebam um conjunto de regras acabado e coerente.",
+        "en": "The module recommends that teachers write the class AI agreement in advance, so students receive a finished, consistent set of rules."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O acordo redige-se com os alunos, a partir de quatro linhas a que eles acrescentam outras com as suas palavras, porque um acordo escrito pelos alunos é muito mais respeitado do que regras impostas.",
+        "en": "Draft it with students, starting from four lines they add to in their own words, because an agreement students wrote is followed far more than rules handed down."
+      }
+    },
+    {
+      "id": "m4-q12",
+      "prompt": {
+        "en": "Which of these does Module 4 suggest for bringing families in early? Select all that apply.",
+        "pt": "O que sugere o Módulo 4 para envolver os encarregados de educação desde cedo? Selecione todas as que se aplicam."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma carta curta e simples sobre como e porque a turma usa IA, e com que ferramentas.",
+            "en": "A short, plain letter on how and why the class uses AI, and which tools."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Enviar para casa a folha «PILOT em casa», para que a ajuda em casa siga a da aula.",
+            "en": "Sending home the “PILOT at home” sheet, so help at home matches the class."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma breve sessão de perguntas sobre cópia, privacidade e tempo de ecrã.",
+            "en": "A short Q&A on cheating, privacy and screen time."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pedir às famílias que passem os trabalhos de casa num detetor de IA.",
+            "en": "Asking families to run an AI detector on homework."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Explain the why, share the routine and invite questions. Families' worries usually cluster around cheating, privacy and whether children will still learn the basics, and the routine answers all three. Detectors are not part of it: they misjudge students.",
+        "pt": "Explicar o porquê, partilhar a rotina e convidar a perguntar. As preocupações das famílias costumam ser a cópia, a privacidade e se os filhos continuam a aprender o essencial, e a rotina responde às três. Os detetores não fazem parte disto: julgam mal os alunos."
+      }
+    },
+    {
+      "id": "m4-q13",
+      "prompt": {
+        "en": "In the progression from age 8 to 17, at which ages do simple AI use logs begin?",
+        "pt": "Na progressão dos 8 aos 17 anos, em que idades começam os primeiros registos simples de uso de IA?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "8–11 anos",
+            "en": "Ages 8–11"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "12–14 anos",
+            "en": "Ages 12–14"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "15–17 anos",
+            "en": "Ages 15–17"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só depois do secundário",
+            "en": "Only after secondary school"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Ages 8–11 understand through play (Modes 0 and 1, first idea always on paper); ages 12–14 practise with support (Modes 1 and 2 within age terms, four-part asks, the five checks and simple logs); ages 15–17 work independently and honestly (full logs and disclosure). A whole-school progression avoids repeating the same introduction every year.",
+        "pt": "Aos 8–11 anos compreende-se a brincar (Modos 0 e 1, primeira ideia sempre em papel); aos 12–14 pratica-se com apoio (Modos 1 e 2 dentro da idade mínima, pedidos em quatro partes, as cinco verificações e registos simples); aos 15–17 trabalha-se com autonomia e honestidade (registos completos e declaração). Uma progressão de escola evita repetir a mesma introdução todos os anos."
+      }
+    },
+    {
+      "id": "m4-q14",
+      "prompt": {
+        "en": "Which of these are steps of the 30-day action plan? Select all that apply.",
+        "pt": "Quais destes são passos do plano de ação a 30 dias? Selecione todos os que se aplicam."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Escolher uma turma e tornar visível nela a rotina PILOT.",
+            "en": "Choose one class and make PILOT a visible routine there."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Escolher três atividades deste curso para fazer no próximo mês.",
+            "en": "Pick three activities from this course to run in the next month."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Passar todas as turmas diretamente para o Modo 3, uso autónomo.",
+            "en": "Move every class straight to Mode 3, independent use."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Planear uma mensagem para os encarregados de educação.",
+            "en": "Plan one message to families."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Indicar um colega com quem vai partilhar os resultados.",
+            "en": "Name one colleague you will share results with."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "en": "The five steps are: one class with a visible PILOT routine, three activities, confirm your access mode and check your tool, one message to families, and one colleague to share results with. Mode 3 is never the starting point.",
+        "pt": "Os cinco passos são: uma turma com a rotina PILOT visível, três atividades, confirmar o modo de acesso e testar a ferramenta, uma mensagem para os encarregados de educação e um colega com quem partilhar os resultados. O Modo 3 nunca é o ponto de partida."
+      }
+    }
+  ]
+}

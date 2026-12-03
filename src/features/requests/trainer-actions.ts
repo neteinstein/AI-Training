@@ -16,7 +16,7 @@ export async function changeRequestStatus(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { user, supabase, t } = await trainerAction(formData);
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
   const status = requestStatusSchema.safeParse(text(formData, "status"));
   if (!status.success) return failed(t("common.failed"));
 
@@ -29,7 +29,7 @@ export async function removeRequest(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const done = await deleteRequest(supabase, text(formData, "id"));
   refresh();
   return done ? succeeded(t("requests.deleted")) : failed(t("common.gone"));

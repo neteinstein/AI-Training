@@ -80,6 +80,21 @@ jobs:
           path: src/lib/supabase/database.types.ts
           retention-days: 7
           if-no-files-found: ignore
+      # The schema snapshot (supabase/schema.sql) must be what the migrations build. When it is
+      # not, the right file is kept with the run (artifact `database-schema`).
+      - name: Check the schema snapshot is up to date
+        if: ${{ !cancelled() }}
+        run: |
+          npm run db:schema
+          git add --intent-to-add supabase/schema.sql
+          git diff --exit-code -- supabase/schema.sql
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: database-schema
+          path: supabase/schema.sql
+          retention-days: 7
+          if-no-files-found: ignore
 
   e2e:
     name: End-to-end

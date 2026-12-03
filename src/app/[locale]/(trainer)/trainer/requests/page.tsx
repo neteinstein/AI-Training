@@ -10,7 +10,7 @@ import { buttonClass } from "@/components/ui/button";
 import { htmlLang } from "@/config/site";
 import { changeRequestStatus, removeRequest } from "@/features/requests/trainer-actions";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { fetchTrainerRequests } from "@/lib/dal/trainer-queries";
 import type { RequestStatus } from "@/lib/dal/types";
 import { routes } from "@/lib/routes";
@@ -34,7 +34,7 @@ const statusTone = {
 export default async function RequestsPage({ searchParams }: Props) {
   const asked = await searchParams;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const [t, tLanguages, format, everything] = await Promise.all([
     getTranslations("Trainer"),
     getTranslations("Languages"),

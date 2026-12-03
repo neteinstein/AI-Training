@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ai-training",
-  "main": ".open-next/worker.js",
+  // worker.ts wraps .open-next/worker.js: it turns away scanner requests before Next.js starts.
+  "main": "worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {

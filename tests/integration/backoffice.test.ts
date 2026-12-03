@@ -380,11 +380,9 @@ describe("courses", () => {
     const path = await uploadTo(created.id);
     const file = await createFileMaterial(trainer.client, {
       moduleId: section.id,
-      storagePath: path,
-      originalName: "programa.pdf",
+      files: { pt: { storagePath: path, originalName: "programa.pdf" } },
       title: { pt: "Programa", en: "" },
       description: none,
-      contentLanguage: "pt",
       isPublished: true,
     });
     expect(file.ok).toBe(true);
@@ -419,7 +417,6 @@ describe("modules and materials", () => {
   const details = (pt: string, overrides: Partial<MaterialDetails> = {}): MaterialDetails => ({
     title: { pt, en: "" },
     description: none,
-    contentLanguage: null,
     isPublished: false,
     ...overrides,
   });
@@ -499,20 +496,65 @@ describe("modules and materials", () => {
     ).toEqual({ ok: false, reason: "failed" });
   });
 
+  test("a video or link can have an English version too, or be in English only", async () => {
+    const both = await createMaterial(trainer.client, moduleId, {
+      kind: "video",
+      url: { pt: "https://youtu.be/aqz-KE-bpKQ", en: " https://vimeo.com/76979871 " },
+      ...details("Dois idiomas"),
+    });
+    const english = await createMaterial(trainer.client, moduleId, {
+      kind: "link",
+      url: { pt: "", en: "https://example.org/guide" },
+      ...details("Só inglês"),
+    });
+    expect(both.ok && english.ok).toBe(true);
+    if (!both.ok || !english.ok) return;
+    expect(await materialRow(both.id)).toMatchObject({
+      url: "https://youtu.be/aqz-KE-bpKQ",
+      url_en: "https://vimeo.com/76979871",
+    });
+    expect(await materialRow(english.id)).toMatchObject({
+      url: null,
+      url_en: "https://example.org/guide",
+    });
+    // The module is shared with the tests that follow.
+    expect(await deleteMaterial(trainer.client, both.id)).toBe("deleted");
+    expect(await deleteMaterial(trainer.client, english.id)).toBe("deleted");
+
+    // Each language's address is checked on its own, and one is needed.
+    expect(
+      await createMaterial(trainer.client, moduleId, {
+        kind: "video",
+        url: { pt: "https://youtu.be/aqz-KE-bpKQ", en: "https://example.org/not-a-video" },
+        ...details("Mau"),
+      }),
+    ).toEqual({ ok: false, reason: "url", languages: ["en"] });
+    expect(
+      await createMaterial(trainer.client, moduleId, {
+        kind: "link",
+        url: { pt: " ", en: "" },
+        ...details("Vazio"),
+      }),
+    ).toEqual({ ok: false, reason: "invalid" });
+  });
+
   test("a video, a Google document, a link and a text page", async () => {
     const video = await createMaterial(trainer.client, moduleId, {
       kind: "video",
-      url: "  https://youtu.be/aqz-KE-bpKQ?t=90 ",
-      ...details("Vídeo", { contentLanguage: "en" }),
+      url: { pt: "  https://youtu.be/aqz-KE-bpKQ?t=90 ", en: "" },
+      ...details("Vídeo"),
     });
     const slides = await createMaterial(trainer.client, moduleId, {
       kind: "embed",
-      url: "https://docs.google.com/presentation/d/1EAYk18WDjIG-zp_0vLm3CsfQh_i8eXc67Jo2O9C6Vuc/edit#slide=id.p",
+      url: {
+        pt: "https://docs.google.com/presentation/d/1EAYk18WDjIG-zp_0vLm3CsfQh_i8eXc67Jo2O9C6Vuc/edit#slide=id.p",
+        en: "",
+      },
       ...details("Diapositivos"),
     });
     const link = await createMaterial(trainer.client, moduleId, {
       kind: "link",
-      url: "http://example.org/guia de estudo",
+      url: { pt: "http://example.org/guia de estudo", en: "" },
       ...details("Ligação"),
     });
     const page = await createMaterial(trainer.client, moduleId, {
@@ -526,7 +568,7 @@ describe("modules and materials", () => {
     expect(await materialRow(video.id)).toMatchObject({
       kind: "video",
       url: "https://youtu.be/aqz-KE-bpKQ?t=90",
-      content_language: "en",
+      url_en: null,
       is_published: false,
       title_pt: "Vídeo",
       title_en: null,
@@ -555,7 +597,7 @@ describe("modules and materials", () => {
     expect(
       await updateMaterial(trainer.client, link.id, {
         kind: "link",
-        url: "https://example.org/novo",
+        url: { pt: "https://example.org/novo", en: "" },
         ...details("Ligação", { title: { pt: "Ligação", en: "Link" } }),
       }),
     ).toEqual({ ok: true, id: link.id });
@@ -568,7 +610,7 @@ describe("modules and materials", () => {
     expect(
       await updateMaterial(trainer.client, page.id, {
         kind: "link",
-        url: "https://example.org/",
+        url: { pt: "https://example.org/", en: "" },
         ...details("Página"),
       }),
     ).toEqual({ ok: false, reason: "not_found" });
@@ -597,19 +639,25 @@ describe("modules and materials", () => {
     const attempts = [
       {
         kind: "video",
-        url: "https://docs.google.com/document/d/195j9eDD3ccgjQRttHhJPymLJUCOUjs/edit",
+        url: {
+          pt: "https://docs.google.com/document/d/195j9eDD3ccgjQRttHhJPymLJUCOUjs/edit",
+          en: "",
+        },
       },
-      { kind: "video", url: "https://youtube.com.example.org/watch?v=aqz-KE-bpKQ" },
-      { kind: "video", url: "http://youtu.be/aqz-KE-bpKQ" },
-      { kind: "embed", url: "https://youtu.be/aqz-KE-bpKQ" },
-      { kind: "embed", url: "https://docs.google.com.example.org/presentation/d/abc/edit" },
-      { kind: "link", url: "javascript:alert(1)" },
-      { kind: "link", url: "nada" },
+      { kind: "video", url: { pt: "https://youtube.com.example.org/watch?v=aqz-KE-bpKQ", en: "" } },
+      { kind: "video", url: { pt: "http://youtu.be/aqz-KE-bpKQ", en: "" } },
+      { kind: "embed", url: { pt: "https://youtu.be/aqz-KE-bpKQ", en: "" } },
+      {
+        kind: "embed",
+        url: { pt: "https://docs.google.com.example.org/presentation/d/abc/edit", en: "" },
+      },
+      { kind: "link", url: { pt: "javascript:alert(1)", en: "" } },
+      { kind: "link", url: { pt: "nada", en: "" } },
     ] as const;
     for (const attempt of attempts) {
       expect(
         await createMaterial(trainer.client, moduleId, { ...attempt, ...details("Mau") }),
-      ).toEqual({ ok: false, reason: "url" });
+      ).toEqual({ ok: false, reason: "url", languages: ["pt"] });
     }
 
     expect(
@@ -622,21 +670,21 @@ describe("modules and materials", () => {
     expect(
       await createMaterial(trainer.client, moduleId, {
         kind: "link",
-        url: "https://example.org/",
+        url: { pt: "https://example.org/", en: "" },
         ...details("  "),
       }),
     ).toEqual({ ok: false, reason: "invalid" });
     expect(
       await createMaterial(trainer.client, randomUUID(), {
         kind: "link",
-        url: "https://example.org/",
+        url: { pt: "https://example.org/", en: "" },
         ...details("Sem módulo"),
       }),
     ).toEqual({ ok: false, reason: "not_found" });
     expect(
       await createMaterial(learner.client, catalogue.modules.published, {
         kind: "link",
-        url: "https://example.org/",
+        url: { pt: "https://example.org/", en: "" },
         ...details("Não"),
       }),
     ).toEqual({ ok: false, reason: "failed" });
@@ -704,8 +752,7 @@ describe("modules and materials", () => {
     expect(first.error).toBeNull();
     const created = await createFileMaterial(trainer.client, {
       moduleId,
-      storagePath: prepared.storagePath,
-      originalName: "Sessão 1.PDF",
+      files: { pt: { storagePath: prepared.storagePath, originalName: "Sessão 1.PDF" } },
       ...details("Sessão 1"),
     });
     expect(created.ok).toBe(true);
@@ -715,12 +762,11 @@ describe("modules and materials", () => {
       await updateFileDetails(
         trainer.client,
         created.id,
-        details("Sessão 1", { isPublished: true, contentLanguage: "pt" }),
+        details("Sessão 1", { isPublished: true }),
       ),
     ).toEqual({ ok: true, id: created.id });
     expect(await materialRow(created.id)).toMatchObject({
       is_published: true,
-      content_language: "pt",
       file_name: "Sessão 1.PDF",
     });
 
@@ -745,8 +791,7 @@ describe("modules and materials", () => {
     const second = await uploadTo(catalogue.courses.draft);
     const secondMaterial = await createFileMaterial(trainer.client, {
       moduleId,
-      storagePath: second,
-      originalName: "outro.pdf",
+      files: { pt: { storagePath: second, originalName: "outro.pdf" } },
       ...details("Outro"),
     });
     expect(secondMaterial.ok).toBe(true);

@@ -1,8 +1,10 @@
-import { areaColors, type AreaColor, type Locale } from "@/config/site";
+import { areaColors, defaultLocale, type AreaColor, type Locale } from "@/config/site";
 import { parseEmbed, type ParsedEmbed } from "@/lib/embeds/parse";
 import { isUuid } from "@/lib/ids";
 import { pickLocalized, translationGaps } from "@/lib/i18n/localized";
+import { pickResource, resourceIn, resourceLanguages } from "@/lib/i18n/resource";
 import { levelStep } from "./catalog-queries";
+import { coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
 import type { Bilingual } from "./mutations";
 import { byEditionOrder, bySortOrder } from "./order";
 import type { Client, CourseStatus, MaterialKind, RequestStatus, Tables, UserRole } from "./types";
@@ -110,22 +112,41 @@ export type TrainerCourseRow = {
   level: { id: string; name: string; step: 1 | 2 | 3 };
   durationHours: number | null;
   learnerCount: number;
+  /** Who teaches it, by name. */
+  trainers: string[];
   updatedAt: string;
 };
 
-/** Every course, in the order the public site shows them. */
+/**
+ * The courses the trainer runs, in the order the public site shows them: every course for a
+ * global trainer, the ones given to them for an assigned one.
+ */
 export async function fetchTrainerCourses(
   client: Client,
+  viewer: CourseViewer,
   locale: Locale,
 ): Promise<TrainerCourseRow[]> {
-  const [courses, areas, levels] = await Promise.all([
+  const [courses, areas, levels, teaching, run] = await Promise.all([
     client.from("courses").select("*, enrollments(count)").order("sort_order").order("slug"),
     client.from("areas").select("*"),
     client.from("levels").select("*").order("sort_order").order("slug"),
+    // Only people who are trainers now: a row of someone who is a learner again does not count.
+    client
+      .from("course_trainers")
+      .select("course_id, profiles!course_trainers_user_id_fkey!inner(full_name, email, role)")
+      .eq("profiles.role", "trainer"),
+    coursesRunBy(client, viewer),
   ]);
   check("courses", courses.error);
   check("areas", areas.error);
   check("levels", levels.error);
+  check("course trainers", teaching.error);
+
+  const trainersOf = new Map<string, string[]>();
+  for (const row of teaching.data ?? []) {
+    const name = row.profiles.full_name || row.profiles.email;
+    trainersOf.set(row.course_id, [...(trainersOf.get(row.course_id) ?? []), name]);
+  }
 
   const areaById = new Map((areas.data ?? []).map((row) => [row.id, row]));
   const levelRows = levels.data ?? [];
@@ -133,7 +154,9 @@ export async function fetchTrainerCourses(
     levelRows.map((row, index) => [row.id, { row, step: levelStep(index, levelRows.length) }]),
   );
 
+  // The database shows anyone signed in the published courses, run or not.
   return (courses.data ?? []).flatMap((row) => {
+    if (!runsCourse(run, row.id)) return [];
     const area = areaById.get(row.area_id);
     const level = levelById.get(row.level_id);
     if (!area || !level) return [];
@@ -157,6 +180,9 @@ export async function fetchTrainerCourses(
         },
         durationHours: row.duration_hours,
         learnerCount: countOf(row.enrollments),
+        trainers: (trainersOf.get(row.id) ?? []).sort((a, b) =>
+          a.localeCompare(b, "pt", { sensitivity: "base" }),
+        ),
         updatedAt: row.updated_at,
       },
     ];
@@ -182,18 +208,22 @@ export type TrainerCourse = {
   learnerCount: number;
 };
 
+/**
+ * One course, or null when the trainer does not run it: a published course is readable by
+ * anyone signed in, but an assigned trainer has no business with one not given to them.
+ */
 export async function fetchTrainerCourse(
   client: Client,
+  viewer: CourseViewer,
   id: string,
 ): Promise<TrainerCourse | null> {
   if (!isUuid(id)) return null;
-  const { data: row, error } = await client
-    .from("courses")
-    .select("*, enrollments(count)")
-    .eq("id", id)
-    .maybeSingle();
+  const [{ data: row, error }, run] = await Promise.all([
+    client.from("courses").select("*, enrollments(count)").eq("id", id).maybeSingle(),
+    coursesRunBy(client, viewer),
+  ]);
   check("course", error);
-  if (!row) return null;
+  if (!row || !runsCourse(run, row.id)) return null;
   return {
     id: row.id,
     slug: row.slug,
@@ -239,7 +269,10 @@ export type CourseOption = {
   editions: EditionOption[];
 };
 
-/** Courses to choose from when inviting or enrolling someone, each with its editions. */
+/**
+ * Courses to choose from when inviting or enrolling someone, each with its editions. Every
+ * course the client may read, published ones included: for a global trainer's pages only.
+ */
 export async function fetchCourseOptions(client: Client, locale: Locale): Promise<CourseOption[]> {
   const [courses, editions] = await Promise.all([
     client
@@ -342,18 +375,26 @@ export async function fetchCourseEditions(
 // Course content
 // ---------------------------------------------------------------------------------------------
 
+export type StoredFile = { name: string; mimeType: string; sizeBytes: number };
+
 export type BuilderMaterial = {
   id: string;
   kind: MaterialKind;
   title: Bilingual;
   description: Bilingual;
-  contentLanguage: Locale | null;
+  /** Languages the material's video, document, file or link exists in; empty for text. */
+  languages: Locale[];
   isPublished: boolean;
-  /** The address as stored, for videos, Google documents and links. */
-  url: string | null;
-  /** Frame details when the stored address is a supported video or Google document. */
+  /** Only trainers see it; learners never do, published or not. */
+  trainerOnly: boolean;
+  /** The address of each language's version as stored, for videos, documents and links. */
+  urls: Bilingual;
+  /** Frame details of the default version, when it is a supported video or Google document. */
   embed: ParsedEmbed | null;
-  file: { name: string; mimeType: string; sizeBytes: number } | null;
+  /** The default version's file (the other language's when it has no Portuguese one). */
+  file: StoredFile | null;
+  /** Each language's file, for uploads. */
+  files: Record<Locale, StoredFile | null>;
   /** Languages the title, description or text has not been translated into. */
   gaps: Locale[];
   /** The one edition that shows the material; null when every edition of the course does. */
@@ -370,28 +411,35 @@ export type BuilderModule = {
   materials: BuilderMaterial[];
 };
 
+function storedFile(row: MaterialRow, lang: Locale): StoredFile | null {
+  const resource = resourceIn(row, lang);
+  return row.kind === "file" && resource.fileName
+    ? {
+        name: resource.fileName,
+        mimeType: resource.mimeType ?? "application/octet-stream",
+        sizeBytes: resource.sizeBytes ?? 0,
+      }
+    : null;
+}
+
 function toBuilderMaterial(row: MaterialRow, hiddenIn: string[] = []): BuilderMaterial {
+  const shown = pickResource(row, defaultLocale);
+  const files = { pt: storedFile(row, "pt"), en: storedFile(row, "en") };
   return {
     id: row.id,
     kind: row.kind,
     title: both(row, "title"),
     description: both(row, "description"),
-    contentLanguage:
-      row.content_language === "pt" || row.content_language === "en" ? row.content_language : null,
+    languages: resourceLanguages(row),
     isPublished: row.is_published,
-    url: row.url,
+    trainerOnly: row.trainer_only,
+    urls: { pt: row.url ?? "", en: row.url_en ?? "" },
     embed:
-      (row.kind === "video" || row.kind === "embed") && row.url
-        ? parseEmbed(row.kind, row.url)
+      (row.kind === "video" || row.kind === "embed") && shown?.url
+        ? parseEmbed(row.kind, shown.url)
         : null,
-    file:
-      row.kind === "file" && row.file_name
-        ? {
-            name: row.file_name,
-            mimeType: row.mime_type ?? "application/octet-stream",
-            sizeBytes: row.size_bytes ?? 0,
-          }
-        : null,
+    file: row.kind === "file" ? (files[shown?.lang ?? "pt"] ?? null) : null,
+    files,
     gaps: translationGaps(row, ["title", "description", "body"]),
     editionId: row.edition_id,
     hiddenIn,
@@ -575,7 +623,70 @@ export async function fetchLearnerProgress(
   );
 }
 
+/** A trainer to choose from, saying whether they teach the course in question. */
+export type TrainerOption = Person & { teaches: boolean };
+
+/**
+ * Every trainer, by name, each saying whether they teach the course. With no course (a new
+ * one), nobody does yet.
+ */
+export async function fetchTrainerOptions(
+  client: Client,
+  courseId?: string,
+): Promise<TrainerOption[]> {
+  const [trainers, teaching] = await Promise.all([
+    client
+      .from("profiles")
+      .select("id, email, full_name, email_confirmed_at")
+      .eq("role", "trainer"),
+    courseId && isUuid(courseId)
+      ? client.from("course_trainers").select("user_id").eq("course_id", courseId)
+      : { data: [], error: null },
+  ]);
+  check("profiles", trainers.error);
+  check("course trainers", teaching.error);
+  const teachers = new Set((teaching.data ?? []).map((row) => row.user_id));
+  return (trainers.data ?? [])
+    .map((row) => ({ ...toPerson(row), teaches: teachers.has(row.id) }))
+    .sort(byName);
+}
+
 /** Learners who could be added to a course: everyone with an account who is not in it yet. */
+export type CourseTrainer = Person & {
+  scope: "global" | "assigned";
+  /** A global trainer always has the course; an assigned one only when given it. */
+  hasCourse: boolean;
+};
+
+/**
+ * Every trainer, and whether they run this course: global trainers always do, the others only
+ * when a global trainer has given it to them. Only a global trainer reads everyone's courses,
+ * so this is for their eyes.
+ */
+export async function fetchCourseTrainers(
+  client: Client,
+  courseId: string,
+): Promise<CourseTrainer[]> {
+  if (!isUuid(courseId)) return [];
+  const [trainers, given] = await Promise.all([
+    client
+      .from("profiles")
+      .select("id, email, full_name, email_confirmed_at, trainer_scope")
+      .eq("role", "trainer"),
+    client.from("course_trainers").select("user_id").eq("course_id", courseId),
+  ]);
+  check("profiles", trainers.error);
+  check("course_trainers", given.error);
+  const withCourse = new Set((given.data ?? []).map((row) => row.user_id));
+  return (trainers.data ?? [])
+    .map((row) => ({
+      ...toPerson(row),
+      scope: row.trainer_scope,
+      hasCourse: row.trainer_scope === "global" || withCourse.has(row.id),
+    }))
+    .sort((a, b) => (a.scope === b.scope ? byName(a, b) : a.scope === "global" ? -1 : 1));
+}
+
 export async function fetchPeopleNotEnrolled(client: Client, courseId: string): Promise<Person[]> {
   if (!isUuid(courseId)) return [];
   const [people, enrolled] = await Promise.all([
@@ -596,6 +707,8 @@ export async function fetchPeopleNotEnrolled(client: Client, courseId: string): 
 
 export type TrainerUserRow = Person & {
   role: UserRole;
+  /** For a trainer: every course ("global"), or only those given ("assigned"). */
+  trainerScope: "global" | "assigned" | null;
   locale: Locale;
   courseCount: number;
   createdAt: string;
@@ -606,6 +719,7 @@ type ProfileWithCount = ProfileRow & { enrollments: { count: number }[] };
 const toUserRow = (row: ProfileWithCount): TrainerUserRow => ({
   ...toPerson(row),
   role: row.role,
+  trainerScope: row.role === "trainer" ? row.trainer_scope : null,
   locale: toLocale(row.locale),
   courseCount: countOf(row.enrollments),
   createdAt: row.created_at,
@@ -628,22 +742,27 @@ export type TrainerUser = TrainerUserRow & {
   courseIds: string[];
   /** The edition the person is in, for each of those courses. */
   editionByCourse: Record<string, string>;
+  /** For a trainer: the courses a global trainer has given them. */
+  givenCourseIds: string[];
 };
 
 export async function fetchTrainerUser(client: Client, id: string): Promise<TrainerUser | null> {
   if (!isUuid(id)) return null;
-  const [profile, enrollments] = await Promise.all([
+  const [profile, enrollments, given] = await Promise.all([
     client.from("profiles").select(PROFILE_WITH_COUNT).eq("id", id).maybeSingle(),
     client.from("enrollments").select("course_id, edition_id").eq("user_id", id),
+    client.from("course_trainers").select("course_id").eq("user_id", id),
   ]);
   check("profile", profile.error);
   check("enrollments", enrollments.error);
+  check("course_trainers", given.error);
   if (!profile.data) return null;
   const rows = enrollments.data ?? [];
   return {
     ...toUserRow(profile.data),
     courseIds: rows.map((row) => row.course_id),
     editionByCourse: Object.fromEntries(rows.map((row) => [row.course_id, row.edition_id])),
+    givenCourseIds: (given.data ?? []).map((row) => row.course_id),
   };
 }
 
@@ -730,6 +849,10 @@ export type Dashboard = {
   pendingPeople: TrainerUserRow[];
 };
 
+/**
+ * Platform-wide figures, for a global trainer. The courses are every course the client may
+ * read, published ones included, so an assigned trainer is sent to their courses instead.
+ */
 export async function fetchDashboard(client: Client, locale: Locale): Promise<Dashboard> {
   const [courses, learners, pending, pendingPeople, newRequests, latestRequests] =
     await Promise.all([

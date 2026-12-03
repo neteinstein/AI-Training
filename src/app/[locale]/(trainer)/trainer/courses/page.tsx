@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AreaChip } from "@/components/catalog/area-chip";
 import { LevelGlyph } from "@/components/catalog/level-glyph";
 import { Chip, courseStatusTone } from "@/components/trainer/chips";
@@ -9,7 +9,7 @@ import { EmptyState, MoveButtons, Row, RowList } from "@/components/trainer/rows
 import { buttonClass } from "@/components/ui/button";
 import { reorderCourse } from "@/features/courses/actions";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { fetchTrainerCourses } from "@/lib/dal/trainer-queries";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -21,9 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CoursesPage() {
   const locale = await getLocale();
-  await requireTrainer(locale);
+  // A trainer given only some courses sees those, and neither creates nor reorders courses.
+  const user = await requireTrainer(locale);
+  const global = isGlobalTrainer(user);
   const t = await getTranslations("Trainer");
-  const courses = await fetchTrainerCourses(await createSupabaseServerClient(), locale);
+  const format = await getFormatter();
+  const courses = await fetchTrainerCourses(await createSupabaseServerClient(), user, locale);
 
   const newCourse = (label: string) => (
     <Link href={routes.trainerCourseNew} className={buttonClass({ size: "sm" })}>
@@ -37,10 +40,14 @@ export default async function CoursesPage() {
       crumbs={[{ label: t("courses.title") }]}
       title={t("courses.title")}
       meta={<p className="text-muted-foreground max-w-[44em]">{t("courses.lead")}</p>}
-      headerAside={newCourse(t("courses.new"))}
+      headerAside={global ? newCourse(t("courses.new")) : undefined}
     >
       {courses.length === 0 ? (
-        <EmptyState action={newCourse(t("courses.emptyAction"))}>{t("courses.empty")}</EmptyState>
+        global ? (
+          <EmptyState action={newCourse(t("courses.emptyAction"))}>{t("courses.empty")}</EmptyState>
+        ) : (
+          <EmptyState>{t("courses.noneGiven")}</EmptyState>
+        )
       ) : (
         <RowList label={t("courses.title")}>
           {courses.map((course, index) => (
@@ -59,6 +66,11 @@ export default async function CoursesPage() {
                     {course.level.name}
                   </span>
                   <span>{t("courses.learnerCount", { count: course.learnerCount })}</span>
+                  <span className="break-words">
+                    {course.trainers.length > 0
+                      ? t("courses.taughtBy", { names: format.list(course.trainers) })
+                      : t("courses.noTrainer")}
+                  </span>
                 </span>
               </span>
               <span className="flex flex-wrap items-center gap-2">
@@ -71,18 +83,20 @@ export default async function CoursesPage() {
                   {t(`courses.status.${course.status}`)}
                 </Chip>
               </span>
-              <span className="flex items-center gap-0.5">
-                <MoveButtons
-                  action={reorderCourse}
-                  fields={{ id: course.id }}
-                  labels={{
-                    up: t("common.moveUp", { name: course.title }),
-                    down: t("common.moveDown", { name: course.title }),
-                  }}
-                  first={index === 0}
-                  last={index === courses.length - 1}
-                />
-              </span>
+              {global ? (
+                <span className="flex items-center gap-0.5">
+                  <MoveButtons
+                    action={reorderCourse}
+                    fields={{ id: course.id }}
+                    labels={{
+                      up: t("common.moveUp", { name: course.title }),
+                      down: t("common.moveDown", { name: course.title }),
+                    }}
+                    first={index === 0}
+                    last={index === courses.length - 1}
+                  />
+                </span>
+              ) : null}
             </Row>
           ))}
         </RowList>

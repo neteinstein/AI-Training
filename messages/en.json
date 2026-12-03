@@ -126,9 +126,7 @@
     "hidden": "Hidden",
     "draft": "Draft",
     "previewNote": "You are viewing this course as a learner would. Materials marked as hidden are only shown to trainers.",
-    "previewNoteAll": "You are viewing the learner area as a learner would. Every course is listed here: each learner only sees the ones they are enrolled in, and drafts are only shown to trainers.",
     "editCourse": "Edit in the back-office",
-    "backToBackOffice": "Back to the back-office",
     "previous": "Previous",
     "next": "Next",
     "firstMaterial": "First material",
@@ -142,14 +140,49 @@
     "onlyIn": "Only: {name}",
     "progress": "{done} of {total, plural, one {# material opened} other {# materials opened}}",
     "opened": "Opened",
-    "handedIn": "Handed in"
+    "handedIn": "Handed in",
+    "newAnswer": "New answer from the trainers",
+    "askTitle": "Questions about the course?",
+    "askTrainers": "{count, plural, one {Write to the trainer} other {Write to the trainers}}: {names}.",
+    "askTeam": "Write to the training team.",
+    "askNew": "New answer",
+    "askPreview": "This is where learners write to the trainers. As a trainer, you see this course's messages in the back-office.",
+    "trainerNote": "You are viewing the learner area as a learner would. The courses you run are listed here; each learner only sees the ones they are enrolled in, and none sees drafts.",
+    "backToBackOffice": "Back to the back-office",
+    "accessUntil": "You can open your courses until {date}, two months after your last training day.",
+    "accessEndedTitle": "Your access has ended",
+    "accessEndedText": "Access to the course materials ended on {date}, two months after your last training day. To take another course, get in touch with the training team.",
+    "dataKeptUntil": "Your account and its data will be deleted after {date}, a year after your last training day.",
+    "dataKeptUntilRemoved": "Your account and its data will be deleted after {date} unless you are enrolled in a course by then.",
+    "trainerOnly": "Trainers only",
+    "trainerOnlyNote": "Learners do not see this material. It is shown to you because you are a trainer."
+  },
+  "Conversation": {
+    "title": "Messages",
+    "heading": "Ask the trainers",
+    "toTrainers": "{count, plural, one {The trainer of this course, {names}, answers} other {The trainers of this course, {names}, answer}} your questions here.",
+    "toTeam": "The training team answers your questions here.",
+    "notLive": "This is not a live chat: an answer may take a while. When it comes it stays here, and the course is marked in your list.",
+    "whoSees": "Only the trainers see what you write here.",
+    "empty": "You have not written anything yet. A question about the course? Write it below.",
+    "messages": "Messages in this conversation",
+    "you": "You",
+    "trainer": "Trainer",
+    "new": "New",
+    "earlier": "Only the latest {count} messages are shown.",
+    "label": "Your message",
+    "send": "Send",
+    "sent": "Message sent.",
+    "failed": "The message could not be sent. Please try again.",
+    "gone": "It is no longer possible to write about this course.",
+    "trainersAnswer": "Trainers answer messages in the back-office."
   },
   "Trainer": {
     "title": "Back-office",
     "loading": "Loading…",
-    "viewAsLearner": "View as a learner",
     "nav": {
       "label": "Sections",
+      "website": "Main website",
       "dashboard": "Dashboard",
       "courses": "Courses",
       "areas": "Fields",
@@ -157,8 +190,11 @@
       "users": "Users",
       "requests": "Requests",
       "newRequests": "{count, plural, one {# new request} other {# new requests}}",
+      "conversations": "Messages",
+      "toAnswer": "{count, plural, one {# conversation to answer} other {# conversations to answer}}",
       "role": "Trainer",
       "account": "My account",
+      "learnerArea": "View as a learner",
       "backup": "Backup",
       "competitors": "Competitors"
     },
@@ -207,7 +243,10 @@
       "noPending": "There are no pending invitations.",
       "seeAll": "See all",
       "newCourse": "New course",
-      "invite": "Invite people"
+      "invite": "Invite people",
+      "toAnswer": "Messages to answer",
+      "noMessages": "There are no messages to answer.",
+      "seeAllMessages": "See all"
     },
     "areas": {
       "title": "Fields",
@@ -340,7 +379,16 @@
       "hours": "{hours} h",
       "open": "Open {name}",
       "emptyAction": "Create the first course",
-      "summariesWhilePublic": "A published or unlisted course must keep its summary in both languages."
+      "summariesWhilePublic": "A published or unlisted course must keep its summary in both languages.",
+      "trainers": "Trainers",
+      "trainersHelp": "Who teaches this course. Its learners see these names, and what they write about the course reaches these people first.",
+      "trainersLegend": "Trainers of this course",
+      "trainerYou": "You",
+      "saveTrainers": "Save trainers",
+      "trainersSaved": "The course's trainers were updated.",
+      "noTrainer": "No trainer",
+      "taughtBy": "Trainers: {names}",
+      "noneGiven": "You have no courses yet. A global trainer can give you access to the courses you will run."
     },
     "content": {
       "empty": "This course has no content yet. Start by creating a module: materials live inside modules.",
@@ -408,9 +456,7 @@
       "title": "Title",
       "description": "Description",
       "descriptionHelp": "One sentence that helps the learner decide whether to open the material.",
-      "contentLanguage": "Language of the content",
-      "contentLanguageHelp": "The language of the video, document or file itself. Shown as a tag (PT or EN).",
-      "notSet": "Do not say",
+      "urlOneLanguage": "Portuguese is the default; add an English version too if there is one. One language is enough: learners who use the other language get the one that exists.",
       "visibleLabel": "Visible to learners",
       "visibleHelp": "Without this option, the material stays hidden until you decide to show it.",
       "url": {
@@ -432,6 +478,9 @@
       "previewOf": "Preview in {language}",
       "file": {
         "label": "File",
+        "oneLanguage": "Portuguese is the default; add an English version too if there is one. One file is enough: learners who use the other language get the one that exists.",
+        "removeVersion": "Remove the {language} version (the other one stays)",
+        "last": "This is the only version: upload another one before removing it.",
         "choose": "Choose file",
         "replace": "Replace with another file",
         "help": "PDF, PowerPoint, Word, Excel, images, ZIP, MP3 or MP4, up to {max}.",
@@ -490,7 +539,11 @@
         "attempts": "{count, plural, one {# attempt} other {# attempts}}",
         "lastAttempt": "Last: {date}",
         "moved": "The question is now in position {number}."
-      }
+      },
+      "trainerOnly": "Trainers only",
+      "trainerOnlyLabel": "Trainers only",
+      "trainerOnlyHelp": "Learners never see this material, visible or not: it is not shown in the course, its link does not open for them and it does not count towards progress. Trainers see it marked in amber.",
+      "trainerOnlyCount": "{count, plural, one {# for trainers only} other {# for trainers only}}"
     },
     "editions": {
       "title": "Editions",
@@ -503,7 +556,7 @@
       "nameHelp": "For example, “January 2027 class”. Needed in both languages, because an edition can appear on the public site.",
       "startsOn": "First day",
       "endsOn": "Last day",
-      "datesHelp": "Dates are information for people only: they do not open or close access to the materials.",
+      "datesHelp": "The last day (or else the first) also sets how long learners keep access: two months after their last training day. A year after it, their account and data are deleted.",
       "listed": "Show on the course's public page",
       "listedHelp": "The edition appears under “Upcoming editions” while the course is published and it has not started yet. It needs a first day.",
       "default": "Default",
@@ -565,6 +618,27 @@
       "handedIn": "Handed in on {date} · best {best} · {attempts, plural, one {# attempt} other {# attempts}}",
       "notHandedIn": "Not handed in"
     },
+    "courseTrainers": {
+      "title": "Trainers",
+      "lead": "Global trainers have access to every course. Assigned trainers only to the courses you give them.",
+      "scope": {
+        "global": "Global",
+        "assigned": "Assigned"
+      },
+      "allCourses": "Access to every course",
+      "hasAccess": "Has access",
+      "give": "Give access",
+      "take": "Remove access",
+      "giveNamed": "Give {name} access to this course",
+      "takeNamed": "Remove {name}'s access to this course",
+      "giveCourse": "Give access to “{course}”",
+      "takeCourse": "Remove access to “{course}”",
+      "takeTitle": "Remove {name}'s access to this course?",
+      "takeText": "They will no longer see or edit this course in the back-office. You can give access again at any time.",
+      "confirmTake": "Yes, remove",
+      "given": "Access given.",
+      "taken": "Access removed."
+    },
     "users": {
       "title": "Users",
       "lead": "Everyone with an account or an invitation not yet accepted.",
@@ -597,7 +671,17 @@
       "language": "Language",
       "languageHelp": "The invitation email and the platform appear in this language. The person can change it later.",
       "roleLabel": "Role",
-      "roleHelp": "Trainers have access to the back-office and to every course.",
+      "roleHelp": "Trainers use the back-office: global ones all of it, assigned ones only the courses they are given.",
+      "scopeLabel": "Trainer access",
+      "scope": {
+        "global": "Global",
+        "assigned": "Assigned"
+      },
+      "changeScope": "Change access",
+      "scopeHelp": "Global: every course, the people, the requests and the settings. Assigned: only the courses you give them, nothing else.",
+      "scopeChanged": "Access changed.",
+      "lastGlobalTrainer": "There must always be at least one global trainer.",
+      "givenCoursesHelp": "An assigned trainer only sees and edits the courses they have access to.",
       "courses": "Courses",
       "coursesHelp": "You can also enrol people later.",
       "noCourses": "There are no courses yet.",
@@ -629,7 +713,7 @@
       "changeRole": "Change role",
       "roleChanged": "Role changed.",
       "roleSelf": "You cannot take the trainer role away from yourself. Ask another trainer.",
-      "lastTrainer": "There must be at least one trainer.",
+      "lastTrainer": "There must be at least one global trainer.",
       "coursesOf": "This person's courses",
       "trainerCourses": "Trainers have access to every course. The enrolments below only count if the person becomes a learner again.",
       "saveCourses": "Save courses",
@@ -652,7 +736,11 @@
       "removeSelf": "You cannot delete your own account.",
       "you": "This is your account.",
       "edition": "Edition",
-      "editionOf": "Edition of the course {course}"
+      "editionOf": "Edition of the course {course}",
+      "accessUntil": "Access until {date}",
+      "accessEnded": "Access ended on {date}",
+      "retention": "Access ends two months after the person's last training day, and the account and all its data are deleted a year after it: on this person's current enrolments, after {date}. Enrolling them in a later edition moves both dates.",
+      "retentionRemoved": "This person is in no course: the account and all its data are deleted after {date}, a year after they were removed from their last course (or, if they never had one, a year after the account was created). Enrolling them cancels it."
     },
     "requests": {
       "title": "Information requests",
@@ -691,6 +779,49 @@
       "deleteTitle": "Delete the request from {name}?",
       "deleteText": "The request and the details the person sent are erased. This cannot be undone."
     },
+    "conversations": {
+      "title": "Messages",
+      "lead": "What learners ask the trainers of their courses. Not a live chat: each message waits for whoever is to read it.",
+      "tabsLabel": "Messages to show",
+      "tabs": {
+        "waiting": "To answer ({count})",
+        "all": "All ({count})"
+      },
+      "scopeMine": "From the courses you teach, and those that have no trainer yet.",
+      "scopeAll": "From every course.",
+      "scopeCourse": "Only from the course “{course}”.",
+      "showAllCourses": "Show every course",
+      "showMine": "Show my courses only",
+      "emptyWaiting": "There are no messages to answer.",
+      "emptyAll": "Nobody has written yet.",
+      "list": "Conversations",
+      "waiting": "To answer",
+      "unread": "Answer not read yet",
+      "notMine": "Other trainers' course",
+      "answerExcerpt": "Answer: {text}",
+      "waitingSince": "Waiting since {date}",
+      "lastMessage": "Last message on {date}",
+      "course": "Course",
+      "courseTrainers": "Trainers of the course",
+      "noTrainers": "This course has no trainers yet: its learners' messages show for every trainer.",
+      "chooseTrainers": "Choose trainers",
+      "seeProgress": "See progress",
+      "seeUser": "See user",
+      "noAccess": "This person can no longer open the course: they will only see an answer if they can again.",
+      "messages": "Messages in this conversation",
+      "you": "You",
+      "trainer": "Trainer",
+      "earlier": "Only the latest {count} messages are shown.",
+      "replyLabel": "Your answer",
+      "reply": "Answer",
+      "answered": "Answer sent.",
+      "setAsideAction": "Needs no answer",
+      "setAside": "The conversation is no longer waiting for an answer.",
+      "delete": "Delete conversation",
+      "deleteTitle": "Delete the conversation with {name}?",
+      "deleteText": "Every message of this conversation is deleted: the learner's and the trainers'. This cannot be undone.",
+      "deleted": "Conversation deleted."
+    },
     "backup": {
       "title": "Backup",
       "intro": "Download a copy of everything on the platform as a ZIP file, to keep somewhere safe.",
@@ -700,7 +831,7 @@
       "optionsTitle": "Also include",
       "includeFiles": "Uploaded files ({count, plural, one {# file} other {# files}}, {size})",
       "includeFilesHint": "Untick for a small file with only the text and the structure.",
-      "includePeople": "People: accounts, enrolments, progress, quizzes handed in and information requests ({people, plural, one {# person} other {# people}}, {requests, plural, one {# request} other {# requests}})",
+      "includePeople": "People: accounts, enrolments, progress, quizzes handed in, messages, information requests and the trainers of each course ({people, plural, one {# person} other {# people}}, {requests, plural, one {# request} other {# requests}})",
       "includePeopleHint": "This is personal data. Keep the backup somewhere safe and delete it when it is no longer needed.",
       "download": "Download backup",
       "preparing": "Preparing the backup. The download starts in a moment and carries on in your browser.",
@@ -801,15 +932,92 @@
     "requestInfo": "Request information",
     "orbit": {
       "assistant": "AI assistant",
-      "prompt": "Turn my lesson notes into a 10-question quiz for 8th grade.",
-      "reply": "Here's your quiz, with the answers and a marking guide."
+      "pause": "Pause the animation",
+      "play": "Play the animation",
+      "fields": {
+        "teaching": "Teaching",
+        "medicine": "Medicine"
+      },
+      "examples": {
+        "quiz": {
+          "prompt": "Turn my lesson notes into a 10-question quiz for 8th grade.",
+          "reply": "Here's your quiz, with the answers and a marking guide.",
+          "item1": "10 multiple-choice questions",
+          "item2": "Answer key",
+          "item3": "Marking guide"
+        },
+        "literature": {
+          "prompt": "Summarise the main findings of these three trials on hypertension.",
+          "reply": "Here's the summary, with the limitations of each trial.",
+          "item1": "Design and sample",
+          "item2": "Main results",
+          "item3": "Limitations"
+        },
+        "lessonPlan": {
+          "prompt": "Plan a 50-minute lesson on the water cycle for 5th grade.",
+          "reply": "Here's the plan, with the time for each part.",
+          "item1": "Learning goals",
+          "item2": "3 hands-on activities",
+          "item3": "Worksheet to wrap up"
+        },
+        "patientLeaflet": {
+          "prompt": "Explain how to prepare for a colonoscopy, in plain language, for a patient.",
+          "reply": "Here's a leaflet the patient can follow step by step.",
+          "item1": "The day before",
+          "item2": "On the day of the exam",
+          "item3": "When to call us"
+        },
+        "rubric": {
+          "prompt": "Create a rubric to assess an oral presentation in History.",
+          "reply": "Done: four criteria, each with four levels.",
+          "item1": "Accuracy of the content",
+          "item2": "Structure",
+          "item3": "Speaking skills"
+        },
+        "referralLetter": {
+          "prompt": "Draft a referral letter to cardiology from these anonymised notes.",
+          "reply": "Here's the draft, ready to review.",
+          "item1": "Reason for referral",
+          "item2": "Relevant history",
+          "item3": "Current medication"
+        },
+        "adaptedText": {
+          "prompt": "Adapt this text about volcanoes for a student with dyslexia.",
+          "reply": "Here it is: shorter sentences, the same content.",
+          "item1": "Short, clear sentences",
+          "item2": "Glossary of terms",
+          "item3": "Larger, well-spaced type"
+        },
+        "guidelines": {
+          "prompt": "Compare these two guidelines on type 2 diabetes in a table.",
+          "reply": "Here's the table, with the differences marked.",
+          "item1": "Treatment targets",
+          "item2": "First-line treatment",
+          "item3": "Follow-up schedule"
+        },
+        "parentsNote": {
+          "prompt": "Write a note to parents about next week's school trip to the museum.",
+          "reply": "Here's the note, ready to send.",
+          "item1": "Date, time and meeting point",
+          "item2": "What to bring",
+          "item3": "Permission slip to sign"
+        },
+        "caseSlides": {
+          "prompt": "Turn this clinical case into a 5-slide outline for the department meeting.",
+          "reply": "Here's the outline, with one idea per slide.",
+          "item1": "Presentation of the case",
+          "item2": "Tests and diagnosis",
+          "item3": "Points to remember"
+        }
+      }
     },
     "areas": {
       "title": "For your field",
       "lead": "Each course starts from the real challenges of a profession.",
       "courseCount": "{count, plural, =0 {Courses coming soon} one {# course} other {# courses}}",
       "missingTitle": "Is your field not here?",
-      "missingText": "Tell us what your profession is through the information request."
+      "missingText": "You can check whether we have a future course planned for your field, or whether the \"Generalist\" course is the best fit.",
+      "missingAction": "Contact us."
     },
     "levels": {
       "title": "{count, plural, =2 {Two levels, at your own pace} other {A level for every stage}}",
@@ -831,8 +1039,8 @@
       "title": "How it works",
       "step1Title": "Request information",
       "step1Text": "Use the form below and tell us which course interests you.",
-      "step2Title": "Attend the sessions",
-      "step2Text": "The course starts with sessions led by a trainer. At that point, we email you a personal invitation to create your account.",
+      "step2Title": "In-person session",
+      "step2Text": "The course starts with an in-person session led by a trainer. On that day, you are given access to this platform.",
       "step3Title": "Consolidate what you learned",
       "step3Text": "The platform holds up to a month of materials to review and put into practice what you saw in the sessions. Access is for you alone."
     },
@@ -874,7 +1082,7 @@
         },
         "materials": {
           "question": "Do I get access to the course materials?",
-          "answer": "Yes. Each participant gets their own access to the materials, for one month after the sessions."
+          "answer": "Yes. Each participant gets their own access to the materials, for two months after their last session."
         },
         "certified": {
           "question": "Is the trainer certified?",
@@ -884,7 +1092,7 @@
     },
     "contact": {
       "title": "Request information",
-      "lead": "Tell us which course interests you and how we can reach you. Enrolment is by invitation."
+      "lead": "Tell us which course interests you and how we can reach you. If you would like to enrol, contact us too."
     }
   },
   "Catalog": {
@@ -907,7 +1115,7 @@
     "breadcrumb": "You are here",
     "joinLabel": "Take part in this course",
     "joinTitle": "Want to take part?",
-    "joinText": "Enrolment is by invitation. Ask us for information about this course.",
+    "joinText": "Ask us for information about this course. If you would like to enrol, contact us too.",
     "joinAction": "Request information",
     "haveInvite": "Already have an invitation?",
     "signIn": "Sign in",
@@ -954,7 +1162,7 @@
       },
       "data": {
         "title": "What we collect",
-        "text": "When you request information: your name, your email and, if you give them, your organisation, the course you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in which of their materials you opened, and when, and the quizzes you handed in, with their results. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
+        "text": "When you request information: your name, your email and, if you give them, your organisation, the course you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
       },
       "purpose": {
         "title": "What we use it for",
@@ -974,7 +1182,7 @@
       },
       "retention": {
         "title": "For how long",
-        "text": "We keep information requests and account data for one year."
+        "text": "We keep information requests for one year. Your account and its data are deleted one year after your last training day; if you are in no course, one year after you leave your last course or, if you never join one, one year after the account is created. Access to the materials ends two months after your last training day."
       },
       "rights": {
         "title": "Your rights",
@@ -1026,6 +1234,10 @@
     "copy": "Copy",
     "copied": "Copied",
     "prompt": "Prompt",
+    "resourceOnlyIn": {
+      "pt": "This material is only available in Portuguese.",
+      "en": "This material is only available in English."
+    },
     "onlyIn": {
       "pt": "This text is only available in Portuguese.",
       "en": "This text is only available in English."

@@ -1,0 +1,546 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 1,
+  "questions": [
+    {
+      "id": "m1-q1",
+      "prompt": {
+        "pt": "Qual destas descrições de um chatbot de IA generativa é a mais rigorosa para dar aos alunos?",
+        "en": "Which description of a generative AI chatbot is the most accurate one to give students?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Procura a resposta numa base de dados de factos verificados.",
+            "en": "It looks up the answer in a database of checked facts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Prevê um pedaço de texto provável a seguir, um de cada vez, a partir de padrões nos dados de treino.",
+            "en": "It predicts a likely next piece of text, one piece at a time, from patterns in its training data."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Encontra a melhor página da internet e copia a resposta.",
+            "en": "It finds the best web page and copies the answer from it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Compreende a pergunta como uma pessoa e raciocina até à resposta.",
+            "en": "It understands the question the way a person does and reasons to the answer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A IA generativa constrói a resposta peça a peça a partir de padrões aprendidos e não tem um caderno de factos para consultar; é por isso que redige bem e é também por isso que inventa.",
+        "en": "Generative AI builds answers piece by piece from learned patterns and has no notebook of facts to look up, which is why it drafts well and also invents things."
+      }
+    },
+    {
+      "id": "m1-q2",
+      "prompt": {
+        "pt": "Em «Ser a máquina de previsão», porque é que a 2.ª ronda costuma dar um plano de visita melhor?",
+        "en": "In 'Be the prediction machine', why does round 2 usually produce a better trip plan?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "As pessoas que fazem de máquina já praticaram mais.",
+            "en": "The machine players have had more practice."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O inspetor corrige a máquina enquanto ela responde.",
+            "en": "The inspector corrects the machines while they answer."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Melhores cartões de factos e um pedido com mais contexto deixam menos para adivinhar.",
+            "en": "Better fact cards and a request with more context leave less to guess."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Na 2.ª ronda, a máquina pode dizer «não sei».",
+            "en": "In round 2 the machines are allowed to say 'I don't know'."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O mecanismo a explicitar no balanço é que dados limitados mais um pedido vago dão uma resposta confiante, mas incompleta; melhores dados e um pedido mais claro reduzem as suposições.",
+        "en": "The mechanism to name in the debrief is that limited data plus a vague request gives a confident but incomplete answer, so better data and a clearer request reduce guessing."
+      }
+    },
+    {
+      "id": "m1-q3",
+      "prompt": {
+        "pt": "Quais destas afirmações estão entre as quatro razões pelas quais a IA se engana, no Módulo 1? Selecione todas as que se aplicam.",
+        "en": "Which of these are among the four reasons AI gets things wrong in Module 1? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Prevê o que soa provável, em vez de verificar.",
+            "en": "It predicts what sounds likely rather than checking."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Quer agradar, por isso preenche lacunas em vez de dizer «não sei».",
+            "en": "It aims to please, so it fills gaps instead of saying 'I don't know'."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Tem pontos cegos em temas locais, raros ou muito recentes.",
+            "en": "It has blind spots on local, rare or very recent topics."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Engana de propósito quem faz perguntas vagas.",
+            "en": "It deliberately misleads people who ask vague questions."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Adivinha o que queríamos quando o pedido é vago.",
+            "en": "It guesses what we meant when a request is vague."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "As quatro razões são: prevê, não verifica; quer agradar; tem pontos cegos; adivinha o que queríamos. Nenhuma envolve enganar de propósito.",
+        "en": "The four reasons are: it predicts, not checks; it aims to please; it has blind spots; and it guesses what we meant. None of them involves deliberate deception."
+      }
+    },
+    {
+      "id": "m1-q4",
+      "prompt": {
+        "pt": "Em comparação com um motor de pesquisa, qual é o principal risco novo que a IA generativa traz?",
+        "en": "Compared with a search engine, what is the main new risk that generative AI adds?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Os alunos copiarem de uma fonte visível.",
+            "en": "Students copying from a visible source."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os alunos confiarem numa resposta bem escrita, sem fonte visível e talvez inventada.",
+            "en": "Students trusting a polished answer that has no visible source and may be invented."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Os alunos passarem demasiado tempo a ler páginas da internet.",
+            "en": "Students spending too long reading web pages."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os alunos encontrarem páginas escritas por autores desconhecidos.",
+            "en": "Students finding pages written by unknown authors."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A pesquisa aponta para páginas escritas por pessoas, enquanto a IA generativa escreve uma resposta nova cujo caminho fica escondido; por isso, é a própria resposta que tem de ser questionada.",
+        "en": "Search points to pages people wrote, while generative AI writes a fresh answer whose path is hidden, so students must question the answer itself."
+      }
+    },
+    {
+      "id": "m1-q5",
+      "prompt": {
+        "pt": "Ao explicar a IA a crianças de 8–11 anos, ajuda dizer «o chatbot pensa» ou «o chatbot sabe», para que pareça mais simpático.",
+        "en": "When explaining AI to children aged 8–11, it helps to say 'the chatbot thinks' or 'the chatbot knows' so it feels friendly."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro",
+            "en": "True"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Falso",
+            "en": "False"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Com alunos de 8–11 anos, evite linguagem que humaniza a IA e diga «ela adivinha» e «foi treinada com», porque ela não vê, não sente e não os conhece.",
+        "en": "With ages 8–11, avoid human-like language and say 'it guesses' and 'it was trained on', because it can't see, feel or know them."
+      }
+    },
+    {
+      "id": "m1-q11",
+      "prompt": {
+        "en": "A 10-year-old hands in a funny, polished dragon story far above her usual level. At home, an older sibling asked a chatbot for it; she says she chose the dragon's name. Which response fits Module 1?",
+        "pt": "Uma aluna de 10 anos entrega uma história sobre um dragão, divertida e muito acima do que costuma escrever. Em casa, o irmão mais velho pediu-a a um chatbot; ela diz que escolheu o nome do dragão. Que reação está de acordo com o Módulo 1?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Não lhe dar nota e mandar um recado para casa sobre cópia.",
+            "en": "Give it no marks and send a note home about cheating."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Perguntar com curiosidade como a fez e, da próxima vez, pedir-lhe que planeie a história em papel e use a IA só para sugerir finais, que ela escolhe e reescreve.",
+            "en": "Ask with curiosity how she made it, then have her plan the next story on paper and use AI only to suggest endings she chooses from and rewrites."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Aceitá-la como trabalho dela, já que foi ela que escolheu o nome do dragão.",
+            "en": "Accept it as her own work, since she chose the dragon's name."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir à família que assine um compromisso de nunca usar IA em casa.",
+            "en": "Ask the family to sign a pledge never to use AI at home."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "She missed planning, drafting and choosing words, which is the actual learning goal. Shaming backfires because the family thought they were helping: be curious first, then give her a path where AI helps instead of replacing her work.",
+        "pt": "Ficou por fazer o planeamento, o rascunho e a escolha das palavras, que eram o objetivo da tarefa. Envergonhar não resulta, porque a família achou que estava a ajudar: comece pela curiosidade e depois mostre um caminho em que a IA ajuda em vez de substituir."
+      }
+    },
+    {
+      "id": "m1-q6",
+      "prompt": {
+        "pt": "Sete alunos de 13 anos entregam a mesma frase, tirada de um chatbot: «As nuvens são feitas de vapor de água.» Qual é o passo seguinte mais útil?",
+        "en": "Seven 13-year-olds hand in the same chatbot sentence: 'Clouds are made of water vapour.' What is the most useful next step?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Penalizar os sete por copiarem.",
+            "en": "Give all seven a penalty for copying."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Proibir o chatbot até ao fim do período.",
+            "en": "Ban the chatbot for the rest of the term."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Perguntar ao chatbot se a frase estava certa.",
+            "en": "Ask the chatbot whether its sentence was correct."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mostrar as frases anonimizadas, pedir à turma que encontre o erro com o manual e construir em conjunto uma lista «verificar antes de confiar».",
+            "en": "Show the anonymised sentences, ask the class to find the error with a textbook, and build a 'check before you trust' list together."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A frase repete uma conceção errada comum que uma segunda fonte teria detetado; transformá-la numa investigação ensina a verificar, em vez de castigar.",
+        "en": "The sentence repeats a common misconception that a second source would catch, so turning it into an investigation teaches checking rather than punishing."
+      }
+    },
+    {
+      "id": "m1-q7",
+      "prompt": {
+        "pt": "Um detetor de IA assinala como «87% gerado por IA» o trabalho de uma aluna de 16 anos que escreve na sua segunda língua. Ela mostra notas manuscritas e um rascunho anterior. O que deve pesar mais?",
+        "en": "An AI detector flags an essay by a 16-year-old writing in her second language as '87% AI-generated'. She shows handwritten notes and an earlier draft. What should carry the most weight?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A pontuação do detetor, porque 87% é muito.",
+            "en": "The detector score, because 87% is high."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A pontuação de um segundo detetor.",
+            "en": "A second detector's score."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os rascunhos, as notas e uma breve conversa sobre o trabalho.",
+            "en": "Her drafts, her notes and a short conversation about the essay."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Se o trabalho usa vocabulário avançado.",
+            "en": "Whether the essay uses advanced vocabulary."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os detetores não são fiáveis e penalizam quem escreve numa língua que não é a materna (Liang et al., 2023, verificaram que mais de 60% dos textos de falantes não nativos de inglês foram assinalados como IA), por isso uma pontuação, por si só, nunca deve servir de base a uma acusação.",
+        "en": "Detectors are unreliable and biased against non-native writers (Liang et al., 2023, found over 60% of non-native English essays flagged), so a score alone should never decide an accusation."
+      }
+    },
+    {
+      "id": "m1-q12",
+      "prompt": {
+        "en": "In a field experiment with about 1,000 high-school maths students (Bastani et al., PNAS, 2025), what did unrestricted chatbot help do?",
+        "pt": "Numa experiência com cerca de 1000 alunos de Matemática do secundário (Bastani et al., PNAS, 2025), que efeito teve a ajuda sem restrições de um chatbot?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Melhorou os resultados nos exercícios e também no exame seguinte.",
+            "en": "It raised both practice scores and later exam scores."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Melhorou os resultados nos exercícios, mas baixou em 17% os do exame seguinte; uma versão «tutor», que dava pistas em vez de respostas, evitou em grande parte esse efeito.",
+            "en": "It raised practice scores but lowered later exam scores by 17%; a tutor version that gave hints instead of answers largely avoided the harm."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Não fez diferença em nenhum resultado.",
+            "en": "It made no difference to any scores."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Baixou os resultados nos exercícios, mas melhorou os do exame.",
+            "en": "It lowered practice scores but raised exam scores."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "AI can widen access or narrow thinking, depending on how it is used. When students lead, it supports them; when AI leads, thinking is skipped. How we use it is the variable we control as teachers.",
+        "pt": "A IA pode alargar o acesso ou empobrecer o pensamento, consoante o uso. Quando os alunos lideram, ajuda; quando a IA lidera, o raciocínio fica por fazer. A forma como a usamos é a variável que, como professores, controlamos."
+      }
+    },
+    {
+      "id": "m1-q8",
+      "prompt": {
+        "pt": "A sua turma de alunos de 17 anos já usa chatbots em casa, e a escola aprovou uma ferramenta cujos termos de idade permitem o uso por alunos. Em que modo de acesso deve começar?",
+        "en": "Your class of 17-year-olds already uses chatbots at home, and the school has approved a tool whose age terms allow student use. Which access mode should you start in?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Modo 3 · Uso autónomo, porque já têm idade.",
+            "en": "Mode 3 Independent use, because they are old enough."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Modo 2 · Uso acompanhado, subindo quando a rotina estiver consolidada.",
+            "en": "Mode 2 Supervised hands-on, moving up once the routine is solid."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Modo 0 · Sem ecrãs, porque a IA nunca deve ser usada pelos alunos.",
+            "en": "Mode 0 Off-screen, because AI should never be used hands-on."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O modo que os alunos preferirem.",
+            "en": "Whichever mode the students prefer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Modo 3 nunca é o ponto de partida, nem com alunos de 17 anos: comece um modo abaixo e suba quando a rotina estiver consolidada.",
+        "en": "Mode 3 is never the starting point, even with 17-year-olds: start one mode lower and move up once the routine is solid."
+      }
+    },
+    {
+      "id": "m1-q9",
+      "prompt": {
+        "pt": "Um aluno mantém duas sugestões da IA, rejeita uma terceira e escreve uma frase a explicar porquê. Que passo da rotina PILOT é este, sobretudo?",
+        "en": "A student keeps two of the AI's suggestions, rejects a third and writes one sentence explaining why. Which PILOT step is this mainly?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "P · Planear primeiro",
+            "en": "P Plan first"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "I · Instruir com cuidado",
+            "en": "I Instruct with care"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "L · Ler com atenção",
+            "en": "L Look closely"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O · Optar com critério",
+            "en": "O Own the choice"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "T · Tornar visível",
+            "en": "T Tell the story"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Optar com critério é manter, mudar ou rejeitar o que a IA propõe e justificar a escolha, o que devolve a decisão ao aluno.",
+        "en": "Own the choice means keeping, changing or rejecting AI's output and giving a reason, which returns the decision to the student."
+      }
+    },
+    {
+      "id": "m1-q10",
+      "prompt": {
+        "pt": "Que afirmações correspondem à lista «Cinco perguntas antes de levar uma ferramenta de IA à turma»? Selecione todas as que se aplicam.",
+        "en": "Which statements match the checklist 'Five questions before any AI tool reaches your class'? Select all that apply."
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Confirmar que a ferramenta está aprovada pela escola.",
+            "en": "Check that the tool is approved by your school."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Confirmar a idade mínima do fornecedor, porque muitos chatbots exigem 13+ e alguns 18+.",
+            "en": "Check the provider's minimum age, because many chatbots require 13+ and some 18+."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Os nomes e as notas dos alunos podem entrar, desde que a ferramenta esteja aprovada.",
+            "en": "Students' names and grades can go in once the tool is approved."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Se só o professor a usar (Modo 1), os alunos não precisam de conta.",
+            "en": "Teacher-only use (Mode 1) avoids student accounts entirely."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Saber a quem comunicar e como registar antes de surgir um resultado prejudicial.",
+            "en": "Know who to tell and how to record it before a harmful output happens."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Nomes, fotografias, notas e dados de saúde nunca entram, seja qual for a ferramenta; as outras quatro afirmações vêm diretamente da lista.",
+        "en": "Names, photos, grades and health details never go in, whatever the tool; the other four statements come straight from the checklist."
+      }
+    },
+    {
+      "id": "m1-q13",
+      "prompt": {
+        "en": "What does Article 4 of the EU AI Act ask of a school that uses AI systems?",
+        "pt": "O que pede o artigo 4.º do Regulamento da IA da UE a uma escola que usa sistemas de IA?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que proíba as ferramentas de IA a todos os alunos com menos de 16 anos.",
+            "en": "To ban AI tools for every student under 16."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que tome medidas para apoiar a literacia em IA do seu pessoal.",
+            "en": "To take measures to support the AI literacy of its staff."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que certifique todos os alunos num nível fixo de literacia em IA.",
+            "en": "To certify every student at a set level of AI literacy."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que trate a idade de consentimento digital do RGPD como a idade mínima de cada ferramenta.",
+            "en": "To treat the GDPR digital consent age as each tool's minimum age."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "en": "Article 4 (reworded in July 2026) covers staff, without a set level. For students, the EU–OECD framework is a voluntary reference. The GDPR digital consent age (13 to 16 across the EU) is not a tool's minimum age. This is context, not legal advice: follow national rules and your school's data protection officer.",
+        "pt": "O artigo 4.º (revisto em 2026) abrange o pessoal, sem um nível fixo. Para os alunos, o referencial UE–OCDE é uma referência voluntária. A idade de consentimento digital do RGPD (13 a 16 anos na UE) não é a idade mínima de uma ferramenta. Isto é contexto, não aconselhamento jurídico: siga as regras nacionais e o encarregado de proteção de dados da escola."
+      }
+    }
+  ]
+}

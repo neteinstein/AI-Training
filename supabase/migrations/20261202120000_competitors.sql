@@ -1,6 +1,6 @@
 -- Competitors: other courses on the same subjects, for trainers to compare their own against.
 --
--- Trainers only: nobody else can read or change this table. Values are written as found on
+-- Global trainers only: assigned trainers and everyone else can neither read nor change it. Values are written as found on
 -- each course's own page; null means the page does not say. `source` = 'notes' marks a row
 -- whose page could not be read, so its values come from notes taken elsewhere.
 
@@ -47,20 +47,20 @@ grant select, insert, update, delete on table public.competitors to authenticate
 
 create policy competitors_read on public.competitors
   for select to authenticated
-  using ((select private.is_trainer()));
+  using ((select private.is_global_trainer()));
 
 create policy competitors_insert on public.competitors
   for insert to authenticated
-  with check ((select private.is_trainer()));
+  with check ((select private.is_global_trainer()));
 
 create policy competitors_update on public.competitors
   for update to authenticated
-  using ((select private.is_trainer()))
-  with check ((select private.is_trainer()));
+  using ((select private.is_global_trainer()))
+  with check ((select private.is_global_trainer()));
 
 create policy competitors_delete on public.competitors
   for delete to authenticated
-  using ((select private.is_trainer()));
+  using ((select private.is_global_trainer()));
 
 -- The courses found on 30 November 2026 (AI for health professionals, in Portugal).
 insert into public.competitors (

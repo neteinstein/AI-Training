@@ -2,7 +2,7 @@
 
 import { CircleAlert, CircleCheck, Upload as UploadIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { actionLooks } from "@/components/trainer/looks";
 import { checkUpload, formatFileSize, MAX_UPLOAD_BYTES, UPLOAD_ACCEPT } from "@/lib/files/rules";
 import { cn } from "@/lib/utils";
@@ -22,12 +22,19 @@ type RunningUpload = { abort: (terminate?: boolean) => Promise<void> };
  * carries where the file went, and saving the form turns it into a material.
  */
 export function UploadField({
+  language,
+  languageName,
   moduleId,
   materialId,
   current,
   error,
   onChosen,
+  children,
 }: {
+  /** Which language's version of the file this is: the form carries it under that name. */
+  language: "pt" | "en";
+  /** The language written out, for the label: "Portuguese". */
+  languageName: string;
   /** The module a new material will go into. */
   moduleId?: string;
   /** The material whose file is being replaced. */
@@ -38,6 +45,8 @@ export function UploadField({
   error?: string;
   /** Called with the file's name once it is accepted, e.g. to propose a title. */
   onChosen?: (fileName: string) => void;
+  /** Anything that goes with this language's file, e.g. a way to take it away. */
+  children?: ReactNode;
 }) {
   const t = useTranslations("Trainer.content.file");
   const locale = useLocale();
@@ -143,6 +152,7 @@ export function UploadField({
     <div className="flex flex-col gap-1.5">
       <span id={`${id}-label`} className="text-sm leading-snug font-semibold">
         {t("label")}
+        <span className="text-muted-foreground font-semibold"> · {languageName}</span>
       </span>
 
       {current ? (
@@ -184,8 +194,8 @@ export function UploadField({
         </div>
       ) : phase.step === "done" ? (
         <div className="bg-accent text-accent-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl py-1.5 pr-2 pl-4">
-          <input type="hidden" name="storage_path" value={phase.storagePath} />
-          <input type="hidden" name="original_name" value={phase.name} />
+          <input type="hidden" name={`storage_path_${language}`} value={phase.storagePath} />
+          <input type="hidden" name={`original_name_${language}`} value={phase.name} />
           <p className="flex min-w-0 items-center gap-2 font-medium">
             <CircleCheck aria-hidden="true" className="size-[18px] flex-none" />
             <span className="break-all">
@@ -236,6 +246,7 @@ export function UploadField({
       <p id={helpId} className="text-muted-foreground text-sm">
         {t("help", { max })}
       </p>
+      {children}
     </div>
   );
 }

@@ -1,6 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { createFileMaterial, drainStorageDeletions } from "@/features/materials/operations";
+import {
+  createFileMaterial,
+  drainStorageDeletions,
+  removeMaterialFile,
+  replaceMaterialFile,
+} from "@/features/materials/operations";
 import {
   MAX_REQUESTS_PER_EMAIL_PER_DAY,
   MAX_REQUESTS_PER_HOUR,
@@ -151,7 +156,7 @@ describe("inviting people", () => {
     expect(second).toMatchObject({ outcome: "reinvited", emailSent: true });
     expect(await subjectsSentTo(email, 2)).toEqual([
       "Your invitation to AI Training",
-      "O seu convite para a AI Training",
+      "O seu convite para a Formação em IA",
     ]);
     expect((await profileOf(email))?.locale).toBe("en");
   });
@@ -401,7 +406,10 @@ describe("file materials", () => {
   const titled = (pt: string) => ({
     title: { pt, en: "" },
     description: { pt: "", en: "" },
-    contentLanguage: null,
+  });
+
+  const onlyPt = (storagePath: string, originalName: string) => ({
+    pt: { storagePath, originalName },
   });
 
   async function upload(courseId: string, extension = "pdf") {
@@ -417,8 +425,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.published);
     const result = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "Diapositivos da sessão 1.PDF",
+      files: { pt: { storagePath: path, originalName: "Diapositivos da sessão 1.PDF" } },
       ...titled("  Diapositivos  "),
       isPublished: true,
     });
@@ -444,8 +451,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.published);
     const input = {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "repetido.pdf",
+      files: { pt: { storagePath: path, originalName: "repetido.pdf" } },
       ...titled("Repetido"),
       isPublished: true,
     };
@@ -457,16 +463,16 @@ describe("file materials", () => {
     // Two identical requests at once: one material, both answers point at it.
     const racedPath = await upload(catalogue.courses.published);
     const raced = await Promise.all([
-      createFileMaterial(trainer.client, { ...input, storagePath: racedPath }),
-      createFileMaterial(trainer.client, { ...input, storagePath: racedPath }),
+      createFileMaterial(trainer.client, { ...input, files: onlyPt(racedPath, "repetido.pdf") }),
+      createFileMaterial(trainer.client, { ...input, files: onlyPt(racedPath, "repetido.pdf") }),
     ]);
     expect(raced[0].ok).toBe(true);
     expect(raced[1]).toEqual(raced[0]);
 
     // A later call that would be rejected leaves the attached file alone...
-    expect(await createFileMaterial(trainer.client, { ...input, originalName: "x.exe" })).toEqual(
-      first,
-    );
+    expect(
+      await createFileMaterial(trainer.client, { ...input, files: onlyPt(path, "x.exe") }),
+    ).toEqual(first);
     // ...and the file cannot be claimed for a module of another course.
     expect(
       await createFileMaterial(trainer.client, { ...input, moduleId: catalogue.modules.other }),
@@ -486,8 +492,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.other);
     const result = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "outro.pdf",
+      files: { pt: { storagePath: path, originalName: "outro.pdf" } },
       ...titled("Outro"),
       isPublished: true,
     });
@@ -505,13 +510,16 @@ describe("file materials", () => {
     expect(
       await createFileMaterial(trainer.client, {
         ...base,
-        storagePath: `${catalogue.courses.published}/${randomUUID()}.pdf`,
+        files: onlyPt(`${catalogue.courses.published}/${randomUUID()}.pdf`, "x.pdf"),
       }),
     ).toEqual({ ok: false, reason: "missing" });
     expect(
       await createFileMaterial(trainer.client, {
         ...base,
-        storagePath: `${catalogue.courses.published}/../${catalogue.courses.other}/x.pdf`,
+        files: onlyPt(
+          `${catalogue.courses.published}/../${catalogue.courses.other}/x.pdf`,
+          "x.pdf",
+        ),
       }),
     ).toEqual({ ok: false, reason: "path" });
   });
@@ -520,8 +528,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.published);
     const result = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "programa.exe",
+      files: { pt: { storagePath: path, originalName: "programa.exe" } },
       ...titled("Programa"),
       isPublished: true,
     });
@@ -533,8 +540,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.published);
     const result = await createFileMaterial(learner.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "x.pdf",
+      files: { pt: { storagePath: path, originalName: "x.pdf" } },
       ...titled("X"),
       isPublished: true,
     });
@@ -546,8 +552,7 @@ describe("file materials", () => {
     const path = await upload(catalogue.courses.published);
     const created = await createFileMaterial(trainer.client, {
       moduleId: catalogue.modules.published,
-      storagePath: path,
-      originalName: "apagar.pdf",
+      files: { pt: { storagePath: path, originalName: "apagar.pdf" } },
       ...titled("Apagar"),
       isPublished: false,
     });
@@ -565,5 +570,101 @@ describe("file materials", () => {
       .select("id", { count: "exact", head: true })
       .eq("object_path", path);
     expect(count).toBe(0);
+  });
+
+  test("a file material holds a file for each language, and each can be changed on its own", async () => {
+    const [pt, en, replacement] = await Promise.all([
+      upload(catalogue.courses.published),
+      upload(catalogue.courses.published),
+      upload(catalogue.courses.published),
+    ]);
+    const created = await createFileMaterial(trainer.client, {
+      moduleId: catalogue.modules.published,
+      files: {
+        pt: { storagePath: pt, originalName: "Diapositivos.pdf" },
+        en: { storagePath: en, originalName: "Slides.pdf" },
+      },
+      ...titled("Diapositivos"),
+      isPublished: true,
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+
+    const files = async () =>
+      (
+        await admin()
+          .from("materials")
+          .select("storage_path, file_name, storage_path_en, file_name_en, mime_type_en")
+          .eq("id", created.id)
+          .single()
+      ).data;
+    expect(await files()).toEqual({
+      storage_path: pt,
+      file_name: "Diapositivos.pdf",
+      storage_path_en: en,
+      file_name_en: "Slides.pdf",
+      mime_type_en: "application/pdf",
+    });
+
+    // A new English file replaces the English one only; the old one is removed.
+    expect(
+      await replaceMaterialFile(trainer.client, created.id, {
+        language: "en",
+        storagePath: replacement,
+        originalName: "Slides v2.pdf",
+      }),
+    ).toEqual({ ok: true, id: created.id });
+    expect(await files()).toMatchObject({
+      storage_path: pt,
+      storage_path_en: replacement,
+      file_name_en: "Slides v2.pdf",
+    });
+    expect((await admin().storage.from(BUCKET).download(en)).error).not.toBeNull();
+
+    // A language can be taken away, as long as the other stays.
+    expect(await removeMaterialFile(trainer.client, created.id, "en")).toBe("removed");
+    expect(await files()).toMatchObject({ storage_path: pt, storage_path_en: null });
+    expect((await admin().storage.from(BUCKET).download(replacement)).error).not.toBeNull();
+    expect(await removeMaterialFile(trainer.client, created.id, "pt")).toBe("last");
+    expect(await files()).toMatchObject({ storage_path: pt });
+
+    // The same file cannot serve both languages.
+    expect(
+      await replaceMaterialFile(trainer.client, created.id, {
+        language: "en",
+        storagePath: pt,
+        originalName: "Diapositivos.pdf",
+      }),
+    ).toEqual({ ok: false, reason: "path" });
+
+    await trainer.client.from("materials").delete().eq("id", created.id);
+    await drainStorageDeletions(trainer.client);
+  });
+
+  test("a file material needs a file in at least one language, English being enough", async () => {
+    const created = await createFileMaterial(trainer.client, {
+      moduleId: catalogue.modules.published,
+      files: {},
+      ...titled("Sem ficheiro"),
+      isPublished: false,
+    });
+    expect(created).toEqual({ ok: false, reason: "invalid" });
+
+    const en = await upload(catalogue.courses.published);
+    const english = await createFileMaterial(trainer.client, {
+      moduleId: catalogue.modules.published,
+      files: { en: { storagePath: en, originalName: "Slides.pdf" } },
+      ...titled("Só em inglês"),
+      isPublished: false,
+    });
+    expect(english.ok).toBe(true);
+    const { data } = await admin()
+      .from("materials")
+      .select("storage_path, storage_path_en")
+      .eq("storage_path_en", en)
+      .single();
+    expect(data).toEqual({ storage_path: null, storage_path_en: en });
+    await trainer.client.from("materials").delete().eq("storage_path_en", en);
+    await drainStorageDeletions(trainer.client);
   });
 });

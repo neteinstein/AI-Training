@@ -1,7 +1,8 @@
-import type { Locale } from "@/config/site";
+import { defaultLocale, type Locale } from "@/config/site";
 import { parseEmbed, parseExternalLink } from "@/lib/embeds/parse";
 import { isUuid } from "@/lib/ids";
 import { localized, pickLocalized } from "@/lib/i18n/localized";
+import { pickResource, resourceLanguages } from "@/lib/i18n/resource";
 import {
   EDITION_SUMMARY,
   toAreaSummary,
@@ -9,6 +10,7 @@ import {
   toEditionSummary,
   toLevelSummaries,
 } from "./catalog-queries";
+import { coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
 import { byEditionOrder, bySortOrder } from "./order";
 import type {
   Client,
@@ -50,31 +52,59 @@ async function toCourseCards(client: Client, rows: CourseRow[], locale: Locale) 
 
 export function toMaterialItem(row: MaterialRow, locale: Locale, isDone = false): MaterialItem {
   const title = localized(row, "title", locale);
+  const resource = pickResource(row, locale);
+  const languages = resourceLanguages(row);
   return {
     id: row.id,
     kind: row.kind,
     title: title.value,
     titleLang: title.lang,
     description: pickLocalized(row, "description", locale),
-    contentLanguage:
-      row.content_language === "pt" || row.content_language === "en" ? row.content_language : null,
+    contentLanguage: resource && languages.length === 1 ? resource.lang : null,
     isPublished: row.is_published,
-    url: row.kind === "link" && row.url ? parseExternalLink(row.url) : null,
+    trainerOnly: row.trainer_only,
+    url: row.kind === "link" && resource?.url ? parseExternalLink(resource.url) : null,
     embed:
-      (row.kind === "video" || row.kind === "embed") && row.url
-        ? parseEmbed(row.kind, row.url)
+      (row.kind === "video" || row.kind === "embed") && resource?.url
+        ? parseEmbed(row.kind, resource.url)
         : null,
     file:
-      row.kind === "file" && row.file_name
+      row.kind === "file" && resource?.fileName
         ? {
-            name: row.file_name,
-            mimeType: row.mime_type ?? "application/octet-stream",
-            sizeBytes: row.size_bytes ?? 0,
+            name: resource.fileName,
+            mimeType: resource.mimeType ?? "application/octet-stream",
+            sizeBytes: resource.sizeBytes ?? 0,
           }
         : null,
     editionId: row.edition_id,
     isDone,
   };
+}
+
+/** How long a learner keeps access, and their data. Days as "2027-01-31"; null: no end. */
+export type LearnerAccess = {
+  /** The last day they may open their courses: two months after their last training day. */
+  endsOn: string | null;
+  isOpen: boolean;
+  /** The last day their account is kept: a year after their last training day. */
+  keptUntil: string | null;
+};
+
+/**
+ * The database's own answer (`learner_access`) for the caller, or for anyone when the caller is
+ * a trainer. Null when the caller may not ask.
+ */
+export async function fetchLearnerAccess(
+  client: Client,
+  userId: string,
+): Promise<LearnerAccess | null> {
+  if (!isUuid(userId)) return null;
+  const { data, error } = await client.rpc("learner_access", { target_user: userId });
+  if (error) throw new Error(`access: ${error.message}`);
+  const row = data?.[0];
+  if (!row) return null;
+  // Generated types call the days strings; the database answers null when there is no end.
+  return { endsOn: row.ends_on || null, isOpen: row.is_open, keptUntil: row.kept_until || null };
 }
 
 /**
@@ -111,17 +141,27 @@ export async function fetchMyCourses(
   return cards.map((card) => ({ ...card, progress: progress.get(card.id) ?? null }));
 }
 
+/** Who is asking for the learner area: the signed-in user, as `getCurrentUser` gives them. */
+export type Viewer = CourseViewer & { role: "learner" | "trainer" };
+
 /**
- * Every course, for a trainer looking at the learner area as a learner would. A learner sees
- * the courses they are enrolled in; a trainer, who has none, is shown them all, drafts
- * included, in the public site's order. A trainer has no progress of their own.
+ * The courses a trainer runs, for them to look at the learner area as a learner would: every
+ * course for a global trainer, the ones given to them for an assigned one. Drafts come too,
+ * since a trainer may open them; a trainer has no progress.
  */
-export async function fetchCoursesToPreview(client: Client, locale: Locale): Promise<MyCourse[]> {
-  const { data, error } = await client.from("courses").select("*");
+export async function fetchCoursesToPreview(
+  client: Client,
+  viewer: Viewer,
+  locale: Locale,
+): Promise<MyCourse[]> {
+  const [{ data, error }, run] = await Promise.all([
+    client.from("courses").select("*"),
+    coursesRunBy(client, viewer),
+  ]);
   if (error) throw new Error(`courses: ${error.message}`);
-  const rows = [...data].sort(
-    (a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug),
-  );
+  const rows = data
+    .filter((row) => runsCourse(run, row.id))
+    .sort((a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug));
   const cards = await toCourseCards(client, rows, locale);
   return cards.map((card) => ({ ...card, progress: null }));
 }
@@ -149,12 +189,13 @@ export type Preview = {
  * may not open it.
  *
  * A learner gets what their edition shows: Row Level Security decides, this function only
- * asks. A trainer gets every material, hidden ones included, or with `preview.editionId` what
- * falls to that edition: the course's materials it does not hide, and its own.
+ * asks. A trainer gets every material of a course they run, hidden ones included, or with
+ * `preview.editionId` what falls to that edition: the course's materials it does not hide, and
+ * its own.
  */
 export async function fetchCourseContent(
   client: Client,
-  viewer: { id: string; role: "learner" | "trainer" },
+  viewer: Viewer,
   slug: string,
   locale: Locale,
   preview: Preview = {},
@@ -176,14 +217,19 @@ export async function fetchCourseContent(
     // A published course is public, so being able to read its row proves nothing: the
     // learner area is only for people enrolled in it.
     if (courseRow.status === "draft") return null;
-    const { data: enrollment, error: enrollmentError } = await client
-      .from("enrollments")
-      .select("course_id, edition_id")
-      .eq("user_id", viewer.id)
-      .eq("course_id", courseRow.id)
-      .maybeSingle();
+    const [{ data: enrollment, error: enrollmentError }, access] = await Promise.all([
+      client
+        .from("enrollments")
+        .select("course_id, edition_id")
+        .eq("user_id", viewer.id)
+        .eq("course_id", courseRow.id)
+        .maybeSingle(),
+      fetchLearnerAccess(client, viewer.id),
+    ]);
     if (enrollmentError) throw new Error(`enrollment: ${enrollmentError.message}`);
     if (!enrollment) return null;
+    // Their access has ended: the database already shows them nothing of the course.
+    if (!access?.isOpen) return null;
 
     const { data: editionRow, error: editionError } = await client
       .from("editions")
@@ -193,6 +239,11 @@ export async function fetchCourseContent(
     if (editionError) throw new Error(`edition: ${editionError.message}`);
     edition = editionRow ? toEditionSummary(editionRow, locale) : null;
   } else {
+    // An assigned trainer looks at the courses given to them. Of any other, the database
+    // shows them no more than a visitor sees: the course would look empty.
+    const run = await coursesRunBy(client, viewer);
+    if (!runsCourse(run, courseRow.id)) return null;
+
     const { data: editionRows, error: editionsError } = await client
       .from("editions")
       .select(`${EDITION_SUMMARY}, created_at, edition_hidden_materials(material_id)`)
@@ -259,7 +310,7 @@ export async function fetchCourseContent(
 /** One material with its course, module and neighbours, or null when it is out of reach. */
 export async function fetchMaterialPage(
   client: Client,
-  viewer: { id: string; role: "learner" | "trainer" },
+  viewer: Viewer,
   slug: string,
   materialId: string,
   locale: Locale,
@@ -308,44 +359,53 @@ export async function fetchMaterialPage(
 }
 
 /**
- * Where a file material is stored, for the download route. Row Level Security on `materials`
- * decides whether the caller gets a row at all.
+ * Where a file material is stored, for the download route: the version in the language asked
+ * for, else the other one. Row Level Security on `materials` decides whether the caller gets a
+ * row at all.
  */
 export async function fetchMaterialFile(
   client: Client,
   materialId: string,
+  locale: Locale = defaultLocale,
 ): Promise<{ storagePath: string; fileName: string; mimeType: string } | null> {
   if (!isUuid(materialId)) return null;
   const { data, error } = await client
     .from("materials")
-    .select("kind, storage_path, file_name, mime_type")
+    .select(
+      "kind, storage_path, file_name, mime_type, size_bytes, url, url_en, storage_path_en, file_name_en, mime_type_en, size_bytes_en",
+    )
     .eq("id", materialId)
     .maybeSingle();
   if (error) throw new Error(`material: ${error.message}`);
-  if (!data || data.kind !== "file" || !data.storage_path || !data.file_name) return null;
+  const file = data && data.kind === "file" ? pickResource(data, locale) : null;
+  if (!file?.storagePath || !file.fileName) return null;
   return {
-    storagePath: data.storage_path,
-    fileName: data.file_name,
-    mimeType: data.mime_type ?? "application/octet-stream",
+    storagePath: file.storagePath,
+    fileName: file.fileName,
+    mimeType: file.mimeType ?? "application/octet-stream",
   };
 }
 
 /**
- * The address a "link" material points to, for the route that sends the browser there. Row
- * Level Security on `materials` decides whether the caller gets a row at all; the address is
- * checked again as it was when it was saved.
+ * The address a "link" material points to, for the route that sends the browser there: the one
+ * in the language asked for, else the other one. Row Level Security on `materials` decides
+ * whether the caller gets a row at all; the address is checked again as it was when it was
+ * saved.
  */
 export async function fetchMaterialLink(
   client: Client,
   materialId: string,
+  locale: Locale = defaultLocale,
 ): Promise<string | null> {
   if (!isUuid(materialId)) return null;
   const { data, error } = await client
     .from("materials")
-    .select("kind, url")
+    .select(
+      "kind, storage_path, file_name, mime_type, size_bytes, url, url_en, storage_path_en, file_name_en, mime_type_en, size_bytes_en",
+    )
     .eq("id", materialId)
     .maybeSingle();
   if (error) throw new Error(`material: ${error.message}`);
-  if (!data || data.kind !== "link" || !data.url) return null;
-  return parseExternalLink(data.url);
+  const link = data && data.kind === "link" ? pickResource(data, locale) : null;
+  return link?.url ? parseExternalLink(link.url) : null;
 }

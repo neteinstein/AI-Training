@@ -49,8 +49,16 @@ let visible: string;
 let link: string;
 let onlyB: string;
 
-const asLearner = (user: TestUser) => ({ id: user.id, role: "learner" as const });
-const asTrainer = (user: TestUser) => ({ id: user.id, role: "trainer" as const });
+const asLearner = (user: TestUser) => ({
+  id: user.id,
+  role: "learner" as const,
+  trainerScope: null,
+});
+const asTrainer = (user: TestUser) => ({
+  id: user.id,
+  role: "trainer" as const,
+  trainerScope: "global" as const,
+});
 
 async function rowsOf(userId: string) {
   const { data } = await admin()

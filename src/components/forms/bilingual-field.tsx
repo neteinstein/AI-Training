@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlert } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { controlClass } from "./field";
@@ -23,6 +23,8 @@ type BilingualFieldProps = {
   required?: boolean;
   /** For text written in Markdown: a fixed-width face helps with lists and tables. */
   mono?: boolean;
+  /** For a single-line field: what else the inputs need, e.g. `type="url"` and a placeholder. */
+  inputProps?: Omit<ComponentProps<"input">, "id" | "name" | "defaultValue" | "lang">;
 };
 
 /**
@@ -43,6 +45,7 @@ export function BilingualField({
   maxLength,
   required,
   mono,
+  inputProps,
 }: BilingualFieldProps) {
   const id = useId();
   const active = useActiveLanguage();
@@ -95,7 +98,7 @@ export function BilingualField({
                   )}
                 />
               ) : (
-                <Input {...shared} />
+                <Input {...inputProps} {...shared} />
               )}
               {error ? (
                 <p

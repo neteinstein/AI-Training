@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { parseDocumentUrl, parseExternalLink, parseVideoUrl } from "@/lib/embeds/parse";
-import { longText, optionalId, optionalLocale, optionalText } from "@/lib/validation/rules";
+import { longText, optionalId, optionalText } from "@/lib/validation/rules";
 import { BODY_MAX, TITLE_MAX } from "./constants";
 import type { FileMaterialInput, MaterialInput, ModuleInput } from "./operations";
 
@@ -28,13 +28,12 @@ export const moduleSchema = z
     description: { pt: value.description_pt, en: value.description_en },
   }));
 
-/** Fields every kind of material has. `is_published` comes from a switch. */
+/** Fields every kind of material has. `is_published` and `trainer_only` come from switches. */
 export const detailFields = [
   "title_pt",
   "title_en",
   "description_pt",
   "description_en",
-  "content_language",
   "edition_id",
 ] as const;
 
@@ -43,10 +42,11 @@ const details = {
   title_en: optionalText(TITLE_MAX),
   description_pt: optionalText(1000),
   description_en: optionalText(1000),
-  content_language: optionalLocale,
   // "" means every edition of the course; otherwise the one edition that shows the material.
   edition_id: optionalId,
   is_published: z.boolean("required"),
+  // Absent means no: what every material was before the option existed.
+  trainer_only: z.boolean("required").default(false),
 };
 
 type Details = {
@@ -54,29 +54,34 @@ type Details = {
   title_en: string;
   description_pt: string;
   description_en: string;
-  content_language: "pt" | "en" | null;
   edition_id: string | null;
   is_published: boolean;
+  trainer_only: boolean;
 };
 
 const toDetails = (value: Details) => ({
   title: { pt: value.title_pt, en: value.title_en },
   description: { pt: value.description_pt, en: value.description_en },
-  contentLanguage: value.content_language,
   editionId: value.edition_id,
   isPublished: value.is_published,
+  trainerOnly: value.trainer_only,
 });
 
 const titled = { path: ["title_pt"], message: "oneLanguage" };
 
-/** An address field checked by the same parser that later builds the frame or the link. */
+/**
+ * An address field checked by the same parser that later builds the frame or the link. Each
+ * language has its own, and either may be left empty (see `inOneLanguage` below).
+ */
 const address = (accepts: (value: string) => unknown, message: string) =>
   z
     .string("required")
     .trim()
-    .min(1, "required")
     .max(2000, "tooLong")
-    .refine((value) => accepts(value) !== null, message);
+    .refine((value) => value === "" || accepts(value) !== null, message);
+
+/** The names of the address fields. */
+export const urlFields = ["url_pt", "url_en"] as const;
 
 const withUrl = <Kind extends "video" | "embed" | "link">(
   kind: Kind,
@@ -84,9 +89,14 @@ const withUrl = <Kind extends "video" | "embed" | "link">(
   message: string,
 ) =>
   z
-    .object({ ...details, url: address(accepts, message) })
+    .object({ ...details, url_pt: address(accepts, message), url_en: address(accepts, message) })
     .refine(inOneLanguage("title_pt", "title_en"), titled)
-    .transform((value): MaterialInput => ({ kind, url: value.url, ...toDetails(value) }));
+    .refine(inOneLanguage("url_pt", "url_en"), { path: ["url_pt"], message: "oneLanguage" })
+    .transform((value): MaterialInput => ({
+      kind,
+      url: { pt: value.url_pt, en: value.url_en },
+      ...toDetails(value),
+    }));
 
 export const materialSchemas = {
   video: withUrl("video", parseVideoUrl, "videoUrl"),
@@ -120,18 +130,48 @@ export const fileDetailsSchema = z
   .refine(inOneLanguage("title_pt", "title_en"), titled)
   .transform(toDetails);
 
+/** The fields that carry an uploaded file of each language, and what it was called. */
+export const uploadFields = [
+  "storage_path_pt",
+  "original_name_pt",
+  "storage_path_en",
+  "original_name_en",
+] as const;
+
+const upload = {
+  storage_path_pt: z.string("required"),
+  original_name_pt: z.string("required").max(300, "tooLong"),
+  storage_path_en: z.string("required"),
+  original_name_en: z.string("required").max(300, "tooLong"),
+};
+
 /** A new uploaded file: where the browser put it, and what it was called. */
 export const fileMaterialSchema = z
-  .object({
-    ...details,
-    module_id: z.string("required").min(1, "required"),
-    storage_path: z.string("required").min(1, "fileRequired"),
-    original_name: z.string("required").min(1, "fileRequired").max(300, "tooLong"),
-  })
+  .object({ ...details, ...upload, module_id: z.string("required").min(1, "required") })
   .refine(inOneLanguage("title_pt", "title_en"), titled)
+  .refine(inOneLanguage("storage_path_pt", "storage_path_en"), {
+    path: ["storage_path_pt"],
+    message: "fileRequired",
+  })
   .transform((value): FileMaterialInput => ({
     moduleId: value.module_id,
-    storagePath: value.storage_path,
-    originalName: value.original_name,
+    files: {
+      ...(value.storage_path_pt
+        ? {
+            pt: {
+              storagePath: value.storage_path_pt,
+              originalName: value.original_name_pt || value.storage_path_pt,
+            },
+          }
+        : {}),
+      ...(value.storage_path_en
+        ? {
+            en: {
+              storagePath: value.storage_path_en,
+              originalName: value.original_name_en || value.storage_path_en,
+            },
+          }
+        : {}),
+    },
     ...toDetails(value),
   }));

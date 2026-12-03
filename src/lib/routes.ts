@@ -6,6 +6,17 @@
 const editionQuery = (editionId: string | null | undefined, first = true) =>
   editionId ? `${first ? "?" : "&"}edition=${editionId}` : "";
 
+/**
+ * "?lang=en&inline=1" and the like, or nothing. Portuguese is the default version of a
+ * material's file or link, so only another language is named.
+ */
+const resourceQuery = (lang?: string, inline = false) => {
+  const parts = [lang && lang !== "pt" ? `lang=${lang}` : "", inline ? "inline=1" : ""].filter(
+    Boolean,
+  );
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+};
+
 /** Sections of the home page that other pages link to. */
 export const homeSections = {
   courses: "courses",
@@ -36,11 +47,15 @@ export const routes = {
     `/learn/courses/${slug}${editionQuery(previewEdition)}`,
   learnMaterial: (slug: string, materialId: string, previewEdition?: string | null) =>
     `/learn/courses/${slug}/materials/${materialId}${editionQuery(previewEdition)}`,
+  /** A learner's conversation with the trainers of one of their courses. */
+  learnConversation: (slug: string) => `/learn/courses/${slug}/messages`,
   account: "/learn/account",
   /** Not under a language: it answers with a file, not a page. `?inline=1` opens it in the browser. */
-  materialDownload: (materialId: string) => `/api/materials/${materialId}/download`,
+  materialDownload: (materialId: string, lang?: string, inline = false) =>
+    `/api/materials/${materialId}/download${resourceQuery(lang, inline)}`,
   /** Also not under a language: it sends the browser on to the site a link material points to. */
-  materialOpen: (materialId: string) => `/api/materials/${materialId}/open`,
+  materialOpen: (materialId: string, lang?: string) =>
+    `/api/materials/${materialId}/open${resourceQuery(lang)}`,
 
   trainer: "/trainer",
   trainerAreas: "/trainer/areas",
@@ -86,6 +101,20 @@ export const routes = {
   trainerRequests: "/trainer/requests",
   trainerRequestsIn: (status: string) => `/trainer/requests?status=${status}`,
   trainerInviteTo: (courseId: string) => `/trainer/users/invite?course=${courseId}`,
+  /** What learners wrote to their trainers: by default, what the trainer asking has to answer. */
+  trainerConversations: "/trainer/messages",
+  /**
+   * The same list, narrowed or widened. `show: "all"` also lists what needs no answer.
+   * `course` is "all" for every course, or the id of one; without it, the trainer's own.
+   */
+  trainerConversationsWith: (filter: { show?: string | null; course?: string | null }) => {
+    const query = [
+      filter.show ? `show=${filter.show}` : "",
+      filter.course ? `course=${filter.course}` : "",
+    ].filter(Boolean);
+    return `/trainer/messages${query.length > 0 ? `?${query.join("&")}` : ""}`;
+  },
+  trainerConversation: (conversationId: string) => `/trainer/messages/${conversationId}`,
   trainerBackup: "/trainer/backup",
   trainerCompetitors: "/trainer/competitors",
   trainerCompetitorsIn: (sector: string) => `/trainer/competitors?sector=${sector}`,

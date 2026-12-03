@@ -33,6 +33,25 @@ test.describe("my courses", () => {
     await expect(page.getByRole("heading", { level: 1, name: "IA na sala de aula" })).toBeVisible();
   });
 
+  test("a trainer can look at the learner area as a learner would", async ({ page }) => {
+    await signInAs(page, demoUsers.trainer);
+    await page.getByRole("link", { name: "Ver como formando" }).click();
+    await expect(page).toHaveURL(/\/pt\/learn$/);
+    await expect(page.getByText("Está a ver a área de formando", { exact: false })).toBeVisible();
+    // Enrolled in nothing, a trainer still gets every course, to open as a learner would.
+    await expect(
+      page
+        .getByRole("listitem")
+        .getByRole("heading", { level: 2, name: "IA na sala de aula", exact: true }),
+    ).toBeVisible();
+    // A draft is there too, marked: no learner sees it.
+    const card = (title: string) => page.getByRole("listitem").filter({ hasText: title });
+    await expect(card("IA para direções escolares").getByText("Rascunho")).toBeVisible();
+    await expect(card("IA na prática clínica").getByText("Rascunho")).toHaveCount(0);
+    await page.getByRole("link", { name: "Voltar ao back-office" }).click();
+    await expect(page).toHaveURL(/\/pt\/trainer$/);
+  });
+
   test("someone with no courses is told what will happen", async ({ page }) => {
     const email = uniqueEmail("sem-cursos");
     const { error } = await admin().auth.admin.createUser({
@@ -68,7 +87,7 @@ test.describe("a course", () => {
     await expect(first.getByText("4 materiais")).toBeVisible();
     await expect(first.getByRole("listitem")).toHaveCount(4);
 
-    await expect(first.getByText(/^PDF · .* · EN$/)).toBeVisible();
+    await expect(first.getByText(/^PDF · [^·]+$/)).toBeVisible();
     await expect(first.getByText("Vídeo · YouTube · EN")).toBeVisible();
     await expect(first.getByText("Página", { exact: true })).toBeVisible();
     // The trainer's hidden draft is not there.

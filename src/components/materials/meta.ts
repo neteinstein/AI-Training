@@ -6,7 +6,8 @@ import { fileTypeLabel } from "./kind";
 
 type Describable = {
   kind: MaterialKind;
-  contentLanguage: Locale | null;
+  /** Shown as a tag when the material exists in one language only. */
+  contentLanguage?: Locale | null;
   embed: { provider: EmbedProvider } | null;
   file: { name: string; sizeBytes: number } | null;
 };

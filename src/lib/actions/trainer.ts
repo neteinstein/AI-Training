@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { defaultLocale, locales, siteUrl, type Locale } from "@/config/site";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer, requireTrainer } from "@/lib/dal/session";
 import { localeFromForm } from "@/lib/i18n/action-locale";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { NOTICE_COOKIE, type ActionState, type Notice } from "./state";
@@ -15,15 +15,19 @@ import { NOTICE_COOKIE, type ActionState, type Notice } from "./state";
  *
  * Server Actions can be called by anyone who can reach the site, so this check is what
  * protects them, not the fact that the buttons only appear in the back-office.
+ *
+ * `global` is for what is not about one course (people, requests, areas, levels, creating or
+ * deleting a course): a trainer who was only given some courses is turned away. For the rest,
+ * the database decides which courses the caller may touch.
  */
-export async function trainerAction(formData: FormData) {
-  return trainerContext(localeFromForm(formData));
+export async function trainerAction(formData: FormData, options?: { global?: boolean }) {
+  return trainerContext(localeFromForm(formData), options);
 }
 
 /** The same, for actions that are called with plain values instead of a form. */
-export async function trainerContext(requested: unknown) {
+export async function trainerContext(requested: unknown, options?: { global?: boolean }) {
   const locale: Locale = hasLocale(locales, requested) ? requested : defaultLocale;
-  const user = await requireTrainer(locale);
+  const user = options?.global ? await requireGlobalTrainer(locale) : await requireTrainer(locale);
   const [supabase, t, tv] = await Promise.all([
     createSupabaseServerClient(),
     getTranslations({ locale, namespace: "Trainer" }),

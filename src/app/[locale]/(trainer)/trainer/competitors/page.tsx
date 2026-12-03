@@ -17,7 +17,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { getTrainerCompetitors } from "@/lib/dal/competitors";
 import { formatDays } from "@/lib/dates";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { routes } from "@/lib/routes";
 
 type Props = PageProps<"/[locale]/trainer/competitors">;
@@ -32,7 +32,7 @@ const coverageTone = { yes: "good", partial: "attention", no: "neutral" } as con
 export default async function CompetitorsPage({ searchParams }: Props) {
   const asked = await searchParams;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const [t, format, everything] = await Promise.all([
     getTranslations("Trainer"),
     getFormatter(),

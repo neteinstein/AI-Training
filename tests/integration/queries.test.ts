@@ -8,6 +8,7 @@ import {
   fetchMyCourses,
 } from "@/lib/dal/learner-queries";
 import {
+  admin,
   createCatalogue,
   createUser,
   deleteCatalogue,
@@ -24,10 +25,25 @@ let catalogue: Catalogue;
 let enrolled: TestUser;
 let outsider: TestUser;
 let trainer: TestUser;
+/** A trainer given one course only: the draft. */
+let assigned: TestUser;
 
 const slug = (key: string) => `course-${key}-${runId}`;
-const asLearner = (user: TestUser) => ({ id: user.id, role: "learner" as const });
-const asTrainer = (user: TestUser) => ({ id: user.id, role: "trainer" as const });
+const asLearner = (user: TestUser) => ({
+  id: user.id,
+  role: "learner" as const,
+  trainerScope: null,
+});
+const asTrainer = (user: TestUser) => ({
+  id: user.id,
+  role: "trainer" as const,
+  trainerScope: "global" as const,
+});
+const asAssigned = (user: TestUser) => ({
+  id: user.id,
+  role: "trainer" as const,
+  trainerScope: "assigned" as const,
+});
 
 beforeAll(async () => {
   await ensureKeeperTrainer();
@@ -35,6 +51,11 @@ beforeAll(async () => {
   enrolled = await createUser("learner", "q-enrolled");
   outsider = await createUser("learner", "q-outsider");
   trainer = await createUser("trainer", "q-trainer");
+  assigned = await createUser("trainer", "q-assigned", {}, "assigned");
+  const { error } = await admin()
+    .from("course_trainers")
+    .insert({ course_id: catalogue.courses.draft, user_id: assigned.id });
+  if (error) throw new Error(`Giving the draft failed: ${error.message}`);
   await enroll(enrolled.id, [
     catalogue.courses.published,
     catalogue.courses.draft,
@@ -43,8 +64,9 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await admin().from("course_trainers").delete().eq("user_id", assigned?.id);
   await deleteCatalogue(catalogue);
-  await deleteUsers([enrolled, outsider, trainer]);
+  await deleteUsers([enrolled, outsider, trainer, assigned]);
 });
 
 describe("public catalogue", () => {
@@ -107,18 +129,35 @@ describe("learner area", () => {
     expect(await fetchMyCourses(outsider.client, enrolled.id, "pt")).toEqual([]);
   });
 
-  test("a trainer looking as a learner gets every course, drafts included, without progress", async () => {
-    const all = await fetchCoursesToPreview(trainer.client, "pt");
-    const ours = all.filter((course) => course.slug.endsWith(runId));
-    expect(ours.map((course) => course.slug).sort()).toEqual(
+  test("a trainer looking as a learner gets the courses they run, drafts included", async () => {
+    const ours = (courses: Array<{ slug: string }>) =>
+      courses
+        .map((course) => course.slug)
+        .filter((entry) => entry.endsWith(runId))
+        .sort();
+
+    // A global trainer runs every course, and has no progress of their own.
+    const all = await fetchCoursesToPreview(trainer.client, asTrainer(trainer), "pt");
+    expect(ours(all)).toEqual(
       [slug("draft"), slug("other"), slug("published"), slug("unlisted")].sort(),
     );
-    expect(ours.find((course) => course.slug === slug("draft"))?.status).toBe("draft");
-    expect(ours.every((course) => course.progress === null)).toBe(true);
+    expect(all.find((course) => course.slug === slug("draft"))?.status).toBe("draft");
+    expect(all.every((course) => course.progress === null)).toBe(true);
 
-    // The list is the trainer's view only: a learner asking for it still gets no draft.
-    const asked = await fetchCoursesToPreview(enrolled.client, "pt");
-    expect(asked.some((course) => course.slug === slug("draft"))).toBe(false);
+    // An assigned trainer gets the course given to them, not every published one they can read,
+    // and cannot open the others here: the database would show them nothing of their content.
+    const given = await fetchCoursesToPreview(assigned.client, asAssigned(assigned), "pt");
+    expect(ours(given)).toEqual([slug("draft")]);
+    const own = await fetchCourseContent(
+      assigned.client,
+      asAssigned(assigned),
+      slug("draft"),
+      "pt",
+    );
+    expect(own?.modules.length).toBeGreaterThan(0);
+    expect(
+      await fetchCourseContent(assigned.client, asAssigned(assigned), slug("published"), "pt"),
+    ).toBeNull();
   });
 
   test("course content shows published materials to an enrolled learner", async () => {

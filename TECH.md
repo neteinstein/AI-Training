@@ -7,7 +7,8 @@ and how it looks, see the [README](README.md).
 [Getting started](#getting-started) · [Scripts](#scripts) ·
 [How the code is organised](#how-the-code-is-organised) · [The back-office](#the-back-office) ·
 [Sign-in and invitations](#sign-in-and-invitations) · [Materials](#materials) ·
-[Backups](#backups) · [Database and access rules](#database-and-access-rules) · [Tests](#tests) ·
+[Trainers and messages](#trainers-and-messages) · [Backups](#backups) ·
+[Database and access rules](#database-and-access-rules) · [Tests](#tests) ·
 [Screenshots](#screenshots) · [Going live](#going-live)
 
 ## Stack
@@ -38,9 +39,11 @@ and how it looks, see the [README](README.md).
 | Learner area: my courses, materials, PDF and document viewers     | Done, tested in the browser     |
 | Back-office: courses, content, users, invitations, requests       | Done, tested in the browser     |
 | Back-office backup: ZIP download of content, files and people     | Done, tested in the browser     |
+| Restore of a backup: rows, accounts and files, by script          | Done, tested against a database |
 | Editions of a course: own learners, own view of the content       | Done, tested in the browser     |
 | Progress: what each learner has opened, for them and for trainers | Done, tested in the browser     |
 | Quizzes: written by trainers, answered and graded, results kept   | Done, tested in the browser     |
+| Trainers of a course, and messages between learners and trainers  | Done, tested in the browser     |
 
 The interface text, the privacy notice and the demo catalogue are placeholders to be replaced
 (see "Going live").
@@ -75,6 +78,10 @@ The demo course "IA na sala de aula" has two editions: the general one, and a pu
 presencial" that starts six weeks after the day the database was built, with a page of its own
 and one of the course's materials hidden.
 
+The demo trainer teaches four of the six courses; nobody teaches the other two yet. There are
+two conversations: Ana's, about "IA na sala de aula", is waiting for an answer, and John's,
+about "IA na prática clínica", has an answer he has not opened.
+
 Demo accounts (local only, password `demo-password-123`):
 
 | Role    | Email                   |
@@ -99,19 +106,23 @@ Emails sent locally (invitations, password resets) are caught at <http://127.0.0
 | `npm run test:integration`  | Database and API rules against the local Supabase stack    |
 | `npm run e2e`               | End-to-end tests (Playwright) against the production build |
 | `npm run screens:frame`     | Frame the saved screens into the README's pictures         |
-| `npm run og:image`          | Draw the link-preview picture, `public/og-image.png`       |
+| `npm run og:image`          | Draw the link-preview pictures, `public/og-image-*.png`    |
 | `npm run db:start`          | Start the local Supabase stack (`db:stop` stops it)        |
 | `npm run db:reset`          | Rebuild the local database from migrations and seed        |
 | `npm run db:types`          | Regenerate `src/lib/supabase/database.types.ts`            |
+| `npm run db:schema`         | Regenerate `supabase/schema.sql` from the local database   |
 | `npm run env:local`         | Write the local stack's URL and keys to `.env.local`       |
-| `npm run seed:dev`          | Create the demo accounts, enrolments and sample PDF        |
+| `npm run seed:dev`          | Create the demo accounts, enrolments, messages and PDF     |
 | `npm run bootstrap-trainer` | Create the first trainer and print their activation link   |
 | `npm run verify-project`    | Check that a Supabase project is set up as the app expects |
+| `npm run restore-backup`    | Put a backup back into an empty project (see Backups)      |
+| `npm run import-course`     | Add a course's files and quizzes kept in `content/`        |
 
 ## How the code is organised
 
 ```
 supabase/migrations     tables, access rules, storage bucket: the source of truth for who sees what
+supabase/schema.sql     the whole schema as the migrations leave it, to read (generated, never edited)
 supabase/templates      the bilingual emails
 messages/               every piece of interface text, in pt.json and en.json
 src/app/                pages and routes (thin: they call the layers below)
@@ -138,6 +149,12 @@ Two rules hold everywhere:
   form, which visitors cannot write to the database themselves.
 - **Text is bilingual by column.** Catalogue names and titles are required in both languages;
   modules and materials need one, and the interface falls back to the other and says so.
+- **So are the resources.** A file, video, Google document or link holds one version per
+  language: Portuguese, the default, in `url` / `storage_path` / `file_name` / `mime_type` /
+  `size_bytes`, and an optional English one in the same columns ending in `_en`. At least one
+  is required. A learner gets the version in the language they use, else the other one, with a
+  note saying so (`src/lib/i18n/resource.ts`). Downloads and links name the language
+  (`?lang=en`; Portuguese needs none). Backups carry both files.
 
 And one more for the back-office:
 
@@ -148,11 +165,16 @@ And one more for the back-office:
 
 ## The back-office
 
-Trainers sign in at the same address as learners and land on the back-office (`/trainer`):
+Trainers sign in at the same address as learners and land on the back-office (`/trainer`). A
+global trainer sees all of it; an assigned trainer only the Courses list, with the courses
+given to them, and a course's pages answer "not found" to a trainer who does not run it. Who
+runs a course is set at the top of its "Pessoas inscritas" page, or on a trainer's own page
+under People:
 
 - **Courses**: create and describe a course in both languages, order the list (it is the order
   of the public site), and set its status. A course needs both summaries before it can leave
-  draft.
+  draft. Its details page also says who teaches it: every trainer with a tick box. Whoever
+  creates a course starts as its trainer.
 - **Content**: modules and their materials, with a switch that shows or hides each material
   for learners, "make everything visible" per module, and a menu to edit, move to another
   module or delete. A new material is visible unless the trainer unticks that option.
@@ -165,13 +187,18 @@ Trainers sign in at the same address as learners and land on the back-office (`/
   view, so a trainer sees exactly what each edition gets.
 - **Learners** of a course: add people who have an account, remove them, or invite new ones.
   With several editions the list is grouped by edition, people are added to the one chosen,
-  and a menu moves a person to another. Dates are information: they never open or close
-  access; being in the course does.
+  and a menu moves a person to another. Dates never open access, being in the course does;
+  but they close it: see "Access expiry and data retention" below.
 - **Areas and levels**: the two lists courses are organised by. One in use cannot be deleted.
 - **Users**: everyone with an account or a pending invitation; a person's page holds their
   details, role, courses, a new access link, and removal.
 - **Invitations**: one or many addresses, by email or as links to pass on by hand. Someone who
   already has an account just gets the new courses.
+- **Messages**: what learners wrote to the trainers of their courses (see
+  [Trainers and messages](#trainers-and-messages)). The list opens on what is waiting for an
+  answer from the trainer looking; a conversation's page shows it as a chat, with a box to
+  answer in, "needs no answer" to take it off the list, and deletion. The dashboard lists the
+  ones that have waited longest.
 - **Requests** from the public form: mark as contacted, archive, delete, or invite the person
   with what they wrote (name, address, language, course).
 - **Competitors**: other courses on the same subjects (provider, hours, format, price,
@@ -181,10 +208,12 @@ Trainers sign in at the same address as learners and land on the back-office (`/
   the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
-"View as a learner", at the top right of every page, opens the learner area. A trainer is
-enrolled in nothing, so there it lists every course, drafts marked as such, with a note that
-each learner only sees their own and a way back. On a course's pages it opens that course
-instead, in the edition being looked at.
+"Ver como formando", at the top right of every page, opens the learner area. A trainer is
+enrolled in nothing, so there they get the courses they run (every course for a global
+trainer, the ones given to them for an assigned one), drafts marked as such, with a note and a
+way back. On a course's pages it opens that course instead, in the edition being looked at.
+An assigned trainer cannot open a course they do not run there: the database would show them
+nothing of its content.
 
 ## Sign-in and invitations
 
@@ -218,6 +247,11 @@ It prints a one-time activation link to send to that person.
 | Text page       | Written in Markdown in the back-office; raw HTML and remote images are not allowed     |
 | Quiz            | Questions with answers to choose; graded when handed in, as often as the learner likes |
 
+Any material can be marked **for trainers only** (a teacher's guide, answer keys, session
+notes). Learners never get it, published or not: it is left out of the course, of file links,
+of progress and of quizzes, by the database itself (`private.edition_materials`). Trainers see it
+in amber, with a padlock badge, in the back-office and on the learners' pages.
+
 Two things worth knowing:
 
 - **Google files are protected by Google, not by this platform.** To be embedded, a file must
@@ -229,6 +263,70 @@ Two things worth knowing:
   raised on paid plans in the bucket settings and in `src/lib/files/rules.ts`). The browser is
   given a token that is good for that one file only; the file's type and size are checked
   before the upload, by the storage service during it, and again when the material is saved.
+
+## Trainers and messages
+
+**Who teaches a course** is a list of trainers per course (`course_trainers`), chosen on the
+course's details page. It gives no rights and takes none away: every trainer still manages
+every course. What it decides is whose course it is:
+
+- the course's learners are shown its trainers' names, in the learner area;
+- what those learners write falls to those trainers first (below).
+
+A row only counts while its person is a trainer, as an enrolment only counts while its person
+is a learner. Nothing is deleted when a role changes, so nothing has to be put back when it
+changes again.
+
+**Messages** are one conversation per learner and course (`conversations`, with its
+`conversation_messages`). The learner writes from the course's page in the learner area
+(`/learn/courses/<course>/messages`); trainers read and answer in the back-office
+(`/trainer/messages`). It is drawn as a chat, but nothing in it is live: no page watches for
+new messages, each is there the next time the page is opened. What is waiting is kept on the
+conversation, in two marks:
+
+| Mark               | Set when           | Cleared when                                        | Shown as                                             |
+| ------------------ | ------------------ | --------------------------------------------------- | ---------------------------------------------------- |
+| `unanswered_since` | the learner writes | a trainer answers, or says it needs no answer       | "To answer" in the back-office, and the menu's count |
+| `unread_since`     | a trainer answers  | the learner opens the conversation, or writes again | "New answer" on the learner's course list and course |
+
+Choices worth knowing:
+
+- **Trainers share a conversation.** Any trainer can read and answer any conversation, also
+  one of a course they do not teach, and the learner sees the name of whoever answered. The
+  page tells the learner that the trainers see what they write, and it is true of all of them.
+- **A trainer's list is their own.** By default **Messages** shows, and the menu counts, the
+  conversations of the courses the trainer teaches, plus those of courses nobody teaches: a
+  question is never left without a reader because a course has no trainer yet. "Show every
+  course" is one click away, and only offered when it would show something more.
+- **Learners write, trainers answer.** A conversation starts with a learner's first message.
+  Only someone enrolled in a course that is open to them (not a draft) can write about it; a
+  trainer looking at a course as a learner is sent to the back-office instead. Someone taken
+  out of a course keeps their conversation but can add nothing to it, and the back-office
+  says an answer will only be seen if they come back.
+- **Plain text**, up to 4,000 characters a message, shown as written with its line breaks.
+- **No emails.** Nobody is told by email that a message or an answer arrived: the platform
+  only sends the sign-in service's emails (invitations, password links). The marks above are
+  how people find out, when they next sign in.
+- A conversation shows its latest 200 messages (`THREAD_LIMIT` in
+  `src/lib/dal/conversation-queries.ts`) and says so when there are older ones.
+- A trainer can delete a whole conversation. A learner's conversations go with their account;
+  when a trainer's account is removed their answers stay, without a name.
+
+### Course content kept in the repository
+
+`content/<course>/course.json` describes modules and their materials (titles and descriptions
+in both languages, the Portuguese and English file of each, and a quiz file per chapter, last
+in its module). `npm test` checks it against the same rules as the back-office forms. To add it
+to its course (found by slug):
+
+```bash
+npm run import-course -- content/teachers-initiation "<folder with Português/ and English/>" --dry-run
+```
+
+Without `--dry-run` it uploads the files and writes the modules, materials and quizzes; add
+`--allow-remote` for a hosted project and `--publish` to show new materials to learners at once
+(otherwise they are drafts). Ids and storage paths are fixed, so running it again updates the
+same rows and objects and touches nothing else.
 
 ## Backups
 
@@ -249,9 +347,11 @@ manifest.json          when and by whom, what was included, rows per table, and 
   the quizzes' questions with their right answers and explanations.
 - **Ticked by default:** the uploaded files. Untick them for a small, text-only backup.
 - **Unticked by default:** people (`profiles`, `enrollments`, `info_requests`), what each of
-  them has opened (`material_progress`) and the quizzes they handed in (`quiz_attempts`). It is
-  personal data, and the page says so.
-- **Never in it:** passwords (accounts live in Supabase Auth; after a restore people would be
+  them has opened (`material_progress`), the quizzes they handed in (`quiz_attempts`), who
+  teaches each course (`course_trainers`, which points at accounts) and the messages between
+  learners and trainers (`conversations`, `conversation_messages`). It is personal data, and
+  the page says so.
+- **Never in it:** passwords (accounts live in Supabase Auth; after a restore people are
   invited again) and the content of videos and Google documents, which stays with those
   services.
 
@@ -274,13 +374,91 @@ How it works, and what follows from it:
   write. A backup whose files add up to more than that is refused with a message suggesting a
   backup without files. On the Free plan, storage holds 1 GB.
 
-There is no restore button. The rows are exactly what the database holds, so a restore inserts
-the tables in the order of `data/` above (areas, levels, courses, editions, modules, materials,
-what each edition hides, the quizzes' questions, options and keys, then profiles once the
-accounts exist again, enrolments, requests, progress and quiz attempts) and uploads each file
-back to the `course-materials` bucket under its `storagePath`.
 On a paid Supabase plan, the project's own daily database backups cover the database as well;
 they do not cover stored files.
+
+### Restoring
+
+There is no restore button: a restore writes with the secret key, so the operator runs it from
+a terminal, against the project named in `.env.local`. The code is in
+`src/features/backup/restore.ts` (nothing in the app imports it, and a unit test keeps it so),
+the command in `scripts/restore-backup.ts`.
+
+```bash
+npm run restore-backup -- ai-training-backup-2026-11-27-1530.zip --dry-run
+npm run restore-backup -- ai-training-backup-2026-11-27-1530.zip
+```
+
+`--dry-run` opens the archive, checks it and the project, and says what it would write.
+
+**Where it writes.**
+
+- Only into the local stack, unless `--allow-remote` is given. For a hosted project, put its
+  URL and secret key in `.env.local` (as for `bootstrap-trainer`) and add the flag.
+- Only into an empty database: a new project with every migration applied and no account yet,
+  not even a first trainer, since the restore brings the trainers back. The two levels every
+  database starts with do not count: the backup's own take their place (same slugs, the
+  backup's ids), as long as no course uses them.
+- `--allow-existing` lets it write into a database that has content. A row whose primary key
+  is already there is left as it is, never overwritten. It is also how a restore that stopped
+  half-way carries on: run the same command again with it.
+
+**What it does, in order.** Nothing is written until the first step has passed.
+
+1. It opens the archive and checks that it is whole: the manifest's format and version, one
+   data file per table with the number of rows the manifest gives, and every file the manifest
+   lists. A table it does not know (a backup from a newer version) stops it too.
+2. The content, in the order of `data/`: areas, levels, courses, editions, modules, materials,
+   what each edition hides, the quizzes' questions, options and keys. Rows go back exactly as
+   stored, ids and dates included, through the Data API with the secret key. The database
+   gives every new course an edition as the course is written; once the backup's editions are
+   in, that one is removed again, so each course ends with exactly the editions it had, and the
+   same default.
+3. The accounts, when the backup holds people (below).
+4. What belongs to people: enrolments, requests, progress, quiz attempts, the trainers of
+   each course, and the conversations with their messages (what was waiting stays waiting).
+5. The files, each uploaded to the `course-materials` bucket under its `storagePath`, with its
+   material's type. A file listed under `missingFiles` (storage did not have it when the
+   backup was made) is named in the report: its material comes back without a file, to be
+   uploaded again in the back-office. A backup made without files says how many file
+   materials have none.
+
+**How people come back.** A backup holds no passwords, so nobody can come back exactly as they
+were. The choice made:
+
+- Each account is created again through the Auth admin API with **the same id and email**, so
+  every enrolment, request, progress row, quiz attempt and message points at it again. It is
+  **unconfirmed and has no password**; it carries the person's name and language. Nothing is
+  emailed.
+- The profile then gets the backup's role, name, language and creation date. Two of its
+  columns do not come back as they were: `email_confirmed_at` is empty (the back-office lists
+  the person as invited, not yet active), and `updated_at` is the time of the restore.
+- For each trainer the command prints a one-time link to choose a password (24 hours), as
+  `bootstrap-trainer` does. Once in, a trainer gives everyone else a new invitation or access
+  link from **Users**, when their courses are ready for them.
+- The database refuses to demote or delete its last trainer. A restore only creates accounts
+  and gives roles, never takes one away, so that rule never stands in its way. With
+  `--allow-existing`, an account already there keeps its role, and becomes a trainer if the
+  backup says it was one.
+- An email that already has an account under another id (only possible with
+  `--allow-existing`, say after `bootstrap-trainer`) keeps that account, password included,
+  and what the backup holds for the person is attached to it.
+- A backup without people brings back no accounts: create the first trainer afterwards with
+  `npm run bootstrap-trainer`.
+
+**A backup is not a snapshot** (see above), so it may hold a row that points at one deleted
+while it was being made. The restore treats that row as the database would have: left out
+where the deletion would have taken it along, or with the reference emptied where it would have
+been set to null, and the report names each one. It follows the foreign keys listed in
+`REFERENCES` in `restore.ts`; an integration test compares that list with the database, so a
+new table or link fails it until it is added there (as well as to `src/lib/dal/backup.ts`).
+
+**Proved by a round trip.** `tests/integration/restore.test.ts` makes a backup of the local
+database as the back-office does (a trainer's session, every file, the people), empties the
+database completely (every table, account and stored file, leaving only the two starter levels,
+as in a new project), restores the backup, and compares every row of every table and every file
+byte for byte. Then it restores again with `--allow-existing` and checks that nothing changes.
+It runs in CI with the other integration tests.
 
 **A new table** goes into one of the two lists in `src/lib/dal/backup.ts`: the content, or the
 people when it holds personal data. A table that should stay out is named there too, with the
@@ -288,6 +466,31 @@ reason. A unit test compares the three with the tables of the database and fails
 nobody has decided about, so a backup cannot go on leaving out something new unnoticed.
 
 ## Database and access rules
+
+### Schema and rebuilding from scratch
+
+The repository holds everything needed to build the database again from nothing:
+
+- `supabase/migrations`: every change, in order. They are what builds a database, locally
+  (`npm run db:reset`) and on a new hosted project (`npx supabase db push`, see
+  [Going live](#going-live), step 2). They also create the `private` schema, the storage bucket
+  and its access rules.
+- `supabase/schema.sql`: the `public` and `private` schemas as the migrations leave them
+  (tables, views, functions, policies, grants), in one file, to read and review. It is
+  generated by `npm run db:schema` with the local stack running, never edited by hand, and not
+  applied: the migrations are. Supabase's own schemas (`auth`, `storage`) are left out.
+- `supabase/seed.sql` and `npm run seed:dev`: demo data, for local development only.
+- The rows themselves are not in the repository: see [Backups](#backups).
+
+**Every change to the database is a new migration, and `supabase/schema.sql` and
+`src/lib/supabase/database.types.ts` are regenerated in the same change** (`npm run db:reset`,
+then `npm run db:schema` and `npm run db:types`). The CI database job builds the database from
+the migrations and fails when either file differs from what it produces, keeping the right one
+with the run (artifacts `database-schema` and `database-types`). Nothing is ever changed on the
+hosted database by hand, in the dashboard or with SQL: what is not in a migration is lost the
+day the database is rebuilt.
+
+### Access rules
 
 All access rules live in the database, in `supabase/migrations`:
 
@@ -304,6 +507,8 @@ All access rules live in the database, in `supabase/migrations`:
 - A course is a draft (trainers only), published (public site and enrolled learners) or
   unlisted (off the public site; enrolled learners keep access). A course with learners cannot
   be deleted, only unlisted.
+- `competitors` (other courses on the same subjects, by sector) is read and changed by global
+  trainers only; assigned trainers, learners and visitors get nothing.
 - Uploaded files sit in a private bucket; a learner can only fetch files that belong to a
   published material of a course they may open.
 - What a learner has opened is kept in `material_progress`, one row per person and material.
@@ -323,8 +528,47 @@ All access rules live in the database, in `supabase/migrations`:
   `save_quiz`, which replaces all questions at once; the app only calls it when the questions
   changed, because a form opened before the change has to be opened again. A quiz without
   questions is shown to no learner. Deleting a quiz deletes its attempts.
-- A user's role is never taken from data the user can edit, and the last trainer can be neither
-  demoted nor deleted.
+- Who teaches a course is in `course_trainers`, which only global trainers change. A
+  learner gets their trainers' names from one function, `course_trainer_names`, which answers
+  for a course the caller may open and gives the names of people who are trainers now, nothing
+  else: learners still cannot read anyone else's profile.
+- A conversation and its messages are readable by the learner whose conversation it is and by
+  trainers. **Nobody writes them through the API**: `send_course_message` (a learner, about a
+  course they may open), `answer_conversation` (a trainer), `mark_conversation_read` (that
+  learner) and `mark_conversation_answered` (a trainer) do, each after checking who is
+  calling, so the two marks always agree with the messages. They are functions, not triggers,
+  so that a restore can put a backup's rows back exactly as they were; a test fails if a
+  trigger is added to these tables. `conversation_thread` reads a conversation with the name
+  of each author, which is how the name of the trainer who answered reaches the learner. The
+  one direct write is a trainer deleting a whole conversation.
+- **Access expiry and data retention** (`20261128120000_learner_retention.sql`). A learner's
+  last training day is the latest day among their enrolments: the edition's last day, else its
+  first, else the course's start. Access is open up to two months after it, and closed from
+  the day after, on Lisbon's clock. It is worked out on every query, inside the helpers that
+  say which courses and editions a learner may open and inside `learner_materials`, so pages,
+  downloads, progress, quizzes and messages all close together, and enrolling the person in a
+  later edition opens access again at once. A year after that day, a nightly `pg_cron` job
+  (`purge-expired-learners`, 03:17 UTC) deletes the account, which takes the profile,
+  enrolments, progress, quiz attempts and conversations with it, and the information requests
+  sent from the same address. A learner removed from every course is deleted the same way a year
+  after the removal: a trigger on `enrollments` notes it in `profiles.unenrolled_at` and clears
+  it when they are enrolled again. A learner never in any course is deleted a year after the
+  account was created, and a trainer made a learner while in no course a year after that
+  change (learners in no course when this was added count from then).
+  `learner_access` tells the person, or a trainer, both dates. Trainers are never affected, nor
+  are learners whose enrolments have no day at all. A restored backup brings back the people
+  it holds; the job deletes those already due the following night.
+- A user's role is never taken from data the user can edit, and the last global trainer can be
+  neither demoted nor deleted.
+- Trainers are **global** (every course, the people, requests, areas, levels, backups) or
+  **assigned** ("Pontual": only the courses a global trainer gave them, in `course_trainers`). A
+  new trainer starts assigned, with no course; `bootstrap-trainer` makes a global one. Enrolling a
+  trainer gives them the course instead. An assigned trainer reads and answers only the
+  conversations of their courses. Course rules read
+  `private.managed_course_ids()`; platform-wide ones `private.is_global_trainer()`. Anyone
+  signed in may read a published course, so being able to read one does not mean running it:
+  code that lists or opens courses for a trainer narrows them with `coursesRunBy`
+  (`src/lib/dal/course-access.ts`).
 
 The app also sends a Content Security Policy and related headers with every response
 (`src/lib/security/headers.ts`): scripts only from the site itself, frames only from the video
@@ -339,12 +583,15 @@ and Google hosts, and the site can never be shown inside another site.
 - `npm run test:integration`: every access rule and every data change, run against the local
   stack as a visitor, an enrolled learner, a learner who is not enrolled, and a trainer.
   They create and delete users, so they refuse to run against anything but a local stack.
+  One of them empties the whole database and restores it from a backup (see
+  [Backups](#backups)); if it fails half-way, `npm run db:reset` gives a clean stack again.
   Both this suite and the next first wait until the stack sends the project's own emails: for
   about ten seconds after it starts, the local sign-in service still uses its built-in ones.
 - `npm run e2e`: the journeys in a real browser at desktop and phone sizes, reading emails
   from the local mail catcher. Run `npm run build` first. Besides the journeys (building a
   course, uploading a file, inviting someone who then activates the account and reads the
-  materials, a request becoming an invitation, a backup downloaded and unpacked) they include:
+  materials, a learner asking a question and a trainer answering it, a request becoming an
+  invitation, a backup downloaded and unpacked) they include:
   - the automated accessibility rules (WCAG 2.1 A and AA) on every main screen, in the light
     and in the dark theme;
   - the back-office used with the keyboard alone (menus, dialogs, switches, reordering);

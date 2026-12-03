@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import {
   admin,
+  demoConversations,
   demoCourses,
   demoEditions,
   demoMaterials,
@@ -45,6 +46,8 @@ const learnerPages = [
   `${learnCourse}/materials/${demoMaterials.link}`,
   `${learnCourse}/materials/${demoMaterials.slidesPdf}`,
   `${learnCourse}/materials/${demoMaterials.quiz}`,
+  // Ana's conversation with the trainers of the course: both sides have written.
+  `${learnCourse}/messages`,
   "/pt/learn/account",
 ];
 
@@ -76,6 +79,10 @@ const trainerPages = [
   "/pt/trainer/users/invite",
   `/pt/trainer/users/${demoUsers.ana.id}`,
   "/pt/trainer/requests",
+  // What learners wrote: those waiting, all of them, and one conversation.
+  "/pt/trainer/messages",
+  "/pt/trainer/messages?show=all&course=all",
+  `/pt/trainer/messages/${demoConversations[0].id}`,
   "/pt/trainer/backup",
   "/pt/trainer/competitors",
   "/pt/trainer/competitors/new",
@@ -254,6 +261,38 @@ test.describe("between a phone and a laptop", () => {
       expect(tallest, path).toBeLessThanOrEqual(48);
     }
     expect(await overflowing(page, ["/pt", "/en"])).toEqual([]);
+  });
+
+  test("the back-office menu keeps every entry to one line, in both languages", async ({
+    page,
+  }) => {
+    await signInAsTrainer(page);
+    // On the backup page its own entry, the longest of the menu, is bold: the widest it gets.
+    for (const path of ["/pt/trainer/backup", "/en/trainer/backup"]) {
+      await settle(page, path);
+      await expect(page.locator("aside nav a").first()).toBeVisible();
+      // An entry is one line of text in a 44px link; a second line makes the link taller.
+      const entries = await page.evaluate(() =>
+        [...document.querySelectorAll("aside nav a")]
+          .filter((link) => link.getClientRects().length > 0)
+          .map((link) => ({
+            entry: link.textContent,
+            height: Math.round(link.getBoundingClientRect().height),
+          })),
+      );
+      expect(entries.length, path).toBeGreaterThan(5);
+      expect(
+        entries.filter((entry) => entry.height > 48),
+        path,
+      ).toEqual([]);
+    }
+  });
+
+  test("the back-office does not scroll sideways beside its menu", async ({ page }) => {
+    // The narrowest the pages get with the menu beside them rather than behind a button.
+    test.slow();
+    await signInAsTrainer(page);
+    expect(await overflowing(page, trainerPages)).toEqual([]);
   });
 });
 

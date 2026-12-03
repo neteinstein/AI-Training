@@ -3,6 +3,8 @@ import { describe, expect, test } from "vitest";
 import type { ZodType } from "zod";
 import { passwordChangeSchema } from "@/features/account/schemas";
 import { areaSchema, levelSchema } from "@/features/catalog/schemas";
+import { MESSAGE_MAX } from "@/features/conversations/constants";
+import { messageSchema } from "@/features/conversations/schemas";
 import { courseSchema } from "@/features/courses/schemas";
 import { editionSchema } from "@/features/editions/schemas";
 import {
@@ -82,6 +84,8 @@ describe("every validation message exists in both languages", () => {
       [inviteSchema, { emails: "a, b@", locale: "fr", role: "admin", mode: "sms" }],
       [infoRequestSchema, { name: "", email: "x", course_id: "1" }],
       [passwordChangeSchema, { current: "a", password: "a", confirm: "b" }],
+      [messageSchema, {}],
+      [messageSchema, { body: "x".repeat(MESSAGE_MAX + 1) }],
     ];
     for (const [schema, input] of samples) {
       const result = schema.safeParse(input);
@@ -251,7 +255,6 @@ describe("modules and materials", () => {
     title_en: "",
     description_pt: "",
     description_en: "",
-    content_language: "",
     edition_id: "",
     is_published: true,
   };
@@ -274,33 +277,41 @@ describe("modules and materials", () => {
     const slides =
       "https://docs.google.com/presentation/d/1EAYk18WDjIG-zp_0vLm3CsfQh_i8eXc67Jo2O9C6Vuc/edit";
 
-    expect(materialSchemas.video.parse({ ...details, url: ` ${youtube} ` })).toEqual({
+    const urls = { url_pt: "", url_en: "" };
+
+    expect(materialSchemas.video.parse({ ...details, ...urls, url_pt: ` ${youtube} ` })).toEqual({
       kind: "video",
-      url: youtube,
+      url: { pt: youtube, en: "" },
       title: { pt: "Diapositivos", en: "" },
       description: { pt: "", en: "" },
-      contentLanguage: null,
       editionId: null,
       isPublished: true,
+      trainerOnly: false,
+    });
+    expect(materialSchemas.embed.parse({ ...details, ...urls, url_en: slides })).toMatchObject({
+      kind: "embed",
+      url: { pt: "", en: slides },
     });
     expect(
-      materialSchemas.embed.parse({ ...details, url: slides, content_language: "en" }),
-    ).toMatchObject({ kind: "embed", contentLanguage: "en" });
-    expect(materialSchemas.link.parse({ ...details, url: "http://example.org/a" }).kind).toBe(
-      "link",
-    );
+      materialSchemas.link.parse({ ...details, ...urls, url_pt: "http://example.org/a" }).kind,
+    ).toBe("link");
 
-    expect(problems(materialSchemas.video, { ...details, url: slides })).toEqual({
-      url: "Cole a ligação de um vídeo do YouTube ou do Vimeo.",
+    // Each language's address is checked on its own: an unusable one names its language.
+    expect(problems(materialSchemas.video, { ...details, ...urls, url_pt: slides })).toEqual({
+      url_pt: "Cole a ligação de um vídeo do YouTube ou do Vimeo.",
     });
-    expect(problems(materialSchemas.embed, { ...details, url: youtube }, "en")).toEqual({
-      url: "Paste the sharing link of a Google Slides, Docs, Sheets or Drive file.",
-    });
-    expect(problems(materialSchemas.link, { ...details, url: "javascript:alert(1)" })).toEqual({
-      url: "Introduza um endereço completo, começando por https://.",
-    });
-    expect(problems(materialSchemas.link, { ...details, url: "" })).toEqual({
-      url: "Preencha este campo.",
+    expect(
+      problems(materialSchemas.video, { ...details, url_pt: youtube, url_en: slides }),
+    ).toEqual({ url_en: "Cole a ligação de um vídeo do YouTube ou do Vimeo." });
+    expect(problems(materialSchemas.embed, { ...details, ...urls, url_pt: youtube }, "en")).toEqual(
+      { url_pt: "Paste the sharing link of a Google Slides, Docs, Sheets or Drive file." },
+    );
+    expect(
+      problems(materialSchemas.link, { ...details, ...urls, url_pt: "javascript:alert(1)" }),
+    ).toEqual({ url_pt: "Introduza um endereço completo, começando por https://." });
+    // One language is enough, none is not.
+    expect(problems(materialSchemas.link, { ...details, ...urls })).toEqual({
+      url_pt: "Preencha este campo em pelo menos um dos idiomas.",
     });
   });
 
@@ -315,15 +326,41 @@ describe("modules and materials", () => {
     });
   });
 
-  test("an uploaded file needs the file", () => {
-    expect(
-      problems(fileMaterialSchema, {
-        ...details,
-        module_id: LEVEL_ID,
-        storage_path: "",
-        original_name: "",
-      }),
-    ).toEqual({ storage_path: "Escolha um ficheiro.", original_name: "Escolha um ficheiro." });
+  test("a material is for learners unless marked for trainers only", () => {
+    const page = { ...details, body_pt: "Notas do formador", body_en: "" };
+    expect(materialSchemas.page.parse(page)).toMatchObject({ trainerOnly: false });
+    expect(materialSchemas.page.parse({ ...page, trainer_only: true })).toMatchObject({
+      trainerOnly: true,
+    });
+  });
+
+  test("an uploaded file needs a file in at least one language", () => {
+    const none = {
+      ...details,
+      module_id: LEVEL_ID,
+      storage_path_pt: "",
+      original_name_pt: "",
+      storage_path_en: "",
+      original_name_en: "",
+    };
+    expect(problems(fileMaterialSchema, none)).toEqual({
+      storage_path_pt: "Escolha um ficheiro.",
+    });
+
+    const english = fileMaterialSchema.parse({
+      ...none,
+      storage_path_en: "c/f.pdf",
+      original_name_en: "Slides.pdf",
+    });
+    expect(english.files).toEqual({ en: { storagePath: "c/f.pdf", originalName: "Slides.pdf" } });
+    const both = fileMaterialSchema.parse({
+      ...none,
+      storage_path_pt: "c/p.pdf",
+      original_name_pt: "Diapositivos.pdf",
+      storage_path_en: "c/f.pdf",
+      original_name_en: "Slides.pdf",
+    });
+    expect(Object.keys(both.files)).toEqual(["pt", "en"]);
   });
 
   test("only the four editable kinds have a form", () => {
@@ -437,6 +474,22 @@ describe("information requests", () => {
       name: "Preencha este campo.",
       email: "Introduza um email válido.",
       message: "Use no máximo 4000 caracteres.",
+    });
+  });
+});
+
+describe("messages between learners and trainers", () => {
+  test("a message is some text, kept as written but for the space around it", () => {
+    expect(messageSchema.parse({ body: "  Uma pergunta,\n\ncom duas linhas.  \n" })).toEqual({
+      body: "Uma pergunta,\n\ncom duas linhas.",
+    });
+    expect(messageSchema.parse({ body: "x".repeat(MESSAGE_MAX) }).body.length).toBe(MESSAGE_MAX);
+  });
+
+  test("an empty one, or one that is too long, is refused with the reason", () => {
+    expect(problems(messageSchema, { body: " \n\t " })).toEqual({ body: "Preencha este campo." });
+    expect(problems(messageSchema, { body: "x".repeat(MESSAGE_MAX + 1) }, "en")).toEqual({
+      body: `Use at most ${MESSAGE_MAX} characters.`,
     });
   });
 });
@@ -602,7 +655,6 @@ describe("quizzes", () => {
       title_en: "",
       description_pt: "",
       description_en: "",
-      content_language: "",
       edition_id: "",
       is_published: true,
     };

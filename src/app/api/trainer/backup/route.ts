@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
   // Who is asking, before anything is read. A learner gets the answer an unknown address gets.
   const user = await getCurrentUser();
   if (!user) return sendTo(routes.login);
-  if (user.role !== "trainer") {
+  if (user.role !== "trainer" || user.trainerScope !== "global") {
     return new NextResponse("Not found", { status: 404, headers: privateHeaders });
   }
 

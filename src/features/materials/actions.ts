@@ -16,6 +16,7 @@ import {
   quizSchema,
   sameQuestions,
 } from "@/features/quizzes/schemas";
+import { locales } from "@/config/site";
 import { checked, fieldErrors, fields, text, type ValidationKey } from "@/lib/actions/validation";
 import type { Direction } from "@/lib/dal/mutations";
 import { fetchQuizForEdit, saveQuiz } from "@/lib/dal/quiz-queries";
@@ -38,6 +39,7 @@ import {
   prepareUpload,
   publishModuleMaterials,
   removeAbandonedUploads,
+  removeMaterialFile,
   replaceMaterialFile,
   setMaterialPublished,
   updateFileDetails,
@@ -53,6 +55,8 @@ import {
   materialSchemas,
   moduleFields,
   moduleSchema,
+  uploadFields,
+  urlFields,
 } from "./schemas";
 
 /**
@@ -213,35 +217,34 @@ export async function saveMaterial(
   const kind = text(formData, "kind");
   const id = text(formData, "id");
   const isPublished = checked(formData, "is_published");
+  const trainerOnly = checked(formData, "trainer_only");
 
   if (kind === "file") {
     const values: Record<string, string> = {
       ...fields(formData, detailFields),
       is_published: isPublished ? "on" : "",
+      trainer_only: trainerOnly ? "on" : "",
     };
     // The file is still on its way: saving now would leave the material without it.
     if (text(formData, "upload_pending")) {
       return failed(t("content.file.wait"), { values });
     }
     const max = formatFileSize(MAX_UPLOAD_BYTES, locale);
-    const fileProblem = (reason: Exclude<FileMaterialResult, { ok: true }>["reason"]) => {
+    // A problem with a file is shown under that language's file.
+    const fileProblem = (
+      reason: Exclude<FileMaterialResult, { ok: true }>["reason"],
+      language: "pt" | "en" = "pt",
+    ) => {
+      const on = (message: string) =>
+        failed(t("common.checkFields"), { fieldErrors: { [`file_${language}`]: message }, values });
       switch (reason) {
         case "path":
         case "missing":
-          return failed(t("common.checkFields"), {
-            fieldErrors: { file: t("content.file.missing") },
-            values,
-          });
+          return on(t("content.file.missing"));
         case "type":
-          return failed(t("common.checkFields"), {
-            fieldErrors: { file: t("content.file.type") },
-            values,
-          });
+          return on(t("content.file.type"));
         case "size":
-          return failed(t("common.checkFields"), {
-            fieldErrors: { file: t("content.file.tooLarge", { max }) },
-            values,
-          });
+          return on(t("content.file.tooLarge", { max }));
         case "invalid":
           return failed(t("common.checkFields"), { values });
         case "not_found":
@@ -250,52 +253,80 @@ export async function saveMaterial(
           return failed(t("common.failed"), { values });
       }
     };
-    const upload = {
-      storage_path: text(formData, "storage_path"),
-      original_name: text(formData, "original_name"),
-    };
+    const uploads = fields(formData, uploadFields);
 
     let materialId = id;
     if (id) {
-      const parsed = fileDetailsSchema.safeParse({ ...values, is_published: isPublished });
+      const parsed = fileDetailsSchema.safeParse({
+        ...values,
+        is_published: isPublished,
+        trainer_only: trainerOnly,
+      });
       if (!parsed.success) {
         return failed(t("common.checkFields"), {
           fieldErrors: fieldErrors(parsed.error, tv),
           values,
         });
       }
-      // A newly uploaded file takes the place of the old one; the rest of the material stays.
-      if (upload.storage_path) {
+      // A newly uploaded file takes the place of the old one in its language, or adds the
+      // language; the rest of the material stays.
+      for (const language of locales) {
+        const storagePath = uploads[`storage_path_${language}`];
+        if (!storagePath) continue;
         const replaced = await replaceMaterialFile(supabase, id, {
-          storagePath: upload.storage_path,
-          originalName: upload.original_name,
+          storagePath,
+          originalName: uploads[`original_name_${language}`],
+          language,
         });
-        if (!replaced.ok) return fileProblem(replaced.reason);
+        if (!replaced.ok) return fileProblem(replaced.reason, language);
+      }
+      // A language can also be taken away, as long as the other one stays.
+      for (const language of locales) {
+        if (uploads[`storage_path_${language}`] || !checked(formData, `remove_file_${language}`)) {
+          continue;
+        }
+        const removed = await removeMaterialFile(supabase, id, language);
+        if (removed === "last") {
+          return failed(t("common.checkFields"), {
+            fieldErrors: { [`file_${language}`]: t("content.file.last") },
+            values,
+          });
+        }
+        if (removed !== "removed")
+          return fileProblem(removed === "not_found" ? "not_found" : "failed");
       }
       const saved = await updateFileDetails(supabase, id, parsed.data);
       if (!saved.ok) return fileProblem(saved.reason === "url" ? "failed" : saved.reason);
     } else {
       const parsed = fileMaterialSchema.safeParse({
         ...values,
-        ...upload,
+        ...uploads,
         module_id: text(formData, "module_id"),
         is_published: isPublished,
+        trainer_only: trainerOnly,
       });
       if (!parsed.success) {
         const {
-          storage_path,
-          original_name,
+          storage_path_pt,
+          original_name_pt,
+          storage_path_en,
+          original_name_en,
           module_id: _module,
           ...errors
         } = fieldErrors(parsed.error, tv);
-        const file = storage_path ?? original_name;
+        const file_pt = storage_path_pt ?? original_name_pt;
+        const file_en = storage_path_en ?? original_name_en;
         return failed(t("common.checkFields"), {
-          fieldErrors: file ? { ...errors, file } : errors,
+          fieldErrors: {
+            ...errors,
+            ...(file_pt ? { file_pt } : {}),
+            ...(file_en ? { file_en } : {}),
+          },
           values,
         });
       }
       const created = await createFileMaterial(supabase, parsed.data);
-      if (!created.ok) return fileProblem(created.reason);
+      if (!created.ok) return fileProblem(created.reason, created.language);
       materialId = created.id;
     }
 
@@ -317,10 +348,15 @@ export async function saveMaterial(
       ? fields(formData, ["body_pt", "body_en"])
       : kind === "quiz"
         ? {}
-        : fields(formData, ["url"])),
+        : fields(formData, urlFields)),
     is_published: isPublished ? "on" : "",
+    trainer_only: trainerOnly ? "on" : "",
   };
-  const parsed = materialSchemas[kind].safeParse({ ...values, is_published: isPublished });
+  const parsed = materialSchemas[kind].safeParse({
+    ...values,
+    is_published: isPublished,
+    trainer_only: trainerOnly,
+  });
   // A quiz also sends its questions, as one value its editor keeps (so it is not in `values`).
   const quiz =
     kind === "quiz" ? quizSchema.safeParse(parseQuestions(text(formData, "questions"))) : null;
@@ -340,13 +376,15 @@ export async function saveMaterial(
     : await createMaterial(supabase, text(formData, "module_id"), parsed.data);
   if (!result.ok) {
     switch (result.reason) {
-      case "url":
+      case "url": {
+        const message = tv(
+          kind === "video" ? "videoUrl" : kind === "embed" ? "documentUrl" : "url",
+        );
         return failed(t("common.checkFields"), {
-          fieldErrors: {
-            url: tv(kind === "video" ? "videoUrl" : kind === "embed" ? "documentUrl" : "url"),
-          },
+          fieldErrors: Object.fromEntries(result.languages.map((lang) => [`url_${lang}`, message])),
           values,
         });
+      }
       case "invalid":
         return failed(t("common.checkFields"), { values });
       case "not_found":

@@ -9,7 +9,10 @@ import { Link } from "@/i18n/navigation";
 import { requireTrainer } from "@/lib/dal/session";
 import { getTrainerAreas, getTrainerCourse, getTrainerLevels } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
-import { barLink, PageFrame, TabLinks, type Crumb } from "./page-frame";
+import { PageFrame, TabLinks, type Crumb } from "./page-frame";
+
+const barLink =
+  "text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-2 font-semibold no-underline";
 
 /**
  * The top of every page of one course: where you are, its name, area, level and status, and
@@ -65,9 +68,8 @@ export async function CourseFrame({
             <ExternalLink aria-hidden="true" className="size-[18px]" />
             {t("courses.viewPublic")}
           </Link>
-        ) : undefined
+        ) : null
       }
-      // On a course's pages, "view as learner" opens this course.
       learnerView={routes.learnCourse(course.slug, previewEdition)}
       title={title}
       meta={

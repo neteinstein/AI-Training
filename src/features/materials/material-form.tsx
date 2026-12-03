@@ -1,5 +1,6 @@
 "use client";
 
+import { LockKeyhole } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useRef } from "react";
 import { BilingualField } from "@/components/forms/bilingual-field";
@@ -9,7 +10,6 @@ import { LanguageTabs } from "@/components/forms/language-tabs";
 import { LocaleField } from "@/components/forms/locale-field";
 import { SelectField } from "@/components/forms/select-field";
 import { SubmitButton } from "@/components/forms/submit-button";
-import { TextField } from "@/components/forms/text-field";
 import { buttonClass } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { idleState } from "@/lib/actions/state";
@@ -29,7 +29,7 @@ export function MaterialForm({
   kind,
   moduleId,
   material,
-  currentFile,
+  currentFiles,
   editions = [],
   editionId = null,
   viewEdition = null,
@@ -41,7 +41,10 @@ export function MaterialForm({
   moduleId?: string;
   /** For editing. */
   material?: EditableMaterial;
-  currentFile?: { name: string; details: string; downloadHref: string };
+  /** For editing a file: what each language's version is now. */
+  currentFiles?: Partial<
+    Record<"pt" | "en", { name: string; details: string; downloadHref: string }>
+  >;
   /** The course's editions, each already written out as one line. */
   editions?: Array<{ id: string; label: string }>;
   /** For a new material: the edition it is meant for, when it is not for all of them. */
@@ -92,31 +95,33 @@ export function MaterialForm({
       <FormMessage state={state} />
 
       {kind === "file" ? (
-        <UploadField
-          moduleId={moduleId}
-          materialId={material?.id}
-          current={currentFile}
-          error={errors?.file}
-          onChosen={proposeTitle}
-        />
-      ) : null}
-
-      {kind === "video" || kind === "embed" || kind === "link" ? (
-        <TextField
-          label={t(`content.url.${kind}`)}
-          name="url"
-          type="url"
-          inputMode="url"
-          required
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          maxLength={2000}
-          placeholder="https://"
-          help={t(`content.urlHelp.${kind}`)}
-          defaultValue={values?.url ?? material?.url ?? ""}
-          error={errors?.url}
-        />
+        <fieldset className="flex min-w-0 flex-col gap-4">
+          <legend className="sr-only">{t("content.file.label")}</legend>
+          {(["pt", "en"] as const).map((language) => {
+            const current = currentFiles?.[language];
+            const other = currentFiles?.[language === "pt" ? "en" : "pt"];
+            return (
+              <UploadField
+                key={language}
+                language={language}
+                languageName={languages[language]}
+                moduleId={moduleId}
+                materialId={material?.id}
+                current={current}
+                error={errors?.[`file_${language}`]}
+                onChosen={proposeTitle}
+              >
+                {/* A version can go, as long as the other one stays. */}
+                {current && other ? (
+                  <CheckboxField name={`remove_file_${language}`}>
+                    {t("content.file.removeVersion", { language: languages[language] })}
+                  </CheckboxField>
+                ) : null}
+              </UploadField>
+            );
+          })}
+          <p className="text-muted-foreground text-sm">{t("content.file.oneLanguage")}</p>
+        </fieldset>
       ) : null}
 
       <LanguageTabs
@@ -126,6 +131,28 @@ export function MaterialForm({
         initial={locale === "en" ? "en" : "pt"}
         errors={errors}
       >
+        {kind === "video" || kind === "embed" || kind === "link" ? (
+          <BilingualField
+            label={t(`content.url.${kind}`)}
+            name="url"
+            languages={languages}
+            help={`${t(`content.urlHelp.${kind}`)} ${t("content.urlOneLanguage")}`}
+            maxLength={2000}
+            inputProps={{
+              type: "url",
+              inputMode: "url",
+              autoComplete: "off",
+              autoCapitalize: "none",
+              spellCheck: false,
+              placeholder: "https://",
+            }}
+            defaultValues={{
+              pt: values?.url_pt ?? material?.urls.pt,
+              en: values?.url_en ?? material?.urls.en,
+            }}
+            errors={{ pt: errors?.url_pt, en: errors?.url_en }}
+          />
+        ) : null}
         <BilingualField
           label={t("content.title")}
           name="title"
@@ -168,24 +195,6 @@ export function MaterialForm({
         ) : null}
       </LanguageTabs>
 
-      {/* A page or a quiz is written here in both languages: it has no one language of its own. */}
-      {kind === "page" || kind === "quiz" ? (
-        <input type="hidden" name="content_language" value="" />
-      ) : (
-        <SelectField
-          label={t("content.contentLanguage")}
-          name="content_language"
-          help={t("content.contentLanguageHelp")}
-          defaultValue={values?.content_language ?? material?.contentLanguage ?? ""}
-          error={errors?.content_language}
-          fieldClassName="max-w-md"
-        >
-          <option value="">{t("content.notSet")}</option>
-          <option value="pt">{languages.pt}</option>
-          <option value="en">{languages.en}</option>
-        </SelectField>
-      )}
-
       {asksEdition ? (
         <SelectField
           label={t("content.shownTo")}
@@ -215,6 +224,20 @@ export function MaterialForm({
             {t("content.visibleLabel")}
           </span>
           <span className="block">{t("content.visibleHelp")}</span>
+        </CheckboxField>
+      </div>
+
+      {/* Amber, like the row it becomes in the course: hard to tick by mistake, or to miss. */}
+      <div className="border-trainer-border bg-trainer-tint rounded-xl border-2 border-l-[6px] px-4 py-3">
+        <CheckboxField
+          name="trainer_only"
+          defaultChecked={values ? values.trainer_only === "on" : (material?.trainerOnly ?? false)}
+        >
+          <span className="text-trainer flex items-center gap-1.5 text-base font-semibold">
+            <LockKeyhole aria-hidden="true" className="size-4" />
+            {t("content.trainerOnlyLabel")}
+          </span>
+          <span className="text-foreground block">{t("content.trainerOnlyHelp")}</span>
         </CheckboxField>
       </div>
 

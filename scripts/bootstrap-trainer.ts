@@ -71,7 +71,7 @@ async function main() {
 
   const { error: roleError } = await supabase
     .from("profiles")
-    .update({ role: "trainer" })
+    .update({ role: "trainer", trainer_scope: "global" })
     .eq("id", userId!);
   if (roleError) fail(`Could not make ${email} a trainer: ${roleError.message}`);
 

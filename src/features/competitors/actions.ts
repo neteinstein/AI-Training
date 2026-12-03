@@ -14,7 +14,7 @@ export async function saveCompetitor(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { locale, supabase, t, tv } = await trainerAction(formData);
+  const { locale, supabase, t, tv } = await trainerAction(formData, { global: true });
   const id = text(formData, "id");
   const values: Record<string, string> = fields(formData, competitorFields);
 
@@ -45,7 +45,7 @@ export async function removeCompetitor(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData);
+  const { supabase, t } = await trainerAction(formData, { global: true });
   const result = await deleteCompetitor(supabase, text(formData, "id"));
   switch (result) {
     case "deleted":

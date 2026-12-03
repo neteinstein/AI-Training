@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageFrame } from "@/components/trainer/page-frame";
 import { LevelForm } from "@/features/catalog/level-form";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { getTrainerLevels } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EditLevelPage({ params }: Props) {
   const { levelId } = await params;
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer.levels");
   const level = (await getTrainerLevels()).find((candidate) => candidate.id === levelId);
   if (!level) notFound();

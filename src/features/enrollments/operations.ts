@@ -168,3 +168,33 @@ export async function setUserCourses(
   }
   return true;
 }
+
+/**
+ * Gives a trainer a course, or takes it away. Only a global trainer may (Row Level Security),
+ * and only a trainer can be given one (a database rule). Global trainers have every course
+ * whatever this says.
+ */
+export async function setCourseTrainer(
+  client: Client,
+  courseId: string,
+  userId: string,
+  give: boolean,
+  givenBy: string,
+): Promise<boolean> {
+  if (!isUuid(courseId) || !isUuid(userId)) return false;
+  if (give) {
+    const { error } = await client
+      .from("course_trainers")
+      .upsert(
+        { course_id: courseId, user_id: userId, created_by: givenBy },
+        { onConflict: "course_id,user_id", ignoreDuplicates: true },
+      );
+    return !error;
+  }
+  const { error } = await client
+    .from("course_trainers")
+    .delete()
+    .eq("course_id", courseId)
+    .eq("user_id", userId);
+  return !error;
+}

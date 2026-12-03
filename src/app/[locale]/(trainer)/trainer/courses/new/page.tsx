@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/trainer/rows";
 import { buttonClass } from "@/components/ui/button";
 import { CourseForm } from "@/features/courses/course-form";
 import { Link } from "@/i18n/navigation";
-import { requireTrainer } from "@/lib/dal/session";
+import { requireGlobalTrainer } from "@/lib/dal/session";
 import { getTrainerAreas, getTrainerLevels } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
 
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewCoursePage() {
   const locale = await getLocale();
-  await requireTrainer(locale);
+  await requireGlobalTrainer(locale);
   const t = await getTranslations("Trainer.courses");
   const [areas, levels] = await Promise.all([getTrainerAreas(), getTrainerLevels()]);
 

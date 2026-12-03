@@ -1,4 +1,4 @@
-import type { Locale } from "@/config/site";
+import { locales, type Locale } from "@/config/site";
 import {
   blankToNull,
   moved,
@@ -85,11 +85,13 @@ export async function removeAbandonedUploads(
   if (moduleIds.length > 0) {
     const { data: materials, error: materialsError } = await client
       .from("materials")
-      .select("storage_path")
-      .in("module_id", moduleIds)
-      .not("storage_path", "is", null);
+      .select("storage_path, storage_path_en")
+      .in("module_id", moduleIds);
     if (materialsError) return 0; // Never delete on a guess.
-    for (const row of materials ?? []) if (row.storage_path) used.add(row.storage_path);
+    for (const row of materials ?? []) {
+      if (row.storage_path) used.add(row.storage_path);
+      if (row.storage_path_en) used.add(row.storage_path_en);
+    }
   }
 
   const cutoff = Date.now() - olderThanMs;
@@ -237,10 +239,10 @@ export async function moveModule(
 export type MaterialDetails = {
   title: Bilingual;
   description: Bilingual;
-  /** Language of the resource itself (a video, a PDF), shown as a tag. */
-  contentLanguage: Locale | null;
   /** Learners only see published materials. */
   isPublished: boolean;
+  /** Only trainers see it: learners never do, published or not. Left out, it stays as it is. */
+  trainerOnly?: boolean;
   /**
    * The one edition that shows the material; null when every edition of the course does.
    * Left out, a new material is for every edition and an existing one stays as it is.
@@ -249,14 +251,20 @@ export type MaterialDetails = {
 };
 
 export type MaterialInput =
-  | (MaterialDetails & { kind: "video" | "embed" | "link"; url: string })
+  /** The address in each language; at least one is needed. */
+  | (MaterialDetails & { kind: "video" | "embed" | "link"; url: Bilingual })
   | (MaterialDetails & { kind: "page"; body: Bilingual })
   /** Its questions are saved apart, by `saveQuiz`. */
   | (MaterialDetails & { kind: "quiz" });
 
-/** "url": the address is not one the platform can show for this kind of material. */
+/**
+ * "url": the address is not one the platform can show for this kind of material; `languages`
+ * says which of the two it was.
+ */
 export type MaterialSaveResult =
-  { ok: true; id: string } | { ok: false; reason: "url" | "invalid" | "not_found" | "failed" };
+  | { ok: true; id: string }
+  | { ok: false; reason: "url"; languages: Locale[] }
+  | { ok: false; reason: "invalid" | "not_found" | "failed" };
 
 function detailColumns(details: MaterialDetails) {
   const title = titleColumns(details.title);
@@ -264,8 +272,8 @@ function detailColumns(details: MaterialDetails) {
   return {
     ...title,
     ...describeColumns(details.description),
-    content_language: details.contentLanguage,
     is_published: details.isPublished,
+    trainer_only: details.trainerOnly,
     edition_id: details.editionId,
   };
 }
@@ -287,15 +295,27 @@ function bodyText(value: string): string | null {
   return text.trim() === "" ? null : text;
 }
 
+type PayloadProblem = Extract<MaterialSaveResult, { ok: false }>;
+
 function payloadColumns(input: MaterialInput) {
   if (input.kind === "quiz") return {};
   if (input.kind === "page") {
     const body_pt = bodyText(input.body.pt);
     const body_en = bodyText(input.body.en);
-    return body_pt || body_en ? { body_pt, body_en } : ("invalid" as const);
+    return body_pt || body_en
+      ? { body_pt, body_en }
+      : ({ ok: false, reason: "invalid" } as PayloadProblem);
   }
-  const url = storedUrl(input.kind, input.url);
-  return url ? { url } : ("url" as const);
+  const kind = input.kind;
+  const written = locales.filter((lang) => blankToNull(input.url[lang]) !== null);
+  if (written.length === 0) return { ok: false, reason: "invalid" } as PayloadProblem;
+  const stored = (lang: Locale) =>
+    written.includes(lang) ? storedUrl(kind, input.url[lang]) : null;
+  const [url, url_en] = [stored("pt"), stored("en")];
+  const unusable = written.filter((lang) => (lang === "pt" ? url : url_en) === null);
+  if (unusable.length > 0)
+    return { ok: false, reason: "url", languages: unusable } as PayloadProblem;
+  return { url, url_en };
 }
 
 async function lastMaterialIn(client: Client, moduleId: string) {
@@ -318,7 +338,7 @@ export async function createMaterial(
   const details = detailColumns(input);
   if (!details) return { ok: false, reason: "invalid" };
   const payload = payloadColumns(input);
-  if (typeof payload === "string") return { ok: false, reason: payload };
+  if ("ok" in payload) return payload;
   if (!isUuid(moduleId)) return { ok: false, reason: "not_found" };
 
   const { data, error } = await client
@@ -345,7 +365,7 @@ export async function updateMaterial(
   const details = detailColumns(input);
   if (!details) return { ok: false, reason: "invalid" };
   const payload = payloadColumns(input);
-  if (typeof payload === "string") return { ok: false, reason: payload };
+  if ("ok" in payload) return payload;
   if (!isUuid(id)) return { ok: false, reason: "not_found" };
 
   const { data, error } = await client
@@ -527,12 +547,18 @@ export async function prepareUpload(
   };
 }
 
-export type FileMaterialInput = MaterialDetails & {
-  moduleId: string;
+/** An uploaded file, as the form hands it over. */
+export type UploadedFile = {
   /** Object key returned when the upload was prepared: `{courseId}/{uuid}.{ext}`. */
   storagePath: string;
   /** The name the file had on the trainer's computer. */
   originalName: string;
+};
+
+export type FileMaterialInput = MaterialDetails & {
+  moduleId: string;
+  /** The file of each language; at least one is needed. */
+  files: Partial<Record<Locale, UploadedFile>>;
 };
 
 export type FileMaterialResult =
@@ -540,6 +566,8 @@ export type FileMaterialResult =
   | {
       ok: false;
       reason: "not_found" | "invalid" | "path" | "missing" | "type" | "size" | "failed";
+      /** The language whose file was the problem, when more than one file was given. */
+      language?: Locale;
     };
 
 type CheckedUpload =
@@ -580,20 +608,44 @@ async function checkStoredUpload(
   return { ok: true, fileName, mimeType, sizeBytes };
 }
 
+/** A stored file's columns for one language, or the empty ones to take it away. */
+function fileColumns(
+  lang: Locale,
+  file: { storagePath: string; fileName: string; mimeType: string; sizeBytes: number } | null,
+) {
+  const [storage_path, file_name, mime_type, size_bytes] = file
+    ? [file.storagePath, file.fileName, file.mimeType, file.sizeBytes]
+    : [null, null, null, null];
+  return lang === "pt"
+    ? { storage_path, file_name, mime_type, size_bytes }
+    : {
+        storage_path_en: storage_path,
+        file_name_en: file_name,
+        mime_type_en: mime_type,
+        size_bytes_en: size_bytes,
+      };
+}
+
+/** The material that stores an object, in either language. */
 async function materialUsing(client: Client, storagePath: string) {
-  const { data } = await client
-    .from("materials")
-    .select("id, module_id")
-    .eq("storage_path", storagePath)
-    .maybeSingle();
-  return data;
+  for (const column of ["storage_path", "storage_path_en"] as const) {
+    const { data } = await client
+      .from("materials")
+      .select("id, module_id")
+      .eq(column, storagePath)
+      .maybeSingle();
+    if (data) return data;
+  }
+  return null;
 }
 
 /**
- * Records an uploaded file as a material, once the upload has been checked (see above).
+ * Records uploaded files as a material, once the uploads have been checked (see above): one
+ * file per language, Portuguese being the default.
  *
- * Calling it twice for the same upload (a double submit, a retry after a lost response) returns
- * the material created the first time, and never removes a file a material already uses.
+ * Calling it twice for the same uploads (a double submit, a retry after a lost response)
+ * returns the material created the first time, and never removes a file a material already
+ * uses.
  */
 export async function createFileMaterial(
   client: Client,
@@ -602,6 +654,11 @@ export async function createFileMaterial(
   const details = detailColumns(input);
   if (!details) return { ok: false, reason: "invalid" };
   if (!isUuid(input.moduleId)) return { ok: false, reason: "not_found" };
+  const given = locales.flatMap((lang) => {
+    const file = input.files[lang];
+    return file ? [{ lang, file }] : [];
+  });
+  if (given.length === 0) return { ok: false, reason: "invalid" };
 
   const { data: module } = await client
     .from("modules")
@@ -611,22 +668,32 @@ export async function createFileMaterial(
   if (!module) return { ok: false, reason: "not_found" };
 
   const alreadyAttached = async (): Promise<FileMaterialResult | null> => {
-    const attached = await materialUsing(client, input.storagePath);
-    if (!attached) return null;
-    return attached.module_id === module.id
-      ? { ok: true, id: attached.id }
+    const attached = await Promise.all(
+      given.map(({ file }) => materialUsing(client, file.storagePath)),
+    );
+    if (attached.every((row) => row === null)) return null;
+    const first = attached[0];
+    // Every upload belongs to the material made from them before, and to no other.
+    return first && first.module_id === module.id && attached.every((row) => row?.id === first.id)
+      ? { ok: true, id: first.id }
       : { ok: false, reason: "path" };
   };
   const attached = await alreadyAttached();
   if (attached) return attached;
 
-  const upload = await checkStoredUpload(
-    client,
-    module.course_id,
-    input.storagePath,
-    input.originalName,
-  );
-  if (!upload.ok) return upload;
+  const columns: Record<string, unknown> = {};
+  for (const { lang, file } of given) {
+    const upload = await checkStoredUpload(
+      client,
+      module.course_id,
+      file.storagePath,
+      file.originalName,
+    );
+    if (!upload.ok) {
+      return { ok: false, reason: upload.reason, ...(given.length > 1 ? { language: lang } : {}) };
+    }
+    Object.assign(columns, fileColumns(lang, { ...upload, storagePath: file.storagePath }));
+  }
 
   const { data: created, error } = await client
     .from("materials")
@@ -634,10 +701,7 @@ export async function createFileMaterial(
       module_id: module.id,
       kind: "file",
       ...details,
-      storage_path: input.storagePath,
-      file_name: upload.fileName,
-      mime_type: upload.mimeType,
-      size_bytes: upload.sizeBytes,
+      ...columns,
       sort_order: nextSortOrder(await lastMaterialIn(client, module.id)),
     })
     .select("id")
@@ -646,7 +710,7 @@ export async function createFileMaterial(
     // Lost a race with an identical request: the other one created the material.
     const winner = await alreadyAttached();
     if (winner) return winner;
-    await client.storage.from(MATERIALS_BUCKET).remove([input.storagePath]);
+    await client.storage.from(MATERIALS_BUCKET).remove(given.map(({ file }) => file.storagePath));
     return { ok: false, reason: "failed" };
   }
 
@@ -654,25 +718,31 @@ export async function createFileMaterial(
 }
 
 /**
- * Swaps the file of an existing material for a new upload, keeping its title, position and
- * visibility. The old file is removed from Storage.
+ * Sets the file of one language of an existing material (Portuguese unless said otherwise):
+ * a new upload replaces the old one, or adds the language when the material had none. Its
+ * title, position and visibility stay. The old file is removed from Storage.
  */
 export async function replaceMaterialFile(
   client: Client,
   id: string,
-  input: { storagePath: string; originalName: string },
+  input: UploadedFile & { language?: Locale },
 ): Promise<FileMaterialResult> {
   if (!isUuid(id)) return { ok: false, reason: "not_found" };
+  const lang = input.language ?? "pt";
   const { data: material } = await client
     .from("materials")
-    .select("id, kind, storage_path, modules(course_id)")
+    .select("id, kind, storage_path, storage_path_en, modules(course_id)")
     .eq("id", id)
     .maybeSingle();
   if (!material || material.kind !== "file") return { ok: false, reason: "not_found" };
-  if (material.storage_path === input.storagePath) return { ok: true, id: material.id };
+  const current = lang === "pt" ? material.storage_path : material.storage_path_en;
+  if (current === input.storagePath) return { ok: true, id: material.id };
 
-  // A file that belongs to another material cannot be taken over (or removed).
-  if (await materialUsing(client, input.storagePath)) return { ok: false, reason: "path" };
+  // A file that belongs to another material, or another language, cannot be taken over (or
+  // removed).
+  if (await materialUsing(client, input.storagePath)) {
+    return { ok: false, reason: "path" };
+  }
 
   const upload = await checkStoredUpload(
     client,
@@ -680,16 +750,11 @@ export async function replaceMaterialFile(
     input.storagePath,
     input.originalName,
   );
-  if (!upload.ok) return upload;
+  if (!upload.ok) return { ok: false, reason: upload.reason };
 
   const { data, error } = await client
     .from("materials")
-    .update({
-      storage_path: input.storagePath,
-      file_name: upload.fileName,
-      mime_type: upload.mimeType,
-      size_bytes: upload.sizeBytes,
-    })
+    .update(fileColumns(lang, { ...upload, storagePath: input.storagePath }))
     .eq("id", id)
     .select("id")
     .maybeSingle();
@@ -701,4 +766,33 @@ export async function replaceMaterialFile(
   // The trigger queued the previous file for removal.
   await drainStorageDeletions(client);
   return { ok: true, id: data.id };
+}
+
+/**
+ * Takes one language's file off a material and removes it from Storage. The material keeps
+ * the other language's file: "last" when there is none, since a file material needs one.
+ */
+export async function removeMaterialFile(
+  client: Client,
+  id: string,
+  lang: Locale,
+): Promise<"removed" | "last" | "not_found" | "failed"> {
+  if (!isUuid(id)) return "not_found";
+  const { data: material } = await client
+    .from("materials")
+    .select("id, kind, storage_path, storage_path_en")
+    .eq("id", id)
+    .maybeSingle();
+  if (!material || material.kind !== "file") return "not_found";
+  const [mine, other] =
+    lang === "pt"
+      ? [material.storage_path, material.storage_path_en]
+      : [material.storage_path_en, material.storage_path];
+  if (!mine) return "removed";
+  if (!other) return "last";
+
+  const { error } = await client.from("materials").update(fileColumns(lang, null)).eq("id", id);
+  if (error) return "failed";
+  await drainStorageDeletions(client);
+  return "removed";
 }
