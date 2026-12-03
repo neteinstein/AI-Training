@@ -14,9 +14,18 @@ const itemClass =
 
 /**
  * The account button of the learner area: who is signed in, their account, and sign out. (A
- * trainer moves between the learner area and the back-office with the mode switch only.)
+ * trainer moves between the learner area and the back-office with the mode switch only.) On the
+ * public site, which has no mode switch, `home` adds the way into the person's own area.
  */
-export function UserMenu({ name, email }: { name: string; email: string }) {
+export function UserMenu({
+  name,
+  email,
+  home,
+}: {
+  name: string;
+  email: string;
+  home?: { href: string; label: string };
+}) {
   const t = useTranslations("Account");
   const tTheme = useTranslations("Theme");
   const [open, setOpen] = useState(false);
@@ -40,6 +49,11 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
               {name ? <span className="font-semibold break-words">{name}</span> : null}
               <span className="text-muted-foreground text-sm break-all">{email}</span>
             </div>
+            {home ? (
+              <Link href={home.href} onClick={close} className={itemClass}>
+                {home.label}
+              </Link>
+            ) : null}
             <Link href={routes.account} onClick={close} className={itemClass}>
               {t("title")}
             </Link>

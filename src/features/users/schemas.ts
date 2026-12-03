@@ -22,6 +22,8 @@ const address = z.email();
 
 export const roleSchema = z.enum(["learner", "trainer", "consultant"], "choose");
 export const trainerScopeSchema = z.enum(["global", "assigned"], "choose");
+/** The invitation's choice: a manager is a trainer with global access, like the platform's owner. */
+const inviteRoleSchema = z.enum(["learner", "trainer", "consultant", "manager"], "choose");
 
 /** Everything the invitation form sends, except who is inviting. */
 export const inviteSchema = z
@@ -29,7 +31,7 @@ export const inviteSchema = z
     emails: z.string("required").max(20_000, "tooLong"),
     full_name: optionalText(200),
     locale: localeChoice,
-    role: roleSchema,
+    role: inviteRoleSchema,
     course_ids: z.array(z.string("required"), "required"),
     mode: z.enum(["email", "link"], "choose"),
   })
@@ -61,7 +63,8 @@ export const inviteSchema = z
     emails: splitEmails(value.emails),
     fullName: value.full_name || undefined,
     locale: value.locale,
-    role: value.role,
+    role: value.role === "manager" ? "trainer" : value.role,
+    ...(value.role === "manager" ? { trainerScope: "global" as const } : {}),
     courseIds: [...new Set(value.course_ids.filter(isUuid))],
     mode: value.mode,
   }));

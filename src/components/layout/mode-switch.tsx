@@ -19,15 +19,19 @@ const menuItem =
 /**
  * For trainers, who can be in either side of the platform: says which mode they are in, and
  * choosing the other one takes them there. `to` is where the other mode opens (the back-office,
- * or the learner area; on a course's pages, that course).
+ * or the learner area; on a course's pages, that course). It sits just before the language
+ * switch on both sides, so it is always in the same place. `compact` keeps only the icon on
+ * phones (the name is still read aloud), for a header with little room.
  */
 export function ModeSwitch({
   mode,
   to,
+  compact = false,
   className,
 }: {
   mode: Mode;
   to: string;
+  compact?: boolean;
   className?: string;
 }) {
   const t = useTranslations("Account.mode");
@@ -52,7 +56,7 @@ export function ModeSwitch({
         )}
       >
         <Current aria-hidden="true" className="size-[18px]" strokeWidth={2} />
-        {t(mode)}
+        <span className={cn(compact && "max-sm:sr-only")}>{t(mode)}</span>
         <ChevronDown aria-hidden="true" className="size-4" />
       </Menu.Trigger>
       <Menu.Portal>

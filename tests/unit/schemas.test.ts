@@ -400,6 +400,14 @@ describe("invitations", () => {
     });
   });
 
+  test("a manager is invited as a trainer with access to everything", () => {
+    expect(inviteSchema.parse({ ...invite, role: "manager" })).toMatchObject({
+      role: "trainer",
+      trainerScope: "global",
+    });
+    expect(inviteSchema.parse({ ...invite, role: "trainer" })).not.toHaveProperty("trainerScope");
+  });
+
   test("mistyped addresses are named, so they can be fixed", () => {
     expect(problems(inviteSchema, { ...invite, emails: "ana@example.org, rui@, marta" })).toEqual({
       emails: "Verifique estes endereços: rui@, marta",

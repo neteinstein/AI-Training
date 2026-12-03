@@ -8,9 +8,13 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
+import { SiteAccount } from "./site-account";
 import { ThemeSwitch } from "./theme-switch";
 
-/** Header of the public site. Everything in it is the same for every visitor, so it caches. */
+/**
+ * Header of the public site. It is the same for every visitor, so it caches; only the account
+ * corner changes in the browser, for someone signed in (see SiteAccount).
+ */
 export async function SiteHeader() {
   const locale = await getLocale();
   const t = await getTranslations("Nav");
@@ -56,9 +60,14 @@ export async function SiteHeader() {
             <LocaleSwitcher />
             <ThemeSwitch />
           </span>
-          <Link href={routes.login} className={buttonClass({ variant: "outline", size: "sm" })}>
-            {t("signIn")}
-          </Link>
+          <SiteAccount
+            signedIn="menu"
+            signedOut={
+              <Link href={routes.login} className={buttonClass({ variant: "outline", size: "sm" })}>
+                {t("signIn")}
+              </Link>
+            }
+          />
         </div>
 
         <MobileMenu
@@ -67,9 +76,14 @@ export async function SiteHeader() {
           labels={{ open: t("openMenu"), close: t("closeMenu"), title: t("menu") }}
           footer={
             <>
-              <Link href={routes.login} className={buttonClass({ variant: "outline" })}>
-                {t("signIn")}
-              </Link>
+              <SiteAccount
+                signedIn="link"
+                signedOut={
+                  <Link href={routes.login} className={buttonClass({ variant: "outline" })}>
+                    {t("signIn")}
+                  </Link>
+                }
+              />
               <LocaleSwitcher className="self-start" />
               <ThemeSwitch inline className="self-start" />
             </>

@@ -12,8 +12,9 @@ export type Crumb = { label: string; href?: string };
 
 /**
  * The shape every back-office page shares: a bar with where you are, the mode switch (here,
- * trainer mode; trainee mode shows the platform as a learner sees it), the language switch and (on wide screens) the theme switch, then the
- * page's heading, then its content.
+ * trainer mode; trainee mode shows the platform as a learner sees it) just before the language
+ * switch, as in the learner area, and (on wide screens) the theme switch, then the page's
+ * heading, then its content.
  */
 export async function PageFrame({
   crumbs,
@@ -69,8 +70,8 @@ export async function PageFrame({
         </nav>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {barActions}
-          <ModeSwitch mode="trainer" to={learnerView} />
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1.5">
+            <ModeSwitch mode="trainer" to={learnerView} className="mr-1" />
             <LocaleSwitcher />
             {/* On a phone the bar has no room to spare: there the choice is in the menu. */}
             <ThemeSwitch className="max-md:hidden" />

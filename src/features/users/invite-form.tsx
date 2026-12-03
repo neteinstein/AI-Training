@@ -180,6 +180,7 @@ export function InviteForm({
                   <option value="learner">{t("users.role.learner")}</option>
                   <option value="trainer">{t("users.role.trainer")}</option>
                   <option value="consultant">{t("users.role.consultant")}</option>
+                  <option value="manager">{t("users.role.manager")}</option>
                 </SelectField>
               </div>
             </>
