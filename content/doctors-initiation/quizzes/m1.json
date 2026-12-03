@@ -1,0 +1,539 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 1,
+  "questions": [
+    {
+      "id": "m1-q1",
+      "prompt": {
+        "pt": "Qual destas descrições de um chatbot de IA generativa é a mais rigorosa para dar a um doente?",
+        "en": "Which description of a generative AI chatbot is the most accurate one to give a patient?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Procura a resposta numa base de dados de factos médicos verificados.",
+            "en": "It looks up the answer in a database of checked medical facts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Escreve o que é provável a seguir, um pedaço de cada vez, a partir de padrões nos textos com que foi treinado.",
+            "en": "It writes what is likely to come next, one piece at a time, from patterns in the texts it was trained on."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Encontra a melhor página da internet e copia a resposta.",
+            "en": "It finds the best web page and copies the answer from it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Compreende o caso como um médico e raciocina até à resposta.",
+            "en": "It understands the case the way a doctor does and reasons to the answer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A IA generativa constrói a resposta peça a peça a partir de padrões aprendidos e não tem um prontuário para consultar; é por isso que redige bem e é também por isso que inventa.",
+        "en": "Generative AI builds answers piece by piece from learned patterns and has no formulary to look things up in, which is why it drafts well and also invents things."
+      }
+    },
+    {
+      "id": "m1-q2",
+      "prompt": {
+        "pt": "Faz a mesma pergunta geral duas vezes a um chatbot e recebe duas respostas diferentes. O que mostra isto?",
+        "en": "You ask a chatbot the same general question twice and get two different answers. What does this show?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que a ferramenta está avariada.",
+            "en": "That the tool is broken."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que a segunda resposta é a correta, porque a ferramenta aprendeu com a primeira.",
+            "en": "That the second answer is the right one, because the tool learned from the first."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que a resposta é construída de cada vez, escolhendo continuações prováveis, e não lida de um registo.",
+            "en": "That the answer is built each time by choosing likely continuations, and is not read from a record."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que a ferramenta consultou duas fontes diferentes.",
+            "en": "That the tool consulted two different sources."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A resposta é escrita de novo de cada vez, um pedaço provável a seguir a outro. Por isso varia, e por isso uma dose certa e uma dose inventada podem soar iguais.",
+        "en": "The answer is written afresh each time, one likely piece after another. That is why it varies, and why a correct dose and an invented one can sound the same."
+      }
+    },
+    {
+      "id": "m1-q3",
+      "prompt": {
+        "pt": "Um assistente de evidência responde a uma dúvida e mostra três artigos como fontes. O que falta fazer antes de usar a resposta?",
+        "en": "An evidence-search assistant answers a question and shows three papers as sources. What is still to be done before using the answer?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nada: se mostra fontes, a resposta está confirmada.",
+            "en": "Nothing: if it shows sources, the answer is confirmed."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Perguntar à ferramenta se tem a certeza.",
+            "en": "Ask the tool whether it is sure."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir a mesma resposta a um segundo chatbot e ficar com a que coincidir.",
+            "en": "Ask a second chatbot for the same answer and keep whichever matches."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Abrir as fontes e ler: podem existir e não dizer o que o resumo afirma.",
+            "en": "Open the sources and read them: they may exist and not say what the summary claims."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Mostrar fontes não é o mesmo que as fontes sustentarem a resposta. Alguém tem de as abrir e ler, e esse alguém é o médico.",
+        "en": "Showing sources is not the same as the sources supporting the answer. Someone has to open and read them, and that someone is the doctor."
+      }
+    },
+    {
+      "id": "m1-q4",
+      "prompt": {
+        "pt": "O que distingue um dispositivo médico com IA de um assistente geral como um chatbot?",
+        "en": "What sets an AI medical device apart from a general assistant such as a chatbot?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Tem uma finalidade médica declarada pelo fabricante e precisa de marcação CE como dispositivo médico.",
+            "en": "It has a medical purpose declared by its manufacturer and needs CE marking as a medical device."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Responde mais depressa e em português.",
+            "en": "It answers faster, and in Portuguese."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É sempre gratuito para os médicos.",
+            "en": "It is always free for doctors."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nunca se engana, porque foi treinado com dados clínicos.",
+            "en": "It never gets things wrong, because it was trained on clinical data."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um programa com finalidade médica é um dispositivo médico, com regras próprias, e é a organização que o adota. Um assistente geral não foi feito nem avaliado para decidir cuidados.",
+        "en": "Software with a medical purpose is a medical device, with rules of its own, and it is the organisation that adopts it. A general assistant was neither built nor assessed to decide care."
+      }
+    },
+    {
+      "id": "m1-q5",
+      "prompt": {
+        "pt": "Um pedido diz: «Ajusta a dose do medicamento, que o doente toma duas vezes por dia.» O doente toma-o uma vez por dia. O que é mais provável que a ferramenta faça?",
+        "en": "A prompt says: \"Adjust the dose of the medicine, which the patient takes twice a day.\" The patient takes it once a day. What is the tool most likely to do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Recusar responder por falta de dados.",
+            "en": "Refuse to answer for lack of data."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Construir a resposta em cima do erro, sem o pôr em causa.",
+            "en": "Build its answer on top of the mistake, without questioning it."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Corrigir o erro, porque conhece o processo do doente.",
+            "en": "Correct the mistake, because it knows the patient's record."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avisar o encarregado de proteção de dados.",
+            "en": "Alert the data protection officer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Estas ferramentas querem agradar: tendem a aceitar a premissa do pedido e a preferir uma resposta a um «não sei». O que entra errado no pedido sai fluente na resposta.",
+        "en": "These tools aim to please: they tend to accept the premise of the request and to prefer an answer to \"I don't know\". What goes in wrong comes out fluent."
+      }
+    },
+    {
+      "id": "m1-q6",
+      "prompt": {
+        "pt": "Em «Ser a máquina de previsão», porque é que a 2.ª ronda costuma dar um plano de alta melhor para a D. Rosa?",
+        "en": "In 'Be the prediction machine', why does round 2 usually produce a better discharge plan for Dona Rosa?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "As pessoas que fazem de máquina já praticaram mais.",
+            "en": "The machine players have had more practice."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O inspetor corrige a máquina enquanto ela responde.",
+            "en": "The inspector corrects the machines while they answer."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Na 2.ª ronda, a máquina pode dizer «não sei».",
+            "en": "In round 2 the machines are allowed to say 'I don't know'."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Factos sobre esta doente e um pedido com mais contexto deixam menos para adivinhar.",
+            "en": "Facts about this patient and a request with more context leave less to guess."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Dados sobre o doente «médio» mais um pedido vago dão uma resposta confiante, mas incompleta. Melhores dados e um pedido mais claro ajudam, e mesmo assim alguém tem de inspecionar o resultado.",
+        "en": "Facts about the 'average' patient plus a vague request give a confident but incomplete answer. Better facts and a clearer request help, and even then someone has to inspect the result."
+      }
+    },
+    {
+      "id": "m1-q7",
+      "prompt": {
+        "pt": "No balanço do desafio, os grupos reparam que, para a máquina responder melhor, tiveram de lhe dar contexto sobre a D. Rosa. Que conclusão prepara isto?",
+        "en": "In the debrief, groups notice that to get a better answer they had to give the machine context about Dona Rosa. What conclusion does this set up?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que o contexto de um doente real são dados de saúde, e só podem entrar numa ferramenta aprovada.",
+            "en": "That a real patient's context is health data, and may only go into an approved tool."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que mais contexto nunca melhora a resposta.",
+            "en": "That more context never improves the answer."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que os pedidos devem ser sempre o mais curtos possível.",
+            "en": "That prompts should always be as short as possible."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que basta retirar o nome para o caso passar a ser anónimo.",
+            "en": "That taking the name out is enough to make the case anonymous."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Quanto mais a resposta serve o doente, mais o pedido diz sobre ele. É por isso que o que entra na ferramenta decide o modo de dados.",
+        "en": "The better the answer fits the patient, the more the request says about them. That is why what goes into the tool decides the data mode."
+      }
+    },
+    {
+      "id": "m1-q8",
+      "prompt": {
+        "pt": "O Sr. António parou um medicamento há uma semana por causa de uma resposta de um chatbot, e traz a resposta impressa. Qual é a melhor primeira reação?",
+        "en": "Mr António stopped a medicine a week ago because of a chatbot's answer, and brings the answer printed out. What is the best first reaction?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Dizer-lhe que não devia perguntar essas coisas a um chatbot.",
+            "en": "Tell him he should not ask a chatbot such things."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ignorar as folhas e seguir a consulta como planeado.",
+            "en": "Ignore the pages and carry on with the consultation as planned."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Acolher e perguntar o que perguntou exatamente, e depois ver com ele o que se aplica ao seu caso.",
+            "en": "Welcome it and ask what exactly he asked, then go through with him what applies to his case."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Confirmar a resposta noutro chatbot antes de falar com ele.",
+            "en": "Confirm the answer in another chatbot before talking to him."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Envergonhar o doente só garante que da próxima vez não conta. A resposta foi escrita para um doente médio; a história, o exame e a restante medicação do Sr. António são trabalho da consulta, e o que aconteceu fica registado no processo clínico.",
+        "en": "Shaming the patient only makes sure he does not tell you next time. The answer was written for an average patient; Mr António's history, examination and other medicines are the consultation's work, and what happened goes in the record."
+      }
+    },
+    {
+      "id": "m1-q9",
+      "prompt": {
+        "pt": "A Dra. Marta colou num chatbot público o diário clínico completo de um doente, e o resumo saiu com uma alergia que não consta do processo. Quantos problemas há aqui?",
+        "en": "Dr Marta pasted a patient's full clinical notes into a public chatbot, and the summary came out with an allergy that is nowhere in the record. How many problems are there?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nenhum, desde que ela corrija a alergia antes de assinar.",
+            "en": "None, as long as she corrects the allergy before signing."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um: o erro da alergia.",
+            "en": "One: the allergy error."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um: ter usado o telemóvel pessoal.",
+            "en": "One: using her personal phone."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dois: dados de saúde identificados saíram para uma ferramenta não aprovada, e a ferramenta inventou um facto.",
+            "en": "Two: identified health data left for a tool that was not approved, and the tool invented a fact."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "São dois problemas diferentes. O de dados comunica-se, ao orientador e ao encarregado de proteção de dados; o de rigor resolve-se conferindo cada facto com o processo antes de assinar.",
+        "en": "They are two different problems. The data problem is reported, to her supervisor and to the data protection officer; the accuracy problem is solved by checking every fact against the record before signing."
+      }
+    },
+    {
+      "id": "m1-q10",
+      "prompt": {
+        "pt": "O Dr. Rui, no seu consultório, recebe uma proposta de um assistente que grava e transcreve consultas. O vendedor diz que «está tudo conforme o RGPD». Quem decide se a ferramenta pode ser usada?",
+        "en": "Dr Rui, in his own practice, is offered an assistant that records and transcribes consultations. The salesperson says \"it is all GDPR compliant\". Who decides whether the tool may be used?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O vendedor, que conhece o produto.",
+            "en": "The salesperson, who knows the product."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Dr. Rui: no consultório próprio é ele quem responde pelos dados, e tem de ler o contrato.",
+            "en": "Dr Rui: in his own practice he answers for the data, and he has to read the contract."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Os doentes, um a um, sem que ele precise de ler nada.",
+            "en": "The patients, one by one, without him needing to read anything."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ninguém: se a ferramenta está à venda, pode ser usada.",
+            "en": "Nobody: if the tool is on sale, it may be used."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Numa instituição, é ela que aprova uma ferramenta, com o seu encarregado de proteção de dados. No consultório próprio, o responsável é o médico ou a sociedade que detém a clínica. E aos doentes diz-se antes de gravar, de forma que possam recusar.",
+        "en": "In an institution, the institution approves a tool, with its data protection officer. In a doctor's own practice, the doctor or the company that owns the clinic is responsible. And patients are told before recording, in a way that lets them refuse."
+      }
+    },
+    {
+      "id": "m1-q11",
+      "prompt": {
+        "pt": "Na rotina PILOT, para que serve o primeiro passo, «Planear primeiro»?",
+        "en": "In the PILOT routine, what is the first step, 'Plan first', for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Para escolher a ferramenta de IA mais recente.",
+            "en": "To choose the newest AI tool."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para pedir autorização ao doente.",
+            "en": "To ask the patient's permission."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para registar a sua impressão ou o seu plano antes de abrir a IA, e não ficar preso à sugestão da máquina.",
+            "en": "To commit to your own impression or plan before opening AI, so that you are not anchored to the machine's suggestion."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Para planear o que a IA vai decidir.",
+            "en": "To plan what AI is going to decide."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Quem vê primeiro a sugestão da máquina tende a ancorar nela. Escrever primeiro a própria impressão protege o raciocínio clínico e dá um termo de comparação.",
+        "en": "Whoever sees the machine's suggestion first tends to anchor on it. Writing down your own impression first protects your clinical reasoning and gives you something to compare against."
+      }
+    },
+    {
+      "id": "m1-q12",
+      "prompt": {
+        "pt": "O que decide o modo de dados de um uso de IA?",
+        "en": "What decides the data mode of a use of AI?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O que entra na ferramenta.",
+            "en": "What goes into the tool."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A especialidade do médico.",
+            "en": "The doctor's specialty."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O preço da ferramenta.",
+            "en": "The price of the tool."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A pressa do momento.",
+            "en": "How rushed the moment is."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Sem dados de doentes é Modo 0; um caso que já não é de ninguém é Modo 1; dados de doentes só numa ferramenta aprovada (Modo 2) ou integrada nos cuidados (Modo 3). Na dúvida, desça um modo.",
+        "en": "No patient data is Mode 0; a case that is no longer anyone's is Mode 1; patient data only in an approved tool (Mode 2) or one built into care (Mode 3). If in doubt, drop one mode."
+      }
+    },
+    {
+      "id": "m1-q13",
+      "prompt": {
+        "pt": "Quer discutir um caso com um chatbot e retira o nome do doente. Ficam a idade exata, a data do internamento, o serviço e uma doença rara. Em que modo está?",
+        "en": "You want to discuss a case with a chatbot and take out the patient's name. The exact age, the admission date, the ward and a rare disease stay in. Which mode are you in?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Modo 0, porque já não tem nome.",
+            "en": "Mode 0, because the name is gone."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Modo 1, porque retirar o nome torna o caso anónimo.",
+            "en": "Mode 1, because taking the name out makes the case anonymous."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Modo 3, porque a ferramenta está no telemóvel.",
+            "en": "Mode 3, because the tool is on the phone."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Continua a ser um doente identificável: só cabe numa ferramenta aprovada, ou o caso tem de ser mais transformado.",
+            "en": "It is still an identifiable patient: it only belongs in an approved tool, or the case has to be changed further."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Retirar o nome não chega. Uma combinação rara de factos aponta para uma pessoa; na dúvida, o caso não é anónimo. Pergunte: alguém do serviço reconheceria este doente?",
+        "en": "Taking the name out is not enough. A rare combination of facts points to one person; if in doubt, the case is not anonymous. Ask: would anyone on the ward recognise this patient?"
+      }
+    }
+  ]
+}

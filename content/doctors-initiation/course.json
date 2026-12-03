@@ -1,0 +1,448 @@
+{
+  "course": {
+    "slug": "doctors-initiation"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "5abb8a8a-c74c-5e90-bd78-320795b8f6a3",
+      "title": {
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
+      },
+      "description": {
+        "pt": "O guia do curso IA na prática clínica e os diapositivos da sessão de 4 horas que percorre os Módulos 1 a 4. O mês de consolidação vem a seguir, uma semana por módulo.",
+        "en": "The guide to the course AI in clinical practice and the slides of the four-hour session that runs through Modules 1 to 4. The month of follow-up comes next, one week for each module."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "Documento Word.",
+            "en": "Word document."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · IA na prática clínica.docx",
+            "en": "00 · Course guide · AI in clinical practice.docx"
+          },
+          "id": "394393c4-2f70-5557-80cf-2d1faa7ff136"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Módulos 1–4",
+            "en": "Four-hour session · Modules 1–4"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Módulos 1–4 · IA na prática clínica.pptx",
+            "en": "Four-hour session · Modules 1–4 · AI in clinical practice.pptx"
+          },
+          "id": "c218541f-a391-5b56-ab57-ef6c90d27b7b"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Guia do formador",
+            "en": "Four-hour session · Trainer pack"
+          },
+          "description": {
+            "pt": "Passo a passo da sessão e todos os materiais para imprimir, em Word.",
+            "en": "The session step by step and every sheet to print, in Word."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Módulos 1–4 · Guia do formador.docx",
+            "en": "Four-hour session · Modules 1–4 · Trainer pack.docx"
+          },
+          "id": "b0b927f3-d867-5dc5-8a4a-f1c0c4d138ce",
+          "trainerOnly": true
+        }
+      ]
+    },
+    {
+      "id": "cf5588dc-b68d-5df1-a358-b5d74f82965e",
+      "title": {
+        "pt": "Semana 1 · Compreender: como funciona a IA generativa e o que muda na consulta",
+        "en": "Week 1 · Understand: how generative AI works, and what changes in the consultation"
+      },
+      "description": {
+        "pt": "Retoma a primeira parte da sessão: o que estas ferramentas fazem de facto, os modos de dados e uma primeira experiência sem dados de doentes.",
+        "en": "Goes back over the first part of the session: what these tools really do, the data modes and a first try-out with no patient data."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias para guardar, dois pedidos para copiar e uma experiência de 15 minutos, sem dados de doentes.",
+            "en": "Three ideas to keep, two prompts to copy and a 15-minute try-out, with no patient data."
+          },
+          "page": {
+            "pt": "pages/w1-essencial.pt.md",
+            "en": "pages/w1-essencial.en.md"
+          },
+          "id": "93e40362-ec20-5c89-aeb7-e96bfad2ca74"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Cartões: rotina PILOT, modos de dados e cinco perguntas",
+            "en": "Cards: PILOT routine, data modes and five questions"
+          },
+          "description": {
+            "pt": "Os três cartões da sessão, para consultar durante o mês.",
+            "en": "The three cards from the session, to keep at hand through the month."
+          },
+          "page": {
+            "pt": "pages/w1-cartoes.pt.md",
+            "en": "pages/w1-cartoes.en.md"
+          },
+          "id": "6b616735-fd51-5e6c-8754-9e9767c9c42a"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Diapositivos do Módulo 1",
+            "en": "Module 1 slides"
+          },
+          "description": {
+            "pt": "Os diapositivos deste módulo na versão de 90 minutos, com notas do formador, em PowerPoint.",
+            "en": "This module's slides in the 90-minute version, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa e o que muda na consulta.pptx",
+            "en": "Module 1 (Week 1) · How generative AI works, and what changes in the consultation.pptx"
+          },
+          "id": "dc345478-eff5-5276-ace3-13546913256d"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do formador",
+            "en": "Trainer pack"
+          },
+          "description": {
+            "pt": "Passo a passo do Módulo 1 na versão de 90 minutos, materiais para imprimir e cenários adicionais, em Word.",
+            "en": "Module 1 step by step in the 90-minute version, printable materials and extra scenarios, in Word."
+          },
+          "files": {
+            "pt": "Módulo 1 (Semana 1) · Guia do formador.docx",
+            "en": "Module 1 (Week 1) · Trainer pack.docx"
+          },
+          "id": "653af44f-b53e-5d6e-8c66-a1fc587bfe77",
+          "trainerOnly": true
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: soluções digitais em saúde enquanto dispositivos médicos",
+            "en": "Reading: digital health solutions as medical devices"
+          },
+          "description": {
+            "pt": "Circular informativa do INFARMED, de 29 de julho de 2026 (cinco páginas, em português).",
+            "en": "INFARMED's information circular of 29 July 2026 (five pages, in Portuguese)."
+          },
+          "url": {
+            "pt": "https://www.infarmed.pt/documents/15786/12277909/Solu%C3%A7%C3%B5es+digitais+em+sa%C3%BAde+enquanto+dispositivos+m%C3%A9dicos/287ef796-f7d5-ff11-1f48-403825ec9378",
+            "en": "https://www.infarmed.pt/documents/15786/12277909/Solu%C3%A7%C3%B5es+digitais+em+sa%C3%BAde+enquanto+dispositivos+m%C3%A9dicos/287ef796-f7d5-ff11-1f48-403825ec9378"
+          },
+          "id": "d4a045b9-1cf3-5b62-ac9a-f0e492ef24b4"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 1",
+            "en": "Week 1 test"
+          },
+          "description": {
+            "pt": "13 perguntas sobre a Semana 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "13 questions on Week 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "16a2adf1-79b1-5ebe-bb9f-cefee695d268"
+        }
+      ]
+    },
+    {
+      "id": "6fc94e0c-4902-56d1-8d46-06256a3727e5",
+      "title": {
+        "pt": "Semana 2 · Pedir melhor: o pedido como ato de raciocínio clínico",
+        "en": "Week 2 · Asking better: the prompt as an act of clinical reasoning"
+      },
+      "description": {
+        "pt": "Retoma a segunda parte da sessão: o pedido em quatro partes, os seis papéis de ajuda e pedidos para copiar, sempre sem dados de doentes.",
+        "en": "Goes back over the second part of the session: the four-part ask, the six helper roles and prompts to copy, always with no patient data."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "O pedido em quatro partes, um pedido fraco e a sua versão forte, e três tarefas para esta semana.",
+            "en": "The four-part ask, a weak prompt and its strong version, and three tasks for this week."
+          },
+          "page": {
+            "pt": "pages/w2-essencial.pt.md",
+            "en": "pages/w2-essencial.en.md"
+          },
+          "id": "73f2a2a1-54f9-5ef3-9d8b-4e62b8b99d3d"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Pedidos para copiar e adaptar",
+            "en": "Prompts to copy and adapt"
+          },
+          "description": {
+            "pt": "Oito pedidos, um ou dois por papel de ajuda, todos sem dados de doentes.",
+            "en": "Eight prompts, one or two for each helper role, all with no patient data."
+          },
+          "page": {
+            "pt": "pages/w2-pedidos.pt.md",
+            "en": "pages/w2-pedidos.en.md"
+          },
+          "id": "32abeb89-863d-5874-8be4-38af8f68368a"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: quando o pedido traz um erro",
+            "en": "Reading: when the request carries a mistake"
+          },
+          "description": {
+            "pt": "Omar et al., Communications Medicine, 2025: modelos que desenvolvem um pormenor falso posto no pedido (em inglês).",
+            "en": "Omar et al., Communications Medicine, 2025: models that build on a false detail planted in the request."
+          },
+          "url": {
+            "pt": "https://doi.org/10.1038/s43856-025-01021-3",
+            "en": "https://doi.org/10.1038/s43856-025-01021-3"
+          },
+          "id": "09feec59-a0b5-5a36-97c7-fa233e6629c8"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 2",
+            "en": "Week 2 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m2.json",
+          "id": "a230fd0a-1934-52d5-95de-9e3773576d05"
+        }
+      ]
+    },
+    {
+      "id": "fc5d6181-f8b2-56ad-bece-fc247ed2418a",
+      "title": {
+        "pt": "Semana 3 · Ler com atenção: rigor, enviesamento, privacidade e segurança",
+        "en": "Week 3 · Look closely: accuracy, bias, privacy and safety"
+      },
+      "description": {
+        "pt": "Retoma a terceira parte da sessão: as cinco verificações, a regra das duas fontes, o que nunca entra numa ferramenta e o que fazer quando algo corre mal.",
+        "en": "Goes back over the third part of the session: the five checks, the two-source rule, what never goes into a tool and what to do when something goes wrong."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "As cinco verificações, a regra das duas fontes e três respostas de IA para conferir.",
+            "en": "The five checks, the two-source rule and three AI answers to check."
+          },
+          "page": {
+            "pt": "pages/w3-essencial.pt.md",
+            "en": "pages/w3-essencial.en.md"
+          },
+          "id": "29ae773c-58d9-5fcf-a46a-c71a6e6853cb"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Dados, gravação e incidentes",
+            "en": "Data, recording and incidents"
+          },
+          "description": {
+            "pt": "A lista do «nunca escrever», o que dizer antes de gravar uma consulta e os quatro passos quando algo corre mal.",
+            "en": "The never-type list, what to say before recording a consultation and the four steps when something goes wrong."
+          },
+          "page": {
+            "pt": "pages/w3-dados.pt.md",
+            "en": "pages/w3-dados.en.md"
+          },
+          "id": "af85865f-26e7-5801-8343-571193c296eb"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Infomed: resumos das características dos medicamentos",
+            "en": "Infomed: summaries of product characteristics"
+          },
+          "description": {
+            "pt": "A base de dados de medicamentos do INFARMED, para conferir doses, interações e contraindicações.",
+            "en": "INFARMED's medicines database (in Portuguese), for checking doses, interactions and contraindications."
+          },
+          "url": {
+            "pt": "https://extranet.infarmed.pt/INFOMED-fo/",
+            "en": "https://extranet.infarmed.pt/INFOMED-fo/"
+          },
+          "id": "37f284c7-3afc-52e5-8017-c201ceba1df9"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Normas e orientações da DGS",
+            "en": "DGS norms and guidance"
+          },
+          "description": {
+            "pt": "As normas clínicas da Direção-Geral da Saúde, com pesquisa por palavra e por data.",
+            "en": "The Directorate-General of Health's clinical norms (in Portuguese), searchable by word and date."
+          },
+          "url": {
+            "pt": "https://www.dgs.pt/normas-orientacoes-e-informacoes/normas-e-circulares-normativas.aspx",
+            "en": "https://www.dgs.pt/normas-orientacoes-e-informacoes/normas-e-circulares-normativas.aspx"
+          },
+          "id": "52ee64a3-2aaa-5fab-8859-83b8273e3477"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: quando são os doentes a usar um chatbot",
+            "en": "Reading: when patients are the ones using a chatbot"
+          },
+          "description": {
+            "pt": "Bean et al., Nature Medicine, 2026: um estudo com 1298 adultos no Reino Unido (em inglês).",
+            "en": "Bean et al., Nature Medicine, 2026: a study with 1,298 adults in the UK."
+          },
+          "url": {
+            "pt": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/",
+            "en": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/"
+          },
+          "id": "d4e2f68f-37a3-5337-b577-632c647f6aad"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 3",
+            "en": "Week 3 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m3.json",
+          "id": "ac3729e1-4b13-5eb7-9cd1-48c1b7e1b5cf"
+        }
+      ]
+    },
+    {
+      "id": "6776e3a9-c820-5ee3-b04b-8785895511a7",
+      "title": {
+        "pt": "Semana 4 · Integrar na prática: responsabilidade, registo e equipa",
+        "en": "Week 4 · Bringing it into practice: responsibility, records and the team"
+      },
+      "description": {
+        "pt": "Retoma a última parte da sessão: quem responde, o que fica registado, o acordo de serviço sobre IA e o plano de ação a 30 dias.",
+        "en": "Goes back over the last part of the session: who is responsible, what goes on record, the team AI agreement and the 30-day action plan."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Quem responde, onde a IA fica visível e o que distingue uma ferramenta geral de um dispositivo médico.",
+            "en": "Who is responsible, where AI is made visible and what sets a general tool apart from a medical device."
+          },
+          "page": {
+            "pt": "pages/w4-essencial.pt.md",
+            "en": "pages/w4-essencial.en.md"
+          },
+          "id": "fb8699dc-e01b-5d05-928f-05a5970517fd"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Acordo de serviço sobre IA e plano de ação a 30 dias",
+            "en": "Team AI agreement and 30-day action plan"
+          },
+          "description": {
+            "pt": "Dois modelos para copiar e adaptar com a equipa.",
+            "en": "Two templates to copy and adapt with your team."
+          },
+          "page": {
+            "pt": "pages/w4-plano.pt.md",
+            "en": "pages/w4-plano.en.md"
+          },
+          "id": "6d744607-19fd-5f83-89e1-535ee8b334a9"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: declaração da Associação Médica Mundial sobre IA",
+            "en": "Reading: the World Medical Association's statement on AI"
+          },
+          "description": {
+            "pt": "Statement on Artificial and Augmented Intelligence in Medical Care, Porto, outubro de 2025 (em inglês).",
+            "en": "Statement on Artificial and Augmented Intelligence in Medical Care, Porto, October 2025."
+          },
+          "url": {
+            "pt": "https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/",
+            "en": "https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/"
+          },
+          "id": "7b9bf52a-73f1-5c21-b799-3bf14aa75847"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: uso de IA por autores, recomendações do ICMJE",
+            "en": "Reading: AI use by authors, ICMJE recommendations"
+          },
+          "description": {
+            "pt": "O que declarar quando se usa IA num artigo científico (em inglês).",
+            "en": "What to disclose when AI is used in a scientific paper."
+          },
+          "url": {
+            "pt": "https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html",
+            "en": "https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html"
+          },
+          "id": "c9ca8cdf-49d5-56e1-b32d-176580aec7b4"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 4",
+            "en": "Week 4 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m4.json",
+          "id": "5f81d8bb-c8a6-548f-9c83-6f17fdfb1a74"
+        }
+      ]
+    }
+  ]
+}
