@@ -225,7 +225,7 @@ test.describe("course page", () => {
 
     const aside = page.getByRole("complementary", { name: "Participar neste curso" });
     await expect(aside.getByText("8 horas")).toBeVisible();
-    await aside.getByRole("link", { name: "Pedir informações" }).click();
+    await aside.getByRole("link", { name: "Inscrever-me" }).click();
 
     await expect(page).toHaveURL(new RegExp(`/pt\\?course=${demoCourses.classroom.id}#contact$`));
     await expect(field(page, "Curso de interesse")).toHaveValue(demoCourses.classroom.id);

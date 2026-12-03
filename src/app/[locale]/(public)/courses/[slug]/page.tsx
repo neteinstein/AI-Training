@@ -215,7 +215,12 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
           <ul className="grid list-none grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-6">
             {related.map((other) => (
               <li key={other.id} className="flex">
-                <CourseCard course={other} href={routes.course(other.slug)} className="w-full" />
+                <CourseCard
+                  course={other}
+                  href={routes.course(other.slug)}
+                  showDetailsCue
+                  className="w-full"
+                />
               </li>
             ))}
           </ul>

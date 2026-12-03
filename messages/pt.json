@@ -1202,14 +1202,15 @@
     "resultCount": "{count, plural, one {# curso} other {# cursos}}",
     "empty": "Ainda não há cursos publicados. Volte em breve.",
     "noMatch": "Não há cursos com esta combinação de área e nível.",
-    "clearFilters": "Limpar filtros"
+    "clearFilters": "Limpar filtros",
+    "detailsCue": "Ver detalhes"
   },
   "Course": {
     "breadcrumb": "Localização",
     "joinLabel": "Participar neste curso",
     "joinTitle": "Quer participar?",
-    "joinText": "Peça informações sobre este curso. Caso se pretenda inscrever contacte-nos também.",
-    "joinAction": "Pedir informações",
+    "joinText": "Inscreva-se através do formulário e entraremos em contacto consigo para concluir a inscrição. Também o pode usar para pedir informações.",
+    "joinAction": "Inscrever-me",
     "haveInvite": "Já tem convite?",
     "signIn": "Entrar",
     "area": "Área",

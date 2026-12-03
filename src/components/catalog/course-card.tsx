@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +31,7 @@ export function CourseCard({
   href,
   headingLevel = "h3",
   footer,
+  showDetailsCue = false,
   className,
 }: {
   course: Course;
@@ -37,8 +39,11 @@ export function CourseCard({
   headingLevel?: "h2" | "h3";
   /** Shown under the level and duration, e.g. a learner's progress. Inline content only. */
   footer?: ReactNode;
+  /** Ends the card with "View details →", so a visitor sees the card opens the course page. */
+  showDetailsCue?: boolean;
   className?: string;
 }) {
+  const t = useTranslations("Catalog");
   const Heading = headingLevel;
   return (
     <Link
@@ -63,6 +68,16 @@ export function CourseCard({
         <CourseWhenWhere course={course} />
         <CourseFacts course={course} />
         {footer}
+        {showDetailsCue ? (
+          // Not a link of its own: the whole card is the link, this only says where it goes.
+          <span className="text-primary group-hover:text-primary-hover mt-1 inline-flex items-center gap-1.5 self-start text-[0.9375rem] font-semibold">
+            {t("detailsCue")}
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </span>
+        ) : null}
       </span>
     </Link>
   );
