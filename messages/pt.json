@@ -126,7 +126,6 @@
     "hidden": "Oculto",
     "draft": "Rascunho",
     "previewNote": "Está a ver este curso como um formando. Os materiais marcados como ocultos só aparecem aos formadores.",
-    "editCourse": "Editar no back-office",
     "previous": "Anterior",
     "next": "Seguinte",
     "firstMaterial": "Primeiro material",
@@ -147,8 +146,6 @@
     "askTeam": "Escreva à equipa de formação.",
     "askNew": "Resposta nova",
     "askPreview": "É aqui que os formandos escrevem aos formadores. Como formador, vê as mensagens deste curso no back-office.",
-    "trainerNote": "Está a ver a área de formando como um formando a vê. Aqui aparecem os cursos que gere; cada formando só vê aqueles em que está inscrito, e nenhum vê os rascunhos.",
-    "backToBackOffice": "Voltar ao back-office",
     "accessUntil": "Pode abrir os seus cursos até {date}, dois meses após o seu último dia de formação.",
     "accessEndedTitle": "O seu acesso terminou",
     "accessEndedText": "O acesso aos materiais dos cursos terminou a {date}, dois meses após o seu último dia de formação. Para fazer outro curso, contacte a equipa de formação.",
@@ -194,8 +191,8 @@
       "toAnswer": "{count, plural, one {# conversa por responder} other {# conversas por responder}}",
       "role": "Formador",
       "account": "A minha conta",
-      "learnerArea": "Ver como formando",
-      "backup": "Cópia de segurança"
+      "backup": "Cópia de segurança",
+      "competitors": "Concorrência"
     },
     "breadcrumb": "Localização",
     "common": {
@@ -498,7 +495,6 @@
         "missing": "O ficheiro carregado já não está disponível. Carregue-o novamente."
       },
       "addMaterialTo": "Adicionar material a {name}",
-      "viewAsLearner": "Ver como formando",
       "editionView": "Mostrar",
       "wholeCourse": "Todo o curso",
       "editionNote": "Está a ver o que a edição «{name}» mostra. Use o interruptor para ocultar um material do curso só nesta edição, e acrescente os materiais que só ela deve ver. A ordem e os módulos mudam-se em «Todo o curso».",
@@ -776,7 +772,8 @@
       "updated": "Pedido atualizado.",
       "deleted": "Pedido eliminado.",
       "deleteTitle": "Eliminar o pedido de {name}?",
-      "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito."
+      "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito.",
+      "area": "Área de interesse"
     },
     "conversations": {
       "title": "Mensagens",
@@ -836,6 +833,92 @@
       "preparing": "A preparar a cópia. A transferência começa dentro de momentos e continua no seu navegador.",
       "failed": "Não foi possível fazer a cópia. Tente novamente.",
       "tooLarge": "Com os ficheiros carregados, a cópia teria mais de 4 GB. Descarregue-a sem os ficheiros."
+    },
+    "competitors": {
+      "title": "Concorrência",
+      "lead": "Outros cursos sobre os mesmos temas, com o que diz a página de cada um. Sirva-se dela para comparar a duração, o preço, a certificação e o que cada curso aborda.",
+      "new": "Adicionar curso",
+      "edit": "Editar curso da concorrência",
+      "empty": "Ainda não há cursos da concorrência. Adicione o primeiro.",
+      "created": "Curso adicionado.",
+      "deleted": "Curso eliminado.",
+      "deleteTitle": "Eliminar {name}?",
+      "deleteText": "Isto remove o curso e tudo o que foi registado sobre ele. Não pode ser desfeito.",
+      "tabsLabel": "Setores",
+      "all": "Todas ({count})",
+      "provider": "Entidade",
+      "courseTitle": "Curso",
+      "url": "Página do curso",
+      "urlHelp": "O endereço de onde foram tirados os dados.",
+      "openPage": "Abrir a página do curso",
+      "source": "Origem dos dados",
+      "sources": {
+        "page": "A página do próprio curso",
+        "notes": "Notas (não foi possível ler a página)"
+      },
+      "fromNotes": "Tirado de notas: confirmar na página",
+      "checkedOn": "Verificado em",
+      "checkedOnHelp": "O dia em que os dados foram lidos.",
+      "checkedOnValue": "Verificado em {date}",
+      "hours": "Total de horas",
+      "hoursHelp": "Um número, para comparar (por exemplo, 7 ou 7,5). Os pormenores vão em Carga horária.",
+      "hoursValue": "{hours, plural, one {# hora} other {# horas}}",
+      "detailsTitle": "O que diz a página",
+      "detailsHelp": "Escreva o que diz a página do curso. Deixe o campo vazio quando a página não diz.",
+      "fields": {
+        "format": "Formato",
+        "workload": "Carga horária",
+        "schedule": "Horário",
+        "price": "Preço",
+        "funding": "Financiamento",
+        "certification": "Certificação",
+        "audience": "Destinatários e condições de acesso",
+        "topics": "Conteúdos",
+        "approach": "Metodologia",
+        "assessment": "Avaliação",
+        "next_edition": "Próxima edição"
+      },
+      "coverageTitle": "O que aborda",
+      "coverageHelp": "Se a página do curso diz que aborda cada tema.",
+      "coverage": {
+        "covers_data_protection": "Proteção de dados (RGPD)",
+        "covers_ai_act": "Regulamento Europeu da IA",
+        "covers_medical_devices": "Regras dos dispositivos médicos",
+        "covers_patient_communication": "Comunicação com doentes",
+        "covers_hands_on_prompting": "Prática com pedidos (prompts)",
+        "covers_workflow": "Integração no trabalho diário"
+      },
+      "coverageValues": {
+        "yes": "Sim",
+        "partial": "Em parte",
+        "no": "Não",
+        "notStated": "Não indicado"
+      },
+      "sector": "Setor",
+      "sectors": {
+        "health": "Saúde",
+        "education": "Educação",
+        "law": "Direito",
+        "other": "Outro"
+      },
+      "sectorTab": "{name} ({count})",
+      "delivery": "Modalidade",
+      "deliveries": {
+        "e_learning": "E-learning",
+        "b_learning": "B-learning",
+        "in_person": "Presencial",
+        "notStated": "Não indicada"
+      },
+      "location": "Local",
+      "locationHelp": "Onde decorre, como diz a página. Escreva \"Online\" para e-learning.",
+      "updatedAt": "Atualizado em",
+      "name": "Nome",
+      "open": "Abrir",
+      "openNamed": "Abrir {name}",
+      "tableLabel": "Cursos da concorrência",
+      "details": "Dados do curso",
+      "notStated": "—",
+      "notStatedLabel": "Não indicado"
     }
   },
   "Nav": {
@@ -947,7 +1030,9 @@
       "courseCount": "{count, plural, =0 {Cursos em breve} one {# curso} other {# cursos}}",
       "missingTitle": "A sua área não está aqui?",
       "missingText": "Pode validar se temos planeado uma futura formação na sua área ou se a formação \"Generalista\" será a mais adequada.",
-      "missingAction": "Contacte-nos."
+      "missingAction": "Contacte-nos.",
+      "comingSoon": "Em breve",
+      "registerInterest": "Manifestar interesse"
     },
     "levels": {
       "title": "{count, plural, =2 {Dois níveis, ao seu ritmo} other {Um nível para cada etapa}}",
@@ -1080,7 +1165,18 @@
     "another": "Enviar outro pedido",
     "tooMany": "Recebemos muitos pedidos neste momento. Tente novamente mais tarde.",
     "failed": "Não foi possível enviar o pedido. Tente novamente dentro de momentos.",
-    "checkFields": "Verifique os campos assinalados."
+    "checkFields": "Verifique os campos assinalados.",
+    "interest": {
+      "title": "{area}: cursos em breve",
+      "lead": "Estamos a preparar formação para esta área. Deixe os seus dados e um formador entrará em contacto consigo.",
+      "formLabel": "Manifestar interesse",
+      "area": "Área de interesse",
+      "messageHelp": "Por exemplo, o que gostaria de aprender ou onde se encontra.",
+      "submit": "Registar interesse",
+      "sentTitle": "Obrigado pelo seu interesse",
+      "sentText": "Um formador entrará em contacto consigo assim que houver novidades sobre formação nesta área.",
+      "close": "Fechar"
+    }
   },
   "Privacy": {
     "title": "Política de privacidade",
@@ -1092,7 +1188,7 @@
       },
       "data": {
         "title": "Que dados recolhemos",
-        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
+        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso ou a área de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
       },
       "purpose": {
         "title": "Para que os usamos",
@@ -1211,8 +1307,14 @@
     "title": "A minha conta",
     "menu": "Conta",
     "signedInAs": "Sessão iniciada como",
-    "backOffice": "Back-office",
     "learnerArea": "Os meus cursos",
+    "mode": {
+      "label": "Modo",
+      "trainee": "Modo formando",
+      "traineeHint": "A área de formando, como um formando a vê",
+      "trainer": "Modo formador",
+      "trainerHint": "O back-office, onde gere os seus cursos"
+    },
     "profile": "Dados pessoais",
     "name": "Nome",
     "email": "Email",

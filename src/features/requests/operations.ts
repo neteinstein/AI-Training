@@ -19,6 +19,8 @@ export type InfoRequestInput = {
   email: string;
   organisation?: string;
   courseId?: string;
+  /** The field the request is about: set by the "courses coming soon" cards. */
+  areaId?: string;
   message?: string;
   locale: Locale;
 };
@@ -61,11 +63,19 @@ export async function submitInfoRequest(
     courseId = data?.id ?? null;
   }
 
+  // And only a field that exists.
+  let areaId: string | null = null;
+  if (input.areaId) {
+    const { data } = await admin.from("areas").select("id").eq("id", input.areaId).maybeSingle();
+    areaId = data?.id ?? null;
+  }
+
   const { error } = await admin.from("info_requests").insert({
     name: input.name.trim(),
     email,
     organisation: input.organisation?.trim() || null,
     course_id: courseId,
+    area_id: areaId,
     message: input.message?.trim() || null,
     locale: input.locale,
   });

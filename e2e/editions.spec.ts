@@ -253,12 +253,14 @@ test.describe("editions of a course", () => {
       ).toBeVisible();
       await expect(own.getByText("Só: Turma B")).toBeVisible();
 
-      // "View as learner" from an edition's view shows what that edition gets. The link is
-      // part of the view: until the edition's own has arrived, it still leads to the whole course.
+      // Trainee mode from an edition's view shows what that edition gets. Where it leads is part
+      // of the view: until the edition's own has arrived, it still leads to the whole course.
       await views.getByRole("link", { name: "Turma B" }).click();
-      const preview = page.getByRole("link", { name: "Ver como formando" });
-      await expect(preview).toHaveAttribute("href", new RegExp(`edition=${classB}`));
-      await preview.click();
+      await expect(page).toHaveURL(new RegExp(`edition=${classB}`));
+      await expect(page.getByText("Está a ver o que a edição", { exact: false })).toBeVisible();
+      await page.getByRole("button", { name: "Modo formador" }).click();
+      await page.getByRole("menuitemradio", { name: "Modo formando" }).click();
+      await expect(page).toHaveURL(new RegExp(`/pt/learn/courses/.+edition=${classB}`));
       await expect(
         page.getByText("Está a ver este curso como um formando da edição «Turma B».", {
           exact: false,

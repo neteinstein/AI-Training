@@ -5,6 +5,9 @@
 
 export const infoRequestFields = ["name", "email", "organisation", "course_id", "message"] as const;
 
+/** The "register your interest" form of a field with no course yet. */
+export const interestFields = ["name", "email", "area_id", "message"] as const;
+
 /**
  * Name of the form's hidden trap field. People never see it; programs that fill in every field
  * do, and their submission is quietly dropped.

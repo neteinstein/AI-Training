@@ -104,6 +104,7 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
       <AppHeader
         user={user}
         back={{ href: routes.learnCourse(slug, previewEdition), label: course.title }}
+        trainerView={routes.trainerMaterial(course.id, material.id, previewEdition)}
       />
       <main
         id="content"

@@ -23,10 +23,11 @@ and rebuilding from scratch"). Whenever the database changes:
 - Update TECH.md ("Database and access rules") and `supabase/seed.sql` when what they describe
   changed.
 
-## Course materials
+## Building trainings
 
-Before building or extending the materials of a training:
+- Before planning or building any training course or training materials, always ask how long the training is. Trainings are normally 4 to 8 hours.
+- Then build the materials consolidated to that length: one agenda, deck, facilitator notes and handouts that fit the stated hours, not a multi-week series.
 
-- Ask how long the training is. Never assume it: a training normally lasts 4 to 8 hours.
-- Then build the materials that consolidate it: what learners find on the platform after the
-  session to go over what they learned (see README, "What it is"), sized to that length.
+## Competitor research
+
+- Only courses held in Portugal, or online in European Portuguese. Never add Brazilian courses.

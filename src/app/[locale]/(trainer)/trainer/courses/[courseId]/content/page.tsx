@@ -1,4 +1,4 @@
-import { Eye, LockKeyhole, Pencil, Plus, Trash2 } from "lucide-react";
+import { LockKeyhole, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { KindGlyph, MaterialIcon } from "@/components/materials/kind";
@@ -56,10 +56,9 @@ export default async function CourseContentPage({ params, searchParams }: Props)
   const locale = await getLocale();
   await requireTrainer(locale);
   const supabase = await createSupabaseServerClient();
-  const [t, tm, course, modules, editions] = await Promise.all([
+  const [t, tm, modules, editions] = await Promise.all([
     getTranslations("Trainer"),
     getTranslations("Materials"),
-    getTrainerCourse(courseId),
     fetchCourseBuilder(supabase, courseId),
     fetchCourseEditions(supabase, courseId),
   ]);
@@ -282,14 +281,6 @@ export default async function CourseContentPage({ params, searchParams }: Props)
                       icon: <Pencil aria-hidden="true" className="size-[18px]" />,
                     },
                   ];
-                  if (course) {
-                    entries.push({
-                      type: "link",
-                      label: t("content.viewAsLearner"),
-                      href: routes.learnMaterial(course.slug, material.id, edition?.id),
-                      icon: <Eye aria-hidden="true" className="size-[18px]" />,
-                    });
-                  }
                   if (!edition && elsewhere.length > 0) {
                     entries.push(
                       { type: "separator" },

@@ -126,7 +126,6 @@
     "hidden": "Hidden",
     "draft": "Draft",
     "previewNote": "You are viewing this course as a learner would. Materials marked as hidden are only shown to trainers.",
-    "editCourse": "Edit in the back-office",
     "previous": "Previous",
     "next": "Next",
     "firstMaterial": "First material",
@@ -147,8 +146,6 @@
     "askTeam": "Write to the training team.",
     "askNew": "New answer",
     "askPreview": "This is where learners write to the trainers. As a trainer, you see this course's messages in the back-office.",
-    "trainerNote": "You are viewing the learner area as a learner would. The courses you run are listed here; each learner only sees the ones they are enrolled in, and none sees drafts.",
-    "backToBackOffice": "Back to the back-office",
     "accessUntil": "You can open your courses until {date}, two months after your last training day.",
     "accessEndedTitle": "Your access has ended",
     "accessEndedText": "Access to the course materials ended on {date}, two months after your last training day. To take another course, get in touch with the training team.",
@@ -194,8 +191,8 @@
       "toAnswer": "{count, plural, one {# conversation to answer} other {# conversations to answer}}",
       "role": "Trainer",
       "account": "My account",
-      "learnerArea": "View as a learner",
-      "backup": "Backup"
+      "backup": "Backup",
+      "competitors": "Competitors"
     },
     "breadcrumb": "You are here",
     "common": {
@@ -498,7 +495,6 @@
         "missing": "The uploaded file is no longer available. Please upload it again."
       },
       "addMaterialTo": "Add material to {name}",
-      "viewAsLearner": "View as learner",
       "editionView": "Show",
       "wholeCourse": "Whole course",
       "editionNote": "You are looking at what the edition “{name}” shows. Use the switch to hide one of the course's materials in this edition only, and add the materials only it should see. Order and modules are changed under “Whole course”.",
@@ -776,7 +772,8 @@
       "updated": "Request updated.",
       "deleted": "Request deleted.",
       "deleteTitle": "Delete the request from {name}?",
-      "deleteText": "The request and the details the person sent are erased. This cannot be undone."
+      "deleteText": "The request and the details the person sent are erased. This cannot be undone.",
+      "area": "Field of interest"
     },
     "conversations": {
       "title": "Messages",
@@ -836,6 +833,92 @@
       "preparing": "Preparing the backup. The download starts in a moment and carries on in your browser.",
       "failed": "The backup could not be made. Please try again.",
       "tooLarge": "With the uploaded files, the backup would be over 4 GB. Download it without the files."
+    },
+    "competitors": {
+      "title": "Competitors",
+      "lead": "Other courses on the same subjects, with what each one's page says. Use it to compare length, price, certification and what each course covers.",
+      "new": "Add competitor",
+      "edit": "Edit competitor",
+      "empty": "No competitors yet. Add the first one.",
+      "created": "Competitor added.",
+      "deleted": "Competitor deleted.",
+      "deleteTitle": "Delete {name}?",
+      "deleteText": "This removes the course and everything written about it. It cannot be undone.",
+      "tabsLabel": "Sectors",
+      "all": "All ({count})",
+      "provider": "Provider",
+      "courseTitle": "Course",
+      "url": "Course page",
+      "urlHelp": "The address the details were taken from.",
+      "openPage": "Open the course page",
+      "source": "Where the details come from",
+      "sources": {
+        "page": "The course's own page",
+        "notes": "Notes (the page could not be read)"
+      },
+      "fromNotes": "From notes: check the page",
+      "checkedOn": "Checked on",
+      "checkedOnHelp": "The day the details were read.",
+      "checkedOnValue": "Checked on {date}",
+      "hours": "Total hours",
+      "hoursHelp": "A number, for comparing (for example, 7 or 7.5). Details go under Workload.",
+      "hoursValue": "{hours, plural, one {# hour} other {# hours}}",
+      "detailsTitle": "What the page says",
+      "detailsHelp": "Write what the course's page says. Leave a field empty when it does not say.",
+      "fields": {
+        "format": "Format",
+        "workload": "Workload",
+        "schedule": "Schedule",
+        "price": "Price",
+        "funding": "Funding",
+        "certification": "Certification",
+        "audience": "Audience and entry requirements",
+        "topics": "Topics",
+        "approach": "Teaching approach",
+        "assessment": "Assessment",
+        "next_edition": "Next edition"
+      },
+      "coverageTitle": "What it covers",
+      "coverageHelp": "Whether the course's page says it covers each subject.",
+      "coverage": {
+        "covers_data_protection": "Data protection (GDPR)",
+        "covers_ai_act": "EU AI Act",
+        "covers_medical_devices": "Medical device rules",
+        "covers_patient_communication": "Talking with patients",
+        "covers_hands_on_prompting": "Hands-on prompting",
+        "covers_workflow": "Putting AI into everyday work"
+      },
+      "coverageValues": {
+        "yes": "Yes",
+        "partial": "Partly",
+        "no": "No",
+        "notStated": "Not stated"
+      },
+      "sector": "Sector",
+      "sectors": {
+        "health": "Health",
+        "education": "Education",
+        "law": "Law",
+        "other": "Other"
+      },
+      "sectorTab": "{name} ({count})",
+      "delivery": "Delivery",
+      "deliveries": {
+        "e_learning": "E-learning",
+        "b_learning": "B-learning",
+        "in_person": "In person",
+        "notStated": "Not stated"
+      },
+      "location": "Location",
+      "locationHelp": "Where it is held, as the page says. Write \"Online\" for e-learning.",
+      "updatedAt": "Updated",
+      "name": "Name",
+      "open": "Open",
+      "openNamed": "Open {name}",
+      "tableLabel": "Competitor courses",
+      "details": "Details",
+      "notStated": "—",
+      "notStatedLabel": "Not stated"
     }
   },
   "Nav": {
@@ -947,7 +1030,9 @@
       "courseCount": "{count, plural, =0 {Courses coming soon} one {# course} other {# courses}}",
       "missingTitle": "Is your field not here?",
       "missingText": "You can check whether we have a future course planned for your field, or whether the \"Generalist\" course is the best fit.",
-      "missingAction": "Contact us."
+      "missingAction": "Contact us.",
+      "comingSoon": "Coming soon",
+      "registerInterest": "Register your interest"
     },
     "levels": {
       "title": "{count, plural, =2 {Two levels, at your own pace} other {A level for every stage}}",
@@ -1080,7 +1165,18 @@
     "another": "Send another request",
     "tooMany": "We are receiving many requests right now. Please try again later.",
     "failed": "The request could not be sent. Please try again in a moment.",
-    "checkFields": "Please check the fields marked below."
+    "checkFields": "Please check the fields marked below.",
+    "interest": {
+      "title": "{area}: courses coming soon",
+      "lead": "We are preparing courses for this field. Leave your details and a trainer will get in touch with you.",
+      "formLabel": "Register your interest",
+      "area": "Field of interest",
+      "messageHelp": "For example, what you would like to learn or where you are based.",
+      "submit": "Register interest",
+      "sentTitle": "Thank you for your interest",
+      "sentText": "A trainer will get in touch with you as soon as there is news about courses for this field.",
+      "close": "Close"
+    }
   },
   "Privacy": {
     "title": "Privacy policy",
@@ -1092,7 +1188,7 @@
       },
       "data": {
         "title": "What we collect",
-        "text": "When you request information: your name, your email and, if you give them, your organisation, the course you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
+        "text": "When you request information: your name, your email and, if you give them, your organisation, the course or field you are interested in and your message. When you have an account: name, email, preferred language, the courses you are enrolled in, which of their materials you opened, and when, and the quizzes you handed in, with their results. If you write to the trainers of a course, we also keep your messages and their answers. Trainers see this, to follow how the course is going. We do not collect browsing data for advertising and we use no third-party analytics."
       },
       "purpose": {
         "title": "What we use it for",
@@ -1211,8 +1307,14 @@
     "title": "My account",
     "menu": "Account",
     "signedInAs": "Signed in as",
-    "backOffice": "Back-office",
     "learnerArea": "My courses",
+    "mode": {
+      "label": "Mode",
+      "trainee": "Trainee mode",
+      "traineeHint": "The learner area, as a learner sees it",
+      "trainer": "Trainer mode",
+      "trainerHint": "The back-office, where you manage your courses"
+    },
     "profile": "Personal details",
     "name": "Name",
     "email": "Email",

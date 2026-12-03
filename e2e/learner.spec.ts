@@ -35,9 +35,12 @@ test.describe("my courses", () => {
 
   test("a trainer can look at the learner area as a learner would", async ({ page }) => {
     await signInAs(page, demoUsers.trainer);
-    await page.getByRole("link", { name: "Ver como formando" }).click();
+    // The mode switch says which side they are on, and takes them to the other one.
+    await page.getByRole("button", { name: "Modo formador" }).click();
+    await page.getByRole("menuitemradio", { name: "Modo formando" }).click();
     await expect(page).toHaveURL(/\/pt\/learn$/);
-    await expect(page.getByText("Está a ver a área de formando", { exact: false })).toBeVisible();
+    const mode = page.getByRole("button", { name: "Modo formando" });
+    await expect(mode).toBeVisible();
     // Enrolled in nothing, a trainer still gets every course, to open as a learner would.
     await expect(
       page
@@ -48,7 +51,14 @@ test.describe("my courses", () => {
     const card = (title: string) => page.getByRole("listitem").filter({ hasText: title });
     await expect(card("IA para direções escolares").getByText("Rascunho")).toBeVisible();
     await expect(card("IA na prática clínica").getByText("Rascunho")).toHaveCount(0);
-    await page.getByRole("link", { name: "Voltar ao back-office" }).click();
+    // The mode switch is the only way across: the account menu has none.
+    await page.getByRole("button", { name: "Conta" }).click();
+    await expect(page.getByRole("link", { name: "A minha conta" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back-office" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await mode.click();
+    await expect(page.getByRole("menuitemradio", { name: "Modo formando" })).toBeChecked();
+    await page.getByRole("menuitemradio", { name: "Modo formador" }).click();
     await expect(page).toHaveURL(/\/pt\/trainer$/);
   });
 

@@ -1757,6 +1757,75 @@ CREATE TABLE IF NOT EXISTS "public"."areas" (
 ALTER TABLE "public"."areas" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."competitors" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "provider" "text" NOT NULL,
+    "title" "text" NOT NULL,
+    "url" "text",
+    "source" "text" DEFAULT 'page'::"text" NOT NULL,
+    "checked_on" "date",
+    "hours" numeric(6,1),
+    "format" "text",
+    "workload" "text",
+    "schedule" "text",
+    "price" "text",
+    "funding" "text",
+    "certification" "text",
+    "audience" "text",
+    "topics" "text",
+    "approach" "text",
+    "assessment" "text",
+    "next_edition" "text",
+    "covers_data_protection" "text",
+    "covers_ai_act" "text",
+    "covers_medical_devices" "text",
+    "covers_patient_communication" "text",
+    "covers_hands_on_prompting" "text",
+    "covers_workflow" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "sector" "text" NOT NULL,
+    "delivery" "text",
+    "location" "text",
+    CONSTRAINT "competitors_approach_check" CHECK ((("approach" IS NULL) OR ("char_length"("approach") <= 2000))),
+    CONSTRAINT "competitors_assessment_check" CHECK ((("assessment" IS NULL) OR ("char_length"("assessment") <= 2000))),
+    CONSTRAINT "competitors_audience_check" CHECK ((("audience" IS NULL) OR ("char_length"("audience") <= 2000))),
+    CONSTRAINT "competitors_certification_check" CHECK ((("certification" IS NULL) OR ("char_length"("certification") <= 2000))),
+    CONSTRAINT "competitors_covers_ai_act_check" CHECK (("covers_ai_act" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_covers_data_protection_check" CHECK (("covers_data_protection" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_covers_hands_on_prompting_check" CHECK (("covers_hands_on_prompting" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_covers_medical_devices_check" CHECK (("covers_medical_devices" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_covers_patient_communication_check" CHECK (("covers_patient_communication" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_covers_workflow_check" CHECK (("covers_workflow" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_delivery_check" CHECK (("delivery" = ANY (ARRAY['e_learning'::"text", 'b_learning'::"text", 'in_person'::"text"]))),
+    CONSTRAINT "competitors_format_check" CHECK ((("format" IS NULL) OR ("char_length"("format") <= 2000))),
+    CONSTRAINT "competitors_funding_check" CHECK ((("funding" IS NULL) OR ("char_length"("funding") <= 2000))),
+    CONSTRAINT "competitors_hours_check" CHECK ((("hours" IS NULL) OR ("hours" > (0)::numeric))),
+    CONSTRAINT "competitors_location_check" CHECK (("char_length"("location") <= 2000)),
+    CONSTRAINT "competitors_next_edition_check" CHECK ((("next_edition" IS NULL) OR ("char_length"("next_edition") <= 2000))),
+    CONSTRAINT "competitors_price_check" CHECK ((("price" IS NULL) OR ("char_length"("price") <= 2000))),
+    CONSTRAINT "competitors_provider_check" CHECK ((("char_length"("btrim"("provider")) >= 1) AND ("char_length"("btrim"("provider")) <= 200))),
+    CONSTRAINT "competitors_schedule_check" CHECK ((("schedule" IS NULL) OR ("char_length"("schedule") <= 2000))),
+    CONSTRAINT "competitors_sector_check" CHECK (("sector" = ANY (ARRAY['health'::"text", 'education'::"text", 'law'::"text", 'other'::"text"]))),
+    CONSTRAINT "competitors_source_check" CHECK (("source" = ANY (ARRAY['page'::"text", 'notes'::"text"]))),
+    CONSTRAINT "competitors_title_check" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 300))),
+    CONSTRAINT "competitors_topics_check" CHECK ((("topics" IS NULL) OR ("char_length"("topics") <= 2000))),
+    CONSTRAINT "competitors_url_check" CHECK ((("url" IS NULL) OR (("char_length"("url") <= 2000) AND ("url" ~ '^https?://'::"text")))),
+    CONSTRAINT "competitors_workload_check" CHECK ((("workload" IS NULL) OR ("char_length"("workload") <= 2000)))
+);
+
+
+ALTER TABLE "public"."competitors" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."competitors"."delivery" IS 'e_learning (fully online), b_learning (online and in person) or in_person; null when not stated.';
+
+
+
+COMMENT ON COLUMN "public"."competitors"."location" IS 'Where the course is held, as the page says; "Online" for e-learning.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."conversation_messages" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "conversation_id" "uuid" NOT NULL,
@@ -1810,6 +1879,7 @@ CREATE TABLE IF NOT EXISTS "public"."info_requests" (
     "handled_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "area_id" "uuid",
     CONSTRAINT "info_requests_email_check" CHECK ((("char_length"("email") >= 3) AND ("char_length"("email") <= 320))),
     CONSTRAINT "info_requests_locale_check" CHECK (("locale" = ANY (ARRAY['pt'::"text", 'en'::"text"]))),
     CONSTRAINT "info_requests_message_check" CHECK ((("message" IS NULL) OR ("char_length"("message") <= 4000))),
@@ -1975,6 +2045,11 @@ ALTER TABLE ONLY "public"."areas"
 
 
 
+ALTER TABLE ONLY "public"."competitors"
+    ADD CONSTRAINT "competitors_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."conversation_messages"
     ADD CONSTRAINT "conversation_messages_pkey" PRIMARY KEY ("id");
 
@@ -2095,6 +2170,10 @@ ALTER TABLE ONLY "public"."storage_deletions"
 
 
 
+CREATE INDEX "competitors_order_idx" ON "public"."competitors" USING "btree" ("sector", "provider", "title");
+
+
+
 CREATE INDEX "conversation_messages_author_idx" ON "public"."conversation_messages" USING "btree" ("author_id");
 
 
@@ -2155,6 +2234,10 @@ CREATE INDEX "enrollments_edition_idx" ON "public"."enrollments" USING "btree" (
 
 
 
+CREATE INDEX "info_requests_area_idx" ON "public"."info_requests" USING "btree" ("area_id");
+
+
+
 CREATE INDEX "info_requests_course_idx" ON "public"."info_requests" USING "btree" ("course_id");
 
 
@@ -2212,6 +2295,10 @@ CREATE INDEX "quiz_attempts_user_material_idx" ON "public"."quiz_attempts" USING
 
 
 CREATE OR REPLACE TRIGGER "areas_set_updated_at" BEFORE UPDATE ON "public"."areas" FOR EACH ROW EXECUTE FUNCTION "private"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "competitors_set_updated_at" BEFORE UPDATE ON "public"."competitors" FOR EACH ROW EXECUTE FUNCTION "private"."set_updated_at"();
 
 
 
@@ -2384,6 +2471,11 @@ ALTER TABLE ONLY "public"."enrollments"
 
 
 ALTER TABLE ONLY "public"."info_requests"
+    ADD CONSTRAINT "info_requests_area_id_fkey" FOREIGN KEY ("area_id") REFERENCES "public"."areas"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."info_requests"
     ADD CONSTRAINT "info_requests_course_id_fkey" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE SET NULL;
 
 
@@ -2473,6 +2565,25 @@ CREATE POLICY "areas_read_anon" ON "public"."areas" FOR SELECT TO "anon" USING (
 
 
 CREATE POLICY "areas_update" ON "public"."areas" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer")) WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+ALTER TABLE "public"."competitors" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "competitors_delete" ON "public"."competitors" FOR DELETE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+CREATE POLICY "competitors_insert" ON "public"."competitors" FOR INSERT TO "authenticated" WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+CREATE POLICY "competitors_read" ON "public"."competitors" FOR SELECT TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
+
+
+
+CREATE POLICY "competitors_update" ON "public"."competitors" FOR UPDATE TO "authenticated" USING (( SELECT "private"."is_global_trainer"() AS "is_global_trainer")) WITH CHECK (( SELECT "private"."is_global_trainer"() AS "is_global_trainer"));
 
 
 
@@ -3152,6 +3263,11 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."enrollments" TO "service_ro
 GRANT SELECT ON TABLE "public"."areas" TO "anon";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."areas" TO "authenticated";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."areas" TO "service_role";
+
+
+
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."competitors" TO "authenticated";
+GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."competitors" TO "service_role";
 
 
 

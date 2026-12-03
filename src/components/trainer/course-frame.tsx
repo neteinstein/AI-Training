@@ -24,6 +24,7 @@ export async function CourseFrame({
   trail = [],
   narrow,
   previewEdition,
+  previewMaterial,
   children,
 }: {
   courseId: string;
@@ -31,8 +32,10 @@ export async function CourseFrame({
   /** Steps after the course in the breadcrumb, e.g. the module being edited. */
   trail?: Crumb[];
   narrow?: boolean;
-  /** The edition being looked at: "view as learner" then shows what that edition sees. */
+  /** The edition being looked at: trainee mode then shows what that edition sees. */
   previewEdition?: string | null;
+  /** The material being edited: trainee mode then opens it, as a learner sees it. */
+  previewMaterial?: string;
   children: ReactNode;
 }) {
   const locale = await getLocale();
@@ -70,7 +73,11 @@ export async function CourseFrame({
           </Link>
         ) : null
       }
-      learnerView={routes.learnCourse(course.slug, previewEdition)}
+      learnerView={
+        previewMaterial
+          ? routes.learnMaterial(course.slug, previewMaterial, previewEdition)
+          : routes.learnCourse(course.slug, previewEdition)
+      }
       title={title}
       meta={
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

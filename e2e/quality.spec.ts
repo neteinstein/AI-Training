@@ -84,6 +84,9 @@ const trainerPages = [
   "/pt/trainer/messages?show=all&course=all",
   `/pt/trainer/messages/${demoConversations[0].id}`,
   "/pt/trainer/backup",
+  "/pt/trainer/competitors",
+  "/pt/trainer/competitors?sector=law",
+  "/pt/trainer/competitors/new",
   "/en/trainer/courses",
 ];
 
@@ -354,7 +357,7 @@ test.describe("with the keyboard alone", () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("menuitem", { name: "Editar" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
-    await expect(menu.getByRole("menuitem", { name: "Ver como formando" })).toBeFocused();
+    await expect(menu.getByRole("menuitem").nth(1)).toBeFocused();
     await page.keyboard.press("End");
     await expect(menu.getByRole("menuitem", { name: "Eliminar" })).toBeFocused();
     await page.keyboard.press("Escape");

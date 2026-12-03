@@ -46,6 +46,103 @@ export type Database = {
         };
         Relationships: [];
       };
+      competitors: {
+        Row: {
+          approach: string | null;
+          assessment: string | null;
+          audience: string | null;
+          certification: string | null;
+          checked_on: string | null;
+          covers_ai_act: string | null;
+          covers_data_protection: string | null;
+          covers_hands_on_prompting: string | null;
+          covers_medical_devices: string | null;
+          covers_patient_communication: string | null;
+          covers_workflow: string | null;
+          created_at: string;
+          delivery: string | null;
+          format: string | null;
+          funding: string | null;
+          hours: number | null;
+          id: string;
+          location: string | null;
+          next_edition: string | null;
+          price: string | null;
+          provider: string;
+          schedule: string | null;
+          sector: string;
+          source: string;
+          title: string;
+          topics: string | null;
+          updated_at: string;
+          url: string | null;
+          workload: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          approach?: string | null;
+          assessment?: string | null;
+          audience?: string | null;
+          certification?: string | null;
+          checked_on?: string | null;
+          covers_ai_act?: string | null;
+          covers_data_protection?: string | null;
+          covers_hands_on_prompting?: string | null;
+          covers_medical_devices?: string | null;
+          covers_patient_communication?: string | null;
+          covers_workflow?: string | null;
+          created_at?: string;
+          delivery?: string | null;
+          format?: string | null;
+          funding?: string | null;
+          hours?: number | null;
+          id?: string;
+          location?: string | null;
+          next_edition?: string | null;
+          price?: string | null;
+          provider: string;
+          schedule?: string | null;
+          sector: string;
+          source?: string;
+          title: string;
+          topics?: string | null;
+          updated_at?: string;
+          url?: string | null;
+          workload?: string | null;
+        };
+        Update: {
+          approach?: string | null;
+          assessment?: string | null;
+          audience?: string | null;
+          certification?: string | null;
+          checked_on?: string | null;
+          covers_ai_act?: string | null;
+          covers_data_protection?: string | null;
+          covers_hands_on_prompting?: string | null;
+          covers_medical_devices?: string | null;
+          covers_patient_communication?: string | null;
+          covers_workflow?: string | null;
+          created_at?: string;
+          delivery?: string | null;
+          format?: string | null;
+          funding?: string | null;
+          hours?: number | null;
+          id?: string;
+          location?: string | null;
+          next_edition?: string | null;
+          price?: string | null;
+          provider?: string;
+          schedule?: string | null;
+          sector?: string;
+          source?: string;
+          title?: string;
+          topics?: string | null;
+          updated_at?: string;
+          url?: string | null;
+          workload?: string | null;
+        };
+        Relationships: [];
+      };
       conversation_messages: {
         Row: {
           author_id: string | null;
@@ -396,6 +493,7 @@ export type Database = {
       };
       info_requests: {
         Row: {
+          area_id: string | null;
           course_id: string | null;
           created_at: string;
           email: string;
@@ -411,6 +509,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          area_id?: string | null;
           course_id?: string | null;
           created_at?: string;
           email: string;
@@ -425,6 +524,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          area_id?: string | null;
           course_id?: string | null;
           created_at?: string;
           email?: string;
@@ -439,6 +539,13 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "info_requests_area_id_fkey";
+            columns: ["area_id"];
+            isOneToOne: false;
+            referencedRelation: "areas";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "info_requests_course_id_fkey";
             columns: ["course_id"];

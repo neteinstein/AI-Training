@@ -199,14 +199,28 @@ under People:
   answer from the trainer looking; a conversation's page shows it as a chat, with a box to
   answer in, "needs no answer" to take it off the list, and deletion. The dashboard lists the
   ones that have waited longest.
-- **Requests** from the public form: mark as contacted, archive, delete, or invite the person
-  with what they wrote (name, address, language, course).
+- **Requests** from the public site: the request form, and "register your interest" on the card
+  of a field that has no course yet, which records that field. Mark as contacted, archive,
+  delete, or invite the person with what they wrote (name, address, language, course).
+- **Competitors**: other courses on the same subjects (provider, hours, delivery (e-learning,
+  b-learning or in person), location, format, price, funding, certification, audience, topics,
+  next edition, and which subjects each one says it covers), with a tab per sector (health,
+  education, law). The list is a table (name, delivery, workload, price, location, certification,
+  last update); "Open" shows everything about one course, with edit and delete. Global trainers
+  only. The
+  courses found in Portugal or online in Portuguese (30 November and 2 December 2026) come with
+  the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
-"Ver como formando", at the top right of every page, opens the learner area. A trainer is
+A trainer switches between the back-office and the learner area with the mode switch, and
+only with it: "Modo formador" at the top right of every back-office page, "Modo formando"
+beneath the language and account buttons of every learner page. No other link crosses over
+(the account menu, a course's note for trainers and the messages card have none). Trainee mode
+opens the learner area. A trainer is
 enrolled in nothing, so there they get the courses they run (every course for a global
-trainer, the ones given to them for an assigned one), drafts marked as such, with a note and a
-way back. On a course's pages it opens that course instead, in the edition being looked at.
+trainer, the ones given to them for an assigned one), drafts marked as such. On a course's
+pages each mode opens that course in the other side (in the back-office, its content; as a
+learner, the edition being looked at), and on a material's pages, that material.
 An assigned trainer cannot open a course they do not run there: the database would show them
 nothing of its content.
 
@@ -320,8 +334,8 @@ back-office forms. Two courses are kept this way:
 - `content/doctors-initiation`: the guide with the slides and trainer pack of the four-hour
   session, then the four weeks of follow-up, each with pages, readings and a quiz.
 
-Before building a course's materials, ask how long its training is (see AGENTS.md, "Course
-materials"). To add a course's content to its course (found by slug):
+Before building a course's materials, ask how long its training is (see AGENTS.md, "Building
+trainings"). To add a course's content to its course (found by slug):
 
 ```bash
 npm run import-course -- content/teachers-initiation "<folder with Português/ and English/>" --dry-run
@@ -511,6 +525,8 @@ All access rules live in the database, in `supabase/migrations`:
 - A course is a draft (trainers only), published (public site and enrolled learners) or
   unlisted (off the public site; enrolled learners keep access). A course with learners cannot
   be deleted, only unlisted.
+- `competitors` (other courses on the same subjects, by sector) is read and changed by global
+  trainers only; assigned trainers, learners and visitors get nothing.
 - Uploaded files sit in a private bucket; a learner can only fetch files that belong to a
   published material of a course they may open.
 - What a learner has opened is kept in `material_progress`, one row per person and material.

@@ -20,7 +20,7 @@ import {
   quizSchema,
   sameQuestions,
 } from "@/features/quizzes/schemas";
-import { infoRequestSchema } from "@/features/requests/schemas";
+import { infoRequestSchema, interestSchema } from "@/features/requests/schemas";
 import { inviteSchema, profileSchema, splitEmails } from "@/features/users/schemas";
 import { checked, fieldErrors, fields, textList } from "@/lib/actions/validation";
 import en from "../../messages/en.json";
@@ -667,6 +667,42 @@ describe("quizzes", () => {
       title: { pt: "Verifique o que aprendeu", en: "" },
       editionId: null,
       isPublished: true,
+    });
+  });
+});
+
+describe("interest in a field with no course yet", () => {
+  const interest = {
+    name: " Maria Santos ",
+    email: " Maria@Example.org ",
+    area_id: AREA_ID,
+    message: " Sou enfermeira em Coimbra. ",
+    locale: "pt",
+    consent: true,
+  };
+
+  test("keeps the field and a tidy message", () => {
+    expect(interestSchema.parse(interest)).toEqual({
+      name: "Maria Santos",
+      email: "maria@example.org",
+      areaId: AREA_ID,
+      message: "Sou enfermeira em Coimbra.",
+      locale: "pt",
+    });
+    expect(interestSchema.parse({ ...interest, message: "" }).message).toBeUndefined();
+  });
+
+  test("the field, name, email and consent are required", () => {
+    expect(
+      problems(interestSchema, { ...interest, name: "", email: "", area_id: "", consent: false }),
+    ).toEqual({
+      name: "Preencha este campo.",
+      email: "Preencha este campo.",
+      area_id: "Escolha uma opção.",
+      consent: "Assinale esta caixa para podermos responder ao seu pedido.",
+    });
+    expect(problems(interestSchema, { ...interest, area_id: "teachers" }, "en")).toEqual({
+      area_id: "Choose an option.",
     });
   });
 });

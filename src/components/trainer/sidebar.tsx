@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   MessagesSquare,
   Signal,
+  Telescope,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -87,6 +88,7 @@ export async function Sidebar() {
             badge: newRequests,
             badgeLabel: newRequests > 0 ? t("newRequests", { count: newRequests }) : undefined,
           },
+          { href: routes.trainerCompetitors, label: t("competitors"), icon: Telescope },
           { href: routes.trainerBackup, label: t("backup"), icon: DatabaseBackup },
         ]
       : []),
