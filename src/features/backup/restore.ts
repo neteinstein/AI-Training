@@ -43,6 +43,7 @@ export const PRIMARY_KEYS: Record<BackupTable, readonly string[]> = {
   quiz_questions: ["id"],
   quiz_options: ["id"],
   quiz_question_keys: ["question_id"],
+  competitors: ["id"],
   profiles: ["id"],
   enrollments: ["user_id", "course_id"],
   info_requests: ["id"],

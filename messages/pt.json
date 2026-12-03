@@ -195,7 +195,8 @@
       "role": "Formador",
       "account": "A minha conta",
       "learnerArea": "Ver como formando",
-      "backup": "Cópia de segurança"
+      "backup": "Cópia de segurança",
+      "competitors": "Concorrência"
     },
     "breadcrumb": "Localização",
     "common": {
@@ -837,6 +838,75 @@
       "preparing": "A preparar a cópia. A transferência começa dentro de momentos e continua no seu navegador.",
       "failed": "Não foi possível fazer a cópia. Tente novamente.",
       "tooLarge": "Com os ficheiros carregados, a cópia teria mais de 4 GB. Descarregue-a sem os ficheiros."
+    },
+    "competitors": {
+      "title": "Concorrência",
+      "lead": "Outros cursos sobre os mesmos temas, com o que diz a página de cada um. Sirva-se dela para comparar a duração, o preço, a certificação e o que cada curso aborda.",
+      "new": "Adicionar curso",
+      "edit": "Editar curso da concorrência",
+      "empty": "Ainda não há cursos da concorrência. Adicione o primeiro.",
+      "created": "Curso adicionado.",
+      "deleted": "Curso eliminado.",
+      "deleteTitle": "Eliminar {name}?",
+      "deleteText": "Isto remove o curso e tudo o que foi registado sobre ele. Não pode ser desfeito.",
+      "tabsLabel": "Setores",
+      "all": "Todas ({count})",
+      "provider": "Entidade",
+      "courseTitle": "Curso",
+      "url": "Página do curso",
+      "urlHelp": "O endereço de onde foram tirados os dados.",
+      "openPage": "Abrir a página do curso",
+      "source": "Origem dos dados",
+      "sources": {
+        "page": "A página do próprio curso",
+        "notes": "Notas (não foi possível ler a página)"
+      },
+      "fromNotes": "Tirado de notas: confirmar na página",
+      "checkedOn": "Verificado em",
+      "checkedOnHelp": "O dia em que os dados foram lidos.",
+      "checkedOnValue": "Verificado em {date}",
+      "hours": "Total de horas",
+      "hoursHelp": "Um número, para comparar (por exemplo, 7 ou 7,5). Os pormenores vão em Carga horária.",
+      "hoursValue": "{hours, plural, one {# hora} other {# horas}}",
+      "detailsTitle": "O que diz a página",
+      "detailsHelp": "Escreva o que diz a página do curso. Deixe o campo vazio quando a página não diz.",
+      "fields": {
+        "format": "Formato",
+        "workload": "Carga horária",
+        "schedule": "Horário",
+        "price": "Preço",
+        "funding": "Financiamento",
+        "certification": "Certificação",
+        "audience": "Destinatários e condições de acesso",
+        "topics": "Conteúdos",
+        "approach": "Metodologia",
+        "assessment": "Avaliação",
+        "next_edition": "Próxima edição"
+      },
+      "coverageTitle": "O que aborda",
+      "coverageHelp": "Se a página do curso diz que aborda cada tema.",
+      "coverage": {
+        "covers_data_protection": "Proteção de dados (RGPD)",
+        "covers_ai_act": "Regulamento Europeu da IA",
+        "covers_medical_devices": "Regras dos dispositivos médicos",
+        "covers_patient_communication": "Comunicação com doentes",
+        "covers_hands_on_prompting": "Prática com pedidos (prompts)",
+        "covers_workflow": "Integração no trabalho diário"
+      },
+      "coverageValues": {
+        "yes": "Sim",
+        "partial": "Em parte",
+        "no": "Não",
+        "notStated": "Não indicado"
+      },
+      "sector": "Setor",
+      "sectors": {
+        "health": "Saúde",
+        "education": "Educação",
+        "law": "Direito",
+        "other": "Outro"
+      },
+      "sectorTab": "{name} ({count})"
     }
   },
   "Nav": {

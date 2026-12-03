@@ -84,6 +84,8 @@ const trainerPages = [
   "/pt/trainer/messages?show=all&course=all",
   `/pt/trainer/messages/${demoConversations[0].id}`,
   "/pt/trainer/backup",
+  "/pt/trainer/competitors",
+  "/pt/trainer/competitors/new",
   "/en/trainer/courses",
 ];
 

@@ -202,6 +202,11 @@ under People:
 - **Requests** from the public site: the request form, and "register your interest" on the card
   of a field that has no course yet, which records that field. Mark as contacted, archive,
   delete, or invite the person with what they wrote (name, address, language, course).
+- **Competitors**: other courses on the same subjects (provider, hours, format, price,
+  funding, certification, audience, topics, next edition, and which subjects each one says it
+  covers), with a tab per sector (health, education, law); add, edit and delete. Trainers only. The
+  courses found in Portugal or online in Portuguese (30 November and 2 December 2026) come with
+  the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).
 
 "Ver como formando", at the top right of every page, opens the learner area. A trainer is
@@ -503,6 +508,8 @@ All access rules live in the database, in `supabase/migrations`:
 - A course is a draft (trainers only), published (public site and enrolled learners) or
   unlisted (off the public site; enrolled learners keep access). A course with learners cannot
   be deleted, only unlisted.
+- `competitors` (other courses on the same subjects, by sector) is read and changed by global
+  trainers only; assigned trainers, learners and visitors get nothing.
 - Uploaded files sit in a private bucket; a learner can only fetch files that belong to a
   published material of a course they may open.
 - What a learner has opened is kept in `material_progress`, one row per person and material.
