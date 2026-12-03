@@ -339,8 +339,9 @@ test.describe("interest in a field with no course yet", () => {
       },
     ]);
 
-    // Once sent, the next opening starts afresh.
-    await dialog.getByRole("button", { name: "Fechar", exact: true }).click();
+    // Once sent, the next opening starts afresh. (The dialog's own close button is called
+    // "Fechar" too: this is the one under the thank-you.)
+    await dialog.getByRole("status").getByRole("button", { name: "Fechar", exact: true }).click();
     await expect(dialog).toBeHidden();
     await card.click();
     await expect(form.getByLabel("Nome", { exact: true })).toHaveValue("");
