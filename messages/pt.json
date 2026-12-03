@@ -112,7 +112,8 @@
     "quizRightAnswer": "Assinale pelo menos uma resposta certa.",
     "birthDate": "Indique uma data de nascimento válida.",
     "phone": "Indique um número de telefone válido (por exemplo, 912 345 678 ou +351 912 345 678).",
-    "maxRegistrations": "Indique um número inteiro entre 1 e 10 000, ou deixe vazio."
+    "maxRegistrations": "Indique um número inteiro entre 1 e 10 000, ou deixe vazio.",
+    "price": "Indique o preço em euros, de 0 a 100 000 (por exemplo, 80 ou 80,50), ou deixe vazio."
   },
   "Learn": {
     "title": "Os meus cursos",
@@ -391,6 +392,8 @@
       "locationHelp": "Onde decorre: por exemplo, Lisboa, o nome de uma escola, ou Online.",
       "maxRegistrations": "Máximo de inscrições",
       "maxRegistrationsHelp": "Quando as inscrições chegam a este número, o curso aparece como esgotado e deixa de aceitar inscrições. As inscrições arquivadas não contam. Deixe vazio para não haver limite.",
+      "price": "Preço por pessoa (€)",
+      "priceHelp": "Em euros, por exemplo 80 ou 80,50. Aparece na página do curso e na inscrição. Use 0 para um curso gratuito; deixe vazio enquanto não estiver definido.",
       "fullyBookedNow": "Neste momento está esgotado.",
       "slug": "Endereço",
       "slugHelp": "Usado no endereço da página do curso. Deixe em branco para o criar a partir do título em inglês.",
@@ -1117,7 +1120,7 @@
       "lead": "Cada curso parte dos desafios concretos de uma profissão.",
       "courseCount": "{count, plural, =0 {Cursos em breve} one {# curso} other {# cursos}}",
       "missingTitle": "A sua área não está aqui?",
-      "missingText": "Pode validar se temos planeado uma futura formação na sua área ou se a formação \"Generalista\" será a mais adequada.",
+      "missingText": "Contacte-nos para confirmar se temos planeado uma futura formação na sua área ou se a formação \"Generalista\" será a mais adequada. Ou ainda se tiver interesse em criar uma formação à medida da sua empresa ou organização.",
       "missingAction": "Contacte-nos.",
       "comingSoon": "Em breve",
       "registerInterest": "Manifestar interesse"
@@ -1177,7 +1180,7 @@
         },
         "price": {
           "question": "Quanto custa?",
-          "answer": "80 € se se inscrever individualmente. Se se inscrever em grupo, o preço desce consoante o número de participantes."
+          "answer": "Cada curso tem o seu preço, indicado na página do curso e no formulário de inscrição. Se se inscrever em grupo, o preço desce consoante o número de participantes."
         },
         "private": {
           "question": "Fazem sessões privadas para a minha equipa ou organização?",
@@ -1231,6 +1234,8 @@
     "duration": "Duração",
     "date": "Data",
     "location": "Local",
+    "price": "Preço",
+    "free": "Gratuito",
     "related": "Também para {area}",
     "about": "Sobre o curso",
     "noDescription": "A descrição deste curso será publicada em breve.",
@@ -1274,6 +1279,12 @@
     "title": "Inscrição em {course}",
     "metaTitle": "Inscrição: {course}",
     "lead": "Preencha os seus dados. Depois de recebermos a sua inscrição, entraremos em contacto consigo para a confirmar.",
+    "detailsLabel": "Data, local e preço",
+    "priceLabel": "Preço",
+    "price": "{price} por pessoa",
+    "free": "Gratuito",
+    "toBeAnnounced": "A anunciar",
+    "paymentNote": "Depois de confirmarmos a sua inscrição, enviamos-lhe por email as instruções de pagamento. Não tem de pagar nada agora.",
     "formLabel": "Formulário de inscrição",
     "name": "Nome",
     "birthDate": "Data de nascimento",

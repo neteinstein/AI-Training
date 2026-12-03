@@ -91,6 +91,7 @@ export function toCourseCard(
     startsOn: row.starts_on,
     location: row.location,
     isFullyBooked: row.is_fully_booked,
+    price: row.price,
     area,
     level,
   };

@@ -11,7 +11,7 @@ import type { Client, CourseStatus } from "@/lib/dal/types";
 import { isIsoDate } from "@/lib/dates";
 import { isUuid } from "@/lib/ids";
 import { isSlug } from "@/lib/slug";
-import { MAX_REGISTRATIONS_LIMIT } from "./constants";
+import { MAX_REGISTRATIONS_LIMIT, PRICE_LIMIT } from "./constants";
 
 /**
  * Courses: details, status and order. Runs with the caller's own client, so Row Level
@@ -35,6 +35,11 @@ export type CourseInput = {
    * Left out, the course keeps the limit it has.
    */
   maxRegistrations?: number | null;
+  /**
+   * Euros per person (0 for a free course), or null while it is not set. Left out, the course
+   * keeps the price it has.
+   */
+  price?: number | null;
 };
 
 export type CourseSaveResult =
@@ -77,6 +82,14 @@ function courseColumns(input: CourseInput) {
   ) {
     return null;
   }
+  const price = input.price;
+  if (
+    price !== undefined &&
+    price !== null &&
+    !(Number.isFinite(price) && price >= 0 && price <= PRICE_LIMIT)
+  ) {
+    return null;
+  }
   return {
     slug: input.slug,
     area_id: input.areaId,
@@ -91,6 +104,9 @@ function courseColumns(input: CourseInput) {
     starts_on: input.startsOn,
     location: input.location.trim(),
     ...(max === undefined ? {} : { max_registrations: max }),
+    ...(price === undefined
+      ? {}
+      : { price: price === null ? null : Math.round(price * 100) / 100 }),
   };
 }
 
