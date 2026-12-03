@@ -16,6 +16,7 @@ import { routes } from "@/lib/routes";
 import { saveCompetitor } from "./actions";
 import {
   COMPETITOR_TEXT_MAX,
+  competitorDeliveries,
   competitorSectors,
   competitorSources,
   competitorTextFields,
@@ -124,6 +125,32 @@ export function CompetitorForm({
         />
       </div>
 
+      <div className="grid gap-6 sm:grid-cols-3">
+        <SelectField
+          label={t("competitors.delivery")}
+          name="delivery"
+          defaultValue={value("delivery", competitor?.delivery)}
+          error={errors?.delivery}
+        >
+          <option value="">{t("competitors.deliveries.notStated")}</option>
+          {competitorDeliveries.map((delivery) => (
+            <option key={delivery} value={delivery}>
+              {t(`competitors.deliveries.${delivery}`)}
+            </option>
+          ))}
+        </SelectField>
+        <TextField
+          label={t("competitors.location")}
+          name="location"
+          hint={t("common.optional")}
+          help={t("competitors.locationHelp")}
+          maxLength={COMPETITOR_TEXT_MAX}
+          defaultValue={value("location", competitor?.location)}
+          error={errors?.location}
+          fieldClassName="sm:col-span-2"
+        />
+      </div>
+
       <fieldset className="flex flex-col gap-5">
         <legend className="font-heading mb-1 text-xl">{t("competitors.detailsTitle")}</legend>
         <p className="text-muted-foreground -mt-2 text-sm">{t("competitors.detailsHelp")}</p>
@@ -169,7 +196,7 @@ export function CompetitorForm({
           {competitor ? t("common.save") : t("common.create")}
         </SubmitButton>
         <Link
-          href={routes.trainerCompetitors}
+          href={competitor ? routes.trainerCompetitor(competitor.id) : routes.trainerCompetitors}
           className={buttonClass({ variant: "ghost", className: "max-sm:w-full" })}
         >
           {t("common.cancel")}

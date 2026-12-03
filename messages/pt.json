@@ -906,7 +906,24 @@
         "law": "Direito",
         "other": "Outro"
       },
-      "sectorTab": "{name} ({count})"
+      "sectorTab": "{name} ({count})",
+      "delivery": "Modalidade",
+      "deliveries": {
+        "e_learning": "E-learning",
+        "b_learning": "B-learning",
+        "in_person": "Presencial",
+        "notStated": "Não indicada"
+      },
+      "location": "Local",
+      "locationHelp": "Onde decorre, como diz a página. Escreva \"Online\" para e-learning.",
+      "updatedAt": "Atualizado em",
+      "name": "Nome",
+      "open": "Abrir",
+      "openNamed": "Abrir {name}",
+      "tableLabel": "Cursos da concorrência",
+      "details": "Dados do curso",
+      "notStated": "—",
+      "notStatedLabel": "Não indicado"
     }
   },
   "Nav": {

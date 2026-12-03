@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type {
+  CompetitorDelivery,
   CompetitorSector,
   CompetitorSource,
   CompetitorTextField,
@@ -8,6 +9,7 @@ import type {
   CoverageField,
 } from "@/features/competitors/constants";
 import {
+  competitorDeliveries,
   competitorSectors,
   competitorTextFields,
   coverageFields,
@@ -26,6 +28,8 @@ export type TrainerCompetitor = {
   source: CompetitorSource;
   checkedOn: string | null;
   hours: number | null;
+  delivery: CompetitorDelivery | null;
+  location: string | null;
   text: Record<CompetitorTextField, string | null>;
   coverage: Record<CoverageField, Coverage | null>;
   updatedAt: string;
@@ -40,6 +44,8 @@ type Row = Record<string, unknown> & {
   source: string;
   checked_on: string | null;
   hours: number | null;
+  delivery: string | null;
+  location: string | null;
   updated_at: string;
 };
 
@@ -56,6 +62,8 @@ function toCompetitor(row: Row): TrainerCompetitor {
     source: row.source === "notes" ? "notes" : "page",
     checkedOn: row.checked_on,
     hours: row.hours === null ? null : Number(row.hours),
+    delivery: competitorDeliveries.find((delivery) => delivery === row.delivery) ?? null,
+    location: row.location,
     text: Object.fromEntries(
       competitorTextFields.map((name) => [name, (row[name] as string | null) ?? null]),
     ) as Record<CompetitorTextField, string | null>,

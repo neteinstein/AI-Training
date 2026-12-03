@@ -1785,6 +1785,8 @@ CREATE TABLE IF NOT EXISTS "public"."competitors" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "sector" "text" NOT NULL,
+    "delivery" "text",
+    "location" "text",
     CONSTRAINT "competitors_approach_check" CHECK ((("approach" IS NULL) OR ("char_length"("approach") <= 2000))),
     CONSTRAINT "competitors_assessment_check" CHECK ((("assessment" IS NULL) OR ("char_length"("assessment") <= 2000))),
     CONSTRAINT "competitors_audience_check" CHECK ((("audience" IS NULL) OR ("char_length"("audience") <= 2000))),
@@ -1795,9 +1797,11 @@ CREATE TABLE IF NOT EXISTS "public"."competitors" (
     CONSTRAINT "competitors_covers_medical_devices_check" CHECK (("covers_medical_devices" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
     CONSTRAINT "competitors_covers_patient_communication_check" CHECK (("covers_patient_communication" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
     CONSTRAINT "competitors_covers_workflow_check" CHECK (("covers_workflow" = ANY (ARRAY['yes'::"text", 'partial'::"text", 'no'::"text"]))),
+    CONSTRAINT "competitors_delivery_check" CHECK (("delivery" = ANY (ARRAY['e_learning'::"text", 'b_learning'::"text", 'in_person'::"text"]))),
     CONSTRAINT "competitors_format_check" CHECK ((("format" IS NULL) OR ("char_length"("format") <= 2000))),
     CONSTRAINT "competitors_funding_check" CHECK ((("funding" IS NULL) OR ("char_length"("funding") <= 2000))),
     CONSTRAINT "competitors_hours_check" CHECK ((("hours" IS NULL) OR ("hours" > (0)::numeric))),
+    CONSTRAINT "competitors_location_check" CHECK (("char_length"("location") <= 2000)),
     CONSTRAINT "competitors_next_edition_check" CHECK ((("next_edition" IS NULL) OR ("char_length"("next_edition") <= 2000))),
     CONSTRAINT "competitors_price_check" CHECK ((("price" IS NULL) OR ("char_length"("price") <= 2000))),
     CONSTRAINT "competitors_provider_check" CHECK ((("char_length"("btrim"("provider")) >= 1) AND ("char_length"("btrim"("provider")) <= 200))),
@@ -1812,6 +1816,14 @@ CREATE TABLE IF NOT EXISTS "public"."competitors" (
 
 
 ALTER TABLE "public"."competitors" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."competitors"."delivery" IS 'e_learning (fully online), b_learning (online and in person) or in_person; null when not stated.';
+
+
+
+COMMENT ON COLUMN "public"."competitors"."location" IS 'Where the course is held, as the page says; "Online" for e-learning.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."conversation_messages" (

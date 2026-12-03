@@ -2,6 +2,7 @@ import { PG } from "@/lib/dal/mutations";
 import type { Client } from "@/lib/dal/types";
 import { isUuid } from "@/lib/ids";
 import type {
+  CompetitorDelivery,
   CompetitorSector,
   CompetitorSource,
   CompetitorTextField,
@@ -24,6 +25,8 @@ export type CompetitorInput = {
   source: CompetitorSource;
   checkedOn: string | null;
   hours: number | null;
+  delivery: CompetitorDelivery | null;
+  location: string | null;
   text: Record<CompetitorTextField, string | null>;
   coverage: Record<CoverageField, Coverage | null>;
 };
@@ -42,6 +45,8 @@ function columns(input: CompetitorInput) {
     source: input.source,
     checked_on: input.checkedOn,
     hours: input.hours,
+    delivery: input.delivery,
+    location: input.location,
     ...input.text,
     ...input.coverage,
   };

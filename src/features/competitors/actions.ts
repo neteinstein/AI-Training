@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "@/i18n/navigation";
 import type { ActionState } from "@/lib/actions/state";
-import { failed, leaveNotice, succeeded, trainerAction } from "@/lib/actions/trainer";
+import { failed, leaveNotice, trainerAction } from "@/lib/actions/trainer";
 import { fieldErrors, fields, text } from "@/lib/actions/validation";
 import { routes } from "@/lib/routes";
 import { createCompetitor, deleteCompetitor, updateCompetitor } from "./operations";
@@ -38,19 +38,20 @@ export async function saveCompetitor(
   }
 
   await leaveNotice(id ? t("common.saved") : t("competitors.created"));
-  return redirect({ href: routes.trainerCompetitors, locale });
+  return redirect({ href: routes.trainerCompetitor(result.id), locale });
 }
 
 export async function removeCompetitor(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const { supabase, t } = await trainerAction(formData, { global: true });
+  const { locale, supabase, t } = await trainerAction(formData, { global: true });
   const result = await deleteCompetitor(supabase, text(formData, "id"));
   switch (result) {
     case "deleted":
-      refresh();
-      return succeeded(t("competitors.deleted"));
+      // Deleting happens on the course's own page, which is gone now: back to the list.
+      await leaveNotice(t("competitors.deleted"));
+      return redirect({ href: routes.trainerCompetitors, locale });
     case "not_found":
       refresh();
       return failed(t("common.gone"));

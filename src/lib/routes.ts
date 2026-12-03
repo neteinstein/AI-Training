@@ -123,6 +123,7 @@ export const routes = {
   trainerCompetitorNewIn: (sector: string | null) =>
     sector ? `/trainer/competitors/new?sector=${sector}` : "/trainer/competitors/new",
   trainerCompetitor: (competitorId: string) => `/trainer/competitors/${competitorId}`,
+  trainerCompetitorEdit: (competitorId: string) => `/trainer/competitors/${competitorId}/edit`,
   /** Not under a language: the backup page's form posts here and gets a ZIP file back. */
   backupDownload: "/api/trainer/backup",
 } as const;
