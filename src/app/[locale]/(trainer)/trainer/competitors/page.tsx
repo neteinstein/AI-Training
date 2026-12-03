@@ -10,8 +10,28 @@ import { Link } from "@/i18n/navigation";
 import { getTrainerCompetitors } from "@/lib/dal/competitors";
 import { requireGlobalTrainer } from "@/lib/dal/session";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[locale]/trainer/competitors">;
+
+/**
+ * A colour per sector, on the All tab: a bar at the start of each row and a key above the
+ * table. Health and education use the colours of the demo areas for doctors and teachers.
+ * Written out in full so Tailwind can see every class name.
+ */
+const sectorBar: Record<CompetitorSector, string> = {
+  health: "shadow-[inset_4px_0_0_var(--area-ocean)]",
+  education: "shadow-[inset_4px_0_0_var(--area-ochre)]",
+  law: "shadow-[inset_4px_0_0_var(--area-plum)]",
+  general: "shadow-[inset_4px_0_0_var(--area-forest)]",
+};
+
+const sectorSwatch: Record<CompetitorSector, string> = {
+  health: "bg-area-ocean",
+  education: "bg-area-ochre",
+  law: "bg-area-plum",
+  general: "bg-area-forest",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Trainer.competitors");
@@ -61,6 +81,9 @@ export default async function CompetitorsPage({ searchParams }: Props) {
     t("competitors.updatedAt"),
   ];
 
+  // Fixed shares of the width, so the table fits a laptop screen and long texts wrap.
+  const widths = ["29%", "9%", "9%", "12%", "11%", "11%", "9.5%", "9.5%"];
+
   return (
     <PageFrame
       crumbs={[{ label: t("competitors.title") }]}
@@ -98,78 +121,110 @@ export default async function CompetitorsPage({ searchParams }: Props) {
       {competitors.length === 0 ? (
         <EmptyState>{t("competitors.empty")}</EmptyState>
       ) : (
-        // The table scrolls sideways inside its card on narrow screens, never the page.
-        <div
-          role="region"
-          aria-label={t("competitors.tableLabel")}
-          tabIndex={0}
-          // "relative" keeps the screen-reader-only labels inside the scrolling box.
-          className="border-border bg-card relative overflow-x-auto rounded-2xl border"
-        >
-          <table className="w-full min-w-[60rem] border-collapse text-left text-[0.9375rem]">
-            <thead>
-              <tr className="border-border text-muted-foreground border-b text-[0.8125rem]">
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  {t("competitors.name")}
-                </th>
-                {columns.map((label) => (
-                  <th key={label} scope="col" className="px-3 py-3 font-semibold">
-                    {label}
-                  </th>
-                ))}
-                <th scope="col" className="px-4 py-3">
-                  <span className="sr-only">{t("competitors.open")}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {competitors.map((competitor) => (
-                <tr key={competitor.id} className="border-muted align-top not-first:border-t">
-                  <th scope="row" className="w-[26%] px-4 py-3 text-left font-normal">
-                    <span className="text-muted-foreground block text-[0.8125rem] font-semibold break-words">
-                      {competitor.provider}
-                    </span>
-                    <span lang="pt-PT" className="block leading-snug font-semibold break-words">
-                      {competitor.title}
-                    </span>
-                  </th>
-                  <td className="px-3 py-3 whitespace-nowrap">
-                    {competitor.delivery
-                      ? t(`competitors.deliveries.${competitor.delivery}`)
-                      : cell(null)}
-                  </td>
-                  <td className="px-3 py-3">
-                    {competitor.hours !== null ? (
-                      <span className="whitespace-nowrap">
-                        {t("competitors.hoursValue", { hours: competitor.hours })}
-                      </span>
-                    ) : (
-                      cell(competitor.text.workload, "pt-PT")
-                    )}
-                  </td>
-                  <td className="px-3 py-3">{cell(competitor.text.price, "pt-PT")}</td>
-                  <td className="px-3 py-3">{cell(competitor.location, "pt-PT")}</td>
-                  <td className="px-3 py-3">{cell(competitor.text.certification, "pt-PT")}</td>
-                  <td className="px-3 py-3 whitespace-nowrap">
-                    <time dateTime={competitor.updatedAt}>
-                      {format.dateTime(new Date(competitor.updatedAt), { dateStyle: "medium" })}
-                    </time>
-                  </td>
-                  <td className="px-4 py-2.5 text-right">
-                    <Link
-                      href={routes.trainerCompetitor(competitor.id)}
-                      aria-label={t("competitors.openNamed", { name: competitor.title })}
-                      className={buttonClass({ variant: "outline", size: "sm" })}
-                    >
-                      {t("competitors.open")}
-                      <ChevronRight aria-hidden="true" />
-                    </Link>
-                  </td>
-                </tr>
+        <>
+          {current === null ? (
+            // What each colour at the start of a row means. Screen readers hear the sector in
+            // each row instead.
+            <ul aria-hidden="true" className="flex list-none flex-wrap gap-x-5 gap-y-1 text-sm">
+              {sectors.map((sector) => (
+                <li key={sector} className="flex items-center gap-2">
+                  <span className={cn("size-3 rounded-sm", sectorSwatch[sector])} />
+                  {t(`competitors.sectors.${sector}`)}
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </ul>
+          ) : null}
+          {/* The table scrolls sideways inside its card on narrow screens, never the page. */}
+          <div
+            role="region"
+            aria-label={t("competitors.tableLabel")}
+            tabIndex={0}
+            // "relative" keeps the screen-reader-only labels inside the scrolling box.
+            className="border-border bg-card relative overflow-x-auto rounded-2xl border"
+          >
+            <table className="w-full min-w-[56rem] table-fixed border-collapse text-left text-[0.9375rem]">
+              <colgroup>
+                {widths.map((width, index) => (
+                  <col key={index} style={{ width }} />
+                ))}
+              </colgroup>
+              <thead>
+                <tr className="border-border text-muted-foreground border-b text-[0.8125rem]">
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    {t("competitors.name")}
+                  </th>
+                  {columns.map((label) => (
+                    <th key={label} scope="col" className="px-3 py-3 font-semibold">
+                      {label}
+                    </th>
+                  ))}
+                  <th scope="col" className="px-2 py-3">
+                    <span className="sr-only">{t("competitors.open")}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {competitors.map((competitor) => (
+                  <tr key={competitor.id} className="border-muted align-top not-first:border-t">
+                    <th
+                      scope="row"
+                      className={cn(
+                        "px-4 py-3 text-left font-normal",
+                        current === null && sectorBar[competitor.sector],
+                      )}
+                    >
+                      <span className="text-muted-foreground block text-[0.8125rem] font-semibold break-words">
+                        {competitor.provider}
+                      </span>
+                      <span lang="pt-PT" className="block leading-snug font-semibold break-words">
+                        {competitor.title}
+                      </span>
+                      {current === null ? (
+                        <span className="sr-only">
+                          {t("competitors.sectorOf", {
+                            name: t(`competitors.sectors.${competitor.sector}`),
+                          })}
+                        </span>
+                      ) : null}
+                    </th>
+                    <td className="px-3 py-3 break-words">
+                      {competitor.delivery
+                        ? t(`competitors.deliveries.${competitor.delivery}`)
+                        : cell(null)}
+                    </td>
+                    <td className="px-3 py-3">
+                      {competitor.hours !== null ? (
+                        <span className="whitespace-nowrap">
+                          {t("competitors.hoursValue", { hours: competitor.hours })}
+                        </span>
+                      ) : (
+                        cell(competitor.text.workload, "pt-PT")
+                      )}
+                    </td>
+                    <td className="px-3 py-3">{cell(competitor.text.price, "pt-PT")}</td>
+                    <td className="px-3 py-3">{cell(competitor.location, "pt-PT")}</td>
+                    <td className="px-3 py-3">{cell(competitor.text.certification, "pt-PT")}</td>
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <time dateTime={competitor.updatedAt}>
+                        {format.dateTime(new Date(competitor.updatedAt), { dateStyle: "short" })}
+                      </time>
+                    </td>
+                    <td className="px-2 py-2.5 text-right">
+                      <Link
+                        href={routes.trainerCompetitor(competitor.id)}
+                        aria-label={t("competitors.openNamed", { name: competitor.title })}
+                        className={buttonClass({ variant: "outline", size: "sm" })}
+                      >
+                        {t("competitors.open")}
+                        <ChevronRight aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </PageFrame>
   );

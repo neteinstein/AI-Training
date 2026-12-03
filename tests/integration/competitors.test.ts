@@ -89,6 +89,15 @@ describe("competitors", () => {
     expect(await count("law")).toBe(17);
   });
 
+  test("and the general AI courses found on 3 December 2026", async () => {
+    const { count } = await admin()
+      .from("competitors")
+      .select("id", { count: "exact", head: true })
+      .eq("checked_on", "2026-12-03")
+      .eq("sector", "general");
+    expect(count).toBe(21);
+  });
+
   test("a trainer adds one, reads it back and edits it", async () => {
     const created = await createCompetitor(trainer.client, input);
     expect(created.ok).toBe(true);

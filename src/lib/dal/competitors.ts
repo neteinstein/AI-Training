@@ -55,7 +55,7 @@ const isCoverage = (value: unknown): value is Coverage =>
 function toCompetitor(row: Row): TrainerCompetitor {
   return {
     id: row.id,
-    sector: competitorSectors.find((sector) => sector === row.sector) ?? "other",
+    sector: competitorSectors.find((sector) => sector === row.sector) ?? "general",
     provider: row.provider,
     title: row.title,
     url: row.url,

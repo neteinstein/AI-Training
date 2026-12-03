@@ -1806,7 +1806,7 @@ CREATE TABLE IF NOT EXISTS "public"."competitors" (
     CONSTRAINT "competitors_price_check" CHECK ((("price" IS NULL) OR ("char_length"("price") <= 2000))),
     CONSTRAINT "competitors_provider_check" CHECK ((("char_length"("btrim"("provider")) >= 1) AND ("char_length"("btrim"("provider")) <= 200))),
     CONSTRAINT "competitors_schedule_check" CHECK ((("schedule" IS NULL) OR ("char_length"("schedule") <= 2000))),
-    CONSTRAINT "competitors_sector_check" CHECK (("sector" = ANY (ARRAY['health'::"text", 'education'::"text", 'law'::"text", 'other'::"text"]))),
+    CONSTRAINT "competitors_sector_check" CHECK (("sector" = ANY (ARRAY['health'::"text", 'education'::"text", 'law'::"text", 'general'::"text"]))),
     CONSTRAINT "competitors_source_check" CHECK (("source" = ANY (ARRAY['page'::"text", 'notes'::"text"]))),
     CONSTRAINT "competitors_title_check" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 300))),
     CONSTRAINT "competitors_topics_check" CHECK ((("topics" IS NULL) OR ("char_length"("topics") <= 2000))),

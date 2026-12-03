@@ -899,7 +899,7 @@
         "health": "Saúde",
         "education": "Educação",
         "law": "Direito",
-        "other": "Outro"
+        "general": "Geral"
       },
       "sectorTab": "{name} ({count})",
       "delivery": "Modalidade",
@@ -918,7 +918,8 @@
       "tableLabel": "Cursos da concorrência",
       "details": "Dados do curso",
       "notStated": "—",
-      "notStatedLabel": "Não indicado"
+      "notStatedLabel": "Não indicado",
+      "sectorOf": "Setor: {name}"
     }
   },
   "Nav": {
