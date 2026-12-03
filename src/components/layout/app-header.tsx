@@ -11,7 +11,7 @@ import { UserMenu } from "./user-menu";
 /**
  * Header of the learner area. On inner pages it shows the way back (to the course list, or
  * to the course) instead of the logo, as on the phone mockups. A trainer gets the mode switch
- * beneath the language and account buttons: here they are in trainee mode.
+ * just before the language switch, where the back-office has it: here they are in trainee mode.
  */
 export function AppHeader({
   user,
@@ -46,24 +46,24 @@ export function AppHeader({
             href={routes.learn}
             className="text-foreground flex min-h-11 items-center pl-2 no-underline"
           >
-            <Logo size={30} className="[&>span]:text-xl" />
+            {/* With the mode switch beside it, a phone has room for the mark alone. */}
+            <Logo
+              size={30}
+              className={cn(
+                "[&>span]:text-xl",
+                user.role === "trainer" && "max-sm:[&>span:last-child]:sr-only",
+              )}
+            />
           </Link>
         )}
         <div className="flex flex-none items-center gap-1.5">
+          {user.role === "trainer" ? (
+            <ModeSwitch mode="trainee" to={trainerView} compact className="mr-1" />
+          ) : null}
           <LocaleSwitcher />
           <UserMenu name={user.fullName} email={user.email} />
         </div>
       </div>
-      {user.role === "trainer" ? (
-        <div
-          className={cn(
-            "mx-auto flex w-full max-w-3xl justify-end pr-2 pb-2 pl-2 sm:pr-4",
-            className,
-          )}
-        >
-          <ModeSwitch mode="trainee" to={trainerView} />
-        </div>
-      ) : null}
     </header>
   );
 }

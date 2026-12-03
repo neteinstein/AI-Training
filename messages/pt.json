@@ -413,7 +413,7 @@
       "trainersSaved": "Formadores do curso atualizados.",
       "noTrainer": "Sem formador",
       "taughtBy": "Formadores: {names}",
-      "noneGiven": "Ainda não tem nenhum curso. Um formador global pode dar-lhe acesso aos cursos que vai acompanhar.",
+      "noneGiven": "Ainda não tem nenhum curso. Um gestor pode dar-lhe acesso aos cursos que vai acompanhar.",
       "consultants": "Consultores",
       "consultantsHelp": "Quem revê este curso. Os consultores veem todo o conteúdo, não alteram nada, não veem nada sobre os formandos e escrevem comentários que aparecem no separador Comentários.",
       "consultantsFeedbackLink": "Ver os comentários",
@@ -654,9 +654,9 @@
     },
     "courseTrainers": {
       "title": "Formadores",
-      "lead": "Os formadores globais têm acesso a todos os cursos. Os pontuais só aos cursos que lhes der.",
+      "lead": "Os gestores têm acesso a todos os cursos. Os pontuais só aos cursos que lhes der.",
       "scope": {
-        "global": "Global",
+        "global": "Gestor",
         "assigned": "Pontual"
       },
       "allCourses": "Acesso a todos os cursos",
@@ -692,7 +692,8 @@
       "role": {
         "learner": "Formando",
         "trainer": "Formador",
-        "consultant": "Consultor"
+        "consultant": "Consultor",
+        "manager": "Gestor"
       },
       "pending": "Convite por aceitar",
       "courseCount": "{count, plural, =0 {Sem cursos} one {# curso} other {# cursos}}",
@@ -706,16 +707,16 @@
       "language": "Idioma",
       "languageHelp": "O email do convite e a plataforma aparecem neste idioma. A pessoa pode mudá-lo depois.",
       "roleLabel": "Papel",
-      "roleHelp": "Os formadores têm acesso ao back-office: os globais a tudo, os pontuais só aos cursos que lhes forem dados. Os consultores só reveem os cursos que lhes forem dados e escrevem comentários sobre eles.",
+      "roleHelp": "Os gestores têm acesso a todo o back-office e a todos os cursos. Os formadores só aos cursos que lhes forem dados. Os consultores só reveem os cursos que lhes forem dados e escrevem comentários sobre eles.",
       "scopeLabel": "Acesso de formador",
       "scope": {
-        "global": "Global",
+        "global": "Gestor",
         "assigned": "Pontual"
       },
       "changeScope": "Alterar acesso",
-      "scopeHelp": "Global: todos os cursos, as pessoas, os pedidos e as definições. Pontual: só os cursos que lhe der, e mais nada.",
+      "scopeHelp": "Gestor: todos os cursos, as pessoas, os pedidos e as definições. Pontual: só os cursos que lhe der, e mais nada.",
       "scopeChanged": "Acesso alterado.",
-      "lastGlobalTrainer": "Tem de haver sempre pelo menos um formador global.",
+      "lastGlobalTrainer": "Tem de haver sempre pelo menos um gestor.",
       "givenCoursesHelp": "Um formador pontual só vê e edita os cursos a que tem acesso.",
       "courses": "Cursos",
       "coursesHelp": "Pode também inscrever as pessoas mais tarde.",
@@ -748,7 +749,7 @@
       "changeRole": "Alterar papel",
       "roleChanged": "Papel alterado.",
       "roleSelf": "Não pode retirar a si próprio o papel de formador. Peça a outro formador.",
-      "lastTrainer": "Tem de existir pelo menos um formador global.",
+      "lastTrainer": "Tem de existir pelo menos um gestor.",
       "coursesOf": "Cursos desta pessoa",
       "trainerCourses": "Os formadores têm acesso a todos os cursos. As inscrições abaixo só contam se a pessoa voltar a ser formanda.",
       "saveCourses": "Guardar cursos",

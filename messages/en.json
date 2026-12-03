@@ -413,7 +413,7 @@
       "trainersSaved": "The course's trainers were updated.",
       "noTrainer": "No trainer",
       "taughtBy": "Trainers: {names}",
-      "noneGiven": "You have no courses yet. A global trainer can give you access to the courses you will run.",
+      "noneGiven": "You have no courses yet. A manager can give you access to the courses you will run.",
       "consultants": "Consultants",
       "consultantsHelp": "Who reviews this course. Consultants see all of its content, change nothing, see nothing about learners, and write feedback that shows on the Feedback tab.",
       "consultantsFeedbackLink": "See the feedback",
@@ -654,9 +654,9 @@
     },
     "courseTrainers": {
       "title": "Trainers",
-      "lead": "Global trainers have access to every course. Assigned trainers only to the courses you give them.",
+      "lead": "Managers have access to every course. Assigned trainers only to the courses you give them.",
       "scope": {
-        "global": "Global",
+        "global": "Manager",
         "assigned": "Assigned"
       },
       "allCourses": "Access to every course",
@@ -692,7 +692,8 @@
       "role": {
         "learner": "Learner",
         "trainer": "Trainer",
-        "consultant": "Consultant"
+        "consultant": "Consultant",
+        "manager": "Manager"
       },
       "pending": "Invitation not yet accepted",
       "courseCount": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
@@ -706,16 +707,16 @@
       "language": "Language",
       "languageHelp": "The invitation email and the platform appear in this language. The person can change it later.",
       "roleLabel": "Role",
-      "roleHelp": "Trainers use the back-office: global ones all of it, assigned ones only the courses they are given. Consultants only review the courses they are given, and write feedback on them.",
+      "roleHelp": "Managers run the whole back-office and every course. Trainers only see the courses they are given. Consultants only review the courses they are given, and write feedback on them.",
       "scopeLabel": "Trainer access",
       "scope": {
-        "global": "Global",
+        "global": "Manager",
         "assigned": "Assigned"
       },
       "changeScope": "Change access",
-      "scopeHelp": "Global: every course, the people, the requests and the settings. Assigned: only the courses you give them, nothing else.",
+      "scopeHelp": "Manager: every course, the people, the requests and the settings. Assigned: only the courses you give them, nothing else.",
       "scopeChanged": "Access changed.",
-      "lastGlobalTrainer": "There must always be at least one global trainer.",
+      "lastGlobalTrainer": "There must always be at least one manager.",
       "givenCoursesHelp": "An assigned trainer only sees and edits the courses they have access to.",
       "courses": "Courses",
       "coursesHelp": "You can also enrol people later.",
@@ -748,7 +749,7 @@
       "changeRole": "Change role",
       "roleChanged": "Role changed.",
       "roleSelf": "You cannot take the trainer role away from yourself. Ask another trainer.",
-      "lastTrainer": "There must be at least one global trainer.",
+      "lastTrainer": "There must be at least one manager.",
       "coursesOf": "This person's courses",
       "trainerCourses": "Trainers have access to every course. The enrolments below only count if the person becomes a learner again.",
       "saveCourses": "Save courses",

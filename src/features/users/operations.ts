@@ -39,6 +39,8 @@ export type InviteInput = {
   fullName?: string;
   locale: Locale;
   role: UserRole;
+  /** "global" makes the trainer a manager: every course and the whole back-office. */
+  trainerScope?: "global";
   courseIds: string[];
   /** The edition to join, per course. A course without one here means its default edition. */
   editionIds?: Record<string, string>;
@@ -155,6 +157,15 @@ async function inviteOne(
       : input.role === "consultant" && (existing?.role ?? "learner") === "learner";
   if (promote) {
     const { error } = await trainer.rpc("set_user_role", { target: userId, new_role: input.role });
+    if (error) return { ...result, outcome: "failed" };
+  }
+  // A new trainer only gets the courses given; a manager gets everything. (A manager invited
+  // again stays one: the scope only ever widens here.)
+  if (input.role === "trainer" && input.trainerScope === "global") {
+    const { error } = await trainer.rpc("set_trainer_scope", {
+      target: userId,
+      new_scope: "global",
+    });
     if (error) return { ...result, outcome: "failed" };
   }
 

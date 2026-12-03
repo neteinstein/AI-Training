@@ -156,7 +156,7 @@ export default async function UsersPage({ searchParams }: Props) {
                 {user.id === me.id ? <Chip>{t("users.you")}</Chip> : null}
                 {user.isPending ? <Chip tone="attention">{t("users.pending")}</Chip> : null}
                 <Chip tone={user.role === "trainer" ? "good" : "neutral"}>
-                  {t(`users.role.${user.role}`)}
+                  {t(`users.role.${user.trainerScope === "global" ? "manager" : user.role}`)}
                 </Chip>
               </span>
             </Row>
