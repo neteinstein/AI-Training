@@ -1,12 +1,15 @@
 # Search engines may read the public site; everything behind sign-in is kept out.
 # A static file, so Cloudflare serves it without running the Worker.
+#
+# The login and forgot-password pages are linked from every public page, so they are
+# deliberately NOT disallowed here: Google must be able to fetch them to read their
+# "noindex" tag. A disallowed URL that is linked can still be indexed (without content),
+# which Search Console reports as "Blocked by robots.txt".
 User-Agent: *
 Allow: /
 Disallow: /api/
 Disallow: /*/learn
 Disallow: /*/trainer
 Disallow: /*/auth/
-Disallow: /*/login
-Disallow: /*/forgot-password
 
 Sitemap: https://training.pedrovicente.pt/sitemap.xml

@@ -480,5 +480,15 @@ test.describe("privacy notice and search-engine files", () => {
     expect(robots).toContain("Disallow: /*/trainer");
     expect(robots).toContain("Disallow: /*/learn");
     expect(robots).toContain("Sitemap: ");
+    // Linked from every page, so crawlers must be allowed to read their "noindex" tag.
+    expect(robots).not.toContain("Disallow: /*/login");
+    expect(robots).not.toContain("Disallow: /*/forgot-password");
+  });
+
+  test("the login pages are crawlable but marked noindex", async ({ page }) => {
+    for (const path of ["/pt/login", "/en/login", "/pt/forgot-password"]) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
+    }
   });
 });
