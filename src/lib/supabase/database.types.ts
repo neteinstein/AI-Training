@@ -493,6 +493,7 @@ export type Database = {
       };
       info_requests: {
         Row: {
+          area_id: string | null;
           course_id: string | null;
           created_at: string;
           email: string;
@@ -508,6 +509,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          area_id?: string | null;
           course_id?: string | null;
           created_at?: string;
           email: string;
@@ -522,6 +524,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          area_id?: string | null;
           course_id?: string | null;
           created_at?: string;
           email?: string;
@@ -536,6 +539,13 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "info_requests_area_id_fkey";
+            columns: ["area_id"];
+            isOneToOne: false;
+            referencedRelation: "areas";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "info_requests_course_id_fkey";
             columns: ["course_id"];

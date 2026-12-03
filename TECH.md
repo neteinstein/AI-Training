@@ -199,8 +199,9 @@ under People:
   answer from the trainer looking; a conversation's page shows it as a chat, with a box to
   answer in, "needs no answer" to take it off the list, and deletion. The dashboard lists the
   ones that have waited longest.
-- **Requests** from the public form: mark as contacted, archive, delete, or invite the person
-  with what they wrote (name, address, language, course).
+- **Requests** from the public site: the request form, and "register your interest" on the card
+  of a field that has no course yet, which records that field. Mark as contacted, archive,
+  delete, or invite the person with what they wrote (name, address, language, course).
 - **Competitors**: other courses on the same subjects (provider, hours, delivery (e-learning,
   b-learning or in person), location, format, price, funding, certification, audience, topics,
   next edition, and which subjects each one says it covers), with a tab per sector (health,

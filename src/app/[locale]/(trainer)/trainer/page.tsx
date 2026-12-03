@@ -167,7 +167,7 @@ export default async function TrainerDashboardPage() {
                   <span className="flex min-w-0 flex-col">
                     <span className="font-semibold break-words">{request.name}</span>
                     <span className="text-muted-foreground text-[0.8125rem] break-words">
-                      {request.course?.title ?? request.email}
+                      {request.course?.title ?? request.area?.name ?? request.email}
                     </span>
                   </span>
                   <span className="text-muted-foreground text-[0.8125rem] whitespace-nowrap">

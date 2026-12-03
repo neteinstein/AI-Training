@@ -777,7 +777,8 @@
       "updated": "Pedido atualizado.",
       "deleted": "Pedido eliminado.",
       "deleteTitle": "Eliminar o pedido de {name}?",
-      "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito."
+      "deleteText": "O pedido e os dados que a pessoa enviou são apagados. Não pode ser desfeito.",
+      "area": "Área de interesse"
     },
     "conversations": {
       "title": "Mensagens",
@@ -1034,7 +1035,9 @@
       "courseCount": "{count, plural, =0 {Cursos em breve} one {# curso} other {# cursos}}",
       "missingTitle": "A sua área não está aqui?",
       "missingText": "Pode validar se temos planeado uma futura formação na sua área ou se a formação \"Generalista\" será a mais adequada.",
-      "missingAction": "Contacte-nos."
+      "missingAction": "Contacte-nos.",
+      "comingSoon": "Em breve",
+      "registerInterest": "Manifestar interesse"
     },
     "levels": {
       "title": "{count, plural, =2 {Dois níveis, ao seu ritmo} other {Um nível para cada etapa}}",
@@ -1167,7 +1170,18 @@
     "another": "Enviar outro pedido",
     "tooMany": "Recebemos muitos pedidos neste momento. Tente novamente mais tarde.",
     "failed": "Não foi possível enviar o pedido. Tente novamente dentro de momentos.",
-    "checkFields": "Verifique os campos assinalados."
+    "checkFields": "Verifique os campos assinalados.",
+    "interest": {
+      "title": "{area}: cursos em breve",
+      "lead": "Estamos a preparar formação para esta área. Deixe os seus dados e um formador entrará em contacto consigo.",
+      "formLabel": "Manifestar interesse",
+      "area": "Área de interesse",
+      "messageHelp": "Por exemplo, o que gostaria de aprender ou onde se encontra.",
+      "submit": "Registar interesse",
+      "sentTitle": "Obrigado pelo seu interesse",
+      "sentText": "Um formador entrará em contacto consigo assim que houver novidades sobre formação nesta área.",
+      "close": "Fechar"
+    }
   },
   "Privacy": {
     "title": "Política de privacidade",
@@ -1179,7 +1193,7 @@
       },
       "data": {
         "title": "Que dados recolhemos",
-        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
+        "text": "Quando pede informações: o seu nome, o seu email e, se os indicar, a organização, o curso ou a área de interesse e a mensagem. Quando tem conta: nome, email, idioma preferido, os cursos em que está inscrito, que materiais desses cursos abriu, e quando, e os questionários que entregou, com os resultados. Se escrever aos formadores de um curso, guardamos também as suas mensagens e as respostas. Os formadores veem essa informação, para acompanharem o curso. Não recolhemos dados de navegação para publicidade nem usamos ferramentas de análise de terceiros."
       },
       "purpose": {
         "title": "Para que os usamos",

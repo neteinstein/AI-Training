@@ -376,6 +376,25 @@ describe("information requests", () => {
     ]);
   });
 
+  test("keeps the field of interest only when it exists", async () => {
+    expect(await submitInfoRequest(admin(), { ...request("area"), areaId: catalogue.areaId })).toBe(
+      "stored",
+    );
+    expect(await submitInfoRequest(admin(), { ...request("no-area"), areaId: randomUUID() })).toBe(
+      "stored",
+    );
+
+    const { data } = await admin()
+      .from("info_requests")
+      .select("email, area_id, course_id")
+      .in("email", [`pedido-area-${runId}@example.test`, `pedido-no-area-${runId}@example.test`])
+      .order("email");
+    expect(data).toEqual([
+      { email: `pedido-area-${runId}@example.test`, area_id: catalogue.areaId, course_id: null },
+      { email: `pedido-no-area-${runId}@example.test`, area_id: null, course_id: null },
+    ]);
+  });
+
   test("one address can only send a few requests a day", async () => {
     const input = request("repeat");
     for (let i = 0; i < MAX_REQUESTS_PER_EMAIL_PER_DAY; i += 1) {

@@ -1879,6 +1879,7 @@ CREATE TABLE IF NOT EXISTS "public"."info_requests" (
     "handled_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "area_id" "uuid",
     CONSTRAINT "info_requests_email_check" CHECK ((("char_length"("email") >= 3) AND ("char_length"("email") <= 320))),
     CONSTRAINT "info_requests_locale_check" CHECK (("locale" = ANY (ARRAY['pt'::"text", 'en'::"text"]))),
     CONSTRAINT "info_requests_message_check" CHECK ((("message" IS NULL) OR ("char_length"("message") <= 4000))),
@@ -2233,6 +2234,10 @@ CREATE INDEX "enrollments_edition_idx" ON "public"."enrollments" USING "btree" (
 
 
 
+CREATE INDEX "info_requests_area_idx" ON "public"."info_requests" USING "btree" ("area_id");
+
+
+
 CREATE INDEX "info_requests_course_idx" ON "public"."info_requests" USING "btree" ("course_id");
 
 
@@ -2462,6 +2467,11 @@ ALTER TABLE ONLY "public"."enrollments"
 
 ALTER TABLE ONLY "public"."enrollments"
     ADD CONSTRAINT "enrollments_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."info_requests"
+    ADD CONSTRAINT "info_requests_area_id_fkey" FOREIGN KEY ("area_id") REFERENCES "public"."areas"("id") ON DELETE SET NULL;
 
 
 

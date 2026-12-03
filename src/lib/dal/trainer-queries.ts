@@ -780,6 +780,8 @@ export type TrainerRequest = {
   locale: Locale;
   status: RequestStatus;
   course: { id: string; title: string } | null;
+  /** The field the person is interested in, from a "courses coming soon" card. */
+  area: { id: string; name: string } | null;
   createdAt: string;
   handledAt: string | null;
   /** The account that already exists for this address, if any. */
@@ -794,7 +796,7 @@ export async function fetchTrainerRequests(
 ): Promise<TrainerRequest[]> {
   let query = client
     .from("info_requests")
-    .select("*, courses(id, title_pt, title_en)")
+    .select("*, courses(id, title_pt, title_en), areas(id, name_pt, name_en)")
     .order("created_at", { ascending: false })
     .limit(options.limit ?? 500);
   if (options.status) query = query.eq("status", options.status);
@@ -829,6 +831,7 @@ export async function fetchTrainerRequests(
     course: row.courses
       ? { id: row.courses.id, title: pickLocalized(row.courses, "title", locale) }
       : null,
+    area: row.areas ? { id: row.areas.id, name: pickLocalized(row.areas, "name", locale) } : null,
     createdAt: row.created_at,
     handledAt: row.handled_at,
     account: accounts.get(row.email) ?? null,
