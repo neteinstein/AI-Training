@@ -1765,8 +1765,7 @@ CREATE TABLE IF NOT EXISTS "public"."conversation_messages" (
     "body" "text" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "conversation_messages_body_length" CHECK ((("btrim"("body", ' 	
-
-'::"text") <> ''::"text") AND ("char_length"("body") <= 4000)))
+'::"text") <> ''::"text") AND ("char_length"("body") <= 4000)))
 );
 
 
