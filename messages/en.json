@@ -905,7 +905,24 @@
         "law": "Law",
         "other": "Other"
       },
-      "sectorTab": "{name} ({count})"
+      "sectorTab": "{name} ({count})",
+      "delivery": "Delivery",
+      "deliveries": {
+        "e_learning": "E-learning",
+        "b_learning": "B-learning",
+        "in_person": "In person",
+        "notStated": "Not stated"
+      },
+      "location": "Location",
+      "locationHelp": "Where it is held, as the page says. Write \"Online\" for e-learning.",
+      "updatedAt": "Updated",
+      "name": "Name",
+      "open": "Open",
+      "openNamed": "Open {name}",
+      "tableLabel": "Competitor courses",
+      "details": "Details",
+      "notStated": "—",
+      "notStatedLabel": "Not stated"
     }
   },
   "Nav": {

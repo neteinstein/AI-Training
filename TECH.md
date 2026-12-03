@@ -201,9 +201,12 @@ under People:
   ones that have waited longest.
 - **Requests** from the public form: mark as contacted, archive, delete, or invite the person
   with what they wrote (name, address, language, course).
-- **Competitors**: other courses on the same subjects (provider, hours, format, price,
-  funding, certification, audience, topics, next edition, and which subjects each one says it
-  covers), with a tab per sector (health, education, law); add, edit and delete. Trainers only. The
+- **Competitors**: other courses on the same subjects (provider, hours, delivery (e-learning,
+  b-learning or in person), location, format, price, funding, certification, audience, topics,
+  next edition, and which subjects each one says it covers), with a tab per sector (health,
+  education, law). The list is a table (name, delivery, workload, price, location, certification,
+  last update); "Open" shows everything about one course, with edit and delete. Global trainers
+  only. The
   courses found in Portugal or online in Portuguese (30 November and 2 December 2026) come with
   the migrations.
 - **Backup**: download everything as a ZIP file (see [Backups](#backups)).

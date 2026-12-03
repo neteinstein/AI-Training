@@ -42,6 +42,11 @@ export const competitorSectors = ["health", "education", "law", "other"] as cons
 
 export type CompetitorSector = (typeof competitorSectors)[number];
 
+/** How a course is delivered. "" in a form means "not stated". */
+export const competitorDeliveries = ["e_learning", "b_learning", "in_person"] as const;
+
+export type CompetitorDelivery = (typeof competitorDeliveries)[number];
+
 export const competitorSources = ["page", "notes"] as const;
 
 export type CompetitorSource = (typeof competitorSources)[number];

@@ -3,6 +3,7 @@ import { isIsoDate } from "@/lib/dates";
 import { optionalText, requiredText } from "@/lib/validation/rules";
 import {
   COMPETITOR_TEXT_MAX,
+  competitorDeliveries,
   competitorSectors,
   competitorSources,
   competitorTextFields,
@@ -23,6 +24,8 @@ export const competitorFields = [
   "source",
   "checked_on",
   "hours",
+  "delivery",
+  "location",
   ...competitorTextFields,
   ...coverageFields,
 ] as const;
@@ -68,6 +71,8 @@ export const competitorSchema = z
     source: z.enum(competitorSources, "choose"),
     checked_on: optionalDate,
     hours: optionalHours,
+    delivery: z.enum(["", ...competitorDeliveries], "choose"),
+    location: optionalText(COMPETITOR_TEXT_MAX),
     ...textShape,
     ...coverageShape,
   })
@@ -79,6 +84,8 @@ export const competitorSchema = z
     source: value.source,
     checkedOn: value.checked_on || null,
     hours: value.hours,
+    delivery: value.delivery || null,
+    location: value.location || null,
     text: Object.fromEntries(
       competitorTextFields.map((name) => [name, value[name] || null]),
     ) as Record<CompetitorTextField, string | null>,

@@ -60,10 +60,12 @@ export type Database = {
           covers_patient_communication: string | null;
           covers_workflow: string | null;
           created_at: string;
+          delivery: string | null;
           format: string | null;
           funding: string | null;
           hours: number | null;
           id: string;
+          location: string | null;
           next_edition: string | null;
           price: string | null;
           provider: string;
@@ -90,10 +92,12 @@ export type Database = {
           covers_patient_communication?: string | null;
           covers_workflow?: string | null;
           created_at?: string;
+          delivery?: string | null;
           format?: string | null;
           funding?: string | null;
           hours?: number | null;
           id?: string;
+          location?: string | null;
           next_edition?: string | null;
           price?: string | null;
           provider: string;
@@ -119,10 +123,12 @@ export type Database = {
           covers_patient_communication?: string | null;
           covers_workflow?: string | null;
           created_at?: string;
+          delivery?: string | null;
           format?: string | null;
           funding?: string | null;
           hours?: number | null;
           id?: string;
+          location?: string | null;
           next_edition?: string | null;
           price?: string | null;
           provider?: string;

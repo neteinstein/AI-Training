@@ -42,6 +42,8 @@ const input: CompetitorInput = {
   source: "page",
   checkedOn: "2026-11-30",
   hours: 7.5,
+  delivery: "b_learning",
+  location: "Porto e online",
   text: { ...blankText, price: "199 €", topics: "Prompts · Privacidade" },
   coverage: {
     covers_data_protection: "yes",
@@ -96,6 +98,8 @@ describe("competitors", () => {
     expect(read).toMatchObject({
       provider: input.provider,
       hours: 7.5,
+      delivery: "b_learning",
+      location: "Porto e online",
       source: "page",
       checkedOn: "2026-11-30",
       text: { price: "199 €", topics: "Prompts · Privacidade", format: null },
