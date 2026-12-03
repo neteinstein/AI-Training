@@ -1,10 +1,10 @@
-// The content of a course kept in the repository (content/<course>/course.json and its quiz
-// files), read and checked before anything is written. Used by scripts/import-course.ts and
+// The content of a course kept in the repository (content/<course>/course.json with its quiz
+// files and its pages), read and checked before anything is written. Used by scripts/import-course.ts and
 // by the unit tests, so a mistake in the content fails CI rather than an import.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { moduleSchema } from "@/features/materials/schemas";
+import { materialSchemas, moduleSchema } from "@/features/materials/schemas";
 import { TITLE_MAX } from "@/features/materials/constants";
 import { quizSchema } from "@/features/quizzes/schemas";
 import type { EditableQuestion } from "@/lib/dal/quiz-queries";
@@ -31,7 +31,23 @@ type QuizMaterial = {
   /** Path of the quiz file, relative to course.json. */
   quiz: string;
 };
-export type ContentMaterial = FileMaterial | QuizMaterial;
+type PageMaterial = {
+  id: string;
+  kind: "page";
+  title: Bilingual;
+  description: Bilingual;
+  /** Paths of the Markdown file of each language, relative to course.json. */
+  page: Bilingual;
+};
+type LinkMaterial = {
+  id: string;
+  kind: "link";
+  title: Bilingual;
+  description: Bilingual;
+  /** The address in each language. One language may be left out: the other serves both. */
+  url: { pt?: string; en?: string };
+};
+export type ContentMaterial = FileMaterial | QuizMaterial | PageMaterial | LinkMaterial;
 
 export type ContentModule = {
   id: string;
@@ -64,6 +80,16 @@ export function readQuiz(contentDir: string, material: QuizMaterial): QuizFile {
   return JSON.parse(readFileSync(join(contentDir, material.quiz), "utf8")) as QuizFile;
 }
 
+/**
+ * A page's Markdown in both languages, as the back-office stores it: line ends as "\n" and
+ * no space at the end.
+ */
+export function readPage(contentDir: string, material: PageMaterial): Bilingual {
+  const read = (path: string) =>
+    readFileSync(join(contentDir, path), "utf8").replace(/\r\n?/g, "\n").trimEnd();
+  return { pt: read(material.page.pt), en: read(material.page.en) };
+}
+
 /** The quiz as save_quiz takes it: options carry `correct`, the key is derived from them. */
 export function quizQuestions(quiz: QuizFile): EditableQuestion[] {
   return quiz.questions.map(({ prompt, explanation, options }) => ({
@@ -75,8 +101,8 @@ export function quizQuestions(quiz: QuizFile): EditableQuestion[] {
 
 /**
  * The problems of the content itself, without the source files: every text in both
- * languages and within the forms' limits, ids unique, each module ending with its quiz, and
- * each quiz one the quiz editor would accept.
+ * languages and within the forms' limits, ids unique, each module ending with its quiz, each
+ * quiz one the quiz editor would accept, and each page and link one its form would accept.
  */
 export function contentProblems(contentDir: string, content: CourseContent): string[] {
   const problems: string[] = [];
@@ -118,6 +144,28 @@ export function contentProblems(contentDir: string, content: CourseContent): str
         for (const name of Object.values(material.files)) {
           if (name && !uploadMimeType(name)) problems.push(`${at}: ${name} is not an allowed type`);
         }
+      } else if (material.kind === "page") {
+        let body: Bilingual;
+        try {
+          body = readPage(contentDir, material);
+        } catch {
+          problems.push(`${at}: a page file is missing`);
+          return;
+        }
+        both(body, Infinity, `${at} page`);
+        for (const language of ["pt", "en"] as const) {
+          if (!body[language].includes(content.copyright)) {
+            problems.push(`${at}: ${language} page without the copyright line`);
+          }
+        }
+        if (!acceptedByForm("page", material, { body_pt: body.pt, body_en: body.en })) {
+          problems.push(`${at}: not accepted by the page form`);
+        }
+      } else if (material.kind === "link") {
+        const url = { url_pt: material.url.pt ?? "", url_en: material.url.en ?? "" };
+        if (!acceptedByForm("link", material, url)) {
+          problems.push(`${at}: not accepted by the link form`);
+        }
       } else {
         const quiz = readQuiz(contentDir, material);
         if (!quiz.copyright?.includes(content.copyright)) {
@@ -146,6 +194,24 @@ export function contentProblems(contentDir: string, content: CourseContent): str
   });
 
   return problems;
+}
+
+/** Whether the back-office form of that kind would take the material as it is written here. */
+function acceptedByForm(
+  kind: "page" | "link",
+  material: PageMaterial | LinkMaterial,
+  payload: Record<string, string>,
+): boolean {
+  return materialSchemas[kind].safeParse({
+    title_pt: material.title.pt,
+    title_en: material.title.en,
+    description_pt: material.description.pt,
+    description_en: material.description.en,
+    edition_id: "",
+    is_published: false,
+    trainer_only: false,
+    ...payload,
+  }).success;
 }
 
 export type SourceFile = {
