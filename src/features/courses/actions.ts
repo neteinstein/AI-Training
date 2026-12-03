@@ -13,6 +13,7 @@ import {
   createCourse,
   deleteCourse,
   moveCourse,
+  setCourseConsultants,
   setCourseStatus,
   setCourseTrainers,
   updateCourse,
@@ -87,6 +88,22 @@ export async function saveCourseTrainers(
   );
   refresh();
   return done ? succeeded(t("courses.trainersSaved")) : failed(t("common.failed"));
+}
+
+/** Makes a course's consultants exactly the ones ticked. */
+export async function saveCourseConsultants(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const { user, supabase, t } = await trainerAction(formData, { global: true });
+  const done = await setCourseConsultants(
+    supabase,
+    text(formData, "course_id"),
+    textList(formData, "consultant_ids"),
+    user.id,
+  );
+  refresh();
+  return done ? succeeded(t("courses.consultantsSaved")) : failed(t("common.failed"));
 }
 
 export async function changeCourseStatus(

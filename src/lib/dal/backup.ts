@@ -37,6 +37,9 @@ const PEOPLE_TABLES = [
   // What learners asked the trainers of their courses, then every message, answers included.
   { name: "conversations", order: ["created_at", "id"] },
   { name: "conversation_messages", order: ["created_at", "id"] },
+  // Who reviews each course, and what they wrote about its content.
+  { name: "course_consultants", order: ["course_id", "user_id"] },
+  { name: "course_feedback", order: ["created_at", "id"] },
 ] as const;
 
 export type BackupTable =

@@ -130,6 +130,7 @@ export default async function CourseLearnersPage({ params }: Props) {
         </span>
         <span className="flex flex-wrap items-center gap-2">
           {person.role === "trainer" ? <Chip tone="good">{t("learners.trainer")}</Chip> : null}
+          {person.role === "consultant" ? <Chip>{t("learners.consultant")}</Chip> : null}
           {person.isPending ? <Chip tone="attention">{t("learners.pending")}</Chip> : null}
         </span>
         {/* How far they are, and the way to what they opened. Nothing to count: no link. */}

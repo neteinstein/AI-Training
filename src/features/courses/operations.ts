@@ -234,3 +234,48 @@ export async function setCourseTrainers(
   }
   return true;
 }
+
+/**
+ * Makes a course's consultants exactly the people given: adds the missing, removes the others.
+ * Only consultants can be given a course to review, so anyone else in the list is left out.
+ * True when it was done; false for a course that does not exist, and for a caller who may not
+ * (Row Level Security leaves that to a global trainer).
+ */
+export async function setCourseConsultants(
+  client: Client,
+  courseId: string,
+  userIds: string[],
+  givenBy: string,
+): Promise<boolean> {
+  if (!isUuid(courseId)) return false;
+  const ids = new Set(userIds.filter(isUuid));
+
+  const [course, consultants, current] = await Promise.all([
+    client.from("courses").select("id").eq("id", courseId).maybeSingle(),
+    client.from("profiles").select("id").eq("role", "consultant"),
+    client.from("course_consultants").select("user_id").eq("course_id", courseId),
+  ]);
+  if (course.error || consultants.error || current.error || !course.data) return false;
+  const wanted = new Set(consultants.data.map((row) => row.id).filter((id) => ids.has(id)));
+  const existing = new Set(current.data.map((row) => row.user_id));
+
+  const toAdd = [...wanted].filter((id) => !existing.has(id));
+  const toRemove = [...existing].filter((id) => !wanted.has(id));
+
+  if (toAdd.length > 0) {
+    const { error } = await client.from("course_consultants").upsert(
+      toAdd.map((user_id) => ({ course_id: courseId, user_id, created_by: givenBy })),
+      { onConflict: "course_id,user_id", ignoreDuplicates: true },
+    );
+    if (error) return false;
+  }
+  if (toRemove.length > 0) {
+    const { error } = await client
+      .from("course_consultants")
+      .delete()
+      .eq("course_id", courseId)
+      .in("user_id", toRemove);
+    if (error) return false;
+  }
+  return true;
+}

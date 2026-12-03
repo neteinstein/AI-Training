@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/database.types";
 import {
   DEMO_PASSWORD,
+  demoConsulting,
   demoConversations,
   demoCourses,
   demoMaterials,
@@ -68,6 +69,12 @@ async function main() {
         .update({ role: "trainer", trainer_scope: "global" })
         .eq("id", user.id);
       if (error) fail(`Promoting ${user.email}`, error.message);
+    } else if (user.role === "consultant") {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ role: "consultant" })
+        .eq("id", user.id);
+      if (error) fail(`Making ${user.email} a consultant`, error.message);
     }
 
     if (user.courseIds.length > 0) {
@@ -98,6 +105,17 @@ async function main() {
     { onConflict: "course_id,user_id", ignoreDuplicates: true },
   );
   if (teaching.error) fail("Choosing the trainers of the courses", teaching.error.message);
+
+  // What the demo consultant reviews.
+  const consulting = await supabase.from("course_consultants").upsert(
+    demoConsulting.map((course_id) => ({
+      course_id,
+      user_id: demoUsers.consultant.id,
+      created_by: demoUsers.trainer.id,
+    })),
+    { onConflict: "course_id,user_id", ignoreDuplicates: true },
+  );
+  if (consulting.error) fail("Choosing the consultants of the courses", consulting.error.message);
 
   // Two conversations between a learner and the trainer. Written straight into the tables, to
   // give each message its own day. Left alone once a learner and a course have one, so that
@@ -179,7 +197,7 @@ async function main() {
 
   console.log("Demo data ready. Sign in with any of these (password: %s):", DEMO_PASSWORD);
   for (const user of users) {
-    console.log("  %s  %s", user.role.padEnd(8), user.email);
+    console.log("  %s  %s", user.role.padEnd(10), user.email);
   }
 }
 

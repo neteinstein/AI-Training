@@ -88,15 +88,24 @@ describe("database structure", () => {
       from information_schema.role_table_grants
       where table_schema = 'public'
         and grantee = 'authenticated'
-        and table_name in ('conversations', 'conversation_messages', 'course_trainers')
+        and table_name in (
+          'conversations', 'conversation_messages', 'course_trainers', 'course_consultants',
+          'course_feedback'
+        )
       order by 1
     `;
     // Read, and for trainers (by row level security) delete a whole conversation. Who teaches
-    // a course is added or removed, never changed.
+    // or reviews a course is added or removed, never changed. Feedback is written and resolved
+    // by functions; its author or the course's trainers delete it.
     expect(privileges.map((row) => row.grant)).toEqual([
       "conversation_messages:SELECT",
       "conversations:DELETE",
       "conversations:SELECT",
+      "course_consultants:DELETE",
+      "course_consultants:INSERT",
+      "course_consultants:SELECT",
+      "course_feedback:DELETE",
+      "course_feedback:SELECT",
       "course_trainers:DELETE",
       "course_trainers:INSERT",
       "course_trainers:SELECT",
@@ -109,7 +118,10 @@ describe("database structure", () => {
       join pg_class c on c.oid = t.tgrelid
       join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public'
-        and c.relname in ('conversations', 'conversation_messages', 'course_trainers')
+        and c.relname in (
+          'conversations', 'conversation_messages', 'course_trainers', 'course_consultants',
+          'course_feedback'
+        )
         and not t.tgisinternal
     `;
     expect(triggers.map((row) => row.name)).toEqual([]);

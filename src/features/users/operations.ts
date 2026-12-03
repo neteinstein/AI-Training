@@ -85,7 +85,7 @@ async function inviteOne(
 
   const { data: existing, error: lookupError } = await trainer
     .from("profiles")
-    .select("id, email_confirmed_at")
+    .select("id, email_confirmed_at, role")
     .eq("email", email)
     .maybeSingle();
   if (lookupError) return failed;
@@ -147,8 +147,14 @@ async function inviteOne(
     result = { email, outcome, emailSent, link };
   }
 
-  if (input.role === "trainer") {
-    const { error } = await trainer.rpc("set_user_role", { target: userId, new_role: "trainer" });
+  // An invitation gives a role, and never takes one away: a trainer invited as a consultant
+  // (or as a learner) stays a trainer, and is given the courses named.
+  const promote =
+    input.role === "trainer"
+      ? existing?.role !== "trainer"
+      : input.role === "consultant" && (existing?.role ?? "learner") === "learner";
+  if (promote) {
+    const { error } = await trainer.rpc("set_user_role", { target: userId, new_role: input.role });
     if (error) return { ...result, outcome: "failed" };
   }
 
@@ -276,8 +282,8 @@ export async function removeUser(
 export type RoleResult = "ok" | "self" | "last_trainer" | "not_found" | "failed";
 
 /**
- * Makes someone a trainer or a learner. A trainer cannot demote themselves (another trainer
- * has to do it), and the database refuses to demote the last trainer.
+ * Makes someone a learner, a trainer or a consultant. A trainer cannot demote themselves
+ * (another trainer has to do it), and the database refuses to demote the last trainer.
  */
 export async function setUserRole(
   trainer: Client,

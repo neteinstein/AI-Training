@@ -6,9 +6,11 @@ import { AreaChip } from "@/components/catalog/area-chip";
 import { LevelGlyph } from "@/components/catalog/level-glyph";
 import { StatusControl } from "@/features/courses/status-control";
 import { Link } from "@/i18n/navigation";
+import { countOpenFeedback } from "@/lib/dal/feedback-queries";
 import { requireTrainer } from "@/lib/dal/session";
 import { getTrainerAreas, getTrainerCourse, getTrainerLevels } from "@/lib/dal/trainer";
 import { routes } from "@/lib/routes";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PageFrame, TabLinks, type Crumb } from "./page-frame";
 
 const barLink =
@@ -28,7 +30,7 @@ export async function CourseFrame({
   children,
 }: {
   courseId: string;
-  tab: "details" | "content" | "editions" | "learners";
+  tab: "details" | "content" | "editions" | "learners" | "feedback";
   /** Steps after the course in the breadcrumb, e.g. the module being edited. */
   trail?: Crumb[];
   narrow?: boolean;
@@ -40,11 +42,13 @@ export async function CourseFrame({
 }) {
   const locale = await getLocale();
   await requireTrainer(locale);
-  const [course, areas, levels, t] = await Promise.all([
+  const [course, areas, levels, t, openFeedback] = await Promise.all([
     getTrainerCourse(courseId),
     getTrainerAreas(),
     getTrainerLevels(),
     getTranslations("Trainer"),
+    // What the course's consultants wrote that nobody has dealt with yet.
+    createSupabaseServerClient().then((client) => countOpenFeedback(client, courseId)),
   ]);
   if (!course) notFound();
 
@@ -56,6 +60,7 @@ export async function CourseFrame({
     content: routes.trainerCourseContent(course.id),
     editions: routes.trainerCourseEditions(course.id),
     learners: routes.trainerCourseLearners(course.id),
+    feedback: routes.trainerCourseFeedback(course.id),
   };
 
   return (
@@ -113,6 +118,14 @@ export async function CourseFrame({
               href: tabHref.learners,
               label: t("courses.tabs.learners", { count: course.learnerCount }),
               current: tab === "learners",
+            },
+            {
+              href: tabHref.feedback,
+              label:
+                openFeedback > 0
+                  ? t("courses.tabs.feedbackOpen", { count: openFeedback })
+                  : t("courses.tabs.feedback"),
+              current: tab === "feedback",
             },
           ]}
         />

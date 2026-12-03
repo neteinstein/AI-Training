@@ -11,13 +11,16 @@ import { materialMeta } from "@/components/materials/meta";
 import { PdfViewer } from "@/components/materials/pdf-viewer-loader";
 import { buttonClass } from "@/components/ui/button";
 import { htmlLang } from "@/config/site";
+import { FeedbackPanel } from "@/features/feedback/feedback-panel";
 import { QuizForm } from "@/features/quizzes/quiz-form";
 import { FILE_LINK_SECONDS, signedFileUrl } from "@/lib/dal/files";
 import {
   fetchMaterialFile,
   fetchMaterialPage,
+  isPreviewer,
   recordMaterialOpen,
 } from "@/lib/dal/learner-queries";
+import { fetchMyFeedback } from "@/lib/dal/feedback-queries";
 import { fetchMyQuizStanding, fetchQuiz } from "@/lib/dal/quiz-queries";
 import { requireUser } from "@/lib/dal/session";
 import type { MaterialItem } from "@/lib/dal/types";
@@ -26,7 +29,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Props = PageProps<"/[locale]/learn/courses/[slug]/materials/[materialId]">;
 
-/** `asked` is the page's query: a trainer may name the edition whose view they want. */
+/** `asked` is the page's query: a trainer or consultant may name the edition whose view they want. */
 async function loadMaterial(params: Props["params"], asked?: Props["searchParams"]) {
   const { slug, materialId } = await params;
   const locale = await getLocale();
@@ -51,13 +54,16 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
   const t = await getTranslations("Learn");
   const tm = await getTranslations("Materials");
   const { course, module, material, previous, next } = page;
-  // A trainer's links keep the edition being previewed; a learner's never name one.
-  const previewEdition = user.role === "trainer" ? page.edition?.id : undefined;
+  // A trainer or consultant looks at the material; a consultant also writes feedback on it.
+  const previewing = isPreviewer(user);
+  const isConsultant = user.role === "consultant";
+  // A previewer's links keep the edition being previewed; a learner's never name one.
+  const previewEdition = previewing ? page.edition?.id : undefined;
 
   // Opening this page is what counts as having opened the material. It is noted here, where
   // the page is drawn, and not where it is only described: the title of a page is worked out
   // on its own, and links that are merely in view never draw the page they lead to.
-  if (user.role !== "trainer") await recordMaterialOpen(supabase, material.id);
+  if (!previewing) await recordMaterialOpen(supabase, material.id);
 
   const meta = materialMeta(
     material,
@@ -86,14 +92,18 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
   const openHref = routes.materialDownload(material.id, locale, true);
 
   // A quiz: its questions, without what is right (that only comes back with a graded attempt),
-  // and how this person has done so far. A trainer only tries it out, so has no results.
+  // and how this person has done so far. A trainer or consultant only tries it out, so has no
+  // results.
   const isQuiz = material.kind === "quiz";
   const [questions, standing] = isQuiz
     ? await Promise.all([
         fetchQuiz(supabase, material.id, locale),
-        user.role === "trainer" ? null : fetchMyQuizStanding(supabase, user.id, material.id),
+        previewing ? null : fetchMyQuizStanding(supabase, user.id, material.id),
       ])
     : [[], null];
+  const feedback = isConsultant
+    ? await fetchMyFeedback(supabase, user.id, course.id, locale, material.id)
+    : [];
   // Written out here, on the server: the browser is handed the finished text.
   const best = standing
     ? (await getFormatter()).number(standing.best, { style: "percent", maximumFractionDigits: 0 })
@@ -132,14 +142,15 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
             </p>
           )}
           {material.trainerOnly ? (
-            // Only a trainer ever reaches this page for such a material: make sure they know.
+            // Only a trainer or consultant ever reaches this page for such a material: make sure
+            // they know.
             <p className="border-trainer-border bg-trainer-tint text-foreground mt-1 flex items-start gap-2.5 rounded-xl border-2 border-l-[6px] px-4 py-3 text-[0.9375rem]">
               <LockKeyhole aria-hidden="true" className="text-trainer mt-0.5 size-5 flex-none" />
               <span>
                 <strong className="text-trainer block font-semibold tracking-wide uppercase">
                   {t("trainerOnly")}
                 </strong>
-                {t("trainerOnlyNote")}
+                {isConsultant ? t("trainerOnlyNoteConsultant") : t("trainerOnlyNote")}
               </span>
             </p>
           ) : null}
@@ -210,9 +221,9 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
 
         {isQuiz ? (
           <div className="flex flex-col gap-4">
-            {user.role === "trainer" ? (
+            {previewing ? (
               <p className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[0.9375rem]">
-                {tm("quiz.trial")}
+                {tm(isConsultant ? "quiz.trialConsultant" : "quiz.trial")}
               </p>
             ) : null}
             {standing ? (
@@ -248,6 +259,15 @@ export default async function LearnMaterialPage({ params, searchParams }: Props)
               {tm("unavailable")}
             </p>
           )
+        ) : null}
+
+        {isConsultant ? (
+          <FeedbackPanel
+            courseId={course.id}
+            slug={slug}
+            materialId={material.id}
+            items={feedback}
+          />
         ) : null}
 
         <MaterialNav slug={slug} previous={previous} next={next} previewEdition={previewEdition} />

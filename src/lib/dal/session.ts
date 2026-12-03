@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import type { Locale } from "@/config/site";
 import { redirect } from "@/i18n/navigation";
+import type { UserRole } from "@/lib/dal/types";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -10,7 +11,8 @@ export type CurrentUser = {
   id: string;
   email: string;
   fullName: string;
-  role: "learner" | "trainer";
+  /** A consultant reads the courses given to them, as a trainer would, and only writes feedback. */
+  role: UserRole;
   /** For a trainer: "global" runs the whole back-office, "assigned" only the courses given. */
   trainerScope: "global" | "assigned" | null;
   locale: Locale;

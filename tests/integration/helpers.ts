@@ -60,7 +60,7 @@ export async function ensureKeeperTrainer(): Promise<void> {
 }
 
 export async function createUser(
-  role: "learner" | "trainer",
+  role: "learner" | "trainer" | "consultant",
   label: string,
   metadata: Record<string, unknown> = {},
   scope: "global" | "assigned" = "global",
@@ -81,6 +81,12 @@ export async function createUser(
       .update({ role: "trainer", trainer_scope: scope })
       .eq("id", data.user.id);
     if (roleError) throw new Error(`Promoting ${label} failed: ${roleError.message}`);
+  } else if (role === "consultant") {
+    const { error: roleError } = await service
+      .from("profiles")
+      .update({ role: "consultant" })
+      .eq("id", data.user.id);
+    if (roleError) throw new Error(`Making ${label} a consultant failed: ${roleError.message}`);
   }
 
   const client = visitor();

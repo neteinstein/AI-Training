@@ -95,7 +95,19 @@ export const demoUsers = {
     role: "learner",
     courseIds: [demoCourses.clinical.id] as string[],
   },
+  /** Reviews the courses in `demoConsulting`, and writes feedback on them. */
+  consultant: {
+    id: "f1000000-0000-4000-8000-000000000004",
+    email: "consultor@example.test",
+    fullName: "Consultora Demo",
+    locale: "pt",
+    role: "consultant",
+    courseIds: [] as string[],
+  },
 } as const;
+
+/** What the demo consultant reviews. */
+export const demoConsulting: string[] = [demoCourses.classroom.id];
 
 /**
  * Who teaches what: the demo trainer has four of the six courses. Nobody teaches the other

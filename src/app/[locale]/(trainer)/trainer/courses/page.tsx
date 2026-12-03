@@ -10,6 +10,7 @@ import { buttonClass } from "@/components/ui/button";
 import { reorderCourse } from "@/features/courses/actions";
 import { Link } from "@/i18n/navigation";
 import { isGlobalTrainer, requireTrainer } from "@/lib/dal/session";
+import { fetchOpenFeedbackCounts } from "@/lib/dal/feedback-queries";
 import { fetchTrainerCourses } from "@/lib/dal/trainer-queries";
 import { routes } from "@/lib/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -26,7 +27,12 @@ export default async function CoursesPage() {
   const global = isGlobalTrainer(user);
   const t = await getTranslations("Trainer");
   const format = await getFormatter();
-  const courses = await fetchTrainerCourses(await createSupabaseServerClient(), user, locale);
+  const supabase = await createSupabaseServerClient();
+  const [courses, openFeedback] = await Promise.all([
+    fetchTrainerCourses(supabase, user, locale),
+    // What consultants wrote that nobody has dealt with yet, per course.
+    fetchOpenFeedbackCounts(supabase),
+  ]);
 
   const newCourse = (label: string) => (
     <Link href={routes.trainerCourseNew} className={buttonClass({ size: "sm" })}>
@@ -74,6 +80,16 @@ export default async function CoursesPage() {
                 </span>
               </span>
               <span className="flex flex-wrap items-center gap-2">
+                {openFeedback.get(course.id) ? (
+                  <Link
+                    href={routes.trainerCourseFeedback(course.id)}
+                    className="rounded-full no-underline"
+                  >
+                    <Chip tone="attention">
+                      {t("courses.openFeedback", { count: openFeedback.get(course.id) ?? 0 })}
+                    </Chip>
+                  </Link>
+                ) : null}
                 {course.gaps.map((gap) => (
                   <Chip key={gap} tone="attention">
                     {t("common.missing", { language: gap.toUpperCase() })}

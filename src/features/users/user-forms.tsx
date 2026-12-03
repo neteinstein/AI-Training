@@ -88,7 +88,10 @@ export function UserDetailsForm({
   );
 }
 
-/** Learner or trainer. Like a course's status, nothing changes until the button is pressed. */
+/**
+ * Learner, trainer or consultant. Like a course's status, nothing changes until the button is
+ * pressed.
+ */
 export function RoleForm({ userId, role }: { userId: string; role: UserRole }) {
   const t = useTranslations("Trainer.users");
   const id = useId();
@@ -115,6 +118,7 @@ export function RoleForm({ userId, role }: { userId: string; role: UserRole }) {
         >
           <option value="learner">{t("role.learner")}</option>
           <option value="trainer">{t("role.trainer")}</option>
+          <option value="consultant">{t("role.consultant")}</option>
         </select>
         <button
           type="submit"

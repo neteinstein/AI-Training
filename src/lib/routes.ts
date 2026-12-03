@@ -78,6 +78,9 @@ export const routes = {
   trainerEdition: (courseId: string, editionId: string) =>
     `/trainer/courses/${courseId}/editions/${editionId}`,
   trainerCourseLearners: (courseId: string) => `/trainer/courses/${courseId}/learners`,
+  /** What the course's consultants wrote about its content. `show: "all"` also lists what was dealt with. */
+  trainerCourseFeedback: (courseId: string, show?: "all") =>
+    `/trainer/courses/${courseId}/feedback${show ? `?show=${show}` : ""}`,
   /** What one learner of the course has opened. */
   trainerLearnerProgress: (courseId: string, userId: string) =>
     `/trainer/courses/${courseId}/learners/${userId}`,
@@ -128,7 +131,10 @@ export const routes = {
   backupDownload: "/api/trainer/backup",
 } as const;
 
-/** Where a signed-in user lands, by role. */
-export function homeForRole(role: "learner" | "trainer"): string {
+/**
+ * Where a signed-in user lands, by role. A consultant looks at their courses where learners do,
+ * as a trainer does in trainee mode.
+ */
+export function homeForRole(role: "learner" | "trainer" | "consultant"): string {
   return role === "trainer" ? routes.trainer : routes.learn;
 }
