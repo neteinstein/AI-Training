@@ -20,7 +20,7 @@ export function splitEmails(raw: string): string[] {
 
 const address = z.email();
 
-export const roleSchema = z.enum(["learner", "trainer"], "choose");
+export const roleSchema = z.enum(["learner", "trainer", "consultant"], "choose");
 export const trainerScopeSchema = z.enum(["global", "assigned"], "choose");
 
 /** Everything the invitation form sends, except who is inviting. */

@@ -651,6 +651,33 @@ export async function fetchTrainerOptions(
     .sort(byName);
 }
 
+/** A consultant to choose from, saying whether they consult the course in question. */
+export type ConsultantOption = Person & { consults: boolean };
+
+/**
+ * Every consultant, by name, each saying whether they were given the course to review. Only a
+ * global trainer reads who consults every course, so this is for their eyes.
+ */
+export async function fetchConsultantOptions(
+  client: Client,
+  courseId: string,
+): Promise<ConsultantOption[]> {
+  if (!isUuid(courseId)) return [];
+  const [consultants, consulting] = await Promise.all([
+    client
+      .from("profiles")
+      .select("id, email, full_name, email_confirmed_at")
+      .eq("role", "consultant"),
+    client.from("course_consultants").select("user_id").eq("course_id", courseId),
+  ]);
+  check("profiles", consultants.error);
+  check("course consultants", consulting.error);
+  const given = new Set((consulting.data ?? []).map((row) => row.user_id));
+  return (consultants.data ?? [])
+    .map((row) => ({ ...toPerson(row), consults: given.has(row.id) }))
+    .sort(byName);
+}
+
 /** Learners who could be added to a course: everyone with an account who is not in it yet. */
 export type CourseTrainer = Person & {
   scope: "global" | "assigned";
@@ -710,22 +737,27 @@ export type TrainerUserRow = Person & {
   /** For a trainer: every course ("global"), or only those given ("assigned"). */
   trainerScope: "global" | "assigned" | null;
   locale: Locale;
+  /** The courses a learner is in, or a consultant was given to review. */
   courseCount: number;
   createdAt: string;
 };
 
-type ProfileWithCount = ProfileRow & { enrollments: { count: number }[] };
+type ProfileWithCount = ProfileRow & {
+  enrollments: { count: number }[];
+  course_consultants: { count: number }[];
+};
 
 const toUserRow = (row: ProfileWithCount): TrainerUserRow => ({
   ...toPerson(row),
   role: row.role,
   trainerScope: row.role === "trainer" ? row.trainer_scope : null,
   locale: toLocale(row.locale),
-  courseCount: countOf(row.enrollments),
+  courseCount: countOf(row.role === "consultant" ? row.course_consultants : row.enrollments),
   createdAt: row.created_at,
 });
 
-const PROFILE_WITH_COUNT = "*, enrollments!enrollments_user_id_fkey(count)" as const;
+const PROFILE_WITH_COUNT =
+  "*, enrollments!enrollments_user_id_fkey(count), course_consultants!course_consultants_user_id_fkey(count)" as const;
 
 /** Everyone with an account or a pending invitation, newest first. */
 export async function fetchTrainerUsers(client: Client): Promise<TrainerUserRow[]> {
@@ -744,18 +776,22 @@ export type TrainerUser = TrainerUserRow & {
   editionByCourse: Record<string, string>;
   /** For a trainer: the courses a global trainer has given them. */
   givenCourseIds: string[];
+  /** For a consultant: the courses a global trainer has given them to review. */
+  consultedCourseIds: string[];
 };
 
 export async function fetchTrainerUser(client: Client, id: string): Promise<TrainerUser | null> {
   if (!isUuid(id)) return null;
-  const [profile, enrollments, given] = await Promise.all([
+  const [profile, enrollments, given, consulted] = await Promise.all([
     client.from("profiles").select(PROFILE_WITH_COUNT).eq("id", id).maybeSingle(),
     client.from("enrollments").select("course_id, edition_id").eq("user_id", id),
     client.from("course_trainers").select("course_id").eq("user_id", id),
+    client.from("course_consultants").select("course_id").eq("user_id", id),
   ]);
   check("profile", profile.error);
   check("enrollments", enrollments.error);
   check("course_trainers", given.error);
+  check("course_consultants", consulted.error);
   if (!profile.data) return null;
   const rows = enrollments.data ?? [];
   return {
@@ -763,6 +799,7 @@ export async function fetchTrainerUser(client: Client, id: string): Promise<Trai
     courseIds: rows.map((row) => row.course_id),
     editionByCourse: Object.fromEntries(rows.map((row) => [row.course_id, row.edition_id])),
     givenCourseIds: (given.data ?? []).map((row) => row.course_id),
+    consultedCourseIds: (consulted.data ?? []).map((row) => row.course_id),
   };
 }
 

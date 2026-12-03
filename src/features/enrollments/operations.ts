@@ -198,3 +198,32 @@ export async function setCourseTrainer(
     .eq("user_id", userId);
   return !error;
 }
+
+/**
+ * Gives a consultant a course to review, or takes it away. Only a global trainer may (Row Level
+ * Security). A row only counts while its person is a consultant.
+ */
+export async function setCourseConsultant(
+  client: Client,
+  courseId: string,
+  userId: string,
+  give: boolean,
+  givenBy: string,
+): Promise<boolean> {
+  if (!isUuid(courseId) || !isUuid(userId)) return false;
+  if (give) {
+    const { error } = await client
+      .from("course_consultants")
+      .upsert(
+        { course_id: courseId, user_id: userId, created_by: givenBy },
+        { onConflict: "course_id,user_id", ignoreDuplicates: true },
+      );
+    return !error;
+  }
+  const { error } = await client
+    .from("course_consultants")
+    .delete()
+    .eq("course_id", courseId)
+    .eq("user_id", userId);
+  return !error;
+}

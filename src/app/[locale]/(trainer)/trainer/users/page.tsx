@@ -20,13 +20,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-const shows = ["all", "learners", "trainers", "pending"] as const;
+const shows = ["all", "learners", "trainers", "consultants", "pending"] as const;
 type Show = (typeof shows)[number];
 
 const keeps: Record<Show, (user: TrainerUserRow) => boolean> = {
   all: () => true,
   learners: (user) => user.role === "learner",
   trainers: (user) => user.role === "trainer",
+  consultants: (user) => user.role === "consultant",
   pending: (user) => user.isPending,
 };
 
@@ -53,6 +54,7 @@ export default async function UsersPage({ searchParams }: Props) {
     all: t("users.showAll"),
     learners: t("users.showLearners"),
     trainers: t("users.showTrainers"),
+    consultants: t("users.showConsultants"),
     pending: t("users.showPending"),
   };
 
@@ -146,7 +148,9 @@ export default async function UsersPage({ searchParams }: Props) {
               <span className="text-muted-foreground text-[0.8125rem]">
                 {user.role === "trainer"
                   ? t("users.allCourses")
-                  : t("users.courseCount", { count: user.courseCount })}
+                  : user.role === "consultant"
+                    ? t("users.reviewCount", { count: user.courseCount })
+                    : t("users.courseCount", { count: user.courseCount })}
               </span>
               <span className="flex flex-wrap items-center gap-2 pr-3">
                 {user.id === me.id ? <Chip>{t("users.you")}</Chip> : null}

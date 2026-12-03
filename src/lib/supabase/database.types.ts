@@ -232,6 +232,113 @@ export type Database = {
           },
         ];
       };
+      course_consultants: {
+        Row: {
+          course_id: string;
+          created_at: string;
+          created_by: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          user_id: string;
+        };
+        Update: {
+          course_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "course_consultants_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_consultants_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_consultants_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      course_feedback: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          course_id: string;
+          created_at: string;
+          id: string;
+          material_id: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          course_id: string;
+          created_at?: string;
+          id?: string;
+          material_id?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          course_id?: string;
+          created_at?: string;
+          id?: string;
+          material_id?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "course_feedback_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_feedback_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_feedback_material_id_fkey";
+            columns: ["material_id"];
+            isOneToOne: false;
+            referencedRelation: "materials";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "course_feedback_resolved_by_fkey";
+            columns: ["resolved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       course_trainers: {
         Row: {
           course_id: string;
@@ -1110,6 +1217,10 @@ export type Database = {
           opened_at: string;
         }[];
       };
+      leave_course_feedback: {
+        Args: { message: string; target_course_id: string; target_material_id?: string };
+        Returns: string;
+      };
       mark_conversation_answered: { Args: { target_conversation_id: string }; Returns: boolean };
       mark_conversation_read: { Args: { target_conversation_id: string }; Returns: boolean };
       record_material_open: { Args: { target_material_id: string }; Returns: boolean };
@@ -1123,6 +1234,10 @@ export type Database = {
       reorder_modules: {
         Args: { ordered_ids: string[]; target_course_id: string };
         Returns: undefined;
+      };
+      resolve_course_feedback: {
+        Args: { resolved: boolean; target_feedback_id: string };
+        Returns: boolean;
       };
       save_quiz: { Args: { questions: Json; target_material_id: string }; Returns: number };
       send_course_message: { Args: { message: string; target_course_id: string }; Returns: string };
@@ -1142,7 +1257,7 @@ export type Database = {
       material_kind: "file" | "video" | "embed" | "link" | "page" | "quiz";
       request_status: "new" | "contacted" | "invited" | "archived";
       trainer_scope: "global" | "assigned";
-      user_role: "learner" | "trainer";
+      user_role: "learner" | "trainer" | "consultant";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -1258,7 +1373,7 @@ export const Constants = {
       material_kind: ["file", "video", "embed", "link", "page", "quiz"],
       request_status: ["new", "contacted", "invited", "archived"],
       trainer_scope: ["global", "assigned"],
-      user_role: ["learner", "trainer"],
+      user_role: ["learner", "trainer", "consultant"],
     },
   },
 } as const;

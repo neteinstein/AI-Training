@@ -146,7 +146,9 @@ function printReport(report: RestoreReport) {
     );
   }
   if (accounts.promoted.length > 0) {
-    notes.push(`${accounts.promoted.length} existing account(s) made trainers again.`);
+    notes.push(
+      `${accounts.promoted.length} existing account(s) made trainers or consultants again.`,
+    );
   }
   if (report.replacedLevels.length > 0) {
     notes.push(

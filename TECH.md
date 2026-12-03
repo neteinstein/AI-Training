@@ -84,11 +84,12 @@ about "IA na prática clínica", has an answer he has not opened.
 
 Demo accounts (local only, password `demo-password-123`):
 
-| Role    | Email                   |
-| ------- | ----------------------- |
-| Trainer | `formador@example.test` |
-| Learner | `ana@example.test`      |
-| Learner | `john@example.test`     |
+| Role       | Email                    |
+| ---------- | ------------------------ |
+| Trainer    | `formador@example.test`  |
+| Learner    | `ana@example.test`       |
+| Learner    | `john@example.test`      |
+| Consultant | `consultor@example.test` |
 
 Emails sent locally (invitations, password resets) are caught at <http://127.0.0.1:54324>.
 
@@ -191,7 +192,12 @@ under People:
   but they close it: see "Access expiry and data retention" below.
 - **Areas and levels**: the two lists courses are organised by. One in use cannot be deleted.
 - **Users**: everyone with an account or a pending invitation; a person's page holds their
-  details, role, courses, a new access link, and removal.
+  details, role (learner, trainer or consultant), courses, a new access link, and removal. A
+  consultant's courses are the ones they review, given and taken away there or on a course's
+  details page.
+- **Feedback** of a course: what its consultants wrote, about the course or one of its
+  materials. Mark each as dealt with (or open it again), or delete it. The tab and the list of
+  courses count what is still open.
 - **Invitations**: one or many addresses, by email or as links to pass on by hand. Someone who
   already has an account just gets the new courses.
 - **Messages**: what learners wrote to the trainers of their courses (see
@@ -587,6 +593,18 @@ All access rules live in the database, in `supabase/migrations`:
   signed in may read a published course, so being able to read one does not mean running it:
   code that lists or opens courses for a trainer narrows them with `coursesRunBy`
   (`src/lib/dal/course-access.ts`).
+- **Consultants** (role `consultant`) review the courses a global trainer gave them, in
+  `course_consultants`; enrolling one gives them the course instead. In those courses they read
+  what a trainer of the course reads about the content (the course, modules, materials of every
+  kind and state, editions, quiz questions, stored files) through
+  `private.consulted_course_ids()` and the helpers built on it, and try quizzes as a trainer
+  does (graded, never kept; the keys only come back with the grade). They write nothing but
+  `course_feedback`, through `leave_course_feedback`, and see nothing about people: no
+  enrolments, progress, attempts, conversations, or profile but their own. A course's trainers
+  read its feedback and resolve it with `resolve_course_feedback`; its author may delete it
+  while it is open. Like `course_trainers`, a row only counts while its person has the role.
+  The back-office turns consultants away like learners; they use the learner area, where
+  `isPreviewer` gives them a trainer's view of the courses `coursesConsultedBy` names.
 
 The app also sends a Content Security Policy and related headers with every response
 (`src/lib/security/headers.ts`): scripts only from the site itself, frames only from the video

@@ -39,7 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LearnConversationPage({ params }: Props) {
   const { slug, locale, user, supabase, course } = await loadCourse(params);
   if (!course) notFound();
-  // This page is the learner's side. A trainer answers in the back-office.
+  // This page is the learner's side. A trainer answers in the back-office; a consultant has no
+  // conversation, and writes feedback on the course's page instead.
+  if (user.role === "consultant") notFound();
   if (user.role === "trainer") {
     return redirect({
       href: routes.trainerConversationsWith({ show: "all", course: course.id }),

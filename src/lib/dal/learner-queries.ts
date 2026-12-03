@@ -10,7 +10,7 @@ import {
   toEditionSummary,
   toLevelSummaries,
 } from "./catalog-queries";
-import { coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
+import { coursesConsultedBy, coursesRunBy, runsCourse, type CourseViewer } from "./course-access";
 import { byEditionOrder, bySortOrder } from "./order";
 import type {
   Client,
@@ -22,6 +22,7 @@ import type {
   ModuleWithMaterials,
   MyCourse,
   Tables,
+  UserRole,
 } from "./types";
 
 type CourseRow = Tables["courses"]["Row"];
@@ -142,25 +143,42 @@ export async function fetchMyCourses(
 }
 
 /** Who is asking for the learner area: the signed-in user, as `getCurrentUser` gives them. */
-export type Viewer = CourseViewer & { role: "learner" | "trainer" };
+export type Viewer = CourseViewer & { role: UserRole };
 
 /**
- * The courses a trainer runs, for them to look at the learner area as a learner would: every
- * course for a global trainer, the ones given to them for an assigned one. Drafts come too,
- * since a trainer may open them; a trainer has no progress.
+ * Whether the viewer looks at courses rather than takes them: a trainer in trainee mode, or a
+ * consultant. They see every material of the courses they may open, have no progress, and
+ * only try quizzes.
+ */
+export const isPreviewer = (viewer: { role: UserRole }) => viewer.role !== "learner";
+
+/**
+ * The courses a trainer or consultant may look at: every course for a global trainer, the ones
+ * given to them for an assigned trainer or a consultant; none for a learner. Null: all of them.
+ */
+function coursesPreviewedBy(client: Client, viewer: Viewer): Promise<Set<string> | null> {
+  if (viewer.role === "consultant") return coursesConsultedBy(client, viewer.id);
+  if (viewer.role === "trainer") return coursesRunBy(client, viewer);
+  return Promise.resolve(new Set());
+}
+
+/**
+ * The courses a trainer runs, or a consultant was given, for them to look at the learner area
+ * as a learner would: every course for a global trainer, the ones given to them for anyone
+ * else. Drafts come too, since they may open them; neither has progress.
  */
 export async function fetchCoursesToPreview(
   client: Client,
   viewer: Viewer,
   locale: Locale,
 ): Promise<MyCourse[]> {
-  const [{ data, error }, run] = await Promise.all([
+  const [{ data, error }, open] = await Promise.all([
     client.from("courses").select("*"),
-    coursesRunBy(client, viewer),
+    coursesPreviewedBy(client, viewer),
   ]);
   if (error) throw new Error(`courses: ${error.message}`);
   const rows = data
-    .filter((row) => runsCourse(run, row.id))
+    .filter((row) => runsCourse(open, row.id))
     .sort((a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug));
   const cards = await toCourseCards(client, rows, locale);
   return cards.map((card) => ({ ...card, progress: null }));
@@ -178,7 +196,7 @@ export async function recordMaterialOpen(client: Client, materialId: string): Pr
   return !error && data === true;
 }
 
-/** What a trainer may ask to look at, in place of the whole course. */
+/** What a trainer or consultant may ask to look at, in place of the whole course. */
 export type Preview = {
   /** Show the course as the learners of this edition see it, plus what is still hidden. */
   editionId?: string | null;
@@ -213,7 +231,7 @@ export async function fetchCourseContent(
   /** Set when a trainer previews one edition: what does not fall to it is left out. */
   let scope: { editionId: string; hidden: Set<string> } | null = null;
 
-  if (viewer.role !== "trainer") {
+  if (!isPreviewer(viewer)) {
     // A published course is public, so being able to read its row proves nothing: the
     // learner area is only for people enrolled in it.
     if (courseRow.status === "draft") return null;
@@ -239,10 +257,10 @@ export async function fetchCourseContent(
     if (editionError) throw new Error(`edition: ${editionError.message}`);
     edition = editionRow ? toEditionSummary(editionRow, locale) : null;
   } else {
-    // An assigned trainer looks at the courses given to them. Of any other, the database
-    // shows them no more than a visitor sees: the course would look empty.
-    const run = await coursesRunBy(client, viewer);
-    if (!runsCourse(run, courseRow.id)) return null;
+    // An assigned trainer or a consultant looks at the courses given to them. Of any other,
+    // the database shows them no more than a visitor sees: the course would look empty.
+    const open = await coursesPreviewedBy(client, viewer);
+    if (!runsCourse(open, courseRow.id)) return null;
 
     const { data: editionRows, error: editionsError } = await client
       .from("editions")
@@ -276,9 +294,9 @@ export async function fetchCourseContent(
     !scope ||
     ((row.edition_id === null || row.edition_id === scope.editionId) && !scope.hidden.has(row.id));
 
-  // What the learner has opened. (A trainer has no progress of their own.)
+  // What the learner has opened. (A trainer or consultant has no progress of their own.)
   const done = new Set<string>();
-  if (viewer.role !== "trainer") {
+  if (!isPreviewer(viewer)) {
     const { data: opened, error: openedError } = await client
       .from("material_progress")
       .select("material_id, completed_at")
@@ -300,7 +318,7 @@ export async function fetchCourseContent(
   // Counted over the very list that is shown, so the bar always agrees with the ticks.
   const shown = modules.flatMap((module) => module.materials);
   const progress =
-    viewer.role === "trainer" || shown.length === 0
+    isPreviewer(viewer) || shown.length === 0
       ? null
       : { done: shown.filter((material) => material.isDone).length, total: shown.length };
 
