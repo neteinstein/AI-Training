@@ -1202,7 +1202,8 @@
     "resultCount": "{count, plural, one {# course} other {# courses}}",
     "empty": "No courses have been published yet. Please come back soon.",
     "noMatch": "No course matches this combination of field and level.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "detailsCue": "View details"
   },
   "Course": {
     "breadcrumb": "You are here",

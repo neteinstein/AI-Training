@@ -123,6 +123,7 @@ function CourseBrowserView({
                 course={course}
                 href={routes.course(course.slug)}
                 headingLevel={headingLevel}
+                showDetailsCue
                 className="w-full"
               />
             </li>
