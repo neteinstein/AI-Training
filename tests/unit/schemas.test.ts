@@ -153,6 +153,7 @@ describe("courses", () => {
     starts_on: "2027-02-13",
     location: " Lisboa ",
     max_registrations: "",
+    price: "",
   };
 
   test("hours are read the way people type them", () => {
@@ -180,6 +181,24 @@ describe("courses", () => {
     for (const bad of ["0", "-1", "2,5", "10001", "vinte", "1e3"]) {
       expect(problems(courseSchema, { ...course, max_registrations: bad }), bad).toEqual({
         max_registrations: "Indique um número inteiro entre 1 e 10 000, ou deixe vazio.",
+      });
+    }
+  });
+
+  test("the price is in euros, as people type it, or not set yet", () => {
+    const price = (value: string) => courseSchema.parse({ ...course, price: value }).price;
+    expect(price("")).toBeNull();
+    expect(price(" 80 ")).toBe(80);
+    expect(price("80 €")).toBe(80);
+    expect(price("80,50")).toBe(80.5);
+    expect(price("80.5")).toBe(80.5);
+    expect(price("0")).toBe(0);
+    expect(price("100000")).toBe(100_000);
+
+    for (const bad of ["-1", "80,555", "100001", "oitenta", "1e3"]) {
+      expect(problems(courseSchema, { ...course, price: bad }), bad).toEqual({
+        price:
+          "Indique o preço em euros, de 0 a 100 000 (por exemplo, 80 ou 80,50), ou deixe vazio.",
       });
     }
   });

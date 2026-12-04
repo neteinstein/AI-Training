@@ -112,7 +112,8 @@
     "quizRightAnswer": "Mark at least one answer as right.",
     "birthDate": "Enter a valid date of birth.",
     "phone": "Enter a valid phone number (for example, +351 912 345 678).",
-    "maxRegistrations": "Enter a whole number from 1 to 10,000, or leave it empty."
+    "maxRegistrations": "Enter a whole number from 1 to 10,000, or leave it empty.",
+    "price": "Enter the price in euros, from 0 to 100,000 (for example, 80 or 80.50), or leave it empty."
   },
   "Learn": {
     "title": "My courses",
@@ -391,6 +392,8 @@
       "locationHelp": "Where it takes place: for example, Lisbon, the name of a school, or Online.",
       "maxRegistrations": "Maximum registrations",
       "maxRegistrationsHelp": "Once registrations reach this number, the course shows as fully booked and takes no more. Archived registrations don't count. Leave it empty for no limit.",
+      "price": "Price per person (€)",
+      "priceHelp": "In euros, for example 80 or 80.50. It shows on the course page and the registration page. Use 0 for a free course; leave it empty while it is not set.",
       "fullyBookedNow": "It is fully booked now.",
       "slug": "Address",
       "slugHelp": "Used in the address of the course page. Leave empty to create it from the English title.",
@@ -1117,7 +1120,7 @@
       "lead": "Each course starts from the real challenges of a profession.",
       "courseCount": "{count, plural, =0 {Courses coming soon} one {# course} other {# courses}}",
       "missingTitle": "Is your field not here?",
-      "missingText": "You can check whether we have a future course planned for your field, or whether the \"Generalist\" course is the best fit.",
+      "missingText": "Get in touch to check whether we have a future course planned for your field, or whether the \"Generalist\" course is the best fit. Or if you would like a course tailored to your company or organisation.",
       "missingAction": "Contact us.",
       "comingSoon": "Coming soon",
       "registerInterest": "Register your interest"
@@ -1177,7 +1180,7 @@
         },
         "price": {
           "question": "How much does it cost?",
-          "answer": "€80 if you sign up on your own. If you sign up as a group, the price goes down with the number of participants."
+          "answer": "Each course has its own price, shown on the course page and on the registration form. If you sign up as a group, the price goes down with the number of participants."
         },
         "private": {
           "question": "Can you run a private session for my team or organisation?",
@@ -1231,6 +1234,8 @@
     "duration": "Duration",
     "date": "Date",
     "location": "Location",
+    "price": "Price",
+    "free": "Free",
     "related": "Also for {area}",
     "about": "About the course",
     "noDescription": "The description of this course will be published soon.",
@@ -1274,6 +1279,12 @@
     "title": "Register for {course}",
     "metaTitle": "Register: {course}",
     "lead": "Fill in your details. Once we receive your registration, we will get in touch with you to confirm it.",
+    "detailsLabel": "Date, location and price",
+    "priceLabel": "Price",
+    "price": "{price} per person",
+    "free": "Free",
+    "toBeAnnounced": "To be announced",
+    "paymentNote": "Once we confirm your registration, we will email you the payment instructions. You do not need to pay anything now.",
     "formLabel": "Registration form",
     "name": "Name",
     "birthDate": "Date of birth",

@@ -395,6 +395,7 @@ export type Database = {
           level_id: string;
           location: string | null;
           max_registrations: number | null;
+          price: number | null;
           published_at: string | null;
           slug: string;
           sort_order: number;
@@ -418,6 +419,7 @@ export type Database = {
           level_id: string;
           location?: string | null;
           max_registrations?: number | null;
+          price?: number | null;
           published_at?: string | null;
           slug: string;
           sort_order?: number;
@@ -440,6 +442,7 @@ export type Database = {
           level_id?: string;
           location?: string | null;
           max_registrations?: number | null;
+          price?: number | null;
           published_at?: string | null;
           slug?: string;
           sort_order?: number;

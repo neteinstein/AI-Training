@@ -523,6 +523,8 @@ All access rules live in the database, in `supabase/migrations`:
 - Visitors read areas, levels, published courses and the editions of those courses that a
   trainer marked as public. Learners also read the modules of the courses they are enrolled
   in, and the published materials their edition shows. Trainers manage everything.
+- A course's `price` is in euros per person: 0 for a free course, null while it is not set. It
+  is public with the rest of a published course, and shown on its page and registration form.
 - Which materials a learner may see is defined once, in two views of the `private` schema
   that no API role can read (`edition_materials`: what an edition shows; `learner_materials`:
   what each learner gets). The rule on materials and the rule on stored files both read them,

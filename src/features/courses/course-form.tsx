@@ -40,6 +40,14 @@ export function CourseForm({
     course?.durationHours == null
       ? ""
       : String(course.durationHours).replace(".", locale === "pt" ? "," : ".");
+  // So is the price: 80, or 80,50 with cents.
+  const price =
+    course?.price == null
+      ? ""
+      : (Number.isInteger(course.price) ? String(course.price) : course.price.toFixed(2)).replace(
+          ".",
+          locale === "pt" ? "," : ".",
+        );
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-6">
@@ -172,6 +180,17 @@ export function CourseForm({
           maxLength={5}
           defaultValue={values?.max_registrations ?? course?.maxRegistrations?.toString() ?? ""}
           error={errors?.max_registrations}
+        />
+        <TextField
+          label={t("courses.price")}
+          name="price"
+          hint={t("common.optional")}
+          help={t("courses.priceHelp")}
+          inputMode="decimal"
+          autoComplete="off"
+          maxLength={12}
+          defaultValue={values?.price ?? price}
+          error={errors?.price}
         />
       </div>
 

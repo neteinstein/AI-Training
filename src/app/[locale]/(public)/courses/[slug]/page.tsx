@@ -13,6 +13,7 @@ import { htmlLang } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { getCatalog, getPublishedCourse } from "@/lib/dal/catalog";
 import { dayToDate, formatDays } from "@/lib/dates";
+import { formatPrice } from "@/lib/price";
 import { routes } from "@/lib/routes";
 import { localizedAlternates } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,12 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
   const date = course.startsOn
     ? format.dateTime(dayToDate(course.startsOn), { dateStyle: "long", timeZone: "UTC" })
     : null;
+  const price =
+    course.price === null
+      ? null
+      : course.price === 0
+        ? t("free")
+        : formatPrice(locale, course.price);
   const translated = course.descriptionLang === locale;
 
   return (
@@ -211,6 +218,12 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
               <>
                 <dt>{t("location")}</dt>
                 <dd className="break-words">{course.location}</dd>
+              </>
+            ) : null}
+            {price ? (
+              <>
+                <dt>{t("price")}</dt>
+                <dd>{price}</dd>
               </>
             ) : null}
           </dl>

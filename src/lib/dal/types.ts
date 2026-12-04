@@ -47,6 +47,8 @@ export type CourseCard = {
   location: string | null;
   /** Every place is taken: the course takes no more registrations. */
   isFullyBooked: boolean;
+  /** Euros per person: 0 for a free course, null while the price is not set. */
+  price: number | null;
   area: AreaSummary;
   level: LevelSummary;
 };

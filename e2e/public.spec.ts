@@ -147,9 +147,9 @@ test.describe("landing page", () => {
     await page.goto("/pt#faq");
     const faq = page.locator("#faq");
     await expect(faq.getByRole("heading", { name: "Perguntas frequentes" })).toBeVisible();
-    await expect(faq.getByText(/80 €/)).toBeHidden();
+    await expect(faq.getByText(/Cada curso tem o seu preço/)).toBeHidden();
     await faq.getByText("Quanto custa?").click();
-    await expect(faq.getByText(/80 €/)).toBeVisible();
+    await expect(faq.getByText(/Cada curso tem o seu preço/)).toBeVisible();
   });
 
   test("the menu reaches every section, also on a phone", async ({ page }) => {

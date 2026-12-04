@@ -7,7 +7,13 @@ import {
   requiredText,
   slug,
 } from "@/lib/validation/rules";
-import { DESCRIPTION_MAX, LOCATION_MAX, MAX_REGISTRATIONS_LIMIT, SUMMARY_MAX } from "./constants";
+import {
+  DESCRIPTION_MAX,
+  LOCATION_MAX,
+  MAX_REGISTRATIONS_LIMIT,
+  PRICE_LIMIT,
+  SUMMARY_MAX,
+} from "./constants";
 import type { CourseInput } from "./operations";
 
 export const courseFields = [
@@ -24,6 +30,7 @@ export const courseFields = [
   "starts_on",
   "location",
   "max_registrations",
+  "price",
 ] as const;
 
 /** Hours as people type them: "8", "7.5" or, in Portuguese, "7,5". Empty means not set. */
@@ -45,6 +52,18 @@ const maxRegistrations = z
     "maxRegistrations",
   );
 
+/**
+ * Euros per person as people type them: "80", "80,50", "80.5" or "80 €". 0 means free; empty
+ * means not set yet.
+ */
+const price = z
+  .string("required")
+  .trim()
+  .transform((value) => value.replace(/\s*€$/, ""))
+  .refine((value) => value === "" || /^\d{1,6}([.,]\d{1,2})?$/.test(value), "price")
+  .transform((value) => (value === "" ? null : Number(value.replace(",", "."))))
+  .refine((value) => value === null || value <= PRICE_LIMIT, "price");
+
 export const courseSchema = z
   .object({
     slug,
@@ -60,6 +79,7 @@ export const courseSchema = z
     starts_on: requiredDate,
     location: requiredText(LOCATION_MAX),
     max_registrations: maxRegistrations,
+    price,
   })
   .transform((value): CourseInput => ({
     slug: value.slug,
@@ -72,6 +92,7 @@ export const courseSchema = z
     startsOn: value.starts_on,
     location: value.location,
     maxRegistrations: value.max_registrations,
+    price: value.price,
   }));
 
 export const courseStatusSchema = z.enum(["draft", "published", "unlisted"], "choose");

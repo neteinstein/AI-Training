@@ -205,6 +205,8 @@ export type TrainerCourse = {
   location: string | null;
   /** The most registrations the course takes, or null for no limit. */
   maxRegistrations: number | null;
+  /** Euros per person: 0 for a free course, null while the price is not set. */
+  price: number | null;
   isFullyBooked: boolean;
   publishedAt: string | null;
   updatedAt: string;
@@ -240,6 +242,7 @@ export async function fetchTrainerCourse(
     startsOn: row.starts_on,
     location: row.location,
     maxRegistrations: row.max_registrations,
+    price: row.price,
     isFullyBooked: row.is_fully_booked,
     publishedAt: row.published_at,
     updatedAt: row.updated_at,
