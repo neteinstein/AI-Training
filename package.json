@@ -26,6 +26,7 @@
     "seed:dev": "tsx --env-file=.env.local scripts/seed-dev.ts",
     "bootstrap-trainer": "tsx --env-file=.env.local scripts/bootstrap-trainer.ts",
     "verify-project": "tsx --env-file=.env.local scripts/verify-project.ts",
+    "make-backup": "tsx --env-file=.env.local scripts/make-backup.ts",
     "restore-backup": "tsx --env-file=.env.local scripts/restore-backup.ts",
     "import-course": "tsx --env-file-if-exists=.env.local scripts/import-course.ts",
     "cf:build": "opennextjs-cloudflare build",
