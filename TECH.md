@@ -40,6 +40,7 @@ and how it looks, see the [README](README.md).
 | Back-office: courses, content, users, invitations, requests       | Done, tested in the browser     |
 | Back-office backup: ZIP download of content, files and people     | Done, tested in the browser     |
 | Restore of a backup: rows, accounts and files, by script          | Done, tested against a database |
+| Monthly full backup to Google Drive, by a scheduled task          | Done, tested against hosted     |
 | Editions of a course: own learners, own view of the content       | Done, tested in the browser     |
 | Progress: what each learner has opened, for them and for trainers | Done, tested in the browser     |
 | Quizzes: written by trainers, answered and graded, results kept   | Done, tested in the browser     |
@@ -116,6 +117,7 @@ Emails sent locally (invitations, password resets) are caught at <http://127.0.0
 | `npm run seed:dev`          | Create the demo accounts, enrolments, messages and PDF     |
 | `npm run bootstrap-trainer` | Create the first trainer and print their activation link   |
 | `npm run verify-project`    | Check that a Supabase project is set up as the app expects |
+| `npm run make-backup`       | Write a full backup ZIP with the secret key (see Backups)  |
 | `npm run restore-backup`    | Put a backup back into an empty project (see Backups)      |
 | `npm run import-course`     | Add a course's files and quizzes kept in `content/`        |
 
@@ -400,6 +402,23 @@ How it works, and what follows from it:
 
 On a paid Supabase plan, the project's own daily database backups cover the database as well;
 they do not cover stored files.
+
+### From a terminal, and the monthly copy
+
+`npm run make-backup -- --out <folder>` writes the same archive from a terminal, with the secret
+key from `.env.local` (`scripts/make-backup.ts`). It reads past Row Level Security and writes
+nothing; it includes the files and the people unless told `--without-files` or
+`--without-people`. It writes under a temporary name, opens the result again the way a restore
+does, and only then gives it its name. It ends with one line of JSON: the file, its size, md5,
+sha256 and row counts.
+
+A scheduled task on the operator's Mac (in the Claude app) runs it on the last day of every
+month against the hosted project, and puts the archive in the project's Google Drive folder,
+under `Training/Database backups/<date>/`. The Drive connector takes at most about 7 MB per
+upload, so the archive goes up in 6 MB parts (`<name>.zip.000`, `.001`, …) next to a
+`README · how to restore.txt` with the sha256 of the archive and of each part. To restore,
+join the parts (`cat <name>.zip.0* > <name>.zip`), check the sha256, and run
+`npm run restore-backup` as below. The archive holds personal data: the folder is not shared.
 
 ### Restoring
 
