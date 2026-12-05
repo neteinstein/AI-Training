@@ -340,6 +340,9 @@ back-office forms. Two courses are kept this way:
 - `content/doctors-initiation`: the guide with the slides and trainer pack of the four-hour
   session, then the four weeks of follow-up, each with pages, readings and a quiz.
 
+Slides are PDF files, which the platform shows on the page: each is exported from its Google
+Slides deck and kept beside it in the course's Drive folder.
+
 Before building a course's materials, ask how long its training is (see AGENTS.md, "Building
 trainings"). To add a course's content to its course (found by slug):
 
@@ -350,7 +353,9 @@ npm run import-course -- content/teachers-initiation "<folder with Português/ a
 Without `--dry-run` it uploads the files and writes the modules, materials and quizzes; add
 `--allow-remote` for a hosted project and `--publish` to show new materials to learners at once
 (otherwise they are drafts). Ids and storage paths are fixed, so running it again updates the
-same rows and objects and touches nothing else.
+same rows and objects and touches nothing else. A storage path ends in the file's extension, so
+a file given in another format (slides in PDF where there was a PowerPoint) is stored as a new
+object, and the import removes the one it replaced.
 
 ## Backups
 

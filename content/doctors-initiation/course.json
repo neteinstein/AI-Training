@@ -39,12 +39,12 @@
             "en": "Four-hour session · Modules 1–4"
           },
           "description": {
-            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's slides, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos da sessão, em PDF.",
+            "en": "The session's slides, in PDF."
           },
           "files": {
-            "pt": "Sessão de 4 horas · Módulos 1–4 · IA na prática clínica.pptx",
-            "en": "Four-hour session · Modules 1–4 · AI in clinical practice.pptx"
+            "pt": "Sessão de 4 horas · Módulos 1–4 · IA na prática clínica.pdf",
+            "en": "Four-hour session · Modules 1–4 · AI in clinical practice.pdf"
           },
           "id": "c218541f-a391-5b56-ab57-ef6c90d27b7b"
         },
@@ -117,12 +117,12 @@
             "en": "Module 1 slides"
           },
           "description": {
-            "pt": "Os diapositivos deste módulo na versão de 90 minutos, com notas do formador, em PowerPoint.",
-            "en": "This module's slides in the 90-minute version, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos deste módulo na versão de 90 minutos, em PDF.",
+            "en": "This module's slides in the 90-minute version, in PDF."
           },
           "files": {
-            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa e o que muda na consulta.pptx",
-            "en": "Module 1 (Week 1) · How generative AI works, and what changes in the consultation.pptx"
+            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa e o que muda na consulta.pdf",
+            "en": "Module 1 (Week 1) · How generative AI works, and what changes in the consultation.pdf"
           },
           "id": "dc345478-eff5-5276-ace3-13546913256d"
         },

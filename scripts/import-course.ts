@@ -18,8 +18,10 @@
 // (20261128130000_material_languages.sql).
 //
 // Safe to run again: modules and materials have fixed ids, files go to fixed storage paths
-// (overwritten), pages and links are written again, and each quiz's questions are replaced. Nothing outside the content's own
-// ids is changed or removed.
+// (overwritten), pages and links are written again, and each quiz's questions are replaced.
+// A file given in another format (slides in PDF where there was a PowerPoint) takes the place
+// of the earlier one, which is removed from Storage. Nothing outside the content's own ids is
+// changed or removed.
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { isLocalSupabaseUrl } from "../src/features/backup/restore";
@@ -236,10 +238,52 @@ async function main() {
     console.log(`  saved ${chapter.title.en} (${chapter.materials.length} materials)`);
   }
 
+  const replaced = await removeReplacedFiles(supabase, new Set(files.map(storagePath)));
+  if (replaced > 0) console.log(`  removed ${replaced} file(s) that were replaced`);
+
   console.log(
     `\nDone. ${files.length} file(s) uploaded.` +
       (publish ? "" : " New materials are drafts: publish them from the back-office."),
   );
+}
+
+/**
+ * Removes the stored files this import replaced. A file's storage path ends in its extension,
+ * so a file given in another format is stored beside the earlier one, and a database trigger
+ * queues the earlier one in `storage_deletions` once no material points to it. Only earlier
+ * versions of the files just uploaded are removed: the rest of the queue is the back-office's.
+ */
+async function removeReplacedFiles(
+  supabase: ReturnType<typeof createClient<Database>>,
+  current: Set<string>,
+): Promise<number> {
+  if (current.size === 0) return 0;
+  const withoutExtension = (path: string) => path.slice(0, path.lastIndexOf("."));
+  const stems = new Set([...current].map(withoutExtension));
+  const queue = await supabase
+    .from("storage_deletions")
+    .select("id, object_path")
+    .eq("bucket_id", BUCKET);
+  if (queue.error) fail(`Reading the files to remove failed: ${queue.error.message}`);
+  const queued = queue.data.filter((row) => stems.has(withoutExtension(row.object_path)));
+  if (queued.length === 0) return 0;
+
+  // A path in use again (the format changed and then changed back) leaves the queue and stays
+  // in Storage.
+  const replaced = queued.map((row) => row.object_path).filter((path) => !current.has(path));
+  if (replaced.length > 0) {
+    const removed = await supabase.storage.from(BUCKET).remove(replaced);
+    if (removed.error) fail(`Removing replaced files failed: ${removed.error.message}`);
+  }
+  const cleared = await supabase
+    .from("storage_deletions")
+    .delete()
+    .in(
+      "id",
+      queued.map((row) => row.id),
+    );
+  if (cleared.error) fail(`Clearing the removal queue failed: ${cleared.error.message}`);
+  return new Set(replaced).size;
 }
 
 /**

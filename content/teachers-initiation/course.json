@@ -39,12 +39,12 @@
             "en": "Four-hour session · Modules 1–4"
           },
           "description": {
-            "pt": "Diapositivos em PowerPoint.",
-            "en": "PowerPoint slides."
+            "pt": "Diapositivos em PDF.",
+            "en": "Slides in PDF."
           },
           "files": {
-            "pt": "Sessão de 4 horas · Módulos 1–4 · Ensinar com IA, dos 8 aos 17 anos.pptx",
-            "en": "Four-hour session · Modules 1–4 · Teaching with AI, ages 8–17.pptx"
+            "pt": "Sessão de 4 horas · Módulos 1–4 · Ensinar com IA, dos 8 aos 17 anos.pdf",
+            "en": "Four-hour session · Modules 1–4 · Teaching with AI, ages 8–17.pdf"
           },
           "id": "c4ff6950-5985-5474-8df1-9ba287ef26b4"
         }
@@ -68,12 +68,12 @@
             "en": "Slides"
           },
           "description": {
-            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's slides, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos da sessão, em PDF.",
+            "en": "The session's slides, in PDF."
           },
           "files": {
-            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa.pptx",
-            "en": "Module 1 (Week 1) · How generative AI works.pptx"
+            "pt": "Módulo 1 (Semana 1) · Como funciona a IA generativa.pdf",
+            "en": "Module 1 (Week 1) · How generative AI works.pdf"
           },
           "id": "7a203ba0-f4f3-5968-ae6a-d9ccb74cf7ec"
         },
@@ -127,12 +127,12 @@
             "en": "Slides"
           },
           "description": {
-            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's slides, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos da sessão, em PDF.",
+            "en": "The session's slides, in PDF."
           },
           "files": {
-            "pt": "Módulo 2 (Semana 2) · Pedir melhor_ saber pedir é saber pensar.pptx",
-            "en": "Module 2 (Week 2) · Asking better_ prompting as a thinking skill.pptx"
+            "pt": "Módulo 2 (Semana 2) · Pedir melhor_ saber pedir é saber pensar.pdf",
+            "en": "Module 2 (Week 2) · Asking better_ prompting as a thinking skill.pdf"
           },
           "id": "47e0814b-ce2d-5566-8f2e-4fbbadac1918"
         },
@@ -186,12 +186,12 @@
             "en": "Slides"
           },
           "description": {
-            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's slides, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos da sessão, em PDF.",
+            "en": "The session's slides, in PDF."
           },
           "files": {
-            "pt": "Módulo 3 (Semana 3) · Ler com atenção_ rigor, enviesamento, privacidade e segurança.pptx",
-            "en": "Module 3 (Week 3) · Look closely_ accuracy, bias, privacy and safety.pptx"
+            "pt": "Módulo 3 (Semana 3) · Ler com atenção_ rigor, enviesamento, privacidade e segurança.pdf",
+            "en": "Module 3 (Week 3) · Look closely_ accuracy, bias, privacy and safety.pdf"
           },
           "id": "62a7363a-d935-520b-90f8-9ff95998dfec"
         },
@@ -245,12 +245,12 @@
             "en": "Slides"
           },
           "description": {
-            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's slides, with presenter notes, in PowerPoint."
+            "pt": "Os diapositivos da sessão, em PDF.",
+            "en": "The session's slides, in PDF."
           },
           "files": {
-            "pt": "Módulo 4 (Semana 4) · Conceber a aprendizagem e a avaliação.pptx",
-            "en": "Module 4 (Week 4) · Designing learning and assessment.pptx"
+            "pt": "Módulo 4 (Semana 4) · Conceber a aprendizagem e a avaliação.pdf",
+            "en": "Module 4 (Week 4) · Designing learning and assessment.pdf"
           },
           "id": "1b630b4a-06e5-53aa-97e9-aa180f1fd647"
         },
