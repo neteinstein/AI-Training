@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 4,
+  "questions": [
+    {
+      "id": "m4-q1",
+      "prompt": {
+        "pt": "O que deve ir para um AGENTS.md?",
+        "en": "What belongs in an AGENTS.md?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "As chaves de API do projeto",
+            "en": "The project's API keys"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Comandos de build e testes, convenções não óbvias e o que nunca fazer",
+            "en": "Build and test commands, non-obvious conventions and what never to do"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma explicação longa da arquitetura",
+            "en": "A long explanation of the architecture"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O histórico de todas as conversas",
+            "en": "The history of every chat"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Só o que o agente não aprende a ler o código. Segredos nunca; arquitetura longa gasta contexto em cada sessão.",
+        "en": "Only what the agent cannot learn by reading the code. Never secrets; a long architecture essay wastes context in every session."
+      }
+    },
+    {
+      "id": "m4-q2",
+      "prompt": {
+        "pt": "Quem gere hoje o padrão AGENTS.md?",
+        "en": "Who runs the AGENTS.md standard today?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A Microsoft",
+            "en": "Microsoft"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só a OpenAI",
+            "en": "OpenAI alone"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ninguém, é privado",
+            "en": "Nobody, it is private"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A Agentic AI Foundation, da Linux Foundation",
+            "en": "The Agentic AI Foundation, under the Linux Foundation"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O AGENTS.md foi um dos projetos fundadores da Agentic AI Foundation, criada em dezembro de 2025 com o MCP e o goose.",
+        "en": "AGENTS.md was one of the founding projects of the Agentic AI Foundation, formed in December 2025 alongside MCP and goose."
+      }
+    },
+    {
+      "id": "m4-q3",
+      "prompt": {
+        "pt": "Um projeto tem CLAUDE.md e AGENTS.md. Como faz o Claude Code ler também o AGENTS.md?",
+        "en": "A project has both CLAUDE.md and AGENTS.md. How do you make Claude Code read AGENTS.md too?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Apaga o CLAUDE.md",
+            "en": "Delete CLAUDE.md"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não é possível",
+            "en": "It can't be done"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Muda o nome do AGENTS.md",
+            "en": "Rename AGENTS.md"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Põe @AGENTS.md dentro do CLAUDE.md",
+            "en": "Put @AGENTS.md inside CLAUDE.md"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O Claude Code lê o AGENTS.md quando não há CLAUDE.md. Com os dois, importa-se o AGENTS.md com @AGENTS.md (ou muda-se a definição de instruções do projeto em /config).",
+        "en": "Claude Code reads AGENTS.md when there is no CLAUDE.md. With both, import AGENTS.md with @AGENTS.md (or change the project instructions setting in /config)."
+      }
+    },
+    {
+      "id": "m4-q4",
+      "prompt": {
+        "pt": "Há um AGENTS.md na raiz e outro na pasta frontend/. A trabalhar em frontend/, qual ganha em caso de conflito?",
+        "en": "There is an AGENTS.md at the root and another in frontend/. Working in frontend/, which wins if they conflict?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O de frontend/, o mais próximo",
+            "en": "The frontend/ one, the closest"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O mais antigo",
+            "en": "The oldest one"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O mais comprido",
+            "en": "The longest one"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O da raiz",
+            "en": "The root one"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os ficheiros juntam-se do mais geral para o mais próximo, e o mais próximo ganha. O que escrever na conversa ganha a todos.",
+        "en": "Files are combined from most general to closest, and the closest wins. What you type in the chat beats them all."
+      }
+    },
+    {
+      "id": "m4-q5",
+      "prompt": {
+        "pt": "O que é obrigatório no cabeçalho de um SKILL.md?",
+        "en": "What is required in a SKILL.md header?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "author e version",
+            "en": "author and version"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "model e temperature",
+            "en": "model and temperature"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada",
+            "en": "Nothing"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "name e description",
+            "en": "name and description"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A especificação das Agent Skills exige name (minúsculas, algarismos e hífenes, igual ao nome da pasta) e description (até 1024 caracteres, o que faz e quando usar).",
+        "en": "The Agent Skills specification requires name (lowercase letters, digits and hyphens, matching the folder name) and description (up to 1,024 characters, what it does and when to use it)."
+      }
+    },
+    {
+      "id": "m4-q6",
+      "prompt": {
+        "pt": "Porque pode ter dezenas de skills sem encher o contexto?",
+        "en": "Why can you have dozens of skills without filling the context?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Porque só uma pode estar ativa",
+            "en": "Because only one can be active"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque ficam guardadas na cloud",
+            "en": "Because they are stored in the cloud"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque as skills não usam tokens",
+            "en": "Because skills use no tokens"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque só o nome e a descrição se carregam no arranque; o resto entra quando a skill é usada",
+            "en": "Because only the name and description load at start-up; the rest comes in when the skill is used"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "É a revelação progressiva: cerca de 100 tokens por skill no arranque, o corpo (menos de 5000 tokens) quando é usada, e os ficheiros extra só se forem precisos.",
+        "en": "That is progressive disclosure: about 100 tokens per skill at start-up, the body (under 5,000 tokens) when used, and extra files only if needed."
+      }
+    },
+    {
+      "id": "m4-q7",
+      "prompt": {
+        "pt": "A ferramenta não usa a sua skill quando pede a tarefa. O que melhora primeiro?",
+        "en": "The tool doesn't use your skill when you ask for the task. What do you improve first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O nome do ficheiro",
+            "en": "The file name"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O modelo",
+            "en": "The model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A descrição: o que faz e quando usar",
+            "en": "The description: what it does and when to use it"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O tamanho da letra",
+            "en": "The font size"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A ferramenta decide usar a skill a partir da descrição. Uma descrição vaga não diz quando a usar.",
+        "en": "The tool decides to use a skill from its description. A vague description doesn't say when to use it."
+      }
+    },
+    {
+      "id": "m4-q8",
+      "prompt": {
+        "pt": "Que pasta de skills é lida pelo Codex, GitHub Copilot, Gemini CLI e Antigravity?",
+        "en": "Which skills folder is read by Codex, GitHub Copilot, Gemini CLI and Antigravity?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "skills.json",
+            "en": "skills.json"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": ".vscode/skills/",
+            "en": ".vscode/skills/"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "~/Documentos/skills",
+            "en": "~/Documents/skills"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": ".agents/skills/",
+            "en": ".agents/skills/"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A pasta .agents/skills/ é comum a várias ferramentas. O Claude Code usa .claude/skills/, que o GitHub Copilot também lê.",
+        "en": ".agents/skills/ is shared by several tools. Claude Code uses .claude/skills/, which GitHub Copilot also reads."
+      }
+    },
+    {
+      "id": "m4-q9",
+      "prompt": {
+        "pt": "Uma regra tem de ser cumprida sempre, por exemplo nunca fazer commit de segredos. Onde a põe?",
+        "en": "A rule must always hold, for example never committing secrets. Where do you put it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Numa skill",
+            "en": "In a skill"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No pedido de cada vez",
+            "en": "In the prompt each time"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Em hooks ou permissões, que a ferramenta aplica",
+            "en": "In hooks or permissions, which the tool enforces"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só no AGENTS.md",
+            "en": "Only in AGENTS.md"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O AGENTS.md e as skills são orientação que o agente pode julgar não se aplicar. O que tem de valer sempre vai para hooks, regras de permissão ou definições geridas.",
+        "en": "AGENTS.md and skills are guidance the agent may judge doesn't apply. What must always hold goes in hooks, permission rules or managed settings."
+      }
+    },
+    {
+      "id": "m4-q10",
+      "prompt": {
+        "pt": "Um colega envia-lhe uma skill da internet com scripts. O que faz?",
+        "en": "A colleague sends you a skill from the internet with scripts in it. What do you do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Leio a skill e os scripts antes, e só uso se confiar na fonte",
+            "en": "Read the skill and its scripts first, and only use it if I trust the source"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Instalo logo, as skills são seguras",
+            "en": "Install it straight away, skills are safe"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Reencaminho à equipa toda",
+            "en": "Forward it to the whole team"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Instalo só no computador pessoal",
+            "en": "Install it only on my personal computer"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As skills podem trazer scripts que correm na sua máquina. Os fornecedores recomendam usar só skills de fontes em que confia.",
+        "en": "Skills can bring scripts that run on your machine. The vendors recommend using only skills from sources you trust."
+      }
+    }
+  ]
+}

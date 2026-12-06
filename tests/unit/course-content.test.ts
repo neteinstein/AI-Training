@@ -101,6 +101,57 @@ describe("the doctors' course content", () => {
   });
 });
 
+// The generic AI course: the session's files, then one module for each of the four weeks after it.
+const aiDir = "content/ai-initiation";
+const ai = readCourseContent(aiDir);
+
+describe("the generic AI course content", () => {
+  it("has no problems", () => {
+    expect(contentProblems(aiDir, ai)).toEqual([]);
+  });
+
+  it("opens every week with a page and ends it with a test on that week", () => {
+    const weeks = ai.modules.filter((chapter) => /^Semana \d/.test(chapter.title.pt));
+    expect(weeks).toHaveLength(4);
+    weeks.forEach((week, index) => {
+      expect(week.materials[0].kind).toBe("page");
+      const last = week.materials[week.materials.length - 1];
+      expect(last.kind).toBe("quiz");
+      if (last.kind !== "quiz") return;
+      const quiz = readQuiz(aiDir, last);
+      expect(quiz.module).toBe(index + 1);
+      expect(quiz.questions.length).toBeGreaterThanOrEqual(10);
+    });
+  });
+
+  it("keeps the trainer pack, and only that, to trainers", () => {
+    const forTrainers = ai.modules.flatMap((chapter) =>
+      chapter.materials.filter((material) => material.kind === "file" && material.trainerOnly),
+    );
+    expect(forTrainers.map((material) => material.title.en)).toEqual([
+      "Four-hour session · Trainer pack",
+    ]);
+  });
+
+  it("offers every file in Portuguese and in English", () => {
+    for (const chapter of ai.modules) {
+      for (const material of chapter.materials) {
+        if (material.kind === "file") {
+          expect(material.files.pt).toBeTruthy();
+          expect(material.files.en).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it("shares no id with the other courses", () => {
+    const ids = (course: CourseContent) =>
+      course.modules.flatMap((chapter) => [chapter.id, ...chapter.materials.map((m) => m.id)]);
+    const others = new Set([...ids(content), ...ids(doctors)]);
+    expect(ids(ai).filter((id) => others.has(id))).toEqual([]);
+  });
+});
+
 describe("pages and links in course content", () => {
   const dir = mkdtempSync(join(tmpdir(), "course-content-"));
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
