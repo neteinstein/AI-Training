@@ -1,0 +1,559 @@
+{
+  "course": {
+    "slug": "ai-initiation"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "6cefca8e-cf05-5841-afa3-fa8af486eabc",
+      "title": {
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
+      },
+      "description": {
+        "pt": "O guia do curso IA no trabalho: iniciação, os diapositivos e o guia do formador da sessão de 4 horas, e o cartão de bolso. O mês de consolidação vem a seguir, uma semana por bloco da sessão.",
+        "en": "The guide to the course AI at work: getting started, the slides and trainer pack of the four-hour session, and the pocket card. The month of follow-up comes next, one week for each block of the session."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "O que o curso cobre, a agenda da sessão, o plano do mês e as fontes, em Word.",
+            "en": "What the course covers, the session agenda, the month's plan and the sources, in Word."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · IA no trabalho, iniciação.docx",
+            "en": "00 · Course guide · AI at work, getting started.docx"
+          },
+          "id": "8b90d523-89cd-58cb-a90b-a7445ed22aa1"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · diapositivos",
+            "en": "Four-hour session · slides"
+          },
+          "description": {
+            "pt": "Os 42 diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's 42 slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · IA no trabalho, iniciação.pptx",
+            "en": "Four-hour session · AI at work, getting started.pptx"
+          },
+          "id": "0383887f-eb3e-57db-b2fa-8b22ab08f3f7"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Guia do formador",
+            "en": "Four-hour session · Trainer pack"
+          },
+          "description": {
+            "pt": "A preparação, a sessão passo a passo, as respostas dos exercícios e as folhas para imprimir, em Word.",
+            "en": "Preparation, the session step by step, the exercise answers and the sheets to print, in Word."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Guia do formador.docx",
+            "en": "Four-hour session · Trainer pack.docx"
+          },
+          "id": "813a4828-b67e-5430-820c-2993943c99b9",
+          "trainerOnly": true
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Cartão de bolso",
+            "en": "Pocket card"
+          },
+          "description": {
+            "pt": "O pedido em cinco partes, as regras do contexto, os modelos e os comandos, em duas páginas para imprimir.",
+            "en": "The five-part prompt, the context rules, the models and the commands, on two pages to print."
+          },
+          "files": {
+            "pt": "Cartão de bolso · IA no trabalho.docx",
+            "en": "Pocket card · AI at work.docx"
+          },
+          "id": "6bfffb28-5ff6-5292-a9eb-03a394d6931b"
+        }
+      ]
+    },
+    {
+      "id": "98f3a00f-b32f-5e62-830f-96413408de70",
+      "title": {
+        "pt": "Semana 1 · As ferramentas: quem é quem e onde trabalhar",
+        "en": "Week 1 · The tools: who is who, and where to work"
+      },
+      "description": {
+        "pt": "Retoma o primeiro bloco da sessão: Claude, ChatGPT, Gemini e Copilot, a app de computador, os agentes de terminal e a privacidade de cada conta.",
+        "en": "Goes back over the first block of the session: Claude, ChatGPT, Gemini and Copilot, the desktop app, the terminal agents and the privacy of each account."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias para guardar, dois pedidos para copiar e uma experiência de 30 minutos com a app de computador e um agente.",
+            "en": "Three ideas to keep, two prompts to copy and a 30-minute try-out with the desktop app and an agent."
+          },
+          "page": {
+            "pt": "pages/w1-essencial.pt.md",
+            "en": "pages/w1-essencial.en.md"
+          },
+          "id": "2b29aa7e-128a-5384-b233-88c100dfeebe"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Instalar e configurar: apps, terminal e privacidade",
+            "en": "Install and set up: apps, terminal and privacy"
+          },
+          "description": {
+            "pt": "Onde descarregar cada app, os comandos para instalar os agentes de terminal e onde fica a definição de privacidade.",
+            "en": "Where to download each app, the commands to install the terminal agents and where the privacy setting is."
+          },
+          "page": {
+            "pt": "pages/w1-instalar.pt.md",
+            "en": "pages/w1-instalar.en.md"
+          },
+          "id": "7a487bff-b1ab-5245-869d-ed517504e2f9"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: os modos Chat, Work e Codex do ChatGPT",
+            "en": "Reading: ChatGPT's Chat, Work and Codex modes"
+          },
+          "description": {
+            "pt": "Centro de ajuda da OpenAI (em inglês).",
+            "en": "OpenAI Help Center."
+          },
+          "url": {
+            "pt": "https://help.openai.com/articles/20001275",
+            "en": "https://help.openai.com/articles/20001275"
+          },
+          "id": "41887cf5-0464-56b3-ba8b-15b42c4ea4be"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: o que é o Claude Code",
+            "en": "Reading: what Claude Code is"
+          },
+          "description": {
+            "pt": "A visão geral oficial: terminal, editor, app de computador e web (em inglês).",
+            "en": "The official overview: terminal, editor, desktop app and web."
+          },
+          "url": {
+            "pt": "https://code.claude.com/docs/en/overview",
+            "en": "https://code.claude.com/docs/en/overview"
+          },
+          "id": "1f12db5a-90ad-5270-9a49-9b72b84d4cbf"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: boas práticas do GitHub Copilot",
+            "en": "Reading: GitHub Copilot best practices"
+          },
+          "description": {
+            "pt": "Documentação do GitHub (em inglês).",
+            "en": "GitHub's documentation."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/copilot/get-started/best-practices",
+            "en": "https://docs.github.com/en/copilot/get-started/best-practices"
+          },
+          "id": "d25cfa23-582c-5be5-911d-0a2e0814f57a"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 1",
+            "en": "Week 1 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "12d93dda-d7d2-5fd6-8e05-c35bbdc9a16a"
+        }
+      ]
+    },
+    {
+      "id": "9f45311b-7c62-5294-84d0-28811c9ad528",
+      "title": {
+        "pt": "Semana 2 · As palavras e os pedidos",
+        "en": "Week 2 · The words and the prompts"
+      },
+      "description": {
+        "pt": "Retoma o segundo bloco da sessão e o início do terceiro: token, janela de contexto e o resto do jargão, e o pedido em cinco partes.",
+        "en": "Goes back over the second block of the session and the start of the third: token, context window and the rest of the jargon, and the five-part prompt."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias, o pedido em cinco partes, dois pedidos para copiar e uma experiência com o contador de tokens.",
+            "en": "Three ideas, the five-part prompt, two prompts to copy and a try-out with the token counter."
+          },
+          "page": {
+            "pt": "pages/w2-essencial.pt.md",
+            "en": "pages/w2-essencial.en.md"
+          },
+          "id": "e4b58bef-e218-5119-b2d8-880028f9fc41"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Glossário",
+            "en": "Glossary"
+          },
+          "description": {
+            "pt": "As palavras da sessão, de agente a uso de ferramentas.",
+            "en": "The words from the session, from agent to tool use."
+          },
+          "page": {
+            "pt": "pages/w2-glossario.pt.md",
+            "en": "pages/w2-glossario.en.md"
+          },
+          "id": "ea9165a8-6a14-5361-ad1c-2e394b1505f6"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: o que são tokens e como contá-los",
+            "en": "Reading: what tokens are and how to count them"
+          },
+          "description": {
+            "pt": "Centro de ajuda da OpenAI (em inglês).",
+            "en": "OpenAI Help Center."
+          },
+          "url": {
+            "pt": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+            "en": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+          },
+          "id": "f069c190-fd9a-5b8f-8355-9f7d3d19644c"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: boas práticas de pedidos, da Anthropic",
+            "en": "Reading: Anthropic's prompting best practices"
+          },
+          "description": {
+            "pt": "Documentação da Anthropic (em inglês).",
+            "en": "Anthropic's documentation."
+          },
+          "url": {
+            "pt": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+            "en": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+          },
+          "id": "01d952f8-a647-583e-9d4b-2aa2e95a10cd"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: estratégias de pedidos, da Google",
+            "en": "Reading: Google's prompt design strategies"
+          },
+          "description": {
+            "pt": "Documentação do Google AI Studio (em inglês).",
+            "en": "Google AI Studio's documentation."
+          },
+          "url": {
+            "pt": "https://aistudio.google.com/docs/prompting-strategies",
+            "en": "https://aistudio.google.com/docs/prompting-strategies"
+          },
+          "id": "12ec5604-e244-5666-8856-1c488ded79d3"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: pedidos no Microsoft Copilot",
+            "en": "Reading: prompts in Microsoft Copilot"
+          },
+          "description": {
+            "pt": "Objetivo, contexto, fonte e expectativas, no apoio da Microsoft (em inglês).",
+            "en": "Goal, context, source and expectations, from Microsoft Support."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-us/topic/learn-about-copilot-prompts-f6c3b467-f07c-4db1-ae54-ffac96184dd5",
+            "en": "https://support.microsoft.com/en-us/topic/learn-about-copilot-prompts-f6c3b467-f07c-4db1-ae54-ffac96184dd5"
+          },
+          "id": "52bed412-9e2e-556b-8c49-144010ff846c"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 2",
+            "en": "Week 2 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m2.json",
+          "id": "505bb21d-a198-5aab-b686-5803b7ffbbc9"
+        }
+      ]
+    },
+    {
+      "id": "aa7f8c92-1934-58a2-b4b8-c645f6982f2e",
+      "title": {
+        "pt": "Semana 3 · Contexto, sessões e modelos",
+        "en": "Week 3 · Context, sessions and models"
+      },
+      "description": {
+        "pt": "Retoma o terceiro bloco da sessão: as seis regras do contexto, uma sessão ou várias, e que modelo para que tarefa.",
+        "en": "Goes back over the third block of the session: the six context rules, one session or many, and which model for which task."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "As seis regras, quando abrir uma sessão nova, dois pedidos para copiar e uma semana de prática.",
+            "en": "The six rules, when to start a new session, two prompts to copy and a week of practice."
+          },
+          "page": {
+            "pt": "pages/w3-essencial.pt.md",
+            "en": "pages/w3-essencial.en.md"
+          },
+          "id": "3abca0ac-52b1-5e5a-ba09-640e87c0a84d"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Modelos e comandos numa página",
+            "en": "Models and commands on one page"
+          },
+          "description": {
+            "pt": "Os três escalões de cada fornecedor, o que cada um recomenda e os comandos do contexto por ferramenta.",
+            "en": "Each vendor's three tiers, what each recommends and the context commands by tool."
+          },
+          "page": {
+            "pt": "pages/w3-modelos.pt.md",
+            "en": "pages/w3-modelos.en.md"
+          },
+          "id": "80019afd-aa85-5d85-b059-2ebd23b6a16e"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: boas práticas do Claude Code",
+            "en": "Reading: Claude Code best practices"
+          },
+          "description": {
+            "pt": "Contexto, sessões, verificação e trabalho em paralelo (em inglês).",
+            "en": "Context, sessions, checking and parallel work."
+          },
+          "url": {
+            "pt": "https://code.claude.com/docs/en/best-practices",
+            "en": "https://code.claude.com/docs/en/best-practices"
+          },
+          "id": "a85084d2-096a-5b39-9186-b34cf2021c03"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: janelas de contexto",
+            "en": "Reading: context windows"
+          },
+          "description": {
+            "pt": "Documentação da Anthropic, com a explicação de context rot (em inglês).",
+            "en": "Anthropic's documentation, with the explanation of context rot."
+          },
+          "url": {
+            "pt": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+            "en": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+          },
+          "id": "8560fd97-e4d5-5495-b29f-79fce8779b19"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: escolher o modelo no Codex",
+            "en": "Reading: choosing the model in Codex"
+          },
+          "description": {
+            "pt": "Documentação da OpenAI (em inglês).",
+            "en": "OpenAI's documentation."
+          },
+          "url": {
+            "pt": "https://learn.chatgpt.com/docs/model-selection",
+            "en": "https://learn.chatgpt.com/docs/model-selection"
+          },
+          "id": "6081b7eb-1ecc-59f6-a7b9-5e47cee9fd0b"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: comparação de modelos no GitHub Copilot",
+            "en": "Reading: AI model comparison in GitHub Copilot"
+          },
+          "description": {
+            "pt": "Que modelo para que tarefa, segundo o GitHub (em inglês).",
+            "en": "Which model for which task, according to GitHub."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison",
+            "en": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison"
+          },
+          "id": "f1ca14a7-abb9-5b19-b986-734c25e297af"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 3",
+            "en": "Week 3 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m3.json",
+          "id": "ffc489f8-c8f2-5591-aec3-b0731a68ca5b"
+        }
+      ]
+    },
+    {
+      "id": "7388ea7f-0f8d-5922-acbc-d3961092e874",
+      "title": {
+        "pt": "Semana 4 · AGENTS.md e skills",
+        "en": "Week 4 · AGENTS.md and skills"
+      },
+      "description": {
+        "pt": "Retoma o fim do terceiro bloco: o AGENTS.md, as skills, quando usar cada um, e a revisão dos 30 dias.",
+        "en": "Goes back over the end of the third block: AGENTS.md, skills, when to use each, and the 30-day review."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias, o Claude Code e o AGENTS.md, a tabela de decisão e uma experiência de 45 minutos.",
+            "en": "Three ideas, Claude Code and AGENTS.md, the decision table and a 45-minute try-out."
+          },
+          "page": {
+            "pt": "pages/w4-essencial.pt.md",
+            "en": "pages/w4-essencial.en.md"
+          },
+          "id": "078420be-cffb-5cf9-bac5-b8dddac0d127"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Modelos para copiar e a revisão dos 30 dias",
+            "en": "Templates to copy and the 30-day review"
+          },
+          "description": {
+            "pt": "Um AGENTS.md, uma skill, instruções de projeto e seis perguntas para fechar o mês.",
+            "en": "An AGENTS.md, a skill, project instructions and six questions to close the month."
+          },
+          "page": {
+            "pt": "pages/w4-modelos.pt.md",
+            "en": "pages/w4-modelos.en.md"
+          },
+          "id": "fc164cf7-bc18-585e-a732-a67204bae612"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "AGENTS.md: o padrão",
+            "en": "AGENTS.md: the standard"
+          },
+          "description": {
+            "pt": "O site oficial do padrão, com exemplos e as ferramentas que o leem (em inglês).",
+            "en": "The standard's official site, with examples and the tools that read it."
+          },
+          "url": {
+            "pt": "https://agents.md/",
+            "en": "https://agents.md/"
+          },
+          "id": "bc1b7f27-8a7f-5ef1-a966-3a405f0a44ca"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Agent Skills: a especificação",
+            "en": "Agent Skills: the specification"
+          },
+          "description": {
+            "pt": "O formato do SKILL.md, campos e pastas (em inglês).",
+            "en": "The SKILL.md format, fields and folders."
+          },
+          "url": {
+            "pt": "https://agentskills.io/specification",
+            "en": "https://agentskills.io/specification"
+          },
+          "id": "06f220bc-997a-5835-99c0-8695f1766893"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: CLAUDE.md, AGENTS.md e memória no Claude Code",
+            "en": "Reading: CLAUDE.md, AGENTS.md and memory in Claude Code"
+          },
+          "description": {
+            "pt": "Documentação da Anthropic (em inglês).",
+            "en": "Anthropic's documentation."
+          },
+          "url": {
+            "pt": "https://code.claude.com/docs/en/memory",
+            "en": "https://code.claude.com/docs/en/memory"
+          },
+          "id": "d74b6a34-04fd-5d3d-a9b8-4fc84568883c"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: skills no GitHub Copilot",
+            "en": "Reading: skills in GitHub Copilot"
+          },
+          "description": {
+            "pt": "Documentação do GitHub (em inglês).",
+            "en": "GitHub's documentation."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills",
+            "en": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+          },
+          "id": "216e9cfd-4959-5262-bcd9-97134c0610d7"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 4",
+            "en": "Week 4 test"
+          },
+          "description": {
+            "pt": "10 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "10 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m4.json",
+          "id": "84825b6c-7df1-5737-a976-b1d1bb861a76"
+        }
+      ]
+    }
+  ]
+}

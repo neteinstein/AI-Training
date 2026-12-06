@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 3,
+  "questions": [
+    {
+      "id": "m3-q1",
+      "prompt": {
+        "pt": "Mudou de assunto a meio do dia. O que faz?",
+        "en": "You change subject in the middle of the day. What do you do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Continuo na mesma conversa, para aproveitar o contexto",
+            "en": "Carry on in the same chat, to reuse the context"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Abro uma conversa nova, ou uso /clear num agente",
+            "en": "Start a new chat, or use /clear in an agent"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Peço ao modelo para esquecer o resto",
+            "en": "Ask the model to forget the rest"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mudo para o modelo de topo",
+            "en": "Switch to the top model"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma tarefa, uma conversa. Contexto que não interessa ocupa espaço e piora as respostas. A Anthropic e a GitHub recomendam começar de novo para cada tarefa nova.",
+        "en": "One task, one chat. Context that doesn't matter takes up space and makes answers worse. Anthropic and GitHub both recommend starting fresh for each new task."
+      }
+    },
+    {
+      "id": "m3-q2",
+      "prompt": {
+        "pt": "Corrigiu o agente duas vezes pela mesma coisa e ele continua a errar. O que recomenda a Anthropic?",
+        "en": "You have corrected the agent twice for the same thing and it keeps getting it wrong. What does Anthropic recommend?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Corrigir uma terceira vez, com mais força",
+            "en": "Correct it a third time, more forcefully"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mudar de ferramenta",
+            "en": "Switch tools"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "/clear e recomeçar com um pedido melhor",
+            "en": "/clear and start again with a better prompt"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Escrever em maiúsculas",
+            "en": "Write in capitals"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Depois de duas correções falhadas, o contexto já está cheio de tentativas erradas. Uma sessão nova com um pedido que já inclui o que aprendeu costuma resolver.",
+        "en": "After two failed corrections, the context is full of wrong attempts. A fresh session with a prompt that already holds what you learned usually solves it."
+      }
+    },
+    {
+      "id": "m3-q3",
+      "prompt": {
+        "pt": "Que comando mostra o que ocupa a janela de contexto no Claude Code?",
+        "en": "Which command shows what fills the context window in Claude Code?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "/context",
+            "en": "/context"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "/clear",
+            "en": "/clear"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "/init",
+            "en": "/init"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "/model",
+            "en": "/model"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "No Claude Code é /context; no Codex, /status; no Gemini CLI, /stats.",
+        "en": "In Claude Code it is /context; in Codex, /status; in Gemini CLI, /stats."
+      }
+    },
+    {
+      "id": "m3-q4",
+      "prompt": {
+        "pt": "Para que serve /compact com um foco, por exemplo /compact \"mantém as decisões sobre a API\"?",
+        "en": "What is /compact with a focus for, for example /compact \"keep the API decisions\"?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Muda para um modelo mais pequeno",
+            "en": "Switches to a smaller model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Resume a conversa guardando o que indicou, para libertar espaço",
+            "en": "Summarises the chat keeping what you named, to free space"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Apaga a conversa toda",
+            "en": "Deletes the whole chat"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Comprime os ficheiros do projeto",
+            "en": "Compresses the project files"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A compactação resume o histórico. Dar um foco diz à ferramenta o que não pode perder.",
+        "en": "Compaction summarises the history. Giving a focus tells the tool what it must not lose."
+      }
+    },
+    {
+      "id": "m3-q5",
+      "prompt": {
+        "pt": "Quando faz sentido ter várias sessões em paralelo?",
+        "en": "When does it make sense to run several sessions in parallel?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nunca",
+            "en": "Never"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para a mesma tarefa, para comparar",
+            "en": "For the same task, to compare"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para tarefas independentes, cada uma com o seu espaço (uma worktree ou um agente na cloud no código)",
+            "en": "For independent tasks, each in its own space (a worktree or cloud agent for code)"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Sempre, para ir mais depressa",
+            "en": "Always, to go faster"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Sessões em paralelo servem tarefas que não dependem umas das outras. Cada uma custa tokens e, sobretudo, a sua atenção para rever.",
+        "en": "Parallel sessions suit tasks that don't depend on each other. Each costs tokens and, above all, your attention to review."
+      }
+    },
+    {
+      "id": "m3-q6",
+      "prompt": {
+        "pt": "Antes de fechar uma sessão longa, o que deve pedir?",
+        "en": "Before closing a long session, what should you ask for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que mude de modelo",
+            "en": "That it switches models"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que apague o histórico",
+            "en": "That it deletes the history"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um resumo do que se decidiu, do que está feito e do que falta, para começar a sessão seguinte",
+            "en": "A summary of what was decided, what is done and what is left, to start the next session"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Nada",
+            "en": "Nothing"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A passagem de testemunho leva o essencial para a sessão nova sem levar o ruído. A Anthropic sugere escrever uma especificação e construí-la numa sessão nova.",
+        "en": "The handover carries the essentials into the new session without the noise. Anthropic suggests writing a spec and building it in a fresh session."
+      }
+    },
+    {
+      "id": "m3-q7",
+      "prompt": {
+        "pt": "Segundo a Anthropic, se não tem a certeza de que modelo Claude usar, por onde começa?",
+        "en": "According to Anthropic, if you're unsure which Claude model to use, where do you start?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Claude Opus 5.5",
+            "en": "Claude Opus 5.5"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Tanto faz",
+            "en": "It doesn't matter"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Claude Fable 5.2",
+            "en": "Claude Fable 5.2"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Claude Haiku 5.5",
+            "en": "Claude Haiku 5.5"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A documentação da Anthropic diz: \"If you're unsure which model to use, start with Claude Opus 5.5.\" O Fable 5.2 fica para quando o Opus, mesmo com mais esforço, não chega.",
+        "en": "Anthropic's documentation says: \"If you're unsure which model to use, start with Claude Opus 5.5.\" Fable 5.2 is for when Opus, even at higher effort, falls short."
+      }
+    },
+    {
+      "id": "m3-q8",
+      "prompt": {
+        "pt": "A resposta do modelo por omissão não chega para uma tarefa difícil. Qual é o primeiro passo recomendado?",
+        "en": "The default model's answer falls short on a hard task. What is the recommended first step?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Repetir o mesmo pedido",
+            "en": "Repeat the same prompt"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Descer para o modelo rápido",
+            "en": "Drop to the fast model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Subir o esforço ou nível de raciocínio",
+            "en": "Raise the effort or reasoning level"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Mudar logo de fornecedor",
+            "en": "Switch vendor straight away"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Anthropic diz que afinar o esforço é muitas vezes melhor do que mudar de modelo. Se não chegar, suba depois o modelo.",
+        "en": "Anthropic says tuning effort is often a better lever than switching models. If that is not enough, then move up a model."
+      }
+    },
+    {
+      "id": "m3-q9",
+      "prompt": {
+        "pt": "Que tarefa é boa para um modelo rápido e barato?",
+        "en": "Which task suits a fast, cheap model?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Depurar um erro que ninguém percebe",
+            "en": "Debugging an error nobody understands"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Classificar 500 e-mails por tema",
+            "en": "Sorting 500 emails by topic"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma tarefa longa de vários passos sem supervisão",
+            "en": "A long multi-step task without supervision"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Decidir a arquitetura de um sistema novo",
+            "en": "Deciding the architecture of a new system"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Tarefas simples, repetitivas e de volume (classificar, extrair, reescrever) servem bem modelos como Haiku, Luna, Hydrogen ou a resposta rápida do Copilot.",
+        "en": "Simple, repetitive, high-volume tasks (classifying, extracting, rewriting) suit models such as Haiku, Luna, Hydrogen or Copilot's quick response."
+      }
+    },
+    {
+      "id": "m3-q10",
+      "prompt": {
+        "pt": "O que diz a OpenAI sobre o nível de esforço?",
+        "en": "What does OpenAI say about the effort level?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Fique com a definição mais leve que cumpre o seu nível de qualidade",
+            "en": "Keep the lightest setting that meets your quality bar"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O esforço não muda nada",
+            "en": "Effort changes nothing"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Use sempre o máximo",
+            "en": "Always use the maximum"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Use sempre o mínimo",
+            "en": "Always use the minimum"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Mais esforço é mais lento e mais caro. A OpenAI recomenda a definição mais leve que dá a qualidade de que precisa; a Google avisa que o máximo pode pensar demais.",
+        "en": "More effort is slower and dearer. OpenAI recommends the lightest setting that gives the quality you need; Google warns the maximum can overthink."
+      }
+    }
+  ]
+}

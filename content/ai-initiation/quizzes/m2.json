@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 2,
+  "questions": [
+    {
+      "id": "m2-q1",
+      "prompt": {
+        "pt": "Porque é que um modelo de linguagem pode inventar uma resposta com confiança?",
+        "en": "Why can a language model invent an answer with confidence?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Porque escreve o pedaço seguinte mais provável, não consulta factos",
+            "en": "Because it writes the most likely next piece, it does not look facts up"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Porque copia páginas erradas da internet",
+            "en": "Because it copies wrong web pages"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque está avariado",
+            "en": "Because it is broken"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque foi treinado para mentir",
+            "en": "Because it was trained to lie"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O modelo prevê o que vem a seguir a partir de padrões. É isso que o torna bom a redigir e é também por isso que produz respostas plausíveis mas falsas (alucinações).",
+        "en": "The model predicts what comes next from patterns. That makes it good at drafting, and it is also why it produces plausible but false answers (hallucinations)."
+      }
+    },
+    {
+      "id": "m2-q2",
+      "prompt": {
+        "pt": "Segundo a OpenAI e a Google, quantos caracteres tem, em média, um token em inglês?",
+        "en": "According to OpenAI and Google, how many characters does a token have, on average, in English?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Cerca de 1",
+            "en": "About 1"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Cerca de 20",
+            "en": "About 20"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma palavra inteira, sempre",
+            "en": "Always a whole word"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Cerca de 4",
+            "en": "About 4"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Cerca de 4 caracteres, ou três quartos de uma palavra, em inglês. Noutras línguas, incluindo o português, o mesmo texto costuma gastar mais tokens.",
+        "en": "About 4 characters, or three quarters of a word, in English. In other languages, Portuguese included, the same text usually takes more tokens."
+      }
+    },
+    {
+      "id": "m2-q3",
+      "prompt": {
+        "pt": "O que conta para o limite da janela de contexto?",
+        "en": "What counts against the context window limit?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só a resposta",
+            "en": "Only the answer"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só a sua última mensagem",
+            "en": "Only your last message"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Instruções, conversa, ficheiros, resultados de ferramentas e a própria resposta",
+            "en": "Instructions, chat, files, tool results and the answer itself"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só os ficheiros anexados",
+            "en": "Only attached files"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Anthropic define a janela de contexto como todo o texto a que o modelo se pode referir ao responder, incluindo a resposta e o raciocínio.",
+        "en": "Anthropic defines the context window as all the text the model can refer to when answering, including the answer and its thinking."
+      }
+    },
+    {
+      "id": "m2-q4",
+      "prompt": {
+        "pt": "O que é context rot?",
+        "en": "What is context rot?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A perda de qualidade e de memória do modelo quando o contexto cresce",
+            "en": "The drop in the model's accuracy and recall as the context grows"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Um vírus que apaga conversas",
+            "en": "A virus that deletes chats"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um erro de ligação à internet",
+            "en": "An internet connection error"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma conversa apagada ao fim de 30 dias",
+            "en": "A chat deleted after 30 days"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Mais contexto não é automaticamente melhor: com mais tokens, a precisão e a capacidade de recordar degradam-se, antes ainda de chegar ao limite.",
+        "en": "More context is not automatically better: as tokens grow, accuracy and recall degrade, even before the limit is reached."
+      }
+    },
+    {
+      "id": "m2-q5",
+      "prompt": {
+        "pt": "Qual é a única parte obrigatória de um pedido, segundo a Microsoft?",
+        "en": "Which is the only required part of a prompt, according to Microsoft?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um exemplo",
+            "en": "An example"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O formato",
+            "en": "The format"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O objetivo",
+            "en": "The goal"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A fonte",
+            "en": "The source"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Microsoft divide o pedido em objetivo, contexto, fonte e expectativas, e diz que só o objetivo é obrigatório. Quanto mais importante a tarefa, mais partes vale a pena dar.",
+        "en": "Microsoft splits a prompt into goal, context, source and expectations, and says only the goal is required. The more important the task, the more parts are worth giving."
+      }
+    },
+    {
+      "id": "m2-q6",
+      "prompt": {
+        "pt": "Num pedido com um documento longo, onde deve ficar a pergunta?",
+        "en": "In a prompt with a long document, where should the question go?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "No fim, depois do documento",
+            "en": "At the end, after the document"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "No meio do documento",
+            "en": "In the middle of the document"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No início, antes do documento",
+            "en": "At the start, before the document"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Numa mensagem separada, antes de colar o documento",
+            "en": "In a separate message, before pasting the document"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Anthropic e a Google recomendam pôr o material primeiro e a pergunta no fim. Nos testes da Anthropic, a qualidade melhora até 30%.",
+        "en": "Anthropic and Google both recommend putting the material first and the question last. In Anthropic's tests, quality improves by up to 30%."
+      }
+    },
+    {
+      "id": "m2-q7",
+      "prompt": {
+        "pt": "Para que servem etiquetas como <notas> … </notas> num pedido?",
+        "en": "What are tags such as <notes> … </notes> for in a prompt?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Para o texto aparecer a negrito",
+            "en": "To make the text bold"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para esconder o texto do modelo",
+            "en": "To hide the text from the model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para traduzir o texto",
+            "en": "To translate the text"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para separar os dados das instruções",
+            "en": "To keep data apart from instructions"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A Anthropic e a OpenAI recomendam usar etiquetas ou secções para separar instruções, contexto e dados. Ajuda o modelo a não confundir uns com os outros.",
+        "en": "Anthropic and OpenAI recommend tags or sections to separate instructions, context and data. It helps the model not to mix them up."
+      }
+    },
+    {
+      "id": "m2-q8",
+      "prompt": {
+        "pt": "Segundo a OpenAI, como se pede a um modelo de raciocínio?",
+        "en": "According to OpenAI, how should you prompt a reasoning model?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Em maiúsculas, para dar ênfase",
+            "en": "In capitals, for emphasis"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dando o objetivo, como a um colega sénior",
+            "en": "Giving the goal, as to a senior colleague"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Com passos muito detalhados, como a um estagiário",
+            "en": "With very detailed steps, as to an intern"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só com palavras-chave",
+            "en": "With keywords only"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A OpenAI compara os modelos de raciocínio a um colega sénior (dê o objetivo) e os modelos rápidos a um colega júnior (dê passos explícitos).",
+        "en": "OpenAI compares reasoning models to a senior colleague (give the goal) and fast models to a junior one (give explicit steps)."
+      }
+    },
+    {
+      "id": "m2-q9",
+      "prompt": {
+        "pt": "O que é MCP?",
+        "en": "What is MCP?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um padrão aberto para ligar ferramentas de IA a dados e serviços",
+            "en": "An open standard for connecting AI tools to data and services"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Um modelo da Microsoft",
+            "en": "A Microsoft model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um tipo de token",
+            "en": "A kind of token"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma linguagem de programação",
+            "en": "A programming language"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Model Context Protocol, hoje sob a Agentic AI Foundation da Linux Foundation, é a \"USB-C das aplicações de IA\": um conector feito uma vez serve várias ferramentas.",
+        "en": "The Model Context Protocol, now under the Linux Foundation's Agentic AI Foundation, is the \"USB-C of AI apps\": a connector built once works in many tools."
+      }
+    },
+    {
+      "id": "m2-q10",
+      "prompt": {
+        "pt": "O que deve acrescentar a um pedido para reduzir invenções quando falta informação?",
+        "en": "What should you add to a prompt to cut down invention when information is missing?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Mais pontos de exclamação",
+            "en": "More exclamation marks"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada, o modelo sabe sempre",
+            "en": "Nothing, the model always knows"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O que fazer quando falta um dado, por exemplo \"escreve a definir\" ou \"pergunta-me\"",
+            "en": "What to do when something is missing, such as \"write to be agreed\" or \"ask me\""
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "\"Sê criativo\"",
+            "en": "\"Be creative\""
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Dizer o que fazer quando falta informação dá ao modelo uma saída que não seja inventar. É a parte \"verificação\" do pedido em cinco partes.",
+        "en": "Saying what to do when information is missing gives the model a way out other than inventing. It is the \"check\" part of the five-part prompt."
+      }
+    }
+  ]
+}

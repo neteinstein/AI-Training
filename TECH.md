@@ -335,12 +335,16 @@ Choices worth knowing:
 both languages and, by kind, the Portuguese and English file of an uploaded file, the two
 Markdown files of a text page (kept in `pages/`), the address of a link, and the quiz file of a
 quiz, which comes last in its module. `npm test` checks it against the same rules as the
-back-office forms. Four courses are kept this way:
+back-office forms. Five courses are kept this way:
 
 - `content/teachers-initiation`: the guide and four modules, each with slides, a teacher pack
   and a quiz.
 - `content/doctors-initiation`: the guide with the slides and trainer pack of the four-hour
   session, then the four weeks of follow-up, each with pages, readings and a quiz.
+- `content/ai-initiation`: the generic course (AI at work, getting started) built the same way,
+  with the guide, slides, trainer pack and pocket card of the four-hour session, then four weeks
+  of follow-up on the tools, the words, context and models, and AGENTS.md and skills. Its masters
+  are the live Google Docs and Slides in Drive.
 - `content/work-advanced`: "AI at work, advanced". The guide, slides, trainer pack, pocket card,
   recipe book and practice kit of the four-hour session, then the four weeks of follow-up, each
   with pages, readings and a quiz. Its masters (deck and document sources) live outside the repo.

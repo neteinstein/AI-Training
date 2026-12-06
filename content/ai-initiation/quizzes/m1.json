@@ -1,0 +1,416 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 1,
+  "questions": [
+    {
+      "id": "m1-q1",
+      "prompt": {
+        "pt": "Qual é a pergunta mais útil antes de usar uma ferramenta de IA com dados de trabalho?",
+        "en": "What is the most useful question before using an AI tool with work data?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Qual destas ferramentas a minha organização aprovou, e com que conta?",
+            "en": "Which of these tools has my organisation approved, and with which account?"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Qual é a mais barata?",
+            "en": "Which one is cheapest?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Qual tem o modelo mais recente?",
+            "en": "Which one has the newest model?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Qual é a ferramenta mais famosa?",
+            "en": "Which tool is the most famous?"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As quatro famílias fazem quase tudo e copiam-se em semanas. O que muda é onde os dados ficam e em que condições: isso depende da ferramenta aprovada e da conta usada.",
+        "en": "The four families do nearly everything and copy each other within weeks. What differs is where the data goes and on what terms: that depends on the approved tool and the account used."
+      }
+    },
+    {
+      "id": "m1-q2",
+      "prompt": {
+        "pt": "Que ferramenta da lista é um agente que trabalha no terminal?",
+        "en": "Which tool on the list is an agent that works in the terminal?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Microsoft Copilot Chat",
+            "en": "Microsoft Copilot Chat"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Codex CLI",
+            "en": "Codex CLI"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Gemini Notebook",
+            "en": "Gemini Notebook"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Claude for Excel",
+            "en": "Claude for Excel"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Codex CLI corre no terminal, lê e altera ficheiros e corre comandos. O mesmo fazem o Claude Code, o Copilot CLI e o Antigravity CLI.",
+        "en": "Codex CLI runs in the terminal, reads and changes files and runs commands. So do Claude Code, Copilot CLI and Antigravity CLI."
+      }
+    },
+    {
+      "id": "m1-q3",
+      "prompt": {
+        "pt": "Desde junho de 2026, que ferramenta da Google substitui o Gemini CLI para contas pessoais?",
+        "en": "Since June 2026, which Google tool replaces Gemini CLI for personal accounts?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Antigravity CLI (agy)",
+            "en": "Antigravity CLI (agy)"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Gemini Notebook",
+            "en": "Gemini Notebook"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Gems",
+            "en": "Gems"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Google AI Studio",
+            "en": "Google AI Studio"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A Google passou os utilizadores gratuitos e AI Pro e Ultra para o Antigravity CLI. O Gemini CLI continua para licenças empresariais e chaves de API.",
+        "en": "Google moved free, AI Pro and AI Ultra users to Antigravity CLI. Gemini CLI carries on for enterprise licences and API keys."
+      }
+    },
+    {
+      "id": "m1-q4",
+      "prompt": {
+        "pt": "O que é o modo Work do ChatGPT?",
+        "en": "What is ChatGPT's Work mode?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O modo de programação no terminal",
+            "en": "The coding mode in the terminal"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O nome antigo dos GPTs",
+            "en": "The old name for GPTs"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma versão do ChatGPT só para empresas",
+            "en": "A business-only version of ChatGPT"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um agente para tarefas de vários passos que entrega documentos, folhas e apresentações",
+            "en": "An agent for multi-step tasks that delivers documents, sheets and decks"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O ChatGPT tem três modos: Chat para perguntas rápidas, Work para entregáveis de vários passos e Codex para software. O Work substituiu o antigo modo agente.",
+        "en": "ChatGPT has three modes: Chat for quick questions, Work for multi-step deliverables, and Codex for software. Work replaced the old agent mode."
+      }
+    },
+    {
+      "id": "m1-q5",
+      "prompt": {
+        "pt": "Na app Microsoft Copilot, o que indica o escudo verde?",
+        "en": "In the Microsoft Copilot app, what does the green shield show?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Que a conversa é apagada ao fechar",
+            "en": "That the chat is deleted when you close it"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que está a usar o modelo mais seguro",
+            "en": "That you are using the safest model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que entrou com conta de trabalho e tem proteção de dados empresariais",
+            "en": "That you signed in with a work account and have enterprise data protection"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Que a resposta foi verificada por uma pessoa",
+            "en": "That a person has checked the answer"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Com uma conta Entra, a proteção de dados empresariais aplica-se: os pedidos e respostas têm a proteção contratual do e-mail e dos ficheiros e não treinam modelos.",
+        "en": "With an Entra account, enterprise data protection applies: prompts and answers get the same contractual protection as email and files, and do not train models."
+      }
+    },
+    {
+      "id": "m1-q6",
+      "prompt": {
+        "pt": "O que acrescenta a app de computador em relação ao browser?",
+        "en": "What does the desktop app add compared with the browser?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nada: é exatamente igual",
+            "en": "Nothing: it is exactly the same"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um modelo mais inteligente",
+            "en": "A smarter model"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Atalho de teclado, pastas locais e ligações a outras aplicações",
+            "en": "A keyboard shortcut, local folders and links to other apps"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Conversas que não contam para o limite de utilização",
+            "en": "Chats that don't count against your usage limit"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A conta e o histórico são os mesmos. A app de computador acrescenta atalhos, ver o ecrã ou uma janela, pastas locais e conectores, e é onde vivem o Cowork, o Work e o Codex.",
+        "en": "The account and history are the same. The desktop app adds shortcuts, sharing a screen or window, local folders and connectors, and it is where Cowork, Work and Codex live."
+      }
+    },
+    {
+      "id": "m1-q7",
+      "prompt": {
+        "pt": "O que acontece aos GPTs personalizados do ChatGPT?",
+        "en": "What is happening to ChatGPT's custom GPTs?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "São retirados a 11 de dezembro de 2026, a favor de plugins e skills",
+            "en": "They are retired on 11 December 2026, in favour of plugins and skills"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Ficam só no telemóvel",
+            "en": "They stay on mobile only"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Passam a chamar-se Gems",
+            "en": "They are renamed Gems"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Passam a ser gratuitos",
+            "en": "They become free"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A OpenAI anunciou a retirada dos GPTs a 11 de dezembro de 2026. Na Google, também os Gems dão lugar a skills nas contas pessoais.",
+        "en": "OpenAI announced GPTs are retired on 11 December 2026. At Google, Gems likewise give way to skills on personal accounts."
+      }
+    },
+    {
+      "id": "m1-q8",
+      "prompt": {
+        "pt": "O que faz o agente na cloud do GitHub Copilot quando lhe atribui uma issue?",
+        "en": "What does GitHub Copilot's cloud agent do when you assign it an issue?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Trabalha em segundo plano e abre um pull request para rever",
+            "en": "Works in the background and opens a pull request for review"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Fecha a issue",
+            "en": "Closes the issue"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Faz merge diretamente no ramo principal",
+            "en": "Merges straight into the main branch"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Responde na issue com uma explicação",
+            "en": "Replies on the issue with an explanation"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Atribuir uma issue cria sempre um pull request, e o Copilot pede a sua revisão. A decisão de aceitar é sua.",
+        "en": "Assigning an issue always creates a pull request, and Copilot asks for your review. Accepting it is your call."
+      }
+    },
+    {
+      "id": "m1-q9",
+      "prompt": {
+        "pt": "Num agente de terminal, o que deve fazer quando ele pede autorização para correr um comando?",
+        "en": "In a terminal agent, what should you do when it asks permission to run a command?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Fechar o terminal",
+            "en": "Close the terminal"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Recusar sempre",
+            "en": "Always refuse"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ler o comando e aceitar só se perceber o que faz",
+            "en": "Read the command and accept only if you understand what it does"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Aceitar sempre, para ir mais depressa",
+            "en": "Always accept, to go faster"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os agentes pedem autorização conforme o modo de permissões. Autonomia total só faz sentido em ambientes descartáveis.",
+        "en": "Agents ask permission depending on the permission mode. Full autonomy only makes sense in throwaway environments."
+      }
+    },
+    {
+      "id": "m1-q10",
+      "prompt": {
+        "pt": "Numa conta pessoal do ChatGPT (Free, Go, Plus ou Pro), as conversas podem servir para treinar modelos?",
+        "en": "On a personal ChatGPT account (Free, Go, Plus or Pro), may your chats be used to train models?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só se pagar mais",
+            "en": "Only if you pay extra"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Sim, por omissão, a menos que desligue a definição",
+            "en": "Yes, by default, unless you turn the setting off"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só as do telemóvel",
+            "en": "Only mobile ones"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nunca",
+            "en": "Never"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A definição \"Improve the model for everyone\" está ligada por omissão nos planos pessoais. Nos planos Business e Enterprise os dados não treinam modelos por omissão.",
+        "en": "The \"Improve the model for everyone\" setting is on by default on personal plans. On Business and Enterprise plans data does not train models by default."
+      }
+    }
+  ]
+}
