@@ -1,0 +1,575 @@
+{
+  "course": {
+    "slug": "teachers-advanced"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "fda85646-86a1-5d0d-ab07-d5af2426b573",
+      "title": {
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
+      },
+      "description": {
+        "pt": "O guia do curso Ensinar com IA, avançado, os diapositivos da sessão de 4 horas, o Cartão de bolso, o livro de receitas e o kit de treino. O mês de consolidação vem a seguir, uma semana de cada vez.",
+        "en": "The guide to the course Teaching with AI, advanced, the slides of the four-hour session, the pocket card, the recipe book and the practice kit. The month of follow-up comes next, one week at a time."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "Documento Word.",
+            "en": "Word document."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · Ensinar com IA, avançado.docx",
+            "en": "00 · Course guide · Teaching with AI, advanced.docx"
+          },
+          "id": "f100f427-31a4-55f6-9e6e-24885e6efeb8"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas",
+            "en": "Four-hour session"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Ensinar com IA, avançado.pptx",
+            "en": "Four-hour session · Teaching with AI, advanced.pptx"
+          },
+          "id": "d28432e4-706c-519c-9304-7ce411b8d48b"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Cartão de bolso",
+            "en": "Pocket card"
+          },
+          "description": {
+            "pt": "Os três níveis de dados, o feedback em quatro passos, a ficha da receita, as quatro ações e as seis regras, em PDF.",
+            "en": "The three data levels, feedback in four steps, the recipe card, the four actions and the six rules, in PDF."
+          },
+          "files": {
+            "pt": "Cartão de bolso · Ensinar com IA, avançado.pdf",
+            "en": "Pocket card · Teaching with AI, advanced.pdf"
+          },
+          "id": "50590317-2011-5f00-af3f-ffbe9626b7b6"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Livro de receitas · 12 receitas para professores",
+            "en": "Recipe book · 12 recipes for teachers"
+          },
+          "description": {
+            "pt": "Doze receitas para preparar aulas, dar feedback, tratar do expediente e criar ferramentas para a turma, cada uma montada no Claude, no ChatGPT, no Gemini e no Copilot, em Word.",
+            "en": "Twelve recipes for preparing lessons, feedback, admin and class tools, each set up in Claude, ChatGPT, Gemini and Copilot, in Word."
+          },
+          "files": {
+            "pt": "Livro de receitas · 12 receitas para professores.docx",
+            "en": "Recipe book · 12 recipes for teachers.docx"
+          },
+          "id": "b234df74-81ab-5856-90c1-ef5cd829b1cc"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Kit de treino",
+            "en": "Practice kit"
+          },
+          "description": {
+            "pt": "Ficheiros inventados para os exercícios e para o mês: uma unidade sobre a água, três textos de alunos com uma rubrica, uma semana de emails da escola. Ficheiro zip.",
+            "en": "Made-up files for the exercises and the month: a water unit, three student texts with a rubric, a week of school emails. Zip file."
+          },
+          "files": {
+            "pt": "Kit de treino · Ensinar com IA, avançado.zip",
+            "en": "Practice kit · Teaching with AI, advanced.zip"
+          },
+          "id": "679d4c67-b0a1-5ff2-a72e-347f5dff88bf"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Guia do formador",
+            "en": "Four-hour session · Trainer pack"
+          },
+          "description": {
+            "pt": "A sessão passo a passo, os guiões das demonstrações, as soluções e todas as fichas para imprimir, em Word.",
+            "en": "The session step by step, the demo scripts, the answer keys and every sheet to print, in Word."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Guia do formador · Ensinar com IA, avançado.docx",
+            "en": "Four-hour session · Trainer pack · Teaching with AI, advanced.docx"
+          },
+          "trainerOnly": true,
+          "id": "f17a2632-bc86-5738-a980-4f069cc68244"
+        }
+      ]
+    },
+    {
+      "id": "2e49ebcb-c075-5cd1-b542-b26386689166",
+      "title": {
+        "pt": "Semana 1 · A sua disciplina num projeto",
+        "en": "Week 1 · Your course in a project"
+      },
+      "description": {
+        "pt": "Retoma o primeiro bloco da sessão: um projeto da disciplina que responde a partir dos seus materiais, os três níveis de dados, conectores só em leitura, a memória e o trio perigoso.",
+        "en": "Goes back over the first block of the session: a course project that answers from your own materials, the three data levels, connectors read-only, memory and the dangerous trio."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias para guardar e uma experiência: criar um projeto da disciplina com uma unidade e verificar cada fonte.",
+            "en": "Three ideas to keep and a try-out: build a course project from one unit and check every source."
+          },
+          "page": {
+            "pt": "pages/w1-essencial.pt.md",
+            "en": "pages/w1-essencial.en.md"
+          },
+          "id": "8cf64b3d-3994-5650-a334-1b734e1ade4a"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Projetos, blocos de notas, conectores e memória nas quatro ferramentas, passo a passo",
+            "en": "Projects, notebooks, connectors and memory in the four tools, step by step"
+          },
+          "description": {
+            "pt": "Onde criar um projeto da disciplina, ligar os seus ficheiros só em leitura e ver a memória no Claude, no ChatGPT, no Gemini e no Copilot.",
+            "en": "Where to build a course project, connect your files read-only and see memory in Claude, ChatGPT, Gemini and Copilot."
+          },
+          "page": {
+            "pt": "pages/w1-projeto.pt.md",
+            "en": "pages/w1-projeto.en.md"
+          },
+          "id": "aabc4cbe-1e1a-564c-a213-dba8ba6d1817"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: Gemini Notebook on school accounts",
+            "pt": "Leitura: o Gemini Notebook nas contas da escola"
+          },
+          "description": {
+            "en": "Google's page on using Gemini Notebook with a Workspace for Education account: who can use it and how school content is protected.",
+            "pt": "A página da Google sobre o Gemini Notebook numa conta Workspace for Education: quem o pode usar e como é protegido o conteúdo da escola (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemininotebook/answer/16164461?hl=en",
+            "en": "https://support.google.com/gemininotebook/answer/16164461?hl=en"
+          },
+          "id": "3c9b2b5e-b2c5-5ba9-8dfd-c2ecc1a18d8e"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: projects in ChatGPT",
+            "pt": "Leitura: os projetos no ChatGPT"
+          },
+          "description": {
+            "en": "OpenAI's help page on creating a project, adding instructions and files, and what sharing a project shows.",
+            "pt": "A página de ajuda da OpenAI sobre criar um projeto, acrescentar instruções e ficheiros, e o que mostra a partilha de um projeto (em inglês)."
+          },
+          "url": {
+            "pt": "https://help.openai.com/en/articles/10169521",
+            "en": "https://help.openai.com/en/articles/10169521"
+          },
+          "id": "501a4388-f4ea-5477-ac29-4bded0caa4b2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: getting started with connectors in Claude",
+            "pt": "Leitura: começar a usar conectores no Claude"
+          },
+          "description": {
+            "en": "Anthropic's guide to finding a connector, signing in and setting what each tool may do.",
+            "pt": "O guia da Anthropic para encontrar um conector, iniciar sessão e definir o que cada ferramenta pode fazer (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/connectors/getting-started",
+            "en": "https://claude.com/docs/connectors/getting-started"
+          },
+          "id": "e0bb17c9-5fde-50dc-be8c-c45ee98594a5"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: managing Copilot memory on a school or work account",
+            "pt": "Leitura: gerir a memória do Copilot numa conta da escola ou de trabalho"
+          },
+          "description": {
+            "en": "Microsoft's page on seeing, deleting and turning off what Copilot remembers about you.",
+            "pt": "A página da Microsoft sobre ver, apagar e desligar o que o Copilot memoriza sobre si (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot",
+            "en": "https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot"
+          },
+          "id": "5bd4ffd0-4562-5af5-994b-0586c7eed617"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 1",
+            "en": "Week 1 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "29cc87bb-4ed7-55d3-933d-a5a781b267af"
+        }
+      ]
+    },
+    {
+      "id": "d3c9b744-3794-52b7-ab4f-267db94dfec9",
+      "title": {
+        "pt": "Semana 2 · Materiais para todos os alunos",
+        "en": "Week 2 · Materials for every student"
+      },
+      "description": {
+        "pt": "Retoma o segundo bloco: uma aula em três versões, as seis verificações, formatos acessíveis e bancos de perguntas em que pode confiar.",
+        "en": "Goes back over the second block: one lesson in three versions, the six checks, accessible formats and question banks you can trust."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Uma aula, três versões, as seis verificações e uma experiência: usar uma aula em três versões com a turma.",
+            "en": "One lesson, three versions, the six checks and a try-out: use a three-version lesson in class."
+          },
+          "page": {
+            "pt": "pages/w2-essencial.pt.md",
+            "en": "pages/w2-essencial.en.md"
+          },
+          "id": "bdb5b178-70ef-58f6-9b32-83c24a055b13"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Três versões, formatos acessíveis e bancos de perguntas nas quatro ferramentas",
+            "en": "Three versions, accessible formats and question banks in the four tools"
+          },
+          "description": {
+            "pt": "As ferramentas para professores de cada família, questionários em formulários, versões áudio e como verificar cada item.",
+            "en": "The teacher tools in each family, quizzes into forms, audio versions, and how to check every item."
+          },
+          "page": {
+            "pt": "pages/w2-materiais.pt.md",
+            "en": "pages/w2-materiais.en.md"
+          },
+          "id": "0528d124-8f9f-556b-93d1-1d46066a0dbb"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: Gemini in Google Classroom",
+            "pt": "Leitura: o Gemini no Google Classroom"
+          },
+          "description": {
+            "en": "Google's page on the teacher tools in Classroom's Gemini tab, from lesson plans and quizzes to re-levelling a text.",
+            "pt": "A página da Google sobre as ferramentas para professores do separador Gemini do Classroom, dos planos de aula e questionários ao ajuste do nível de um texto (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/edu/classroom/answer/15410566?hl=en",
+            "en": "https://support.google.com/edu/classroom/answer/15410566?hl=en"
+          },
+          "id": "6957a4b2-f5f0-508e-a1a0-df6ac210ea44"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: Teach in the Microsoft 365 Copilot app",
+            "pt": "Leitura: o Teach na aplicação Microsoft 365 Copilot"
+          },
+          "description": {
+            "en": "Microsoft's page on Teach: lesson plans, rubrics, quizzes, flashcards and modifying content for staff with A1, A3 or A5.",
+            "pt": "A página da Microsoft sobre o Teach: planos de aula, rubricas, questionários, cartões de estudo e modificação de conteúdos para docentes com A1, A3 ou A5 (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-us/education/teach-in-the-microsoft-365-copilot-app",
+            "en": "https://support.microsoft.com/en-us/education/teach-in-the-microsoft-365-copilot-app"
+          },
+          "id": "1eba55a1-b074-531c-9ace-7c2a4d364bb5"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: making a quiz in Teach",
+            "pt": "Leitura: criar um questionário no Teach"
+          },
+          "description": {
+            "en": "Microsoft's step-by-step guide to generating a Microsoft Forms quiz in Teach and sharing it with a class.",
+            "pt": "O guia passo a passo da Microsoft para gerar um questionário do Microsoft Forms no Teach e partilhá-lo com uma turma (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-us/education/copilot/quiz-in-teach",
+            "en": "https://support.microsoft.com/en-us/education/copilot/quiz-in-teach"
+          },
+          "id": "474c42c3-643f-57d8-9b77-a2b4c6fb7106"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: flashcards and quizzes in Gemini Notebook",
+            "pt": "Leitura: cartões de estudo e questionários no Gemini Notebook"
+          },
+          "description": {
+            "en": "Google's page on making flashcards and practice quizzes from your sources, and setting their number, difficulty and focus.",
+            "pt": "A página da Google sobre criar cartões de estudo e questionários de treino a partir das suas fontes, com o número, a dificuldade e o foco (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/notebooklm/answer/16958963?hl=en",
+            "en": "https://support.google.com/notebooklm/answer/16958963?hl=en"
+          },
+          "id": "cd2a476b-bcbd-5ac1-8573-615d97f8b89f"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 2",
+            "en": "Week 2 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m2.json",
+          "id": "0a1c84e5-4a8d-5aa5-8c89-e8a3b0defa0e"
+        }
+      ]
+    },
+    {
+      "id": "b271244a-ef81-5324-bbf1-ef203171ce21",
+      "title": {
+        "pt": "Semana 3 · Feedback e avaliação",
+        "en": "Week 3 · Feedback and assessment"
+      },
+      "description": {
+        "pt": "Retoma o terceiro bloco: o feedback em quatro passos (rubrica, anonimizar, rascunhar, decidir), a instrução escondida e o que dizem as regras sobre IA e avaliação.",
+        "en": "Goes back over the third block: feedback in four steps (rubric, anonymise, draft, decide), the hidden instruction, and what the rules say about AI and assessment."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "O feedback em quatro passos e uma experiência: rascunhar feedback para um conjunto de textos anonimizados e decidir por si.",
+            "en": "Feedback in four steps and a try-out: draft feedback for one set of anonymised texts and decide yourself."
+          },
+          "page": {
+            "pt": "pages/w3-essencial.pt.md",
+            "en": "pages/w3-essencial.en.md"
+          },
+          "id": "6f3b396c-a70e-5671-9254-e181e81b208a"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O feedback em quatro passos, nas quatro ferramentas, e o que dizem as regras",
+            "en": "Feedback in four steps, in the four tools, and what the rules say"
+          },
+          "description": {
+            "pt": "Preparar as instruções de feedback em cada ferramenta, anonimizar bem, e o Regulamento da IA, o RGPD e as orientações para as escolas.",
+            "en": "Setting up the feedback instructions in each tool, anonymising well, and the AI Act, GDPR and the guidelines for schools."
+          },
+          "page": {
+            "pt": "pages/w3-feedback.pt.md",
+            "en": "pages/w3-feedback.en.md"
+          },
+          "id": "36e730da-82ae-59f6-85e5-6ec1ba631bce"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: Portugal's draft guidelines on AI in education",
+            "pt": "Leitura: as orientações para a utilização da IA na educação, em consulta pública"
+          },
+          "description": {
+            "en": "EduQA's public consultation page, with the draft guidelines and support tools that schools may already apply (in Portuguese).",
+            "pt": "A página da consulta pública da EduQA, com a versão em consulta das orientações e os instrumentos de apoio que as escolas já podem aplicar."
+          },
+          "url": {
+            "pt": "https://eduqa.pt/consulta-publica-orientacoes-para-a-utilizacao-da-inteligencia-artificial-na-educacao/",
+            "en": "https://eduqa.pt/consulta-publica-orientacoes-para-a-utilizacao-da-inteligencia-artificial-na-educacao/"
+          },
+          "id": "7e1945d6-f689-57df-93e2-fbc74b2e784d"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: the AI Act's high-risk uses in education",
+            "pt": "Leitura: os usos de risco elevado na educação, segundo o Regulamento da IA"
+          },
+          "description": {
+            "en": "The European Commission's AI Act Service Desk page on Annex III, including AI that evaluates learning outcomes or monitors tests.",
+            "pt": "A página do AI Act Service Desk da Comissão Europeia sobre o anexo III, incluindo a IA que avalia resultados de aprendizagem ou vigia testes (em inglês)."
+          },
+          "url": {
+            "pt": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3",
+            "en": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
+          },
+          "id": "10b2e79f-edc2-5856-9186-ae361e345a54"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: feedback suggestions in Google Classroom",
+            "pt": "Leitura: as sugestões de feedback no Google Classroom"
+          },
+          "description": {
+            "en": "Google's page on drafting feedback on written work with Gemini, which the teacher edits and posts as a private comment.",
+            "pt": "A página da Google sobre rascunhar feedback sobre trabalhos escritos com o Gemini, que o professor edita e publica como comentário privado (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/edu/classroom/answer/9093530?hl=en",
+            "en": "https://support.google.com/edu/classroom/answer/9093530?hl=en"
+          },
+          "id": "275c1ebc-9501-5f0d-8c58-8077b1531a1e"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 3",
+            "en": "Week 3 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m3.json",
+          "id": "5fe9a15c-1080-5750-a089-ad4bc86c77e9"
+        }
+      ]
+    },
+    {
+      "id": "a79568aa-7b5b-5065-89a4-af9551107399",
+      "title": {
+        "pt": "Semana 4 · Agentes, agendamentos e ferramentas para a turma",
+        "en": "Week 4 · Agents, schedules and class tools"
+      },
+      "description": {
+        "pt": "Retoma a última parte da sessão: a ficha da receita, o resumo de domingo agendado, e criar e partilhar uma ferramenta para a turma; depois, a revisão aos 30 dias.",
+        "en": "Goes back over the last part of the session: the recipe card, the Sunday brief on a schedule, and building and sharing a class tool, then the 30-day review."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial: o resumo de domingo e a revisão aos 30 dias",
+            "en": "The essentials: the Sunday brief, and the 30-day review"
+          },
+          "description": {
+            "pt": "A ficha da receita, as sete linhas de um pedido agendado e uma experiência: agendar o resumo de domingo.",
+            "en": "The recipe card, the seven lines of a scheduled prompt, and a try-out: schedule the Sunday brief."
+          },
+          "page": {
+            "pt": "pages/w4-essencial.pt.md",
+            "en": "pages/w4-essencial.en.md"
+          },
+          "id": "ce839290-6143-5291-86f3-691d43edf5bd"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Criar e partilhar uma ferramenta para a turma",
+            "en": "Build and share a class tool"
+          },
+          "description": {
+            "pt": "Um jogo de perguntas ou cartões de estudo a partir de um pedido, partilhar uma ligação ou publicar no GitHub Pages, e o que nunca lá entra.",
+            "en": "A quiz game or flashcards from one prompt, sharing a link or publishing on GitHub Pages, and what never goes in."
+          },
+          "page": {
+            "pt": "pages/w4-ferramentas.pt.md",
+            "en": "pages/w4-ferramentas.en.md"
+          },
+          "id": "5891ff5b-ff81-5aa0-9109-529615aba850"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduled tasks in Claude",
+            "pt": "Leitura: as tarefas agendadas no Claude"
+          },
+          "description": {
+            "en": "Anthropic's page on setting up, running, pausing and deleting a scheduled task, and what not to schedule.",
+            "pt": "A página da Anthropic sobre criar, executar, pôr em pausa e apagar uma tarefa agendada, e o que não deve agendar (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/cowork/scheduled-tasks",
+            "en": "https://claude.com/docs/cowork/scheduled-tasks"
+          },
+          "id": "d311a679-9b02-5b0b-9093-641cea49e398"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduled actions in Gemini",
+            "pt": "Leitura: as ações agendadas no Gemini"
+          },
+          "description": {
+            "en": "Google's page on asking Gemini to run a prompt daily, weekly or monthly, and managing it in Scheduled.",
+            "pt": "A página da Google sobre pedir ao Gemini que execute um pedido todos os dias, todas as semanas ou todos os meses, e geri-lo em Scheduled (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemini/answer/16316416?hl=en",
+            "en": "https://support.google.com/gemini/answer/16316416?hl=en"
+          },
+          "id": "6429d3cf-7c8c-5319-8c4a-c13309112442"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: creating a GitHub Pages site",
+            "pt": "Leitura: criar um site no GitHub Pages"
+          },
+          "description": {
+            "en": "GitHub's guide to turning on Pages for a repository and finding the address of your site.",
+            "pt": "O guia do GitHub para ativar o Pages num repositório e encontrar o endereço do seu site (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+            "en": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+          },
+          "id": "2e078311-b048-5cc4-bba1-3b84d48c4e7b"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 4",
+            "en": "Week 4 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m4.json",
+          "id": "9930a90a-ba7a-55fb-a76b-15c04beb7bce"
+        }
+      ]
+    }
+  ]
+}

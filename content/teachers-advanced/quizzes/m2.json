@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 2,
+  "questions": [
+    {
+      "id": "m2-q1",
+      "prompt": {
+        "pt": "A Carla está a fazer três versões de uma notícia sobre a horta da escola para a turma de Português do 5.º ano. Que versão Desafio está de acordo com o curso?",
+        "en": "Carla is making three versions of a news report about the school vegetable garden for her 5.º ano Portuguese class. Which Stretch version fits the course?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um texto mais difícil sobre outro tema, para os alunos que acabam a versão Base mais cedo.",
+            "en": "A harder text on a different topic, for the students who finish the Core version early."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A mesma notícia, com mais dados e uma pergunta aberta que exija dois dos seus factos.",
+            "en": "The same report with more data and an open question that needs two of its facts."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A mesma notícia, com mais dez perguntas do mesmo género.",
+            "en": "The same report with ten more questions of the same kind."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma versão mais longa, com factos novos que a IA acrescentou para a enriquecer.",
+            "en": "A longer version with extra facts the AI added to make it richer."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A versão Desafio é uma pergunta mais exigente sobre a mesma ideia: mais dados, uma pergunta aberta, talvez uma fonte para comparar. Um texto sobre outro tema pode ser bom ensino, mas falha a verificação «Mesmo objetivo?»: as três versões têm de ensinar a mesma coisa, com os mesmos factos.",
+        "en": "Stretch is a harder question about the same idea: more data, an open question, perhaps a source to compare. A text on another topic may be good teaching, but it fails Same goal?: all three versions must teach the same thing, with the same facts."
+      }
+    },
+    {
+      "id": "m2-q2",
+      "prompt": {
+        "pt": "Chegam as três versões de uma aula da Mariana sobre percentagens, para o 7.º ano. Todos os números estão certos, mas a versão Desafio transformou-se numa aula sobre juros compostos. Que verificação falha?",
+        "en": "Mariana's three versions of a 7.º ano lesson on percentages come back. Every figure is right, but the Stretch version has turned into a lesson on compound interest. Which check fails?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Verdadeiro?",
+            "en": "True?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Seguro?",
+            "en": "Safe?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Justo?",
+            "en": "Fair?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mesmo objetivo?",
+            "en": "Same goal?"
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Todos os factos podem ser verdadeiros e uma versão ensinar outra coisa. O Mesmo objetivo? pergunta se as três versões ensinam o mesmo; o Verdadeiro? só confronta cada facto com a fonte, e aqui os números estão certos.",
+        "en": "Every fact can be true while a version teaches something else. Same goal? asks whether all three versions teach the same thing; True? only checks each fact against the source, and here the figures are right."
+      }
+    },
+    {
+      "id": "m2-q3",
+      "prompt": {
+        "pt": "A Raquel dá História e Geografia de Portugal ao 6.º ano. Tem três versões de um texto sobre o terramoto de 1755 e dez minutos para as verificar. Por onde deve começar?",
+        "en": "Raquel teaches History and Geography of Portugal to 6.º ano. She has three versions of a text on the 1755 earthquake and ten minutes to check them. Where should she start?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pela versão de Apoio: é ao simplificar que os factos se alteram. Depois, confronta cada número com o texto.",
+            "en": "The Support version: simplifying is where facts break. Then she checks each number."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pela versão Base, porque é a mais próxima do texto original e as outras partem dela.",
+            "en": "The Core version, because it is closest to her original text and the others come from it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pela tabela de factos que a IA pôs no início, que já mostra onde aparece cada facto em cada versão.",
+            "en": "The facts table the AI put at the top, since it already shows where each fact appears in each version."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pela versão Desafio, porque é a mais longa e tem mais para verificar.",
+            "en": "The Stretch version, because it is the longest and has the most to check."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "É ao simplificar que os factos se alteram: «cerca de um quarto» passa a «a maior parte». Por isso, ela lê primeiro a versão de Apoio e depois confronta cada número com o texto dela. A tabela de factos da IA ajuda, mas não é uma verificação: foi feita pela mesma ferramenta que pode ter alterado um facto.",
+        "en": "Simplifying is where facts break: “about a quarter” becomes “most”. So she reads the Support version first, then checks every number against her own text. The AI's facts table helps, but it isn't a check: it was written by the same tool that may have changed a fact."
+      }
+    },
+    {
+      "id": "m2-q4",
+      "prompt": {
+        "pt": "A Luísa está a escrever o Contexto de um pedido (prompt) para três versões de um texto de leitura de Inglês do 7.º ano. Que Contexto mantém o pedido no nível 1?",
+        "en": "Luísa is writing the Context of a prompt for three versions of a 7.º ano English reading text. Which Context keeps the prompt at Level 1?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Turma de 24 alunos; os dois alunos com dislexia são o M. S. e o T. R.",
+            "en": "A class of 24; the two students with dyslexia are M. S. and T. R."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Turma de 24 alunos, incluindo os três alunos da lista de medidas de suporte que anexo.",
+            "en": "A class of 24, including the three students on the support-measures list I'm attaching."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Turma de 24 alunos do 7.º ano; três leem Inglês ao nível A1; dois têm dificuldades de leitura.",
+            "en": "A class of 24 in 7.º ano; three read English at A1; two have reading difficulties."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Turma de 24 alunos; anexo as notas de cada aluno no período passado, para acertares no nível.",
+            "en": "A class of 24; I'm attaching last term's marks for each student so you can pitch it right."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Descrevem-se necessidades, nunca alunos: «dois têm dificuldades de leitura» é nível 1. Iniciais ao lado de uma necessidade continuam a apontar para uma criança, por isso esse Contexto é nível 3; listas de medidas de suporte e notas também são nível 3 e nunca entram numa ferramenta que a escola não aprovou.",
+        "en": "Describe needs, never students: “two have reading difficulties” is Level 1. Initials next to a need still point to a child, so that Context is Level 3; support-measure lists and marks are Level 3 as well and never go into a tool the school hasn't approved."
+      }
+    },
+    {
+      "id": "m2-q5",
+      "prompt": {
+        "pt": "O Vasco dá Geografia ao 9.º ano. A versão Desafio do texto dele sobre a população da cidade inclui um número sobre migrações que não está no original. Que linha faltava nos Limites?",
+        "en": "Vasco teaches Geography to 9.º ano. The Stretch version of his text on the town's population includes a migration figure that isn't in the original. Which line was missing from his Limits?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Usa só fontes fiáveis e conhecidas para os números novos que acrescentares às versões.",
+            "en": "Use only reliable, well-known sources for any new figures you add to the versions."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Torna a versão Desafio mais interessante do que a Base.",
+            "en": "Make the Stretch version more interesting than the Core."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mantém cada versão abaixo das 300 palavras.",
+            "en": "Keep each version under 300 words."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não acrescentes factos que não estejam no texto; lista todas as alterações que mexam num facto.",
+            "en": "Add no facts that aren't in the text; list every change that touches a fact."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A IA acrescenta pormenores plausíveis se não lho proibirmos, por isso os Limites dizem: nenhum facto novo, e assinalar cada alteração que mexa num facto. «Usa só fontes fiáveis» continua a convidar números novos, que ele teria de verificar um a um.",
+        "en": "The AI adds plausible details unless you forbid it, so the Limits say: no new facts, and flag every change that touches one. “Use only reliable sources” still invites new figures, and he would have to check every one of them."
+      }
+    },
+    {
+      "id": "m2-q6",
+      "prompt": {
+        "pt": "A Daniela quer um banco de perguntas sobre a aula de Ciências Naturais do 6.º ano acerca do sistema digestivo. Que pedido está de acordo com o curso?",
+        "en": "Daniela wants a question bank on her 6.º ano Natural Sciences lesson about the digestive system. Which request matches the course?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Dez perguntas difíceis de escolha múltipla sobre a digestão, tiradas das fontes mais fiáveis que encontrares na internet.",
+            "en": "Ten tricky multiple-choice questions on digestion, drawn from the most reliable sources you can find online."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só a partir da minha aula: 10 perguntas com respostas, razões e a conceção alternativa que cada opção errada testa.",
+            "en": "From my lesson only: 10 questions with answers, reasons and the misconception each wrong option tests."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Dez perguntas só com as respostas certas, curtas o suficiente para caberem numa página.",
+            "en": "Ten questions with the right answers only, short enough to fit on one page."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dez perguntas a partir da minha aula, com respostas; depois, verifica-as tu e confirma que estão todas certas.",
+            "en": "Ten questions from my lesson, with answers; then check them all yourself and confirm that every one is correct."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Pedir a partir da fonte dela mantém cada pergunta no que ela ensinou, e a conceção alternativa por trás de cada opção errada transforma uma resposta errada em informação sobre o que o aluno pensa. A IA verificar o próprio trabalho prova pouco: é a Daniela quem responde primeiro a todas as perguntas.",
+        "en": "Asking from her own source keeps every question on what she taught, and the misconception behind each wrong option turns a wrong answer into information about what a student thinks. The AI checking its own work proves little: Daniela answers every question herself first."
+      }
+    },
+    {
+      "id": "m2-q7",
+      "prompt": {
+        "pt": "O Bruno responde a todas as perguntas do banco que fez com IA para História do 9.º ano antes de o usar. Na pergunta 7, há duas opções que podem ser defendidas. O que aconselha o curso?",
+        "en": "Bruno answers every question in his AI-made bank for 9.º ano History before using it. In question 7, two options can both be defended. What does the course advise?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Retirá-la, ou reescrevê-la até só uma resposta poder ser defendida.",
+            "en": "Drop it, or rewrite it until only one answer can be defended."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Perguntar à IA qual é a opção certa e ficar com a escolha dela.",
+            "en": "Ask the AI which option is right and keep its choice."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mantê-la: a IA escreveu-a a partir de um ficheiro dele, por isso qualquer das opções serve.",
+            "en": "Keep it: the AI wrote it from his own file, so either option is close enough."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mantê-la e aceitar as duas respostas na correção.",
+            "en": "Keep it and accept both answers when he marks."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A IA escreve opções erradas plausíveis, e plausível não é o mesmo que certo. Uma pergunta com duas respostas defensáveis mede a sorte, não a compreensão, e a IA escolher uma não torna a outra errada.",
+        "en": "AI writes plausible wrong options, and plausible is not the same as right. A question with two defensible answers tests luck, not understanding, and the AI picking one doesn't make the other wrong."
+      }
+    },
+    {
+      "id": "m2-q8",
+      "prompt": {
+        "pt": "A escola da Patrícia usa o Google Workspace for Education Standard. Ela quer adaptar o nível de leitura de um texto para a turma de Português do 8.º ano e preparar um questionário sobre ele, sem custos. Onde?",
+        "en": "Patrícia's school runs Google Workspace for Education Standard. She wants to re-level a text for her 8.º ano Portuguese class and draft a quiz on it, at no cost. Where?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "No Gemini do Google Forms, que prepara questionários completos em todas as edições Education.",
+            "en": "In Gemini in Google Forms, which drafts whole quizzes on every Education edition."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No ChatGPT for Teachers, gratuito para professores até junho de 2028 e que faz questionários.",
+            "en": "In ChatGPT for Teachers, which is free for teachers until June 2028 and makes quizzes."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No separador Gemini do Google Classroom, com as ferramentas para adaptar o nível do texto e criar questionários.",
+            "en": "In the Gemini tab of Google Classroom, with its re-level text and quiz tools."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só com o suplemento pago Google AI Pro for Education.",
+            "en": "Only with the paid Google AI Pro for Education add-on."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Gemini no Classroom é gratuito em todas as edições Education e está ativo por predefinição para os professores; adaptar o nível do texto e criar questionários estão entre as suas ferramentas. Preparar um questionário com o Gemini dentro do Google Forms exige o Education Plus ou um suplemento pago, não o Standard. Teste-o em português de Portugal antes de confiar nele.",
+        "en": "Gemini in Classroom is free in every Education edition and on by default for teachers; re-level text and the quiz tool are among its tools. Drafting a quiz with Gemini inside Google Forms needs Education Plus or a paid add-on, not Standard. Test it in European Portuguese before relying on it."
+      }
+    },
+    {
+      "id": "m2-q9",
+      "prompt": {
+        "pt": "A escola do Jorge tem o Microsoft 365 Education A3. Ele usa o Teach para fazer um questionário do Microsoft Forms para a turma de Matemática do 5.º ano. A que deve estar atento?",
+        "en": "Jorge's school has Microsoft 365 Education A3. He uses Teach to make a Microsoft Forms quiz for his 5.º ano Mathematics class. What must he watch for?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "As línguas validadas do Teach incluem o português do Brasil, não o europeu: rever cada palavra.",
+            "en": "Teach's validated languages list Brazilian, not European, Portuguese: proof-read every word."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O Teach exige uma licença paga do Microsoft 365 Copilot, por isso o questionário deixa de funcionar ao fim de um período de teste.",
+            "en": "Teach needs a paid Microsoft 365 Copilot licence, so the quiz stops working after a trial."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Teach também é para alunos, por isso pode deixar a turma fazer os seus próprios questionários.",
+            "en": "Teach is for students too, so he can let the class make its own quizzes."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Teach não faz questionários do Forms, por isso tem de copiar uma tabela para o Forms à mão.",
+            "en": "Teach can't make Forms quizzes, so he must copy a table into Forms by hand."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Teach é gratuito para o pessoal com licenças A1, A3 ou A5, não exige licença paga e faz questionários do Forms; o que pede atenção é a língua. A licença paga é para o Copilot no Forms, não para o Teach.",
+        "en": "Teach is free for staff with A1, A3 or A5 licences, needs no paid licence and makes Forms quizzes; the language is what needs watching. The paid licence is for Copilot in Forms, not for Teach."
+      }
+    },
+    {
+      "id": "m2-q10",
+      "prompt": {
+        "pt": "A Isabel, professora de Inglês do 10.º ano em Portugal, lê que o ChatGPT for Teachers e o Claude for Teachers são gratuitos até 2028. O que se aplica a ela?",
+        "en": "Isabel, who teaches English to 10.º ano in Portugal, reads that ChatGPT for Teachers and Claude for Teachers are free until 2028. What applies to her?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pode aderir a qualquer um deles com o email da escola, já que os dois são para professores do básico e secundário.",
+            "en": "She can join either one with her school email address, since both are for K–12 teachers."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só o Claude for Teachers está aberto a professores na Europa.",
+            "en": "Only Claude for Teachers is open to teachers in Europe."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os dois estão abertos a ela, mas só para turmas com 13 ou mais anos.",
+            "en": "Both are open to her, but only for classes aged 13 and over."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os dois são só para pessoal verificado de escolas K–12 dos EUA, por isso ela usa os planos normais.",
+            "en": "Both are for verified US K–12 staff only, so she uses the ordinary plans."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Os dois planos gratuitos para professores são só para pessoal verificado de escolas K–12 (ensino básico e secundário) dos EUA, e um email de uma escola portuguesa não muda isso. Nos planos normais, o ChatGPT tem questionários, cartões de estudo e módulos de matemática e ciências, e o Claude tem projetos e artifacts.",
+        "en": "Both free teacher plans are only for verified US K–12 staff, and a Portuguese school email address doesn't change that. On the ordinary plans, ChatGPT has quizzes, flashcards and maths and science modules, and Claude has projects and artifacts."
+      }
+    },
+    {
+      "id": "m2-q11",
+      "prompt": {
+        "pt": "O Manuel gera com IA um esquema legendado de uma flor e uma ilustração de crianças numa horta escolar para a turma de Ciências Naturais do 5.º ano. O que deve verificar antes de os alunos os verem?",
+        "en": "Manuel generates a labelled diagram of a flower and an illustration of children in a school garden for his 5.º ano Natural Sciences class. What should he check before students see them?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só se estão claros e adequados à idade, já que os esquemas gerados são copiados de manuais escolares.",
+            "en": "Only that they are clear and suit the age, since generated diagrams are copied from textbooks."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada: as imagens não entram nas seis verificações.",
+            "en": "Nothing: images aren't part of the six checks."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "As legendas, muitas vezes erradas nos esquemas gerados, e o Justo?: quem aparece e em que papéis.",
+            "en": "The labels, often wrong on generated diagrams, and Fair?: who appears, and in what roles."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só o tamanho do ficheiro, para a ficha imprimir bem.",
+            "en": "Only the file size, so that the worksheet prints well."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As palavras nos esquemas gerados estão muitas vezes erradas ou são inventadas, e as pessoas geradas repetem muitas vezes os mesmos rostos e papéis. Ser adequado à idade é o Seguro?, que é preciso mas não chega: uma legenda clara pode estar errada.",
+        "en": "Words on generated diagrams are often wrong or invented, and generated people often repeat the same faces and roles. Suiting the age is Safe?, which is needed but not enough: a clear label can still be wrong."
+      }
+    },
+    {
+      "id": "m2-q12",
+      "prompt": {
+        "pt": "A Rita dá Português ao 11.º ano. Quer carregar na ferramenta de IA um romance recente inteiro, ainda protegido por direitos de autor, para fazer três versões de um capítulo. O que aconselha o curso?",
+        "en": "Rita teaches Portuguese to 11.º ano. She wants to upload a whole recent novel, still in copyright, to her AI tool to make three versions of one chapter. What does the course advise?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Avançar: a lei portuguesa permite aos professores usar qualquer obra para ensinar, inteira ou em parte.",
+            "en": "Go ahead: Portuguese law lets teachers use any work for teaching, in whole or in part."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Usar antes um excerto curto e creditado: a exceção para o ensino abrange excertos.",
+            "en": "Use a short, credited excerpt instead: the teaching exception covers excerpts."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Avançar, desde que indique o autor e a editora na ficha.",
+            "en": "Go ahead, as long as she credits the author and the publisher on the worksheet."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avançar numa conta da escola, onde o uso para ensinar põe de lado os direitos de autor.",
+            "en": "Go ahead on a school account, where teaching use means copyright doesn't apply."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A lei permite aos professores usar excertos de obras para ensinar, com indicação da fonte, na aula ou na plataforma fechada da escola: excertos, não uma obra inteira qualquer, e nada sobre carregar obras num serviço de IA. Por isso: textos próprios, textos de licença aberta ou excertos curtos e, na dúvida, perguntar à biblioteca escolar ou à direção da escola.",
+        "en": "The law lets teachers use excerpts of works for teaching, credited, in class or on the school's closed platform: excerpts, not any whole work, and nothing about uploading works to an AI service. So: her own texts, openly licensed ones or short excerpts, and when in doubt, ask the school library or the school's management."
+      }
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 1,
+  "questions": [
+    {
+      "id": "m1-q1",
+      "prompt": {
+        "pt": "A Vera dá Geografia a três turmas do 7.º ano. Em cada conversa nova, volta a escrever quem são as turmas e como trabalha a unidade. O que muda com um projeto da disciplina?",
+        "en": "Vera teaches Geography to three 7.º ano classes. In every new chat she types again who the classes are and how she teaches the unit. What does a course project change?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A IA fica a conhecer as turmas sozinha, a partir das conversas anteriores, e ela nunca mais tem de as explicar.",
+            "en": "The AI learns her classes by itself from her past chats, so she never has to explain them again."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A IA passa a ver os resultados dos alunos no sistema da escola e adapta as respostas.",
+            "en": "The AI can see her students' results in the school system and adapt its answers."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "As instruções e os ficheiros ficam num espaço que a IA lê em todas as conversas, por isso ela escreve o Contexto uma vez.",
+            "en": "Her instructions and files live in one workspace the AI reads in every chat, so she writes the Context once."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Deixa de precisar do pedido em quatro partes: o projeto escreve por ela o Contexto, a Tarefa, os Limites e o Formato.",
+            "en": "She no longer needs the four-part ask: the project writes the Context, Job, Limits and Format."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um projeto é um espaço com instruções e ficheiros que a IA lê em todas as conversas lá dentro: o pedido em quatro partes tornado permanente. Não o substitui: o Contexto e os Limites ficam nas instruções, e ela continua a escrever a Tarefa em cada conversa.",
+        "en": "A project is a workspace with instructions and files that the AI reads in every chat inside it: the four-part ask made permanent. It doesn't replace the ask: the Context and the Limits live in the instructions, and she still types the Job."
+      }
+    },
+    {
+      "id": "m1-q2",
+      "prompt": {
+        "pt": "O projeto da disciplina do Tiago, de Matemática do 9.º ano, respondeu com segurança e em pormenor a uma pergunta sobre um tema que não está em nenhum dos ficheiros dele. O que deve acrescentar às instruções do projeto?",
+        "en": "Tiago's course project for 9.º ano Mathematics answered, confidently and in detail, a question on a topic that isn't in any of his files. What should he add to the project instructions?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Responde só a partir dos ficheiros e indica o ficheiro. Se a resposta não estiver nos ficheiros, diz isso e para.",
+            "en": "Answer only from the files and name the file. If the answer is not in the files, say so and stop."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Se os ficheiros não tiverem a resposta, procura uma fonte fiável na web e preenche a lacuna a partir daí.",
+            "en": "If the files don't have the answer, search the web for a reliable source and fill the gap from there."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dá sempre uma resposta completa e pormenorizada, para eu nunca ter de fazer a mesma pergunta duas vezes.",
+            "en": "Always give a complete, detailed answer, so that I never have to ask the same question twice."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Escreve em português de Portugal, de forma curta e clara, para um professor.",
+            "en": "Write in European Portuguese, short and clear, for a teacher."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um projeto que diz «não está nos ficheiros» é um projeto em que ele pode confiar, e o nome do ficheiro deixa-o verificar cada resposta em segundos. Mandá-lo à web esconde a lacuna atrás de respostas de fontes que ele nunca escolheu.",
+        "en": "A project that says “not in the files” is one he can trust, and the file name lets him check each answer in seconds. Sending it to the web hides the gap behind answers from sources he never chose."
+      }
+    },
+    {
+      "id": "m1-q3",
+      "prompt": {
+        "pt": "A Mónica pergunta ao projeto da disciplina em que unidade se introduz o past simple nas turmas de Inglês do 6.º ano. A resposta indica a planificação da unidade como fonte. O que deve fazer, pelo menos nas primeiras semanas?",
+        "en": "Mónica asks her course project which unit introduces the past simple in her 6.º ano English classes. The answer names her unit plan as the source. What should she do, at least in the first weeks?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Confiar: o projeto só tem ficheiros dela, por isso a resposta tem de estar certa.",
+            "en": "Trust it: the project holds only her own files, so the answer must be right."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Perguntar à IA se tem a certeza e confiar se ela disser que sim.",
+            "en": "Ask the AI whether it is sure, and trust it if it says yes."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Fazer a mesma pergunta numa conversa nova e comparar as duas respostas.",
+            "en": "Ask the same question in a new chat and compare the two answers."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Abrir a planificação da unidade e encontrar a frase de onde vem a resposta.",
+            "en": "Open the unit plan and find the sentence the answer comes from."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Indicar o ficheiro é o que torna a verificação rápida: abri-lo e encontrar a frase, todas as vezes, no início. Ter só ficheiros dela no projeto não impede a IA de os ler mal ou de preencher uma lacuna, por isso a fonte indicada é uma pista a verificar, não uma prova.",
+        "en": "Naming the file is what makes the check quick: open it and find the sentence, every time at first. Having only her files in the project doesn't stop the AI misreading them or filling a gap, so a named source is a lead to check, not proof."
+      }
+    },
+    {
+      "id": "m1-q4",
+      "prompt": {
+        "pt": "As instruções do projeto do Miguel, de História do 8.º ano, dizem: «Nunca peças, uses ou guardes o nome de nenhum aluno.» Um colega conclui que, assim, já se pode colar a lista da turma com as notas deste período. O colega tem razão?",
+        "en": "Miguel's project instructions for 8.º ano History say: “Never ask for, use or keep the name of any student.” A colleague concludes that it is now safe to paste the class list with this term's marks. Is the colleague right?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Sim: com essa instrução, tudo o que está no projeto fica no nível 1, seja o que for que se cole.",
+            "en": "Yes: with that instruction in place, everything in the project stays at Level 1, whatever is pasted."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não: a instrução só impede a IA de perguntar; nomes com notas continuam a ser nível 3.",
+            "en": "No: the instruction only stops the AI asking; names with marks are still Level 3."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Sim, desde que apague a conversa assim que acabar de trabalhar com as notas.",
+            "en": "Yes, as long as he deletes the chat as soon as he has finished working with the marks."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Sim, mas só numa conversa sem memória, para não ficar guardado nada sobre os alunos.",
+            "en": "Yes, but only in a chat without memory, so that nothing about the students is kept."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A instrução não torna seguro colar dados de alunos: o nível de dados é decisão do professor, não da IA. Nomes e notas são nível 3: só na conta de educação da escola, onde a escola e o encarregado de proteção de dados o permitam, e só o mínimo.",
+        "en": "The instruction doesn't make it safe to paste student data: the data level is the teacher's decision, not the AI's. Names and marks are Level 3: only the school's education account, where the school and its data protection officer allow it, and only the minimum."
+      }
+    },
+    {
+      "id": "m1-q5",
+      "prompt": {
+        "pt": "A Sílvia dá Educação Visual ao 6.º ano e usa uma conta pessoal de IA. Qual destas coisas pode usar nessa conta?",
+        "en": "Sílvia teaches Visual Education to 6.º ano and uses a personal AI account. Which of these may she use there?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A rubrica dela para o projeto do cartaz e um exemplo de enunciado que ela própria escreveu.",
+            "en": "Her rubric for the poster project and an example brief she wrote herself."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Fotografias dos cartazes dos alunos, depois de cortar com cuidado todos os nomes.",
+            "en": "Photos of the students' posters, with every name carefully cropped out first."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma fotografia da turma a trabalhar, já que não aparece nenhum nome.",
+            "en": "A photo of the class at work, since no names appear in it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma lista dos alunos com medidas de suporte, com iniciais em vez de nomes.",
+            "en": "A list of the students with support measures, with initials instead of names."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A rubrica e os exemplos dela são nível 1, por isso uma conta pessoal serve. Trabalhos de alunos com o nome cortado continuam a ser, pelo menos, nível 2 e só vão para uma ferramenta que a escola tenha aprovado para isso; fotografias de alunos e medidas de suporte são nível 3 e nunca entram numa conta pessoal.",
+        "en": "Her own rubric and examples are Level 1, so a personal account is fine. Student work with the name cropped is still at least Level 2 and goes only to a tool her school has approved for it; photos of students and support measures are Level 3 and never go in a personal account."
+      }
+    },
+    {
+      "id": "m1-q6",
+      "prompt": {
+        "pt": "No trio perigoso, qual destas coisas é conteúdo de fora para um professor?",
+        "en": "In the dangerous trio, which of these counts as content from outside for a teacher?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "As instruções do projeto que o professor escreveu.",
+            "en": "The project instructions the teacher wrote."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A planificação da unidade e a rubrica do próprio professor.",
+            "en": "The teacher's own unit plan and rubric."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O texto de um aluno entregue para receber feedback.",
+            "en": "A student's text handed in for feedback."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só as páginas web: o que vem da escola, incluindo os alunos, é de dentro.",
+            "en": "Only web pages: whatever comes from the school, students included, is inside."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Tudo o que outra pessoa escreveu pode esconder instruções: trabalhos de alunos, emails de encarregados de educação, páginas web, ficheiros partilhados. Os trabalhos dos alunos são a surpresa: vêm de dentro da escola, mas não foi o professor que os escreveu, por isso podem esconder uma frase dirigida a uma IA.",
+        "en": "Anything someone else wrote can hide instructions: student work, parents' emails, web pages, shared files. Student work is the surprise: it comes from inside the school, but the teacher didn't write it, so a sentence addressed to an AI can hide in it."
+      }
+    },
+    {
+      "id": "m1-q7",
+      "prompt": {
+        "pt": "O Carlos tem uma turma do 4.º ano e usa o Gemini na conta Google da escola. Não encontra forma de ligar o Drive da escola. O que deve fazer?",
+        "en": "Carlos teaches a 4.º ano class and uses Gemini on his school's Google account. He can't find a way to link his school Drive. What should he do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Ligar o Drive da escola através da conta pessoal, onde é mais fácil acrescentar conectores.",
+            "en": "Link the school Drive through his personal account instead, where connectors are easier to add."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Perguntar ao administrador informático da escola, que decide que conectores existem.",
+            "en": "Ask the school's IT administrator, who decides which connectors exist."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Copiar os ficheiros da escola para um Drive pessoal e ligar esse.",
+            "en": "Copy his school files to a personal Drive and link that one."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Tratar o caso como uma avaria e tentar noutro navegador.",
+            "en": "Treat it as a fault and try again in another browser."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Numa conta Google da escola, ligar o Gmail, o Drive e o Calendar ao Gemini é opcional e depende do administrador. Um conector que não aparece pode ser uma decisão e não uma avaria, por isso ele pergunta antes de procurar um atalho. Passar pela conta pessoal põe material da escola num acordo em que a escola não tem voz.",
+        "en": "On a Google school account, linking Gmail, Drive and Calendar to Gemini is optional and up to the admin. A missing connector may be a decision, not a fault, so he asks before looking for a way round it. The personal-account route puts school material under an agreement in which the school has no say."
+      }
+    },
+    {
+      "id": "m1-q8",
+      "prompt": {
+        "pt": "A escola da Susana usa o Microsoft 365 Education A3. Ela pede ao Copilot Chat que encontre no OneDrive os testes do 10.º ano do ano passado, e ele não consegue. Porquê?",
+        "en": "Susana's school uses Microsoft 365 Education A3. She asks Copilot Chat to find last year's 10.º ano tests in her OneDrive, and it can't. Why?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nas contas da escola, o Copilot Chat não lê nenhum ficheiro, carregado ou não, por razões de privacidade.",
+            "en": "On school accounts Copilot Chat can't read any file, uploaded or not, for privacy reasons."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O OneDrive tem primeiro de ser ligado ao Claude ou ao ChatGPT, que depois lhe passam os ficheiros.",
+            "en": "OneDrive must first be connected through Claude or ChatGPT, which then pass the files on."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O Copilot só pesquisa ficheiros do ano letivo em curso, por isso os testes do ano passado ficam escondidos.",
+            "en": "Copilot only searches files from the current school year, so last year's tests are hidden."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No A3, o Copilot Chat só lê ficheiros que ela carregue ou tenha abertos; o acesso direto exige licença paga.",
+            "en": "On A3, Copilot Chat reads only files she uploads or has open; direct access needs a paid licence."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Com A1, A3 e A5, o Copilot Chat é gratuito e baseado na web: lê emails e ficheiros só quando ela os carrega ou os tem abertos, e chegar diretamente ao OneDrive exige uma licença paga do Microsoft 365 Copilot. Lê os ficheiros que ela lhe dá, por isso «não lê nenhum ficheiro» está errado.",
+        "en": "With A1, A3 and A5, Copilot Chat is free and web-based: it reads mail and files only when she uploads them or has them open, and reaching OneDrive directly needs a paid Microsoft 365 Copilot licence. It does read the files she gives it, so “can't read any file” is wrong."
+      }
+    },
+    {
+      "id": "m1-q9",
+      "prompt": {
+        "pt": "A Beatriz, professora de Ciências Naturais do 7.º ano, está a definir as permissões dos conectores do Drive e do Gmail. Qual destas ferramentas deve ficar em «Perguntar sempre»?",
+        "en": "Beatriz, who teaches Natural Sciences to 7.º ano, is setting permissions for her Drive and Gmail connectors. Which of these tools belongs in “Ask every time”?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pesquisar nos ficheiros dela as fichas do ano passado.",
+            "en": "Search her files for last year's worksheets."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Listar os eventos do calendário da próxima semana.",
+            "en": "List next week's calendar events."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Enviar um email a um encarregado de educação.",
+            "en": "Send an email to a student's parent."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Criar um rascunho de resposta no Gmail.",
+            "en": "Create a draft reply in Gmail."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "As ferramentas que agem, como criar um rascunho, acrescentar um evento ou editar um documento, perguntam sempre; as que leem podem ficar sempre permitidas. Enviar não fica em «perguntar sempre», mas em «nunca»: é uma das quatro ações, por isso a IA prepara o rascunho e é a Beatriz quem carrega em enviar.",
+        "en": "Tools that act, such as creating a draft, adding an event or editing a document, ask every time; tools that read can be always allowed. Sending belongs not in “ask every time” but in “never”: it is one of the four actions, so the AI drafts and Beatriz presses send."
+      }
+    },
+    {
+      "id": "m1-q10",
+      "prompt": {
+        "pt": "O Nuno, professor de Português do 9.º ano, guarda os materiais das aulas e uma pasta de testes digitalizados dos alunos no mesmo Drive. Quer que o projeto da disciplina leia as fichas dele. Qual é a configuração mais segura?",
+        "en": "Nuno, who teaches Portuguese to 9.º ano, keeps his teaching materials and a folder of scanned student tests in the same Drive. He wants his course project to read his worksheets. What is the safest set-up?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Ligar só a pasta dos materiais e deixar a pasta dos trabalhos dos alunos fora de alcance.",
+            "en": "Connect only the materials folder and keep the student-work folder out of reach."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Ligar o Drive todo e dizer à IA, nas instruções, que ignore a pasta dos testes.",
+            "en": "Connect the whole Drive and tell the AI in the instructions to skip the tests folder."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ligar o Drive todo só em leitura, já que ler não faz mal nenhum.",
+            "en": "Connect the whole Drive read-only, since reading can't do any harm."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mudar o nome da pasta dos testes para «Privado», para a IA saber que não lhe deve mexer.",
+            "en": "Rename the tests folder “Private” so the AI knows to leave it alone."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O mínimo de ferramentas: ligar a pasta dos materiais, não a dos trabalhos dos alunos. Uma instrução para ignorar uma pasta não é uma permissão: os testes continuam ao alcance, e basta lê-los para pôr dados identificáveis de alunos à frente da IA.",
+        "en": "The fewest tools: connect the folder of materials, not the folder of student work. An instruction to skip a folder is not a permission: the scanned tests stay within reach, and reading them already puts identifiable student data in front of the AI."
+      }
+    },
+    {
+      "id": "m1-q11",
+      "prompt": {
+        "pt": "A Catarina dá Filosofia ao 11.º ano. Gosta de a ferramenta já se lembrar de que ela ensina em português e quer respostas curtas. Que hábitos mantêm a memória útil e segura?",
+        "en": "Catarina teaches Philosophy to 11.º ano. She likes that her tool now remembers she teaches in Portuguese and wants short answers. Which habits keep memory useful and safe?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Desligar de vez a memória em todas as ferramentas, porque guardar seja o que for só acrescenta risco.",
+            "en": "Switch memory off for good in every tool, since remembering anything only adds risk."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ver uma vez por mês o que a ferramenta guardou e usar uma conversa sem memória para o que for sensível.",
+            "en": "Check what it remembers once a month, and use a chat without memory for anything sensitive."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Deixar a memória ligada e apagar todas as conversas às sextas-feiras, em vez de ver a memória.",
+            "en": "Leave memory on and delete all her chats every Friday instead of looking at the memory."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dar-lhe também as listas das turmas, para todas as conversas já conhecerem os alunos pelo nome.",
+            "en": "Tell it her class lists too, so every chat already knows her students by name."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A memória ajuda com as preferências e é um risco para tudo o que é sensível. Desligá-la de vez perde a parte útil; ver todos os meses o que a ferramenta guardou e usar uma conversa sem memória (anónima ou temporária, conforme a ferramenta) mantém as duas coisas.",
+        "en": "Memory helps with preferences and is a risk for anything sensitive. Switching it off for good loses the useful part; a monthly look at what it remembers, plus a chat without memory (Incognito or Temporary chat, depending on the tool), keeps both."
+      }
+    },
+    {
+      "id": "m1-q12",
+      "prompt": {
+        "pt": "O Filipe, diretor de turma do 8.º B, quer um único agente de IA que leia os textos dos alunos no Classroom, leia o email da escola e possa enviar emails. Que alteração, por si só, quebra o trio perigoso?",
+        "en": "Filipe, class director of 8.º B, wants one agent that reads students' texts in Classroom, reads his school mail and can send email. Which single change breaks the dangerous trio?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Dizer ao agente, nas instruções, que nunca obedeça ao que estiver escrito nos textos dos alunos.",
+            "en": "Tell the agent, in its instructions, never to obey anything written in students' texts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Deixá-lo ler só os textos desta semana, e não os mais antigos.",
+            "en": "Let it read only this week's texts, not the older ones."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Tirar-lhe a saída: o agente prepara rascunhos e é o Filipe quem envia.",
+            "en": "Take away its way out: it prepares drafts, and Filipe does the sending."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pô-lo a funcionar só nos dias de aulas, quando o Filipe está na escola.",
+            "en": "Run it only on school days, when Filipe is in the building."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Aqui, os textos dos alunos são ao mesmo tempo dados privados e conteúdo de fora, por isso o elemento a quebrar é a saída: sem envio, uma frase escondida não tem para onde mandar nada. Uma instrução para ignorar texto escondido ajuda pouco, porque a IA não distingue com segurança as instruções dele das que vêm escondidas no que lê.",
+        "en": "Here students' texts are both private data and content from outside, so the way out is the part to break: with no sending, a hidden sentence has nowhere to send anything. An instruction to ignore hidden text helps little, because the AI can't reliably tell his instructions from ones hidden in what it reads."
+      }
+    }
+  ]
+}

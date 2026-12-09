@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 4,
+  "questions": [
+    {
+      "id": "m4-q1",
+      "prompt": {
+        "pt": "O Ricardo dá Geografia ao 10.º ano. Que descrição corresponde a um agente de IA, e não a uma conversa?",
+        "en": "Ricardo teaches Geography to 10.º ano. Which description fits an agent rather than a chat?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Planeia, usa ferramentas em ciclo e entrega um resultado acabado e para quando um passo precisa dele.",
+            "en": "It plans, uses tools in a loop and delivers a finished result, stopping where it needs him."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Responde a uma pergunta de cada vez, como uma conversa, mas mais depressa e com melhores fontes.",
+            "en": "It answers one question at a time, like a chat, but faster and with better sources."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É uma conversa com a memória ligada, por isso lembra-se das turmas dele.",
+            "en": "It is a chat with memory switched on, so it remembers his classes."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É uma conversa que não se engana, porque verifica primeiro as próprias respostas.",
+            "en": "It is a chat that can't make mistakes, because it checks its own answers first."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma conversa dá uma resposta por pergunta e é ele quem faz os passos intermédios; um agente pega na tarefa inteira, usa os conectores que ele permitir e entrega um documento, uma tabela ou rascunhos. A diferença não é a rapidez, e um agente só é tão seguro quanto a ferramenta mais perigosa que ele lhe der.",
+        "en": "A chat gives one answer per question and he does the steps in between; an agent takes the whole task, uses the connectors he allows and delivers a document, a table or drafts. Speed isn't the difference, and an agent is only as safe as the most dangerous tool he gives it."
+      }
+    },
+    {
+      "id": "m4-q2",
+      "prompt": {
+        "pt": "A Helena dá Inglês ao 6.º ano. O agente dela pode ler o Drive, ler o calendário, criar rascunhos de email e enviar emails. Até que ponto é seguro?",
+        "en": "Helena teaches English to 6.º ano. Her agent can read her Drive, read her calendar, create email drafts and send email. How safe is it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "É seguro: três das quatro ferramentas só leem ou fazem rascunhos, por isso o risco é pequeno.",
+            "en": "Safe: three of its four tools only read or draft, so the risk is small."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "É tão seguro quanto a ferramenta que ela mais usa, que é ler o Drive todas as manhãs.",
+            "en": "As safe as the tool she uses most, which is reading her Drive every morning."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só é tão seguro quanto a ferramenta mais perigosa, enviar, por isso ela desliga-a.",
+            "en": "Only as safe as its most dangerous tool, sending, so she switches that off."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "É seguro, desde que ela acompanhe a primeira execução e veja o que foi enviado.",
+            "en": "Safe, as long as she watches the first run and checks what it sent."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O que conta é a ferramenta mais perigosa, não a mais útil nem a mais usada. Enviar é uma das quatro ações: com o envio desligado, o agente continua a preparar rascunhos, e a Helena lê-os e envia. Três ferramentas seguras não anulam uma arriscada.",
+        "en": "Count the most dangerous tool, not the most useful or the most used. Sending is one of the four actions: with it off, the agent still drafts, and Helena reads and sends. Three safe tools don't cancel one risky one."
+      }
+    },
+    {
+      "id": "m4-q3",
+      "prompt": {
+        "pt": "A Cristina, diretora de turma do 7.º A, escreve uma ficha da receita para organizar as mensagens dos encarregados de educação. Em que passo entra «assinala o que não for claro; nunca adivinhes uma data»?",
+        "en": "Cristina, class director of 7.º A, writes a recipe card to sort families' messages. In which step does “flag anything unclear; never guess a date” belong?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Processar",
+            "en": "Work"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Verificar",
+            "en": "Check"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Agir",
+            "en": "Act"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avisar",
+            "en": "Report"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Verificar é o que a IA tem de confirmar e assinalar em vez de adivinhar. Processar é o que faz com as fontes, como organizar e listar; assinalar o que não é claro é um passo à parte, e um dos dois que mais se esquecem.",
+        "en": "Check is what the AI must verify and flag instead of guessing. Work is what it does with the sources, such as sorting and listing; flagging what is unclear is a separate step, and one of the two that people skip."
+      }
+    },
+    {
+      "id": "m4-q4",
+      "prompt": {
+        "pt": "O Artur dá TIC ao 9.º ano. Quer que um agente, na conta da escola, arrume a caixa de correio e apague os boletins informativos antigos todas as sextas-feiras. O que sugere o curso?",
+        "en": "Artur teaches ICT to 9.º ano. He wants an agent on his school account to tidy his inbox by deleting old newsletters every Friday. What does the course suggest?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Permitir apagar, mas só mensagens que sejam boletins informativos.",
+            "en": "Allow deleting, but only for messages that are newsletters."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Permitir apagar e ver depois o histórico de execuções para apanhar erros.",
+            "en": "Allow deleting, and look at the run history afterwards to catch mistakes."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Manter a IA completamente longe da caixa de correio.",
+            "en": "Keep AI away from his inbox altogether."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A IA arquiva-os ou põe-lhes uma etiqueta; o Artur apaga, se for preciso.",
+            "en": "The AI archives or labels them; Artur deletes, if ever."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Apagar é uma das quatro ações que nunca acontecem sem o professor: a IA arquiva ou etiqueta, e apagar raramente é urgente. Limitar aos boletins continua a deixar a IA decidir o que é um boletim, e uma mensagem mal avaliada desaparece.",
+        "en": "Delete is one of the four actions never taken without the teacher: the AI archives or labels, and deleting is rarely urgent. Limiting it to newsletters still leaves the AI deciding what counts as one, and a misjudged message is gone."
+      }
+    },
+    {
+      "id": "m4-q5",
+      "prompt": {
+        "pt": "A Lúcia, professora de Português do 10.º ano, tem um pedido (prompt) agendado que diz: «Vê os meus emails recentes e lista o que tenho de preparar.» Qual das sete linhas deve corrigir «recentes»?",
+        "en": "Lúcia, who teaches Portuguese to 10.º ano, has a scheduled prompt that says: “Look at my recent emails and list what I need to prepare.” Which of the seven lines should fix “recent”?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Quando",
+            "en": "When"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Período",
+            "en": "Period"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Fontes",
+            "en": "Sources"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nunca",
+            "en": "Never"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O Período dá uma janela com datas, como «emails dos últimos 7 dias», para cada execução ler o mesmo intervalo. O Quando só diz quando a tarefa corre, não que emails deve ler.",
+        "en": "Period gives a dated window, such as “emails from the last 7 days”, so every run reads the same span. When only says when the task runs, not which emails it should read."
+      }
+    },
+    {
+      "id": "m4-q6",
+      "prompt": {
+        "pt": "A escola da Margarida usa o Google Workspace for Education sem nenhum suplemento pago de IA. Ela quer que o resumo de domingo sobre o email da escola corra sozinho todos os domingos. Qual é o caminho honesto?",
+        "en": "Margarida's school runs Google Workspace for Education with no paid AI add-on. She wants the Sunday brief on her school mail to run by itself every Sunday. What is the honest route?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Guardar o pedido de sete linhas e executá-lo à mão todos os domingos no Gemini da conta da escola.",
+            "en": "Save the seven-line prompt and run it by hand each Sunday in Gemini on her school account."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Agendá-lo no ChatGPT pessoal, que agenda em todos os planos, com o email da escola ligado.",
+            "en": "Schedule it in her personal ChatGPT, which schedules on every plan, with her school mail connected."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Reencaminhar o email da escola para um Gmail pessoal e agendar o resumo a partir daí.",
+            "en": "Forward her school mail to a personal Gmail and schedule the brief from there."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Desistir da ideia: o resumo não se pode fazer numa conta da escola.",
+            "en": "Drop the idea: the brief can't be done on a school account at all."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Sem o suplemento pago Google AI Pro for Education não há ações agendadas numa conta Google da escola, por isso o pedido guardado é executado à mão, onde a escola permita IA no email da escola. Esse email tem mensagens de encarregados de educação que nomeiam alunos, ou seja, nível 3, por isso nunca entra numa conta pessoal, por mais prático que lá seja o agendamento.",
+        "en": "Without the paid Google AI Pro for Education add-on there are no scheduled actions on a Google school account, so the saved prompt runs by hand, where the school allows AI on school mail. That mail holds families' messages that name students, which is Level 3, so it never goes into a personal account, however handy the schedule there."
+      }
+    },
+    {
+      "id": "m4-q7",
+      "prompt": {
+        "pt": "A escola do André tem o suplemento pago, e o resumo de domingo dele já correu duas vezes, ambas bem. E agora?",
+        "en": "André's school has the paid add-on, and his Sunday brief has run twice, both times correctly. What next?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Confiar nele e deixar de o comparar com a caixa de correio, já que duas execuções boas chegam.",
+            "en": "Trust it now and stop comparing it with his inbox, since two good runs are enough."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Deixá-lo enviar as respostas aos encarregados de educação, já que os rascunhos estiveram bons das duas vezes.",
+            "en": "Let it send the replies to families from now on, since the drafts were good both times."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Comparar mais um resumo e depois revê-lo todos os meses: o que correu, em que mexeu, o que desligar.",
+            "en": "Check one more brief, then review it monthly: what ran, what it touched, what to switch off."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Apagar o histórico de execuções todas as semanas, para proteger os dados das famílias.",
+            "en": "Delete the run history every week, to protect the families' data."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Primeiro acompanhar, depois rever: comparam-se os três primeiros resumos com a caixa de correio e, depois, revê-se todos os meses o histórico de execuções, aquilo em que mexeu e o que desligar. Rascunhos bons não mudam a regra: enviar é uma das quatro ações, por isso as respostas esperam pelo André.",
+        "en": "Watch, then review: the first three briefs are checked against the inbox, and then, once a month, the run history, what it touched and what to switch off. Good drafts don't change the rule: sending is one of the four actions, so the replies wait for André."
+      }
+    },
+    {
+      "id": "m4-q8",
+      "prompt": {
+        "pt": "A Sónia faz no Claude, como artifact, um jogo de perguntas que funciona sozinho, para a turma de Ciências Naturais do 6.º ano. Como é que os alunos o podem abrir?",
+        "en": "Sónia builds a self-contained quiz game as a Claude artifact for her 6.º ano Natural Sciences class. How can her students open it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Cada aluno entra com a sua própria conta do Claude, criada com o consentimento das famílias.",
+            "en": "Each student signs in with their own Claude account, set up with the families' consent."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não podem: os artifacts do Claude não se partilham fora da conta de quem os fez.",
+            "en": "They can't: Claude artifacts can't be shared outside the account of the person who made them."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só depois de ela o publicar como Site público do ChatGPT, que qualquer pessoa pode abrir.",
+            "en": "Only after she publishes it as a public ChatGPT Site, which anyone can open."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Com uma partilha «Anyone with the link» (Pro e superiores), abre sem conta.",
+            "en": "With an “Anyone with the link” share (Pro and up), it opens without an account."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Um artifact que funciona sozinho, partilhado com «Anyone with the link», abre sem conta do Claude. Contas de alunos estão fora de questão, porque o Claude é só para maiores de 18; é também por isso que qualquer parte do jogo que chame o Claude não funcionaria para eles, e ela mantém-no autónomo.",
+        "en": "A self-contained artifact shared with “Anyone with the link” opens without a Claude account. Student accounts are out, because Claude is 18+ only; that is also why anything in the game that calls Claude wouldn't work for them, so she keeps it self-contained."
+      }
+    },
+    {
+      "id": "m4-q9",
+      "prompt": {
+        "pt": "A Paula quer que o jogo de vocabulário de Inglês do 5.º ano peça o nome de cada aluno e guarde uma tabela de pontuações. O que diz o curso?",
+        "en": "Paula wants her vocabulary game for 5.º ano English to ask each student's name and keep a table of scores. What does the course say?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pode, desde que só a turma dela tenha a ligação e ela não a partilhe em mais lado nenhum.",
+            "en": "Fine, as long as only her class gets the link and she doesn't share it anywhere else."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pode, só com o primeiro nome e sem apelidos, porque um primeiro nome sozinho não identifica ninguém.",
+            "en": "Fine with first names only and no surnames, since a first name alone identifies nobody."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pode, se apagar as pontuações no fim de cada período.",
+            "en": "Fine, if she deletes the scores at the end of each term."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Deixar as duas coisas de fora: recolher nomes ou pontuações é tratar dados pessoais; a contagem fica no quadro.",
+            "en": "Leave both out: names or saved scores make it personal data; keep the tally on the board."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Uma ferramenta para a turma é segura quando não guarda nada sobre ninguém: pedir nomes ou guardar pontuações é tratar dados pessoais dos alunos, uma decisão da escola. A contagem fica no quadro ou na plataforma da escola. Uma ligação partilhada só com a turma continua a abrir uma página a que qualquer pessoa com a ligação pode chegar.",
+        "en": "A class tool is safe when it holds nothing about anyone: asking for names or saving scores means processing students' personal data, a decision for the school. Keep the tally on the board or in the school's platform. A link shared only with the class still opens a page that anyone with the link can reach."
+      }
+    },
+    {
+      "id": "m4-q10",
+      "prompt": {
+        "pt": "O Alberto tem uma turma do 3.º ano (8–9 anos) e gostava que os alunos usassem um assistente de estudo com IA. O que está de acordo com o curso?",
+        "en": "Alberto teaches a 3.º ano class (ages 8–9) and would like his students to use an AI study helper. What fits the course?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um trabalho de aprendizagem guiada (Guided Learning) no Classroom, feita em casa, nas contas da escola dos alunos.",
+            "en": "A Guided Learning assignment in Classroom, done at home on the students' school accounts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada de contas de IA: uma ferramenta para a turma sem IA lá dentro, ou um assistente que ele usa no projetor.",
+            "en": "No AI accounts: a class tool with no AI inside, or a helper he runs on the projector."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O modo de estudo do ChatGPT em casa, com autorização de um encarregado de educação.",
+            "en": "ChatGPT's Study mode at home, with a parent's permission."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um projeto partilhado no ChatGPT para a turma toda, para ele poder ler todas as conversas dos alunos.",
+            "en": "A shared ChatGPT project for the whole class, so that he can read every chat they have."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Dos 8 aos 11 anos, o modo habitual é o 0 ou o 1: nada de contas de IA, uma ferramenta para a turma sem IA lá dentro ou um assistente que o professor usa no projetor. Antes dos 13 anos não há contas pessoais e o consentimento das famílias vem primeiro; na Google, a IA para alunos com menos de 13 anos é decisão do administrador, por isso não conte com ela.",
+        "en": "At 8–11 the usual mode is 0 or 1: no AI accounts, a class tool with no AI inside, or a helper the teacher runs on the projector. Under 13 there are no personal accounts and families' consent comes first; for Google's student AI under 13, the admin decides, so don't plan on it."
+      }
+    },
+    {
+      "id": "m4-q11",
+      "prompt": {
+        "pt": "A Rosa dá aulas numa escola com Google Workspace; o colega Henrique está numa escola com Microsoft 365. Os dois preparam um assistente de estudo para o 9.º ano. O que muda entre eles?",
+        "en": "Rosa teaches in a school on Google Workspace; her colleague Henrique is in a Microsoft 365 school. Both plan a study helper for 9.º ano. What differs?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A Rosa pode ler as transcrições da aprendizagem guiada; o Henrique não vê as conversas do Study and Learn.",
+            "en": "Rosa can read Guided Learning transcripts; Henrique can't see Study and Learn conversations."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O Henrique pode ler as conversas do Study and Learn; a Rosa não vê as transcrições da aprendizagem guiada.",
+            "en": "Henrique can read Study and Learn conversations; Rosa can't see Guided Learning transcripts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os dois precisam de contas pessoais dos alunos, com consentimento das famílias.",
+            "en": "Both need the students' personal accounts, with families' consent."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nenhum precisa do administrador: são os professores que ligam a IA para os alunos.",
+            "en": "Neither needs the admin: teachers switch student AI on themselves."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Num trabalho de aprendizagem guiada no Classroom, os professores podem ler as transcrições dos alunos; no Study and Learn da Microsoft, não veem as conversas. Nos dois casos, a IA para alunos é decisão do administrador (a Microsoft mantém o Copilot Chat e o Study and Learn desligados dos 13 aos 17 anos até o administrador definir o grupo etário), e ambos funcionam em contas da escola, nunca em contas pessoais.",
+        "en": "In a Guided Learning assignment in Classroom, teachers can read students' transcripts; in Microsoft's Study and Learn they can't see students' conversations. In both, student AI is the admin's decision (Microsoft keeps Copilot Chat and Study and Learn off for 13–17 until the admin sets their age group), and both run on school accounts, never personal ones."
+      }
+    },
+    {
+      "id": "m4-q12",
+      "prompt": {
+        "pt": "O Gustavo quer dar à turma de História do 11.º ano um assistente de estudo no ChatGPT. Está a pensar num projeto partilhado ou na ligação de um GPT personalizado antigo que fez. O que aconselha o curso?",
+        "en": "Gustavo wants to give his 11.º ano History class a study helper in ChatGPT. He is thinking of a shared project, or the link to an old custom GPT he made. What does the course advise?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A ligação do GPT personalizado: já está feito, por isso os alunos só têm de o abrir e perguntar.",
+            "en": "The custom GPT link: it is ready-made, so students just open it and start asking."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O projeto partilhado: cada membro só vê as suas próprias conversas, por isso serve para uma turma.",
+            "en": "The shared project: each member sees only their own chats, so it works for a class."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nenhum dos dois: uma ligação de conversa partilhada com um pedido de partida, que cada aluno continua em privado.",
+            "en": "Neither: a shared chat link with a set-up prompt, which each student continues privately."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O projeto partilhado, desde que os alunos usem só o primeiro nome.",
+            "en": "The shared project, as long as students use first names only."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os GPT personalizados são retirados a 11 de dezembro de 2026, por isso as ligações antigas deixam de funcionar, e num projeto partilhado todos os membros leem todas as conversas: nunca para uma turma. Uma ligação de conversa partilhada com um pedido de partida, ou um pedido colado no modo de estudo, mantém privada a conversa de cada aluno; no Espaço Económico Europeu, o ChatGPT é para maiores de 13, com autorização dos pais ou do tutor até aos 18.",
+        "en": "Custom GPTs retire on 11 December 2026, so old GPT links stop working, and in a shared project every member can read every chat: never for a class. A shared chat link with a set-up prompt, or a prompt pasted into Study mode, keeps each student's chat private; in the EEA, ChatGPT is 13+, with a parent's or guardian's permission until 18."
+      }
+    }
+  ]
+}
