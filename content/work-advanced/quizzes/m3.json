@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 3,
+  "questions": [
+    {
+      "id": "m3-q1",
+      "prompt": {
+        "pt": "A Rita, dona de uma loja, configura um resumo mensal das vendas como tarefa agendada. Qual é a melhor linha Período?",
+        "en": "Rita, a shop owner, sets up a monthly sales summary as a scheduled task. Which Period line is best?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Período: o mês civil anterior, do dia 1 ao último dia.",
+            "en": "Period: last calendar month, from the 1st to the last day."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Período: as vendas recentes.",
+            "en": "Period: recent sales."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Período: as últimas semanas.",
+            "en": "Period: the last few weeks."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Período: tudo o que for novo desde a última vez que viste os meus números de vendas.",
+            "en": "Period: whatever is new since the last time you looked at my sales figures."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um período com datas definidas quer dizer o mesmo em todas as execuções; «recente» muda de cada vez.",
+        "en": "A dated window means the same thing on every run; \"recent\" changes each time."
+      }
+    },
+    {
+      "id": "m3-q2",
+      "prompt": {
+        "pt": "O André, contabilista, quer uma lista das faturas por pagar todas as sextas-feiras às 17:00. De que precisa?",
+        "en": "André, an accountant, wants a list of unpaid invoices every Friday at 17:00. What does he need?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um acionador para cada email novo.",
+            "en": "A trigger on every new email."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um agente de navegador.",
+            "en": "A browser agent."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um agendamento.",
+            "en": "A schedule."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma plataforma sem código a vigiar a conta bancária dele.",
+            "en": "A no-code platform watching his bank account."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Trabalho a uma hora fixa é um agendamento, a opção mais simples; os acionadores são para quando alguma coisa acontece.",
+        "en": "Work at a fixed time is a schedule, the simplest option; triggers are for when something happens."
+      }
+    },
+    {
+      "id": "m3-q3",
+      "prompt": {
+        "pt": "A Beatriz, enfermeira, quer saber em poucos minutos quando a enfermeira-chefe enviar a nova escala por email. O que é indicado?",
+        "en": "Beatriz, a nurse, wants to know within minutes when her ward manager emails the new rota. What fits?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um agendamento mensal no dia 1.",
+            "en": "A monthly schedule on the 1st."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um acionador para os emails novos desse remetente: na aplicação de IA, se ela o tiver, ou numa plataforma sem código.",
+            "en": "A trigger on new emails from that sender: in her AI app if it has one, or a no-code platform."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Um agendamento semanal ao domingo à noite.",
+            "en": "A weekly schedule on Sunday evenings."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Verificar à mão uma vez por semana.",
+            "en": "Checking by hand once a week."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um acionador só compensa quando os minutos contam, como aqui; caso contrário, um agendamento é mais simples.",
+        "en": "A trigger is worth it only when minutes matter, as here; otherwise a schedule is simpler."
+      }
+    },
+    {
+      "id": "m3-q4",
+      "prompt": {
+        "pt": "O Fernando está reformado. Porque deve o resumo semanal dele incluir «Se não houver nada: diz “Nada esta semana”. Se uma fonte falhar, diz qual»?",
+        "en": "Fernando is retired. Why should his weekly brief include \"If nothing: say 'Nothing this week'. If a source fails, say which one\"?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Para o resumo ser sempre mais longo.",
+            "en": "So that the brief is always longer."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Porque as tarefas agendadas deixam de funcionar ao fim de algumas semanas, a menos que o pedido inclua essa linha.",
+            "en": "Because scheduled tasks stop working after a few weeks unless the prompt includes that line."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para a IA poder saltar as fontes que acha lentas.",
+            "en": "So that the AI can skip the sources it finds slow."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para o silêncio querer dizer alguma coisa: ele consegue distinguir uma semana calma de uma execução falhada.",
+            "en": "So that silence means something: he can tell a quiet week from a failed run."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Sem uma regra para o «nada» e para uma fonte que falha, um resultado vazio pode querer dizer uma semana calma ou um conector avariado.",
+        "en": "Without a rule for \"nothing\" and for a failed source, an empty result could mean a quiet week or a broken connector."
+      }
+    },
+    {
+      "id": "m3-q5",
+      "prompt": {
+        "pt": "A Alice, professora, precisa de uma tarefa que corra uma vez por mês, mas a ferramenta dela só tem agendamentos diários e semanais. Qual é uma alternativa sensata?",
+        "en": "Alice, a teacher, needs a task that runs once a month, but her tool offers only daily and weekly schedules. What is a sound workaround?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma tarefa diária que faz o trabalho todo todos os dias, e ela ignora todos os resultados menos o que lhe interessa.",
+            "en": "A daily task that does the full job every day, and she simply ignores every result except the one she needs."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma tarefa semanal que faz o trabalho todo todas as semanas.",
+            "en": "A weekly task that does the full job every week."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nenhum agendamento, e ela confia na sua memória.",
+            "en": "No schedule at all, and she relies on remembering."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma tarefa semanal cuja primeira linha diz: se hoje não estiver entre o dia 6 e o dia 12, para e diz isso.",
+            "en": "A weekly task whose first line says: if today is not between the 6th and the 12th, stop and say so."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Do dia 6 ao dia 12 vão sete dias, por isso uma tarefa semanal faz o trabalho uma vez por mês; um lembrete mensal e Run now também resultam.",
+        "en": "The 6th to the 12th is seven days, so a weekly task does the work once a month; a monthly reminder and Run now also works."
+      }
+    },
+    {
+      "id": "m3-q6",
+      "prompt": {
+        "pt": "O Tiago, trabalhador independente, descobre ao fim de duas execuções que o seu resumo de segunda-feira é demasiado longo e deixa escapar emails que precisam de resposta. O que deve mudar?",
+        "en": "Tiago, a freelancer, finds after two runs that his Monday brief is too long and misses emails that need a reply. What should he change?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nada na tarefa: edita à mão o resumo de cada segunda-feira antes de o ler com atenção.",
+            "en": "Nothing in the task: he edits each Monday's brief by hand before he reads it properly."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O pedido: um limite de palavras e uma regra mais clara sobre que emails precisam de resposta.",
+            "en": "The prompt: a word limit and a clearer rule for which emails need an answer."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O agendamento: passa-o para domingo à noite.",
+            "en": "The schedule: he moves it to Sunday night."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os conectores: acrescenta todos os serviços que tem.",
+            "en": "The connectors: he adds every service he has."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Corrija o pedido, não o resultado: uma alteração depois de duas execuções melhora todas as execuções seguintes.",
+        "en": "Fix the prompt, not the output: one change after two runs improves every run that follows."
+      }
+    },
+    {
+      "id": "m3-q7",
+      "prompt": {
+        "pt": "A Catarina, farmacêutica, quer um agendamento que leia todas as noites as receitas médicas dos clientes e lhes envie lembretes por email automaticamente. O que sugerem as páginas de ajuda dos próprios fornecedores?",
+        "en": "Catarina, a pharmacist, wants a schedule that reads customers' prescriptions every night and emails them reminders automatically. What do the vendors' own help pages suggest?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Avançar, desde que corra à noite, com a farmácia fechada.",
+            "en": "Go ahead, as long as it runs at night when the pharmacy is closed."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Avançar, se um segundo agente conferir cada lembrete antes de ser enviado.",
+            "en": "Go ahead, if a second agent checks each reminder before it is sent."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Evitar: a Anthropic e a Google desaconselham agendamentos que mexam em informação sensível ou que ajam em nome do utilizador.",
+            "en": "Avoid it: Anthropic and Google advise against schedules that touch sensitive information or act on your behalf."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Avançar, se os lembretes forem curtos e educados.",
+            "en": "Go ahead, if the reminders are short and polite."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Dados de saúde em piloto automático com envio é a mistura mais arriscada; limite os agendamentos a ler e a redigir rascunhos, e os dados de saúde só numa conta aprovada.",
+        "en": "Health data on autopilot with sending is the riskiest mix; keep schedules to reading and drafting, and health data only in an approved account."
+      }
+    },
+    {
+      "id": "m3-q8",
+      "prompt": {
+        "pt": "O Gonçalo tem um pequeno alojamento local e quer um fluxo sem código para as mensagens novas a perguntar por reservas. Qual é a montagem mais segura?",
+        "en": "Gonçalo runs a small guest house and wants a no-code flow for new booking enquiries. Which design is safest?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Mensagem nova, depois um passo de IA com as instruções da sua ficha da receita, depois um rascunho de resposta para ele enviar.",
+            "en": "New enquiry, then an AI step with his recipe card's instructions, then a reply draft for him to send."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Mensagem nova, depois um passo de IA, depois a resposta enviada de imediato.",
+            "en": "New enquiry, then an AI step, then the reply sent at once."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mensagem nova, depois a IA apaga as que lhe parecem spam.",
+            "en": "New enquiry, then the AI deletes the ones it thinks are spam."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Mensagem nova, depois a IA junta o hóspede a uma lista de correio e envia um email de boas-vindas com os preços deste ano.",
+            "en": "New enquiry, then the AI adds the guest to a mailing list and sends a welcome email with this year's prices."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Acionador, passo de IA e depois uma ação segura: um rascunho, uma linha numa folha de cálculo ou uma mensagem para si.",
+        "en": "Trigger, AI step, then a safe action: a draft, a row in a sheet or a message to you."
+      }
+    },
+    {
+      "id": "m3-q9",
+      "prompt": {
+        "pt": "A Leonor tem uma pequena loja e está a pensar usar o Zapier para os emails dos clientes. O que deve confirmar primeiro?",
+        "en": "Leonor runs a small shop and is thinking of using Zapier for customer emails. What should she check first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só a quantas aplicações se consegue ligar.",
+            "en": "Only how many apps it can connect to."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Onde guarda os dados (o Zapier: nos EUA) e se isso é aceitável para os dados dos clientes dela.",
+            "en": "Where it stores data (Zapier: in the US) and whether that is acceptable for her customers' data."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Só se o plano gratuito cobre o número de emails dela.",
+            "en": "Only whether the free plan covers her number of emails."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada: as plataformas sem código não guardam dados nenhuns.",
+            "en": "Nothing: no-code platforms don't store any data."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Uma plataforma sem código também trata os seus dados, e o Zapier guarda-os nos EUA, o que conta quando se trata de dados de clientes.",
+        "en": "A no-code platform handles your data too, and Zapier stores it in the US, which matters for customer data."
+      }
+    },
+    {
+      "id": "m3-q10",
+      "prompt": {
+        "pt": "O resumo de segunda-feira do Paulo deixou de chegar há três semanas e ele não reparou. O que deve fazer primeiro?",
+        "en": "Paulo's Monday brief stopped arriving three weeks ago and he didn't notice. What should he do first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Fazer uma cópia nova da tarefa com o mesmo pedido e esperar que a nova funcione melhor do que a antiga.",
+            "en": "Make a new copy of the task with the same prompt, and hope the new one works better than the old one."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Apagar a tarefa, porque está claramente avariada.",
+            "en": "Delete the task, since it is clearly broken."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Acrescentar mais fontes, para ter mais que dizer.",
+            "en": "Add more sources so it has more to say."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Abrir o histórico de execuções para ver se falhou, se ficou à espera de aprovação ou se foi desligada.",
+            "en": "Open the run history to see whether it failed, waited for approval or was switched off."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O histórico de execuções mostra o que aconteceu; algumas ferramentas também desligam um agendamento após um período de inatividade.",
+        "en": "The run history shows what happened; some tools also switch a schedule off after a period of inactivity."
+      }
+    },
+    {
+      "id": "m3-q11",
+      "prompt": {
+        "pt": "Na revisão mensal, a Helena encontra um agendamento que já não lê e um conector que só esse agendamento usava. O que deve fazer?",
+        "en": "In her monthly review, Helena finds a schedule she no longer reads and a connector that only that schedule used. What should she do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pausar ou apagar o agendamento e desligar esse conector.",
+            "en": "Pause or delete the schedule and disconnect that connector."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Deixar ambos, porque um dia podem vir a ser úteis.",
+            "en": "Leave both, since they might be useful one day."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Manter o agendamento, mas passar a enviar os resultados a um colega.",
+            "en": "Keep the schedule but send its results to a colleague instead."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Manter ambos e acrescentar «tem cuidado» ao pedido.",
+            "en": "Keep both and add \"be careful\" to the prompt."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um agendamento esquecido continua a ler os seus dados; desligar o que não usa faz parte de todas as revisões mensais.",
+        "en": "A schedule you forget keeps reading your data; switching off what you don't use is part of every monthly review."
+      }
+    },
+    {
+      "id": "m3-q12",
+      "prompt": {
+        "pt": "Uma tarefa agendada do Rui mostra uma execução à espera de aprovação no passo em que guarda um rascunho. O que significa isto?",
+        "en": "Rui's scheduled task shows a run waiting for approval at the step where it saves a draft. What does this mean?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "A tarefa falhou e tem de ser refeita.",
+            "en": "The task has failed and has to be rebuilt."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ele deve mudar a permissão da tarefa para permitir tudo, para as próximas execuções nunca pararem à espera dele.",
+            "en": "He should change the task's permission to allow everything, so future runs never stop to wait for him."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma ação de escrita está à espera da autorização dele: ele revê-a e depois aprova ou recusa.",
+            "en": "A write action is waiting for his OK: he reviews it, then approves or declines."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O rascunho já foi enviado.",
+            "en": "The draft has already been sent."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A pausa para aprovação é uma funcionalidade: as ações que alteram alguma coisa esperam por ele, tal como o passo Agir da sua ficha da receita prevê.",
+        "en": "Pausing for approval is a feature: actions that change something wait for him, as the Act step of his recipe card intends."
+      }
+    }
+  ]
+}

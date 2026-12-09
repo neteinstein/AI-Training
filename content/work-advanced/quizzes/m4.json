@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 4,
+  "questions": [
+    {
+      "id": "m4-q1",
+      "prompt": {
+        "pt": "A verificação dos pagamentos da Dra. Marta assinala o turno de sábado no hospital como «Não pago». O que faltava nas instruções?",
+        "en": "Dr Marta's payments check flags her Saturday shift at the hospital as \"Not paid\". What was missing from her instructions?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma descrição mais longa do hospital, da morada e dos turnos que ela lá faz aos sábados.",
+            "en": "A longer description of the hospital, its address and the shifts she works there on Saturdays."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A linha que manda considerar só os dias na clínica e ignorar outros locais.",
+            "en": "The line that says to take only her days at the clinic and ignore other places."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Autorização para enviar o email à faturação.",
+            "en": "Permission to send the email to billing."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma instrução para arredondar os valores.",
+            "en": "A request to round the amounts."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A clínica não paga o turno no hospital, por isso «Ignora outros locais» deixa-o fora da comparação.",
+        "en": "The clinic doesn't pay for the hospital shift, so \"ignore other places\" keeps it out of the comparison."
+      }
+    },
+    {
+      "id": "m4-q2",
+      "prompt": {
+        "pt": "A verificação de novembro da Dra. Marta encontra 12 de novembro pago duas vezes (+600 €) e 19 de novembro pago com duas consultas a menos (−80 €). O que deve dizer o relatório?",
+        "en": "Dr Marta's November check finds 12 November paid twice (+€600) and 19 November paid two consultations short (−€80). What should the report say?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só os 80 € que lhe devem, porque o pagamento a mais é a favor dela.",
+            "en": "Only the €80 she is owed, since the overpayment is in her favour."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada, porque no total recebeu mais do que o esperado.",
+            "en": "Nothing, since overall she was paid more than expected."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só o duplicado, porque é o valor maior.",
+            "en": "Only the duplicate, since it is the larger amount."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "As duas linhas e um saldo de 520 € pagos a mais.",
+            "en": "Both lines, and a net €520 overpaid."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Uma verificação honesta assinala todas as diferenças, incluindo os pagamentos a mais, e dá o valor líquido.",
+        "en": "An honest check flags every difference, overpayments included, and gives the net."
+      }
+    },
+    {
+      "id": "m4-q3",
+      "prompt": {
+        "pt": "O Miguel, trabalhador independente, escreveu instruções que comparam as suas faturas com o extrato bancário e quer agendá-las já. O que vem primeiro?",
+        "en": "Miguel, a freelancer, has written instructions that check his invoices against his bank statement and wants to schedule them at once. What comes first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Executá-las à mão num mês passado cuja resposta já conhece.",
+            "en": "Run them by hand on a past month whose answer he already knows."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Agendá-las todas as semanas em vez de todos os meses, para os erros aparecerem mais cedo e ele os poder corrigir.",
+            "en": "Schedule them weekly instead of monthly, so any mistakes show up sooner and he can fix them."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dar à IA permissão de escrita no ficheiro da contabilidade.",
+            "en": "Give the AI write access to his accounting file."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Acrescentar um segundo agente que envia os lembretes.",
+            "en": "Add a second agent that sends the reminders."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Ligar, instruir, executar e conferir, e só depois agendar: nunca agende algo que não tenha conferido à mão.",
+        "en": "Connect, instruct, run and check, then schedule: never schedule something you haven't checked by hand."
+      }
+    },
+    {
+      "id": "m4-q4",
+      "prompt": {
+        "pt": "O extrato bancário do Miguel mostra uma transferência sem referência de fatura, do cliente certo e com o valor exato de uma fatura. Que estado é o indicado?",
+        "en": "Miguel's bank statement shows a transfer with no invoice reference, from the right client and for the exact amount of one invoice. Which status fits?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Paga, sem comentários.",
+            "en": "Paid, with no comment."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não paga, porque uma transferência sem referência de fatura não pode ser associada a nada.",
+            "en": "Not paid, because a transfer without an invoice reference can't be matched to anything."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Provavelmente paga: associada pelo cliente e pelo valor, para ele confirmar.",
+            "en": "Probably paid: matched by client and amount, for him to confirm."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Deixada de fora da tabela.",
+            "en": "Left out of the table altogether."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Assinale, não corrija: uma correspondência provável aparece como provável, e quem decide é ele.",
+        "en": "Flag, don't fix: a likely match is shown as likely, so he makes the call."
+      }
+    },
+    {
+      "id": "m4-q5",
+      "prompt": {
+        "pt": "A Beatriz, enfermeira, quer usar a IA para comparar as suas horas com o recibo de vencimento. O que vem primeiro?",
+        "en": "Beatriz, a nurse, wants to check her hours against her payslip with AI. What comes first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Qualquer conta, desde que apague a conversa no fim.",
+            "en": "Any account, as long as the chat is deleted afterwards."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "A sua conta pessoal gratuita, já que é só um recibo.",
+            "en": "Her free personal account, since it is only one payslip."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma conta aprovada para dados financeiros e um recibo sem os números de que a verificação não precisa, como o número de contribuinte e o da conta.",
+            "en": "An account approved for financial data, and a payslip with the numbers the check doesn't need, such as tax and account numbers, taken out."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Todos os recibos dos últimos cinco anos, para dar contexto.",
+            "en": "All her payslips from the last five years, for context."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os dados financeiros só vão para uma conta aprovada, e só o mínimo de que a tarefa precisa.",
+        "en": "Financial data goes only in an approved account, and only the minimum the task needs."
+      }
+    },
+    {
+      "id": "m4-q6",
+      "prompt": {
+        "pt": "A Teresa, professora, construiu duas miniaplicações: um questionário sobre o sistema solar, sem nomes de alunos, e uma grelha com as notas dos alunos. Qual pode ir para um site público do GitHub Pages?",
+        "en": "Teresa, a teacher, built two mini-apps: a solar system quiz with no pupils' names, and a tracker with her pupils' marks. Which can go on a public GitHub Pages site?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Só o questionário.",
+            "en": "Only the quiz."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "As duas, se o repositório for privado.",
+            "en": "Both, if the repository is private."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só a grelha das notas, porque é mais útil.",
+            "en": "Only the tracker, because it is more useful."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "As duas, se ela não partilhar a ligação.",
+            "en": "Both, if she doesn't share the link."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Tudo o que está no Pages é público, por isso a grelha das notas fica dentro da ferramenta de IA dela.",
+        "en": "Anything on Pages is public, so the marks tracker stays inside her AI tool."
+      }
+    },
+    {
+      "id": "m4-q7",
+      "prompt": {
+        "pt": "O Hugo torna o seu repositório privado no GitHub Free, para manter a aplicação em segredo. O que acontece ao GitHub Pages?",
+        "en": "Hugo makes his repository private on GitHub Free, to keep his app secret. What happens with GitHub Pages?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O site passa a privado e só o Hugo o pode abrir.",
+            "en": "The site becomes private and only Hugo can open it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O site só fica visível para quem tem conta no GitHub.",
+            "en": "The site is visible only to people with a GitHub account."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Nada muda: um repositório privado publica um site privado.",
+            "en": "Nothing changes: a private repository publishes a private site."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "No GitHub Free, o Pages exige um repositório público, e um site do Pages é público em qualquer caso.",
+            "en": "On GitHub Free, Pages needs a public repository, and a Pages site is public in any case."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "O GitHub Free só publica no Pages a partir de repositórios públicos, e um site do Pages é público mesmo quando o repositório é privado.",
+        "en": "GitHub Free publishes Pages only from public repositories, and a Pages site is public even where the repository is private."
+      }
+    },
+    {
+      "id": "m4-q8",
+      "prompt": {
+        "pt": "Um agente de programação abre um pull request para o quadro de tarefas da casa da Sofia. Qual é o papel dela?",
+        "en": "A coding agent opens a pull request for Sofia's chores board. What is her job?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Fazer o merge de imediato, porque o agente já testou a aplicação e conhece o código melhor do que ela.",
+            "en": "Merge it at once, since the agent has already tested the app and knows the code better than she does."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ler o que mudou, experimentar e carregar em Merge, ou pedir uma alteração por palavras simples.",
+            "en": "Read what it changed, try it, and press Merge, or ask for a change in plain words."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Reescrever ela própria o código antes do merge.",
+            "en": "Rewrite the code herself before merging."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Fechá-lo e começar um repositório novo.",
+            "en": "Close it and start a new repository."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O agente propõe e ela decide: ler e experimentar antes do Merge é a mesma regra das quatro ações.",
+        "en": "The agent proposes and she decides: reading and trying it before Merge is the same rule as the four actions."
+      }
+    },
+    {
+      "id": "m4-q9",
+      "prompt": {
+        "pt": "A miniaplicação do Nuno precisa de uma chave para um serviço de meteorologia, e o agente sugere escrevê-la no código da página. O que deve ele fazer?",
+        "en": "Nuno's mini-app needs a key for a weather service, and the agent suggests writing it into the page's code. What should he do?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Recusar: tudo o que está num repositório público pode ser lido por qualquer pessoa, por isso a chave fica de fora ou a aplicação fica privada.",
+            "en": "Refuse: anything in a public repository can be read by anyone, so the key stays out or the app stays private."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Aceitar, desde que a chave fique no fim do ficheiro.",
+            "en": "Accept, as long as the key is at the bottom of the file."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Aceitar, porque o GitHub esconde as chaves aos visitantes.",
+            "en": "Accept, because GitHub hides keys from visitors."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Aceitar e mudar a chave uma vez por ano.",
+            "en": "Accept, and change the key once a year."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "As palavras-passe e as chaves nunca vão para uma aplicação nem para um repositório públicos.",
+        "en": "Passwords and keys never go in a public app or repository."
+      }
+    },
+    {
+      "id": "m4-q10",
+      "prompt": {
+        "pt": "O Fernando está reformado e está a fazer a revisão aos 30 dias. Que pergunta mostra em que mexeu cada tarefa?",
+        "en": "Fernando is retired and doing his 30-day review. Which question shows what each task touched?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Quais das suas tarefas deram as respostas mais longas e pormenorizadas este mês?",
+            "en": "Which of his tasks gave the longest and most detailed answers this month?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que ferramenta tem o aspeto mais bonito?",
+            "en": "Which tool has the nicest design?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Para cada conector: o que leu, redigiu, criou ou alterou?",
+            "en": "For each connector: what did it read, draft, create or change?"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Quantos pedidos escreveu ele este mês?",
+            "en": "How many prompts did he write this month?"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O que correu, em que mexeu, o que desligar: a segunda pergunta obriga a olhar para as ações de cada conector.",
+        "en": "What ran, what it touched, what to switch off: the second question needs a look at each connector's actions."
+      }
+    },
+    {
+      "id": "m4-q11",
+      "prompt": {
+        "pt": "A verificação mensal da Rosa criou um rascunho de email para um cliente com duas diferenças. O que continua a fazer ela própria?",
+        "en": "Rosa's monthly check has created a draft email to a client listing two differences. What does she still do herself?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nada: o rascunho está pronto a seguir.",
+            "en": "Nothing: the draft is ready to go."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Abrir os documentos de origem, conferir as duas linhas e carregar em Enviar.",
+            "en": "Open the source documents, check the two lines, and press Send."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Pedir à IA que o envie se não houver resposta dentro de uma semana.",
+            "en": "Ask the AI to send it if no reply comes within a week."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Reencaminhar o rascunho ao cliente sem o ler, porque a IA já o conferiu.",
+            "en": "Forward the draft to the client unread, since the AI checked it."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Rascunho, nunca envio: ela lê, confere com a origem e carrega ela própria no botão.",
+        "en": "Draft, never send: she reads, checks against the source and presses the button herself."
+      }
+    },
+    {
+      "id": "m4-q12",
+      "prompt": {
+        "pt": "A Ana constrói um quadro de tarefas da casa que guarda as tarefas da família e depois partilha a ligação pública no grupo de pais da escola. Qual é o risco?",
+        "en": "Ana builds a chores board that keeps the family's tasks, then shares its public link in the school's parents' group. What is the risk?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Nenhum: uma ligação pública só mostra o quadro, e só quem o fez pode mudar alguma coisa nele.",
+            "en": "None: a public link only shows the board, and nobody but the person who made it can change anything on it."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só que o quadro pode ter um aspeto diferente no telemóvel.",
+            "en": "Only that the board may look different on a phone."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Que a IA apague o quadro ao fim de 30 dias.",
+            "en": "That the AI will delete the board after 30 days."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Em algumas ferramentas, qualquer pessoa com a ligação pública para uma aplicação que guarda dados pode ver e alterar esses dados.",
+            "en": "In some tools, anyone with the public link to an app that keeps data can see and change that data."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "A Google faz este aviso para as aplicações do Canvas que guardam dados, por isso ela só partilha essas ligações com pessoas a quem confiaria esses dados.",
+        "en": "Google gives this warning for Canvas apps that keep data, so she shares such links only with people she would trust with the data."
+      }
+    }
+  ]
+}

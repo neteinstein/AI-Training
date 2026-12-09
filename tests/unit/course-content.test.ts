@@ -101,6 +101,46 @@ describe("the doctors' course content", () => {
   });
 });
 
+// AI at work, advanced: the session's files, then the four weeks of follow-up.
+const advancedDir = "content/work-advanced";
+const advanced = readCourseContent(advancedDir);
+
+describe("the AI at work, advanced course content", () => {
+  it("has no problems", () => {
+    expect(contentProblems(advancedDir, advanced)).toEqual([]);
+  });
+
+  it("opens every week with a page and ends it with a 12-question test on that week", () => {
+    const weeks = advanced.modules.filter((chapter) => /^Semana \d/.test(chapter.title.pt));
+    expect(weeks).toHaveLength(4);
+    weeks.forEach((week, index) => {
+      expect(week.materials[0].kind).toBe("page");
+      const last = week.materials[week.materials.length - 1];
+      expect(last.kind).toBe("quiz");
+      if (last.kind !== "quiz") return;
+      const quiz = readQuiz(advancedDir, last);
+      expect(quiz.module).toBe(index + 1);
+      expect(quiz.questions).toHaveLength(12);
+    });
+  });
+
+  it("keeps the trainer pack, and only it, to trainers", () => {
+    for (const chapter of advanced.modules) {
+      for (const material of chapter.materials) {
+        if (material.kind !== "file") continue;
+        expect(material.trainerOnly ?? false).toBe(/trainer pack$/i.test(material.title.en));
+      }
+    }
+  });
+
+  it("shares no id with the other courses", () => {
+    const ids = (course: typeof content) =>
+      course.modules.flatMap((chapter) => [chapter.id, ...chapter.materials.map((m) => m.id)]);
+    const others = new Set([...ids(content), ...ids(doctors)]);
+    expect(ids(advanced).filter((id) => others.has(id))).toEqual([]);
+  });
+});
+
 describe("pages and links in course content", () => {
   const dir = mkdtempSync(join(tmpdir(), "course-content-"));
   afterAll(() => rmSync(dir, { recursive: true, force: true }));

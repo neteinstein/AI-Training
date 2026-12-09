@@ -335,12 +335,15 @@ Choices worth knowing:
 both languages and, by kind, the Portuguese and English file of an uploaded file, the two
 Markdown files of a text page (kept in `pages/`), the address of a link, and the quiz file of a
 quiz, which comes last in its module. `npm test` checks it against the same rules as the
-back-office forms. Two courses are kept this way:
+back-office forms. Three courses are kept this way:
 
 - `content/teachers-initiation`: the guide and four modules, each with slides, a teacher pack
   and a quiz.
 - `content/doctors-initiation`: the guide with the slides and trainer pack of the four-hour
   session, then the four weeks of follow-up, each with pages, readings and a quiz.
+- `content/work-advanced`: "AI at work, advanced". The guide, slides, trainer pack, pocket card,
+  recipe book and practice kit of the four-hour session, then the four weeks of follow-up, each
+  with pages, readings and a quiz. Its masters (deck and document sources) live outside the repo.
 
 Before building a course's materials, ask how long its training is (see AGENTS.md, "Building
 trainings"). To add a course's content to its course (found by slug):
