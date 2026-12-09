@@ -1,0 +1,498 @@
+{
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "module": 2,
+  "questions": [
+    {
+      "id": "m2-q1",
+      "prompt": {
+        "pt": "A Joana, mãe, escreve uma ficha da receita que transforma os emails da escola em eventos do calendário da família. Qual é o passo Agir mais seguro?",
+        "en": "Joana, a parent, writes a recipe card that turns school emails into family calendar events. Which Act step is safest?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Acrescentar os eventos diretamente ao calendário da família e convidar os avós.",
+            "en": "Add the events straight to the family calendar and invite the grandparents."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Apagar os eventos do período passado, para manter o calendário arrumado.",
+            "en": "Delete last term's events, to keep the calendar tidy."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Acrescentar os eventos para eu aceitar.",
+            "en": "Add the events for me to accept."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Enviar um email à escola a confirmar cada data antes de a acrescentar.",
+            "en": "Email the school to confirm each date before adding it."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Os eventos que ela aceita deixam-na no comando; os convites e os emails enviam alguma coisa para fora em nome dela.",
+        "en": "Events she accepts keep her in charge; invitations and emails send something out on her behalf."
+      }
+    },
+    {
+      "id": "m2-q2",
+      "prompt": {
+        "pt": "O Bruno tem uma padaria e quer que um agente prepare as encomendas semanais aos fornecedores. O que deve fazer primeiro?",
+        "en": "Bruno owns a bakery and wants an agent to prepare his weekly supplier orders. What should he do first?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Escolher a ferramenta de IA com mais funcionalidades.",
+            "en": "Pick the AI tool with the most features."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Escrever a ficha da receita da tarefa.",
+            "en": "Write the recipe card for the task."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Agendar a tarefa para correr todas as segundas-feiras.",
+            "en": "Schedule the task to run every Monday."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Ligar todos os serviços que usa, para o caso de o agente precisar de algum.",
+            "en": "Connect every service he uses, in case the agent needs one."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "A ficha da receita descreve a tarefa, não os botões: escreva-a primeiro e depois escolha a ferramenta.",
+        "en": "The recipe card describes the task, not the buttons: write it first, then choose the tool."
+      }
+    },
+    {
+      "id": "m2-q3",
+      "prompt": {
+        "pt": "A Rosa, contabilista, escreveu na sua ficha da receita «Verificar: garante que está certo». Qual é o melhor passo Verificar?",
+        "en": "Rosa, an accountant, wrote \"Check: make sure it's right\" in her recipe card. Which Check step is better?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Confere com cuidado e corrige tudo o que parecer errado.",
+            "en": "Check carefully and correct anything that looks wrong."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Usa o teu melhor critério nos números e arruma os totais.",
+            "en": "Use your best judgement on the numbers and tidy up the totals."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Garante que o resultado tem um ar profissional antes de mo mostrares.",
+            "en": "Make sure the result looks professional before showing it to me."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Os totais têm de ser iguais à soma das linhas; assinala qualquer fatura sem pagamento correspondente; nunca adivinhes um valor em falta.",
+            "en": "The totals must equal the sum of the lines; flag any invoice with no matching payment; never guess a missing amount."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Um bom passo Verificar diz o que estaria errado e pede à IA que o assinale, não que o corrija nem que adivinhe.",
+        "en": "A good Check step says what would be wrong and asks the AI to flag it, not to fix it or guess."
+      }
+    },
+    {
+      "id": "m2-q4",
+      "prompt": {
+        "pt": "O Paulo está reformado. Pede a um agente de navegador que preencha o formulário de inscrição numa oficina gratuita de um museu. Onde deve o agente parar?",
+        "en": "Paulo is retired. He asks a browser agent to fill in the registration form for a free museum workshop. Where should it stop?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Antes de submeter, para ele conferir os campos e ser ele a carregar no botão.",
+            "en": "Before Submit, so he can check the fields and press it himself."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Depois de submeter, para lhe mostrar a página de confirmação e guardar uma cópia para os registos dele.",
+            "en": "After Submit, so it can show him the confirmation page and save a copy for his records."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Em lado nenhum: a oficina é gratuita, por isso nada pode correr mal.",
+            "en": "Nowhere: the workshop is free, so nothing can go wrong."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Só se a página pedir um número de cartão.",
+            "en": "Only if the page asks for a card number."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Submeter envia os dados dele para fora: o agente preenche e é ele quem carrega no botão.",
+        "en": "Submitting sends his details out: the agent fills in, and he presses the button."
+      }
+    },
+    {
+      "id": "m2-q5",
+      "prompt": {
+        "pt": "A Clara, enfermeira, quer experimentar um agente de navegador em casa. Como deve preparar o navegador?",
+        "en": "Clara, a nurse, wants to try a browser agent at home. How should she set up her browser?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O perfil habitual, para o agente poder usar as palavras-passe guardadas.",
+            "en": "Her usual profile, so the agent can use her saved passwords."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um perfil do navegador à parte, sem sessão iniciada em contas de banco, de saúde ou de serviços públicos.",
+            "en": "A separate browser profile with no bank, health or government accounts signed in."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O perfil habitual, com o agente autorizado em todos os sites, para poupar tempo.",
+            "en": "Her usual profile, with the agent allowed on every site to save time."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Qualquer perfil, porque os agentes de navegador não conseguem ler texto escondido.",
+            "en": "Any profile, because browser agents can't read hidden text."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um agente de navegador lê a página inteira, incluindo o texto escondido, por isso deve trabalhar onde nenhuma das contas sensíveis dela esteja aberta.",
+        "en": "A browser agent reads the whole page, hidden text included, so it should work where none of her sensitive accounts are open."
+      }
+    },
+    {
+      "id": "m2-q6",
+      "prompt": {
+        "pt": "O Hugo, trabalhador independente, entrega pela primeira vez a sua ficha da receita a um agente. Qual é a melhor forma de a executar?",
+        "en": "Hugo, a freelancer, gives his recipe card to an agent for the first time. What is the best way to run it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Agendada logo de início, para ler os resultados mais tarde, quando tiver mais tempo para os conferir.",
+            "en": "On a schedule straight away, so he can read the results later, when he has more time to check them."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Dez vezes seguidas, ficando depois com o melhor resultado.",
+            "en": "Ten times in a row, then keep the best result."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma vez e, se à primeira vista parecer bem, usar o resultado tal como está.",
+            "en": "Once, and if it looks fine at a glance, use it as it is."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma vez, acompanhando cada passo, e depois comparar o resultado com o que ele já sabe.",
+            "en": "Once, while he watches each step, then compare the result with what he already knows."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Acompanhe a primeira execução e compare-a com o que sabe; quando alguma coisa estiver mal, corrija o pedido, não o resultado.",
+        "en": "Watch the first run and compare it with what you know; when something is off, fix the prompt, not the output."
+      }
+    },
+    {
+      "id": "m2-q7",
+      "prompt": {
+        "pt": "A Sara, professora, quer que um segundo agente reveja o relatório que o primeiro produziu. O que resulta melhor?",
+        "en": "Sara, a teacher, wants a second agent to review the report her first agent produced. What works best?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma conversa nova com a ficha da receita e o resultado, a pedir que o confira com o passo Verificar sem refazer a tarefa.",
+            "en": "A new chat with the recipe card and the result, asked to check it against the Check step without redoing the task."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "A mesma conversa, com a pergunta «Tens a certeza?».",
+            "en": "The same chat, asked \"Are you sure?\"."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Uma conversa nova a pedir que escreva o relatório de novo, de raiz, para ela escolher um.",
+            "en": "A new chat asked to write the report again from scratch, so she can pick one."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O mesmo agente executado mais duas vezes, ficando com a resposta que aparecer mais vezes.",
+            "en": "The same agent run twice more, keeping the answer that comes up most often."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um revisor com outros olhos e uma lista de verificação procura o que falta ou foi inventado; a mesma conversa parte da sua própria resposta.",
+        "en": "A reviewer with fresh eyes and a checklist looks for what is missing or invented; the same chat starts from its own answer."
+      }
+    },
+    {
+      "id": "m2-q8",
+      "prompt": {
+        "pt": "O Vasco, farmacêutico, precisa dos preços desta semana do site de um fornecedor que não tem conector. Que ferramenta é a indicada?",
+        "en": "Vasco, a pharmacist, needs this week's prices from a supplier's website that has no connector. Which tool fits?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Um conector do diretório.",
+            "en": "A connector from the directory."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um acionador sem código para os emails novos.",
+            "en": "A no-code trigger on new emails."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um agente de navegador, com supervisão.",
+            "en": "A browser agent, watched."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Uma tarefa agendada que lê a caixa de correio dele.",
+            "en": "A scheduled task that reads his inbox."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Quando os dados só estão num site sem conector, a ferramenta é um agente de navegador com supervisão; sempre que houver um conector, use-o.",
+        "en": "When the data lives only on a website with no connector, a supervised browser agent is the tool; use a connector whenever one exists."
+      }
+    },
+    {
+      "id": "m2-q9",
+      "prompt": {
+        "pt": "A Mafalda, dona de uma loja, acabou de saber que vários agentes podem trabalhar ao mesmo tempo. Como deve começar?",
+        "en": "Mafalda, a shop owner, has just learnt that several agents can work at once. How should she start?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Com tantos agentes quantos a ferramenta permitir, para acabar mais depressa.",
+            "en": "With as many agents as her tool allows, to finish sooner."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Com um agente por fornecedor em todas as tarefas, mesmo nas pequenas.",
+            "en": "With one agent per supplier for every task, even the small ones."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Com cinco agentes que se verificam uns aos outros, para não ter de ler os resultados.",
+            "en": "With five agents that check each other, so she needn't read the results."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Com dois: um faz o trabalho e outro revê-o.",
+            "en": "With two: one does the work and a second reviews it."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Cada agente a mais é mais um resultado para ela rever, por isso dois chegam para começar.",
+        "en": "Each extra agent is one more result for her to review, so two is enough to start."
+      }
+    },
+    {
+      "id": "m2-q10",
+      "prompt": {
+        "pt": "O Luís, contabilista, consegue finalmente que uma conversa produza o relatório mensal que quer. O que deve fazer para o poder reutilizar?",
+        "en": "Luís, an accountant, finally gets a chat to produce the monthly report he wants. What should he do so he can reuse it?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Pedir à IA que escreva o que fez como instruções reutilizáveis e guardá-las como instruções de projeto ou como competência.",
+            "en": "Ask the AI to write what it did as reusable instructions, and save them as project instructions or a skill."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Deixar a conversa aberta e voltar a ela no próximo mês.",
+            "en": "Keep the chat open and scroll back to it next month."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Copiar o relatório deste mês para um documento novo e usá-lo como modelo no próximo, mudando os números à mão.",
+            "en": "Copy this month's finished report into a new document and use it as next month's template, changing the figures by hand."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Confiar que a memória se lembra de como ele gosta do relatório.",
+            "en": "Rely on memory to remember how he likes the report."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O que se repete passa a instruções; guardado num projeto ou numa competência, o fluxo de trabalho corre da mesma maneira todos os meses.",
+        "en": "What you repeat becomes instructions; saved in a project or a skill, the workflow runs the same way every month."
+      }
+    },
+    {
+      "id": "m2-q11",
+      "prompt": {
+        "pt": "O Jorge está reformado e quer que um agente trate das contas mensais. Qual é a versão segura de «pagar»?",
+        "en": "Jorge is retired and wants an agent to deal with his monthly bills. What is the safe version of \"pay\"?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O agente paga as contas abaixo de 100 € e pergunta-lhe pelas restantes.",
+            "en": "The agent pays bills under €100 and asks him about the rest."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O agente paga tudo e depois envia-lhe os recibos.",
+            "en": "The agent pays everything, then sends him the receipts."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O agente prepara uma lista do que há a pagar, com valores e datas, e é o Jorge quem paga.",
+            "en": "The agent prepares a list of what is due, with amounts and dates, and Jorge pays."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "O agente só paga a empresas a que ele já pagou antes e depois envia-lhe um resumo de cada pagamento.",
+            "en": "The agent pays only companies he has paid before, and sends him a summary of each payment afterwards."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Pagar é uma das quatro ações que nunca acontecem sem si: a IA prepara uma lista ou um carrinho, e o pagamento fica consigo.",
+        "en": "Pay is one of the four actions never taken without you: the AI prepares a list or a cart, and you pay."
+      }
+    },
+    {
+      "id": "m2-q12",
+      "prompt": {
+        "pt": "A Filipa, mãe, está a escolher as ferramentas para um agente dos emails da escola. Em que configuração é que o pior que pode acontecer é menos grave?",
+        "en": "Filipa, a parent, is choosing tools for a school-emails agent. Which set-up has the smallest worst case?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Lê todo o email dela e responde à escola em nome dela, pondo-a em cópia em todas as mensagens.",
+            "en": "It reads all her email and replies to the school on her behalf, copying her in on every message."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Lê os emails da escola e cria eventos no calendário para ela aceitar.",
+            "en": "It reads the school emails and creates calendar events for her to accept."
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Lê os emails da escola e paga as despesas da escola a partir da conta bancária dela.",
+            "en": "It reads the school emails and pays the school fees from her bank."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Lê todo o email dela e apaga o que parecer pouco importante.",
+            "en": "It reads all her email and deletes what looks unimportant."
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um agente é tão seguro como a ferramenta mais perigosa que tem: se só pode ler e propor, o pior que pode acontecer é uma sugestão errada.",
+        "en": "An agent is only as safe as the most dangerous tool it has: if it can only read and propose, the worst case is a wrong suggestion."
+      }
+    }
+  ]
+}

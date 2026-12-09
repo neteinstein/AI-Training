@@ -1,0 +1,591 @@
+{
+  "course": {
+    "slug": "work-advanced"
+  },
+  "copyright": "© 2026 Pedro Vicente · training.pedrovicente.pt",
+  "firstSortOrder": 20,
+  "modules": [
+    {
+      "id": "9f7fa7b8-2430-5ea1-bb20-b711241b2e40",
+      "title": {
+        "pt": "Guia do curso e sessão de 4 horas",
+        "en": "Course guide and four-hour session"
+      },
+      "description": {
+        "pt": "O guia do curso IA no trabalho, avançado, os diapositivos da sessão de 4 horas, o Cartão de bolso, o livro de receitas e o kit de treino. O mês de consolidação vem a seguir, uma semana de cada vez.",
+        "en": "The guide to the course AI at work, advanced, the slides of the four-hour session, the pocket card, the recipe book and the practice kit. The month of follow-up comes next, one week at a time."
+      },
+      "materials": [
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Guia do curso",
+            "en": "Course guide"
+          },
+          "description": {
+            "pt": "Documento Word.",
+            "en": "Word document."
+          },
+          "files": {
+            "pt": "00 · Guia do curso · IA no trabalho, avançado.docx",
+            "en": "00 · Course guide · AI at work, advanced.docx"
+          },
+          "id": "379f8fc0-69c9-5262-a86f-c5002c3fb7bd"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas",
+            "en": "Four-hour session"
+          },
+          "description": {
+            "pt": "Os diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's slides, with presenter notes, in PowerPoint."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · IA no trabalho, avançado.pptx",
+            "en": "Four-hour session · AI at work, advanced.pptx"
+          },
+          "id": "f265ba4e-950b-5bd6-9910-7cd5aa333621"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Cartão de bolso",
+            "en": "Pocket card"
+          },
+          "description": {
+            "pt": "A ficha da receita, as quatro ações, as seis regras e o pedido agendado em sete linhas, em PDF.",
+            "en": "The recipe card, the four actions, the six rules and the seven-line scheduled prompt, in PDF."
+          },
+          "files": {
+            "pt": "Cartão de bolso · IA no trabalho, avançado.pdf",
+            "en": "Pocket card · AI at work, advanced.pdf"
+          },
+          "id": "4f436614-8989-5da0-a8e2-74c1f48e84ad"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Livro de receitas · 12 automatizações passo a passo",
+            "en": "Recipe book · 12 automations step by step"
+          },
+          "description": {
+            "pt": "Doze automatizações para o trabalho e para casa, cada uma montada no Claude, no ChatGPT, no Gemini e no Copilot, em Word.",
+            "en": "Twelve automations for work and home, each set up in Claude, ChatGPT, Gemini and Copilot, in Word."
+          },
+          "files": {
+            "pt": "Livro de receitas · 12 automatizações passo a passo.docx",
+            "en": "Recipe book · 12 automations step by step.docx"
+          },
+          "id": "41b1ff5a-36e2-582a-bb74-cabb814856ad"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Kit de treino",
+            "en": "Practice kit"
+          },
+          "description": {
+            "pt": "Ficheiros inventados para os exercícios e para o mês: notas de pagamento, faturas, emails da escola. Ficheiro zip.",
+            "en": "Made-up files for the exercises and the month: payment notices, invoices, school emails. Zip file."
+          },
+          "files": {
+            "pt": "Kit de treino · IA no trabalho, avançado.zip",
+            "en": "Practice kit · AI at work, advanced.zip"
+          },
+          "id": "820c3750-0247-53e2-b462-c06449b747c5"
+        },
+        {
+          "kind": "file",
+          "title": {
+            "pt": "Sessão de 4 horas · Guia do formador",
+            "en": "Four-hour session · Trainer pack"
+          },
+          "description": {
+            "pt": "A sessão passo a passo, os guiões das demonstrações, as soluções e todas as fichas para imprimir, em Word.",
+            "en": "The session step by step, the demo scripts, the answer keys and every sheet to print, in Word."
+          },
+          "files": {
+            "pt": "Sessão de 4 horas · Guia do formador · IA no trabalho, avançado.docx",
+            "en": "Four-hour session · Trainer pack · AI at work, advanced.docx"
+          },
+          "trainerOnly": true,
+          "id": "7ad26cae-d5c1-568c-b44e-3255d3059b17"
+        }
+      ]
+    },
+    {
+      "id": "f1b23c51-8526-592f-9f69-b2299c4a26be",
+      "title": {
+        "pt": "Semana 1 · Conectores, fontes e memória",
+        "en": "Week 1 · Connectors, sources and memory"
+      },
+      "description": {
+        "pt": "Retoma o primeiro bloco da sessão: ligar o email, o calendário e os ficheiros só em leitura, o que a IA guarda sobre si e o trio perigoso.",
+        "en": "Goes back over the first block of the session: connecting your mail, calendar and files read-only, what the AI remembers, and the dangerous trio."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "Três ideias para guardar e uma experiência: ligar dois serviços só em leitura e ver o que a IA guarda.",
+            "en": "Three ideas to keep and a try-out: connect two services read-only and check what the AI remembers."
+          },
+          "page": {
+            "pt": "pages/w1-essencial.pt.md",
+            "en": "pages/w1-essencial.en.md"
+          },
+          "id": "af97fbbc-e550-5b54-91f4-ba9f7fc2f65d"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Conectores e memória nas quatro ferramentas, passo a passo",
+            "en": "Connectors and memory in the four tools, step by step"
+          },
+          "description": {
+            "pt": "Onde ligar, definir permissões e ver a memória no Claude, no ChatGPT, no Gemini e no Copilot.",
+            "en": "Where to connect, set permissions and see memory in Claude, ChatGPT, Gemini and Copilot."
+          },
+          "page": {
+            "pt": "pages/w1-conectores.pt.md",
+            "en": "pages/w1-conectores.en.md"
+          },
+          "id": "f35d42d9-5e45-50de-bf6f-61aae1da38c6"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: getting started with connectors in Claude",
+            "pt": "Leitura: começar a usar conectores no Claude"
+          },
+          "description": {
+            "en": "Anthropic's guide to finding a connector, signing in and setting what each tool may do.",
+            "pt": "O guia da Anthropic para encontrar um conector, iniciar sessão e definir o que cada ferramenta pode fazer (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/connectors/getting-started",
+            "en": "https://claude.com/docs/connectors/getting-started"
+          },
+          "id": "c85243f4-87c1-526d-ad5b-2a30b08e5294"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: how much ChatGPT may do in your connected apps",
+            "pt": "Leitura: o que o ChatGPT pode fazer nas suas aplicações ligadas"
+          },
+          "description": {
+            "en": "OpenAI's help page on approval levels, from Always ask to Allow all tools.",
+            "pt": "A página de ajuda da OpenAI sobre os níveis de aprovação, do Always ask ao Allow all tools (em inglês)."
+          },
+          "url": {
+            "pt": "https://help.openai.com/en/articles/20001495",
+            "en": "https://help.openai.com/en/articles/20001495"
+          },
+          "id": "6bbf3624-32a1-51ef-b8a5-0e9317360384"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: connected apps in Gemini",
+            "pt": "Leitura: aplicações ligadas no Gemini"
+          },
+          "description": {
+            "en": "Google's help page on connecting and disconnecting apps in Gemini, on the web and the phone.",
+            "pt": "A página de ajuda da Google sobre ligar e desligar aplicações no Gemini, na web e no telemóvel (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemini/answer/13695044?hl=en",
+            "en": "https://support.google.com/gemini/answer/13695044?hl=en"
+          },
+          "id": "31f06707-ce76-50af-bc11-49b60232fbf2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: connecting Microsoft Copilot to other services",
+            "pt": "Leitura: ligar o Microsoft Copilot a outros serviços"
+          },
+          "description": {
+            "en": "Microsoft's help page for personal accounts: Outlook.com, OneDrive, Gmail and Google Drive.",
+            "pt": "A página de ajuda da Microsoft para contas pessoais: Outlook.com, OneDrive, Gmail e Google Drive (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services",
+            "en": "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
+          },
+          "id": "815403e6-0ae6-5fff-b411-5708f52f1a65"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 1",
+            "en": "Week 1 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 1. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 1. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m1.json",
+          "id": "e9fd257b-c874-5de2-a70c-2d6c9f8be17c"
+        }
+      ]
+    },
+    {
+      "id": "185319fc-b3ef-5b81-8187-0140d510d188",
+      "title": {
+        "pt": "Semana 2 · Agentes e fluxos de trabalho",
+        "en": "Week 2 · Agents and workflows"
+      },
+      "description": {
+        "pt": "Retoma o segundo bloco: a ficha da receita, onde trabalha o agente em cada ferramenta, as quatro ações que ficam consigo e os agentes de navegador.",
+        "en": "Goes back over the second block: the recipe card, where the agent works in each tool, the four actions that stay with you, and browser agents."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "A ficha da receita, as quatro ações e uma experiência: executar a sua tarefa candidata uma vez, com supervisão.",
+            "en": "The recipe card, the four actions and a try-out: run your candidate task once, supervised."
+          },
+          "page": {
+            "pt": "pages/w2-essencial.pt.md",
+            "en": "pages/w2-essencial.en.md"
+          },
+          "id": "1b0cebb2-387e-5b6a-8f12-7140c2e970f5"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Agentes e agentes de navegador nas quatro ferramentas, passo a passo",
+            "en": "Agents and browser agents in the four tools, step by step"
+          },
+          "description": {
+            "pt": "Onde trabalha o agente, como guardar um fluxo de trabalho e como um agente de navegador para antes de submeter.",
+            "en": "Where the agent works, how to save a workflow and how a browser agent stops before submitting."
+          },
+          "page": {
+            "pt": "pages/w2-agentes.pt.md",
+            "en": "pages/w2-agentes.en.md"
+          },
+          "id": "80cfb35e-d50d-5a2c-a567-df66a4a720e8"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: using Claude in Chrome safely",
+            "pt": "Leitura: usar o Claude in Chrome em segurança"
+          },
+          "description": {
+            "en": "Anthropic on hidden instructions in web pages, and the habits it recommends for browser agents.",
+            "pt": "A Anthropic sobre as instruções escondidas em páginas web e os hábitos que recomenda para os agentes de navegador (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely",
+            "en": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely"
+          },
+          "id": "4e59eca9-9982-5047-89db-2a7d4a87fb32"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: getting started with ChatGPT Work",
+            "pt": "Leitura: começar a usar o Work do ChatGPT"
+          },
+          "description": {
+            "en": "OpenAI on when to use Work instead of Chat, and how to steer it and set limits.",
+            "pt": "A OpenAI sobre quando usar o Work em vez do Chat, e como orientá-lo e definir limites (em inglês)."
+          },
+          "url": {
+            "pt": "https://learn.chatgpt.com/docs/get-started-with-work",
+            "en": "https://learn.chatgpt.com/docs/get-started-with-work"
+          },
+          "id": "8c49f0e9-1e2f-533b-a5da-d8ba35834b02"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: skills in Gemini",
+            "pt": "Leitura: competências (skills) no Gemini"
+          },
+          "description": {
+            "en": "Google's help page on creating, using and sharing skills, which replace Gems.",
+            "pt": "A página de ajuda da Google sobre criar, usar e partilhar competências, que substituem os Gems (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemini/answer/17094296?hl=en",
+            "en": "https://support.google.com/gemini/answer/17094296?hl=en"
+          },
+          "id": "a23233d6-27ed-5b1d-af08-9193361e30fe"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: using Copilot Cowork",
+            "pt": "Leitura: usar o Copilot Cowork"
+          },
+          "description": {
+            "en": "Microsoft on multi-step tasks at work, approvals, schedules and event triggers in Cowork.",
+            "pt": "A Microsoft sobre tarefas de vários passos no trabalho, aprovações, agendamentos e acionadores por evento no Cowork (em inglês)."
+          },
+          "url": {
+            "pt": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+            "en": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork"
+          },
+          "id": "0b122fa9-2a8e-501f-ae77-bc2a5ad3e235"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 2",
+            "en": "Week 2 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m2.json",
+          "id": "54da1c8e-278e-5b7f-9fd8-738588427293"
+        }
+      ]
+    },
+    {
+      "id": "cfc26e72-2319-5b60-bfbd-d867226d2fe5",
+      "title": {
+        "pt": "Semana 3 · Agendamentos e acionadores",
+        "en": "Week 3 · Schedules and triggers"
+      },
+      "description": {
+        "pt": "Retoma o terceiro bloco: tarefas agendadas, as sete linhas de um pedido agendado, acionadores e as plataformas sem código.",
+        "en": "Goes back over the third block: scheduled tasks, the seven lines of a scheduled prompt, triggers and the no-code platforms."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "As sete linhas de um pedido agendado e uma experiência: agendar o resumo de segunda-feira.",
+            "en": "The seven lines of a scheduled prompt and a try-out: schedule the Monday brief."
+          },
+          "page": {
+            "pt": "pages/w3-essencial.pt.md",
+            "en": "pages/w3-essencial.en.md"
+          },
+          "id": "83c4cd9a-d789-5a1a-91d9-f70f78b54e7a"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Agendamentos e acionadores nas quatro ferramentas, passo a passo",
+            "en": "Schedules and triggers in the four tools, step by step"
+          },
+          "description": {
+            "pt": "Tarefas agendadas no Claude, no ChatGPT, no Gemini e no Copilot, a alternativa mensal e as plataformas sem código.",
+            "en": "Scheduled tasks in Claude, ChatGPT, Gemini and Copilot, the monthly workaround and the no-code platforms."
+          },
+          "page": {
+            "pt": "pages/w3-agendamentos.pt.md",
+            "en": "pages/w3-agendamentos.en.md"
+          },
+          "id": "96d243cd-32a2-5936-ab1c-84d55591cc7a"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduled tasks in Claude",
+            "pt": "Leitura: tarefas agendadas no Claude"
+          },
+          "description": {
+            "en": "Anthropic on creating, running and watching scheduled tasks, and what not to schedule.",
+            "pt": "A Anthropic sobre criar, executar e acompanhar tarefas agendadas, e sobre o que não agendar (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/cowork/scheduled-tasks",
+            "en": "https://claude.com/docs/cowork/scheduled-tasks"
+          },
+          "id": "5cc1581c-0dc0-5b98-b942-c42da49929b2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduled tasks in ChatGPT",
+            "pt": "Leitura: tarefas agendadas no ChatGPT"
+          },
+          "description": {
+            "en": "OpenAI on schedules, event triggers, limits for each plan and notifications.",
+            "pt": "A OpenAI sobre agendamentos, acionadores por evento, limites de cada plano e notificações (em inglês)."
+          },
+          "url": {
+            "pt": "https://help.openai.com/en/articles/10291617",
+            "en": "https://help.openai.com/en/articles/10291617"
+          },
+          "id": "46746ec5-9b89-5694-a6a7-1fb6843cb9ad"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: schedules in Gemini",
+            "pt": "Leitura: agendamentos no Gemini"
+          },
+          "description": {
+            "en": "Google on creating, pausing and deleting schedules in Gemini chats.",
+            "pt": "A Google sobre criar, pausar e apagar agendamentos nas conversas do Gemini (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemini/answer/16316416?hl=en",
+            "en": "https://support.google.com/gemini/answer/16316416?hl=en"
+          },
+          "id": "1171989e-9f81-5393-991f-af2a8addbe3a"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduling your Copilot prompts",
+            "pt": "Leitura: agendar os seus pedidos no Copilot"
+          },
+          "description": {
+            "en": "Microsoft on scheduled tasks in Copilot Chat for work accounts.",
+            "pt": "A Microsoft sobre as tarefas agendadas no Copilot Chat para contas de trabalho (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.microsoft.com/en-us/topic/schedule-your-most-used-copilot-prompts-29dfd5fb-211a-4515-88a6-730b8074e489",
+            "en": "https://support.microsoft.com/en-us/topic/schedule-your-most-used-copilot-prompts-29dfd5fb-211a-4515-88a6-730b8074e489"
+          },
+          "id": "ad423260-1020-5e68-a53c-4ad1b717b68e"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 3",
+            "en": "Week 3 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m3.json",
+          "id": "334b4746-a9c8-5099-952e-f4f2e3653c6a"
+        }
+      ]
+    },
+    {
+      "id": "a237fb85-6ae2-530e-a230-217d79bc9426",
+      "title": {
+        "pt": "Semana 4 · Casos reais e a sua aplicação",
+        "en": "Week 4 · Real cases and your own app"
+      },
+      "description": {
+        "pt": "Retoma a última parte da sessão: a verificação dos pagamentos do princípio ao fim, adaptar uma receita à sua vida e construir e publicar uma miniaplicação.",
+        "en": "Goes back over the last part of the session: the payments check end to end, adapting a recipe to your own life, and building and publishing a mini-app."
+      },
+      "materials": [
+        {
+          "kind": "page",
+          "title": {
+            "pt": "O essencial e a experiência desta semana",
+            "en": "The essentials and this week's try-out"
+          },
+          "description": {
+            "pt": "A verificação dos pagamentos do princípio ao fim, como adaptá-la e uma experiência com a sua tarefa.",
+            "en": "The payments check end to end, how to adapt it, and a try-out with your own task."
+          },
+          "page": {
+            "pt": "pages/w4-essencial.pt.md",
+            "en": "pages/w4-essencial.en.md"
+          },
+          "id": "8bba9e36-088f-5407-8f2f-c7bcfc9c2c8c"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "A sua aplicação e a revisão aos 30 dias",
+            "en": "Your own app, and the 30-day review"
+          },
+          "description": {
+            "pt": "Uma miniaplicação na conversa, publicá-la no GitHub Pages e o que rever ao fim de um mês.",
+            "en": "A mini-app in the chat, publishing it on GitHub Pages, and what to check after a month."
+          },
+          "page": {
+            "pt": "pages/w4-app.pt.md",
+            "en": "pages/w4-app.en.md"
+          },
+          "id": "7e0df88b-4a77-5b84-a402-333fa22596e2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: creating a GitHub Pages site",
+            "pt": "Leitura: criar um site no GitHub Pages"
+          },
+          "description": {
+            "en": "GitHub's own steps, from the repository to the published site.",
+            "pt": "Os passos do próprio GitHub, do repositório ao site publicado (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+            "en": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+          },
+          "id": "744aa642-add7-573d-b8d7-08355e536120"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: what GitHub Pages is not for",
+            "pt": "Leitura: para que não serve o GitHub Pages"
+          },
+          "description": {
+            "en": "GitHub's limits: no online shops, no passwords or card numbers, and caps on size and traffic.",
+            "pt": "Os limites do GitHub: nada de lojas online, palavras-passe ou números de cartão, e limites de tamanho e de tráfego (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+            "en": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+          },
+          "id": "c1f9cca8-c48b-5a49-9475-5f826bbc726d"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: public and private repositories",
+            "pt": "Leitura: repositórios públicos e privados"
+          },
+          "description": {
+            "en": "GitHub on repository visibility: a public repository can be seen by everyone on the internet.",
+            "pt": "O GitHub sobre a visibilidade dos repositórios: um repositório público pode ser visto por qualquer pessoa na internet (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories",
+            "en": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+          },
+          "id": "6f01eb54-6d19-59d1-b193-b1b46b8dd0ef"
+        },
+        {
+          "kind": "quiz",
+          "title": {
+            "pt": "Teste da Semana 4",
+            "en": "Week 4 test"
+          },
+          "description": {
+            "pt": "12 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+          },
+          "quiz": "quizzes/m4.json",
+          "id": "9fdea02c-5f5f-580e-9d1a-197e4a003f90"
+        }
+      ]
+    }
+  ]
+}
