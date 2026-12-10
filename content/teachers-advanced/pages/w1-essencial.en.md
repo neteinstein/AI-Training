@@ -18,7 +18,7 @@ Most of the session needed Level 1. Feedback needs Level 2. Almost nothing needs
 
 ## This week's try-out
 
-About 40 minutes, in the tool your school approved. Page 2 has the clicks for all four tools.
+About 40 minutes, in the tool your school approved. Page 2 has the clicks for all five tools.
 
 1. Choose one unit you teach this term and gather its Level 1 files: the unit plan, two or three lesson texts, a glossary, a list of common misconceptions. Nothing with a student's name or mark. To practise first, use the kit's folder `1-course-project`.
 2. Create a project (or a notebook) and paste the instructions below, changed to your subject, classes and unit. Upload the files.

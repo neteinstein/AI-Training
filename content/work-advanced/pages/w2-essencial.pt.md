@@ -2,7 +2,7 @@ Esta semana retoma o segundo bloco da sessão: os agentes que fazem o trabalho e
 
 ## Três ideias para guardar
 
-1. **Escreva a ficha da receita antes de escolher a ferramenta.** Acionar, Recolher, Processar, Verificar, Agir, Avisar. A ficha descreve a tarefa, não os botões, por isso a mesma ficha serve no Claude, no ChatGPT, no Gemini e no Copilot.
+1. **Escreva a ficha da receita antes de escolher a ferramenta.** Acionar, Recolher, Processar, Verificar, Agir, Avisar. A ficha descreve a tarefa, não os botões, por isso a mesma ficha serve no ChatGPT, no Claude, no Gemini, no Grok e no Copilot.
 2. **Um agente é tão seguro como a ferramenta mais perigosa que lhe der.** Se só pode ler e redigir rascunhos, o pior que pode acontecer é um mau rascunho. As quatro ações ficam consigo: enviar, pagar, apagar, publicar. Peça a versão segura de cada uma: um rascunho, uma lista ou um carrinho, arquivar ou etiquetar, uma pré-visualização.
 3. **Acompanhe a primeira execução e depois guarde o que funcionou.** Execute a tarefa uma vez, seguindo cada passo. Quando funcionar, guarde-a como instruções de projeto ou como competência (skill): é esse o seu fluxo de trabalho. Depois, um segundo agente pode rever o resultado com outros olhos.
 

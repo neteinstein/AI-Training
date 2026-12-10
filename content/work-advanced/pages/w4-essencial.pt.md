@@ -30,9 +30,9 @@ Verificas os meus pagamentos da clínica. De cada vez:
 9. Nunca envies, pagues ou apagues nada.
 ```
 
-Dois limites, sem rodeios, a 9 de dezembro de 2026. Ler anexos PDF diretamente do Gmail só está documentado para o Claude, no Pro e superiores; nas outras ferramentas, guarde os PDF numa pasta do Drive ou do OneDrive, ou carregue-os. E só o Copilot Cowork, no trabalho, documenta a edição de uma folha de cálculo já existente; nas outras ferramentas, peça uma tabela nova todos os meses.
+Dois limites, sem rodeios, a 9 de dezembro de 2026. Ler anexos PDF diretamente do Gmail só está documentado para o Claude, no Pro e superiores (o Grok lê os anexos do Gmail, mas não refere os PDF: teste-o); nas outras ferramentas, guarde os PDF numa pasta do Drive ou do OneDrive, ou carregue-os. E só o Copilot Cowork, no trabalho, documenta a edição de uma folha de cálculo já existente; nas outras ferramentas, peça uma tabela nova todos os meses.
 
-> **«Nunca enviar» também é uma definição.** No Claude, ponha as ferramentas de envio em **Blocked**. No ChatGPT, ponha o Gmail em **Always ask** ou **Allow read-only tools**. O Gemini mostra um botão **Send** ao lado de um rascunho na conversa: não carregue nele. O Copilot não tem nenhuma definição que retire o envio, por isso aí tudo depende das aprovações e da linha «Nunca o envies».
+> **«Nunca enviar» também é uma definição.** No ChatGPT, ponha o Gmail em **Always ask** ou **Allow read-only tools**. No Claude, ponha as ferramentas de envio em **Blocked**. O Gemini mostra um botão **Send** ao lado de um rascunho na conversa: não carregue nele. O Grok não documenta nenhuma definição por ferramenta em dezembro de 2026, embora a ligação ao Gmail comece só com leitura: peça rascunhos e mantenha a linha «Nunca o envies». O Copilot não tem nenhuma definição que retire o envio, por isso aí tudo depende das aprovações e da linha «Nunca o envies».
 
 ## Adapte-a ao seu caso
 

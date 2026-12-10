@@ -6,10 +6,11 @@ Student work is Level 2 even when anonymised, so it goes only into a tool your s
 
 | Tool    | Set up the feedback instructions                                                                                                                     | On a school account                                                                                                                                                                          |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gemini  | A new chat in the Gemini app: paste the instructions, attach the rubric, then paste the anonymised texts                                             | Free in every Education edition; school content is not reviewed by people or used to train models. Feedback suggestions in Classroom need Education Plus or the Teaching and Learning add-on |
-| Copilot | A new chat in Copilot Chat: paste the instructions, upload the rubric, then paste the anonymised texts                                               | Free with A1, A3 and A5, with Enterprise Data Protection. Teams for Education also has AI feedback suggestions, which the teacher reviews first                                              |
-| Claude  | A project called "Feedback": **Projects** > **+ New Project** > **Set project instructions**; the rubric goes in the knowledge panel (**+**)         | Only on an account your school has approved for student work. A personal plan is for the kit's texts                                                                                         |
 | ChatGPT | A project called "Feedback": **Projects** > **+** > **Create project** > **•••** > **Project settings** > **Instructions**; add the rubric as a file | Only on an account your school has approved for student work. Personal plans train on chats by default unless you turn it off                                                                |
+| Claude  | A project called "Feedback": **Projects** > **+ New Project** > **Set project instructions**; the rubric goes in the knowledge panel (**+**)         | Only on an account your school has approved for student work. A personal plan is for the kit's texts                                                                                         |
+| Gemini  | A new chat in the Gemini app: paste the instructions, attach the rubric, then paste the anonymised texts                                             | Free in every Education edition; school content is not reviewed by people or used to train models. Feedback suggestions in Classroom need Education Plus or the Teaching and Learning add-on |
+| Grok    | A project called "Feedback": sidebar **Projects** > a new project; the instructions in the project's config tab; add the rubric as a file            | No school plan as of December 2026: the kit's texts only. Personal plans may train on chats unless you untick **Improve the model**                                                          |
+| Copilot | A new chat in Copilot Chat: paste the instructions, upload the rubric, then paste the anonymised texts                                               | Free with A1, A3 and A5, with Enterprise Data Protection. Teams for Education also has AI feedback suggestions, which the teacher reviews first                                              |
 
 Checked on 9 December 2026. Menus, plans and age terms change: check before each session.
 
@@ -21,9 +22,10 @@ With Education Plus or the Teaching and Learning add-on: **Classwork** > the ass
 
 Use a project or a chat only for feedback, with no connectors switched on. Student work then never sits next to your mail or your files, and the trio is broken.
 
-- **Claude:** in the feedback chat, **+** > **Connectors**, and switch them all off.
 - **ChatGPT:** to practise on the kit, a **Temporary** chat set to **Unpersonalized** uses no memory or plugins, creates no memories and isn't used for training.
+- **Claude:** in the feedback chat, **+** > **Connectors**, and switch them all off.
 - **Gemini:** on a school account, connect Gmail and Drive only if a task needs them, and not for feedback.
+- **Grok:** to practise on the kit, a **Private Chat** (the ghost icon) isn't kept in your history or used for training, and is deleted within 30 days.
 - **Copilot:** Copilot Chat on A1, A3 and A5 sees only what you upload or have open, so the private data is what you paste.
 
 ## What the rules say

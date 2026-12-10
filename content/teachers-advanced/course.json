@@ -71,8 +71,8 @@
             "en": "Recipe book · 12 recipes for teachers"
           },
           "description": {
-            "pt": "Doze receitas para preparar aulas, dar feedback, tratar do expediente e criar ferramentas para a turma, cada uma montada no Claude, no ChatGPT, no Gemini e no Copilot, em Word.",
-            "en": "Twelve recipes for preparing lessons, feedback, admin and class tools, each set up in Claude, ChatGPT, Gemini and Copilot, in Word."
+            "pt": "Doze receitas para preparar aulas, dar feedback, tratar do expediente e criar ferramentas para a turma, cada uma montada no ChatGPT, no Claude, no Gemini, no Grok e no Copilot, em Word.",
+            "en": "Twelve recipes for preparing lessons, feedback, admin and class tools, each set up in ChatGPT, Claude, Gemini, Grok and Copilot, in Word."
           },
           "files": {
             "pt": "Livro de receitas · 12 receitas para professores.docx",
@@ -145,34 +145,18 @@
         {
           "kind": "page",
           "title": {
-            "pt": "Projetos, blocos de notas, conectores e memória nas quatro ferramentas, passo a passo",
-            "en": "Projects, notebooks, connectors and memory in the four tools, step by step"
+            "pt": "Projetos, blocos de notas, conectores e memória nas cinco ferramentas, passo a passo",
+            "en": "Projects, notebooks, connectors and memory in the five tools, step by step"
           },
           "description": {
-            "pt": "Onde criar um projeto da disciplina, ligar os seus ficheiros só em leitura e ver a memória no Claude, no ChatGPT, no Gemini e no Copilot.",
-            "en": "Where to build a course project, connect your files read-only and see memory in Claude, ChatGPT, Gemini and Copilot."
+            "pt": "Onde criar um projeto da disciplina, ligar os seus ficheiros só em leitura e ver a memória no ChatGPT, no Claude, no Gemini, no Grok e no Copilot.",
+            "en": "Where to build a course project, connect your files read-only and see memory in ChatGPT, Claude, Gemini, Grok and Copilot."
           },
           "page": {
             "pt": "pages/w1-projeto.pt.md",
             "en": "pages/w1-projeto.en.md"
           },
           "id": "aabc4cbe-1e1a-564c-a213-dba8ba6d1817"
-        },
-        {
-          "kind": "link",
-          "title": {
-            "en": "Reading: Gemini Notebook on school accounts",
-            "pt": "Leitura: o Gemini Notebook nas contas da escola"
-          },
-          "description": {
-            "en": "Google's page on using Gemini Notebook with a Workspace for Education account: who can use it and how school content is protected.",
-            "pt": "A página da Google sobre o Gemini Notebook numa conta Workspace for Education: quem o pode usar e como é protegido o conteúdo da escola (em inglês)."
-          },
-          "url": {
-            "pt": "https://support.google.com/gemininotebook/answer/16164461?hl=en",
-            "en": "https://support.google.com/gemininotebook/answer/16164461?hl=en"
-          },
-          "id": "3c9b2b5e-b2c5-5ba9-8dfd-c2ecc1a18d8e"
         },
         {
           "kind": "link",
@@ -188,7 +172,7 @@
             "pt": "https://help.openai.com/en/articles/10169521",
             "en": "https://help.openai.com/en/articles/10169521"
           },
-          "id": "501a4388-f4ea-5477-ac29-4bded0caa4b2"
+          "id": "3c9b2b5e-b2c5-5ba9-8dfd-c2ecc1a18d8e"
         },
         {
           "kind": "link",
@@ -204,7 +188,39 @@
             "pt": "https://claude.com/docs/connectors/getting-started",
             "en": "https://claude.com/docs/connectors/getting-started"
           },
+          "id": "501a4388-f4ea-5477-ac29-4bded0caa4b2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: Gemini Notebook on school accounts",
+            "pt": "Leitura: o Gemini Notebook nas contas da escola"
+          },
+          "description": {
+            "en": "Google's page on using Gemini Notebook with a Workspace for Education account: who can use it and how school content is protected.",
+            "pt": "A página da Google sobre o Gemini Notebook numa conta Workspace for Education: quem o pode usar e como é protegido o conteúdo da escola (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.google.com/gemininotebook/answer/16164461?hl=en",
+            "en": "https://support.google.com/gemininotebook/answer/16164461?hl=en"
+          },
           "id": "e0bb17c9-5fde-50dc-be8c-c45ee98594a5"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: connectors in Grok",
+            "pt": "Leitura: os conectores no Grok"
+          },
+          "description": {
+            "en": "xAI's page on connecting Gmail, Google Drive, Outlook and other services to Grok, and on custom connectors.",
+            "pt": "A página da xAI sobre ligar o Gmail, o Google Drive, o Outlook e outros serviços ao Grok, e sobre conectores personalizados (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/grok/connectors",
+            "en": "https://docs.grok.com/grok/connectors"
+          },
+          "id": "5bd4ffd0-4562-5af5-994b-0586c7eed617"
         },
         {
           "kind": "link",
@@ -220,7 +236,7 @@
             "pt": "https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot",
             "en": "https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot"
           },
-          "id": "5bd4ffd0-4562-5af5-994b-0586c7eed617"
+          "id": "edfee5e4-e1b4-5894-a520-ce88878decdc"
         },
         {
           "kind": "quiz",
@@ -267,8 +283,8 @@
         {
           "kind": "page",
           "title": {
-            "pt": "Três versões, formatos acessíveis e bancos de perguntas nas quatro ferramentas",
-            "en": "Three versions, accessible formats and question banks in the four tools"
+            "pt": "Três versões, formatos acessíveis e bancos de perguntas nas cinco ferramentas",
+            "en": "Three versions, accessible formats and question banks in the five tools"
           },
           "description": {
             "pt": "As ferramentas para professores de cada família, questionários em formulários, versões áudio e como verificar cada item.",
@@ -389,8 +405,8 @@
         {
           "kind": "page",
           "title": {
-            "pt": "O feedback em quatro passos, nas quatro ferramentas, e o que dizem as regras",
-            "en": "Feedback in four steps, in the four tools, and what the rules say"
+            "pt": "O feedback em quatro passos, nas cinco ferramentas, e o que dizem as regras",
+            "en": "Feedback in four steps, in the five tools, and what the rules say"
           },
           "description": {
             "pt": "Preparar as instruções de feedback em cada ferramenta, anonimizar bem, e o Regulamento da IA, o RGPD e as orientações para as escolas.",
@@ -543,6 +559,22 @@
         {
           "kind": "link",
           "title": {
+            "en": "Reading: automations in Grok",
+            "pt": "Leitura: as automatizações no Grok"
+          },
+          "description": {
+            "en": "xAI's announcement of Automations: scheduled and email-triggered jobs, with a run history and Run now.",
+            "pt": "O anúncio da xAI sobre as Automations: tarefas agendadas ou acionadas por email, com histórico de execuções e Run now (em inglês)."
+          },
+          "url": {
+            "pt": "https://grok.com/news/grok-automations",
+            "en": "https://grok.com/news/grok-automations"
+          },
+          "id": "2e078311-b048-5cc4-bba1-3b84d48c4e7b"
+        },
+        {
+          "kind": "link",
+          "title": {
             "en": "Reading: creating a GitHub Pages site",
             "pt": "Leitura: criar um site no GitHub Pages"
           },
@@ -554,7 +586,7 @@
             "pt": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
             "en": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
           },
-          "id": "2e078311-b048-5cc4-bba1-3b84d48c4e7b"
+          "id": "3b302f90-a36a-555c-bc2e-0bdd9223163a"
         },
         {
           "kind": "quiz",

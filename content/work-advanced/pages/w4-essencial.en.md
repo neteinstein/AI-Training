@@ -30,9 +30,9 @@ You check my clinic payments. Each time:
 9. Never send, pay or delete anything.
 ```
 
-Two honest limits, as of 9 December 2026. Reading PDF attachments straight from Gmail is documented only for Claude, on Pro and up; in the other tools, save the PDFs to a Drive or OneDrive folder, or upload them. And only Copilot Cowork, at work, documents editing an existing workbook; elsewhere, ask for a new table each month.
+Two honest limits, as of 9 December 2026. Reading PDF attachments straight from Gmail is documented only for Claude, on Pro and up (Grok reads Gmail attachments but doesn't name PDFs: test it); in the other tools, save the PDFs to a Drive or OneDrive folder, or upload them. And only Copilot Cowork, at work, documents editing an existing workbook; elsewhere, ask for a new table each month.
 
-> **"Never send" is a setting too.** In Claude, set the send tools to **Blocked**. In ChatGPT, set Gmail to **Always ask** or **Allow read-only tools**. Gemini puts a **Send** button next to a draft in the chat: don't press it. Copilot has no setting that removes sending, so there it rests on approvals and the "Never send" line.
+> **"Never send" is a setting too.** In ChatGPT, set Gmail to **Always ask** or **Allow read-only tools**. In Claude, set the send tools to **Blocked**. Gemini puts a **Send** button next to a draft in the chat: don't press it. Grok documents no per-tool setting as of December 2026, though its Gmail connection starts read-only: ask for drafts and keep the "Never send" line. Copilot has no setting that removes sending, so there it rests on approvals and the "Never send" line.
 
 ## Adapt it to your case
 

@@ -18,7 +18,7 @@ A maior parte da sessão precisou do nível 1. O feedback precisa do nível 2. Q
 
 ## A experiência desta semana
 
-Cerca de 40 minutos, na ferramenta que a sua escola aprovou. A página 2 tem os cliques nas quatro ferramentas.
+Cerca de 40 minutos, na ferramenta que a sua escola aprovou. A página 2 tem os cliques nas cinco ferramentas.
 
 1. Escolha uma unidade que lecione este período e junte os ficheiros de nível 1: a planificação, dois ou três textos de aulas, um glossário, uma lista das conceções alternativas mais comuns. Nada com o nome ou a nota de um aluno. Para praticar primeiro, use a pasta `1-projeto-da-disciplina` do kit de treino.
 2. Crie um projeto (ou um bloco de notas) e cole as instruções abaixo, adaptadas à sua disciplina, às suas turmas e à sua unidade. Carregue os ficheiros.

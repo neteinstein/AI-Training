@@ -1,18 +1,6 @@
-Conectores, projetos e memória nas quatro ferramentas, passo a passo. Siga a secção da ferramenta que usa. O início de sessão é sempre feito na própria página da Google ou da Microsoft, por isso a aplicação de IA nunca vê a sua palavra-passe, e pode retirar a permissão a qualquer momento.
+Conectores, projetos e memória nas cinco ferramentas, passo a passo. Siga a secção da ferramenta que usa. O início de sessão é sempre feito na própria página da Google ou da Microsoft, por isso a aplicação de IA nunca vê a sua palavra-passe, e pode retirar a permissão a qualquer momento.
 
 ## Ligar, definir permissões, construir, limpar
-
-### Claude
-
-1. **Ligar:** barra lateral **Customize > Connectors**, ou **Plugins**, se for isso que a sua barra lateral mostra (claude.ai/customize/connectors). Abra **Discover**, se o vir, procure Google Calendar, Google Drive ou Microsoft 365, carregue em **Connect to Claude** ou **Add** e inicie sessão.
-2. **Permissões:** os seus conectores > o conector > separador **Permissions** > **Tool permissions**. Ferramentas de leitura: **Always allow**. Ferramentas que criam ou alteram: **Always ask** (algumas contas mostram **Needs approval**). Ferramentas que enviam, respondem, reencaminham ou apagam: **Blocked**.
-3. **Em cada conversa:** **+** na caixa de mensagem > **Connectors** > desligue aquilo de que esta conversa não precisa.
-4. **Projeto:** **Projects** > **+ New Project** > um nome > **Set project instructions** > **Save instructions** e depois acrescente ficheiros com **+** no painel de conhecimento. Os planos gratuitos têm até 5 projetos.
-5. **Memória:** **Settings > Your Claude** > **Manage**, ao lado de **Your memory** > **Topics**. Abra um tema para o editar ou carregue em **Delete**. **Reset memory** apaga-a toda, de forma definitiva.
-6. **Sem memória:** uma conversa nova fora de um projeto > o ícone do fantasma (incognito).
-7. **Treino:** nos planos pessoais, as conversas só servem para melhorar os modelos se o autorizar em **Model Improvement**, e o conteúdo em bruto dos conectores nunca é usado.
-
-No trabalho, um proprietário (Owner) tem primeiro de acrescentar cada conector para a organização, e uma conta Microsoft de trabalho precisa do consentimento do administrador Microsoft. Com uma conta Microsoft pessoal, as ferramentas de escrita vêm ativas por omissão: configure-as em **Tool permissions**.
 
 ### ChatGPT
 
@@ -26,6 +14,18 @@ No trabalho, um proprietário (Owner) tem primeiro de acrescentar cada conector 
 
 No Business e no Enterprise, é o administrador que decide que plugins e ações tem, e só os administradores acrescentam conectores personalizados por URL.
 
+### Claude
+
+1. **Ligar:** barra lateral **Customize > Connectors**, ou **Plugins**, se for isso que a sua barra lateral mostra (claude.ai/customize/connectors). Abra **Discover**, se o vir, procure Google Calendar, Google Drive ou Microsoft 365, carregue em **Connect to Claude** ou **Add** e inicie sessão.
+2. **Permissões:** os seus conectores > o conector > separador **Permissions** > **Tool permissions**. Ferramentas de leitura: **Always allow**. Ferramentas que criam ou alteram: **Always ask** (algumas contas mostram **Needs approval**). Ferramentas que enviam, respondem, reencaminham ou apagam: **Blocked**.
+3. **Em cada conversa:** **+** na caixa de mensagem > **Connectors** > desligue aquilo de que esta conversa não precisa.
+4. **Projeto:** **Projects** > **+ New Project** > um nome > **Set project instructions** > **Save instructions** e depois acrescente ficheiros com **+** no painel de conhecimento. Os planos gratuitos têm até 5 projetos.
+5. **Memória:** **Settings > Your Claude** > **Manage**, ao lado de **Your memory** > **Topics**. Abra um tema para o editar ou carregue em **Delete**. **Reset memory** apaga-a toda, de forma definitiva.
+6. **Sem memória:** uma conversa nova fora de um projeto > o ícone do fantasma (incognito).
+7. **Treino:** nos planos pessoais, as conversas só servem para melhorar os modelos se o autorizar em **Model Improvement**, e o conteúdo em bruto dos conectores nunca é usado.
+
+No trabalho, um proprietário (Owner) tem primeiro de acrescentar cada conector para a organização, e uma conta Microsoft de trabalho precisa do consentimento do administrador Microsoft. Com uma conta Microsoft pessoal, as ferramentas de escrita vêm ativas por omissão: configure-as em **Tool permissions**.
+
 ### Gemini
 
 1. **Ligar:** barra lateral **Customize** (se não aparecer, primeiro **More**) > **Connectors** > **Add**, ao lado de Google Workspace (Gmail, Calendar, Drive, Docs, Keep, Tasks). No telemóvel: **Menu > Customize > Connectors**. O Gemini History tem de estar ativo, bem como as **Smart features in other Google products** do Gmail.
@@ -37,6 +37,18 @@ No Business e no Enterprise, é o administrador que decide que plugins e ações
 7. **Treino:** nas contas pessoais, as conversas são usadas para treino por omissão e uma amostra é lida por revisores humanos, incluindo o conteúdo das aplicações ligadas. Desligue-o em **Settings > Gemini History** e não ligue aplicações com nada que não quisesse que um revisor visse.
 
 A 9 de dezembro de 2026, os conectores personalizados por URL não estão disponíveis em Portugal (só nos EUA): use as aplicações da própria Google. Os Gems pessoais são removidos a 17 de dezembro de 2026 e passam a competências (skills), em **Customize > Skills**.
+
+### Grok
+
+1. **Ligar:** grok.com/connectors > **New Connector** > Gmail, Google Calendar, Google Drive ou Outlook > inicie sessão (Google: **Allow**; Outlook: **Accept**). Numa conversa: **+** > **Connectors** > **+ Add connector**. No telemóvel: **Settings > Connectors**. O Outlook e o Teams exigem uma conta Microsoft de trabalho ou de escola.
+2. **Permissões:** o Gmail e o Google Calendar ligam só para leitura; no Business e no Enterprise, é o administrador que ativa os rascunhos e o envio. Em dezembro de 2026, o Grok não documenta nenhuma definição por ferramenta (permitir sempre, perguntar primeiro, bloquear) nos conectores da conversa, por isso peça rascunhos e mantenha a linha «Nunca».
+3. **Em cada conversa:** escreva **@** e o nome do conector, ou escolha-o em **+** > **Connectors**.
+4. **Projeto:** um projeto novo na barra lateral. As instruções ficam no separador de configuração do projeto; os ficheiros podem vir do computador ou do Google Drive.
+5. **Memória:** o resumo da memória em **Settings**. Edite o que o Grok memorizou, ou selecione texto nele para o corrigir ou remover.
+6. **Sem memória:** o mais próximo é a **Private Chat**, o ícone do fantasma no canto superior direito: não fica no histórico e é apagada em 30 dias. Em dezembro de 2026, não está documentado se usa a memória.
+7. **Treino:** nos planos pessoais, as conversas podem servir para treino: desmarque **Improve the model** em **Settings > Data Controls**. A Private Chat não é usada para treino, e a página de cada conector diz que os dados desse serviço também não são.
+
+No Business e no Enterprise, um administrador acrescenta primeiro cada conector na console.x.ai; o OneDrive e o SharePoint só existem aí. Conectores personalizados por URL: **New Connector > Custom**, para um servidor acessível na internet pública.
 
 ### Microsoft Copilot
 

@@ -1,6 +1,14 @@
-Scheduled tasks in the four tools, event triggers where they exist, and the no-code platforms with their honest limits. Run the task by hand first, then schedule it.
+Scheduled tasks in the five tools, event triggers where they exist, and the no-code platforms with their honest limits. Run the task by hand first, then schedule it.
 
-## Scheduled tasks in the four tools
+## Scheduled tasks in the five tools
+
+### ChatGPT
+
+1. **Plans:** all plans. Free runs at most daily, in flexible windows; paid plans run up to hourly, at exact times. Active tasks: 3 on Free and Go, 5 on Plus, 10 on Business, 15 on Pro and Enterprise.
+2. **Create:** run the task once in a chat, refine it, then ask in the same chat to schedule it. Or sidebar **Scheduled** > **New task**. To use plugins such as Gmail, create it in **Work**.
+3. **How often:** up to hourly; monthly with the custom schedule controls, for example day 1 at 09:00.
+4. **Watch it:** an action that sends or changes outside data may need your approval, and the run pauses until you review it. Alerts: **Settings > Notifications** > **Push** or **Email**.
+5. **Trigger, Plus and up:** connect Gmail in **Settings > Plugins**, open **Work** and describe the event and the action, for example "When a new email arrives from faturacao@clinica-horizonte.example, summarise it for me". Check the Trigger, Condition and Prompt it proposes, then manage it under **Scheduled**. One task can't mix an event and a time.
 
 ### Claude
 
@@ -11,14 +19,6 @@ Scheduled tasks in the four tools, event triggers where they exist, and the no-c
 5. **Watch it:** **Run now** once. The **Scheduled** page lists upcoming and past runs, and lets you edit, pause or delete. A tool set to **Always ask** may make a run wait for you, or finish without that tool.
 6. **Triggers:** no event triggers: use a no-code platform.
 
-### ChatGPT
-
-1. **Plans:** all plans. Free runs at most daily, in flexible windows; paid plans run up to hourly, at exact times. Active tasks: 3 on Free and Go, 5 on Plus, 10 on Business, 15 on Pro and Enterprise.
-2. **Create:** run the task once in a chat, refine it, then ask in the same chat to schedule it. Or sidebar **Scheduled** > **New task**. To use plugins such as Gmail, create it in **Work**.
-3. **How often:** up to hourly; monthly with the custom schedule controls, for example day 1 at 09:00.
-4. **Watch it:** an action that sends or changes outside data may need your approval, and the run pauses until you review it. Alerts: **Settings > Notifications** > **Push** or **Email**.
-5. **Trigger, Plus and up:** connect Gmail in **Settings > Plugins**, open **Work** and describe the event and the action, for example "When a new email arrives from faturacao@clinica-horizonte.example, summarise it for me". Check the Trigger, Condition and Prompt it proposes, then manage it under **Scheduled**. One task can't mix an event and a time.
-
 ### Gemini
 
 1. **Plans:** Google AI Plus, Pro and Ultra; at work, Business Standard and up. Up to 10 active.
@@ -26,6 +26,15 @@ Scheduled tasks in the four tools, event triggers where they exist, and the no-c
 3. **How often:** daily, weekly or monthly. The result is prepared within the hour before it arrives.
 4. **Watch it:** sidebar **Scheduled** (phone: **Menu > Scheduled**). Click a schedule to edit it; **More** > **Pause**, **Resume** or **Delete**. Any app it uses must stay connected, and a schedule can switch itself off after a period of inactivity.
 5. **Triggers:** none in chats in Portugal, as of 9 December 2026. At work, ask whether your organisation uses Google Workspace Studio, whose flows can start "When I get an email". Otherwise, a no-code platform.
+
+### Grok
+
+1. **Plans:** schedules on every plan. Email triggers were announced as included with SuperGrok, the paid plan before The X Subscription: check which tier has them now.
+2. **Create:** **grok.com/automations**, from a template or from scratch: describe the job in **Instructions**, add connectors (type **@**) and skills, choose when it runs, then **Save**. Or ask in a chat, for example "Every Monday at 08:00, check my calendar and…", and Grok sets it up.
+3. **How often:** once, daily, weekdays, weekly, monthly or yearly, at a time in your time zone. A day of the month works too, for example the 6th.
+4. **Watch it:** **Run now** to test. Each run is a full conversation under **Runs**, which you can open and continue. Results arrive by email, an app notification, both or neither. You can pause, resume, edit or delete any automation.
+5. **Trigger:** an email trigger fires when an email that matches your filters (sender, recipient or subject) lands in your connected Gmail or Outlook, and Grok gets that email as context.
+6. **Grok Bot:** its routines (Premium and up) also run on a schedule, every hour or every month included, in the cloud while your laptop is closed.
 
 ### Microsoft Copilot
 

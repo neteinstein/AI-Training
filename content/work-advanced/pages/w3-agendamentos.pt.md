@@ -1,6 +1,14 @@
-As tarefas agendadas nas quatro ferramentas, os acionadores por evento onde existem e as plataformas de automação sem código, com os seus limites sem rodeios. Execute primeiro a tarefa à mão e só depois a agende.
+As tarefas agendadas nas cinco ferramentas, os acionadores por evento onde existem e as plataformas de automação sem código, com os seus limites sem rodeios. Execute primeiro a tarefa à mão e só depois a agende.
 
-## Tarefas agendadas nas quatro ferramentas
+## Tarefas agendadas nas cinco ferramentas
+
+### ChatGPT
+
+1. **Planos:** todos. O Free corre no máximo uma vez por dia, em janelas flexíveis; os planos pagos correm até de hora a hora, a horas exatas. Tarefas ativas: 3 no Free e no Go, 5 no Plus, 10 no Business, 15 no Pro e no Enterprise.
+2. **Criar:** execute a tarefa uma vez numa conversa, afine-a e depois peça, na mesma conversa, que a agende. Ou barra lateral **Scheduled** > **New task**. Para usar plugins como o Gmail, crie-a no **Work**.
+3. **Frequência:** até de hora a hora; mensal com os controlos de agendamento personalizado, por exemplo no dia 1 às 09:00.
+4. **Acompanhar:** uma ação que envie ou altere dados externos pode precisar da sua aprovação, e a execução fica em pausa até a rever. Alertas: **Settings > Notifications** > **Push** ou **Email**.
+5. **Acionador, Plus e superiores:** ligue o Gmail em **Settings > Plugins**, abra o **Work** e descreva o acontecimento e a ação, por exemplo «Quando chegar um email novo de faturacao@clinica-horizonte.example, faz-me um resumo». Confira o Trigger, a Condition e o Prompt que ele propõe e depois faça a gestão em **Scheduled**. Uma tarefa não pode misturar um acontecimento e uma hora.
 
 ### Claude
 
@@ -11,14 +19,6 @@ As tarefas agendadas nas quatro ferramentas, os acionadores por evento onde exis
 5. **Acompanhar:** **Run now** uma vez. A página **Scheduled** mostra as próximas execuções e as anteriores, e permite editar, pausar ou apagar. Uma ferramenta configurada como **Always ask** pode deixar uma execução à sua espera, ou fazer com que termine sem essa ferramenta.
 6. **Acionadores:** não há acionadores por evento: use uma plataforma sem código.
 
-### ChatGPT
-
-1. **Planos:** todos. O Free corre no máximo uma vez por dia, em janelas flexíveis; os planos pagos correm até de hora a hora, a horas exatas. Tarefas ativas: 3 no Free e no Go, 5 no Plus, 10 no Business, 15 no Pro e no Enterprise.
-2. **Criar:** execute a tarefa uma vez numa conversa, afine-a e depois peça, na mesma conversa, que a agende. Ou barra lateral **Scheduled** > **New task**. Para usar plugins como o Gmail, crie-a no **Work**.
-3. **Frequência:** até de hora a hora; mensal com os controlos de agendamento personalizado, por exemplo no dia 1 às 09:00.
-4. **Acompanhar:** uma ação que envie ou altere dados externos pode precisar da sua aprovação, e a execução fica em pausa até a rever. Alertas: **Settings > Notifications** > **Push** ou **Email**.
-5. **Acionador, Plus e superiores:** ligue o Gmail em **Settings > Plugins**, abra o **Work** e descreva o acontecimento e a ação, por exemplo «Quando chegar um email novo de faturacao@clinica-horizonte.example, faz-me um resumo». Confira o Trigger, a Condition e o Prompt que ele propõe e depois faça a gestão em **Scheduled**. Uma tarefa não pode misturar um acontecimento e uma hora.
-
 ### Gemini
 
 1. **Planos:** Google AI Plus, Pro e Ultra; no trabalho, Business Standard e superiores. Até 10 ativos.
@@ -26,6 +26,15 @@ As tarefas agendadas nas quatro ferramentas, os acionadores por evento onde exis
 3. **Frequência:** diária, semanal ou mensal. O resultado é preparado durante a hora anterior à entrega.
 4. **Acompanhar:** barra lateral **Scheduled** (no telemóvel: **Menu > Scheduled**). Clique num agendamento para o editar; **More** > **Pause**, **Resume** ou **Delete**. As aplicações que usa têm de continuar ligadas, e um agendamento pode desligar-se sozinho após um período de inatividade.
 5. **Acionadores:** nenhum nas conversas, em Portugal, a 9 de dezembro de 2026. No trabalho, pergunte se a sua organização usa o Google Workspace Studio, cujos fluxos podem começar com «When I get an email». Caso contrário, uma plataforma sem código.
+
+### Grok
+
+1. **Planos:** os agendamentos existem em todos os planos. Os acionadores por email foram anunciados como incluídos no SuperGrok, o plano pago anterior à The X Subscription: confirme que nível os tem agora.
+2. **Criar:** **grok.com/automations**, a partir de um modelo ou do zero: descreva o trabalho em **Instructions**, acrescente conectores (escreva **@**) e competências, escolha quando corre e carregue em **Save**. Ou peça numa conversa, por exemplo «Todas as segundas-feiras às 08:00, vê o meu calendário e…», e o Grok configura-a.
+3. **Frequência:** uma vez, diária, dias úteis, semanal, mensal ou anual, à hora que escolher no seu fuso horário. Um dia do mês também serve, por exemplo o dia 6.
+4. **Acompanhar:** **Run now** para testar. Cada execução é uma conversa completa em **Runs**, que pode abrir e continuar. Os resultados chegam por email, por notificação na aplicação, pelas duas vias ou por nenhuma. Pode pausar, retomar, editar ou apagar qualquer automatização.
+5. **Acionador:** um acionador por email dispara quando chega ao Gmail ou ao Outlook ligados um email que corresponde aos seus filtros (remetente, destinatário ou assunto), e o Grok recebe esse email como contexto.
+6. **Grok Bot:** as suas rotinas (Premium e superiores) também correm por agendamento, incluindo de hora a hora e todos os meses, na nuvem, com o portátil fechado.
 
 ### Microsoft Copilot
 

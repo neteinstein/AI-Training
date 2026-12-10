@@ -41,7 +41,7 @@ FORMATO: primeiro, uma tabela com os cinco factos e onde aparece cada um; depois
 
 ## A experiência desta semana
 
-Cerca de 40 minutos, mais uma aula. A página 2 tem as ferramentas para professores e os caminhos para criar questionários em cada uma das quatro ferramentas.
+Cerca de 40 minutos, mais uma aula. A página 2 tem as ferramentas para professores e os caminhos para criar questionários em cada uma das cinco ferramentas.
 
 1. Escolha uma aula que vá dar nas próximas duas semanas, com um texto seu, de licença aberta ou um excerto curto. Para praticar primeiro, use a «Aula 3 · De onde vem a nossa água» do kit de treino: os cinco factos estão na Ficha 2.
 2. Use o pedido acima, dentro do projeto da disciplina da semana 1, se o criou.

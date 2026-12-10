@@ -305,8 +305,8 @@
         },
         {
           "label": {
-            "pt": "O OneDrive tem primeiro de ser ligado ao Claude ou ao ChatGPT, que depois lhe passam os ficheiros.",
-            "en": "OneDrive must first be connected through Claude or ChatGPT, which then pass the files on."
+            "pt": "O OneDrive tem primeiro de ser ligado ao ChatGPT ou ao Claude, que depois lhe passam os ficheiros.",
+            "en": "OneDrive must first be connected through ChatGPT or Claude, which then pass the files on."
           },
           "correct": false
         },

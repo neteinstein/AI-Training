@@ -3,7 +3,7 @@ This week goes back to the third block of the session: work that runs at a set t
 ## Three ideas to keep
 
 1. **A scheduled prompt must stand on its own.** It runs when you are not there to answer questions. Write it in seven lines: When, Period, Sources, Steps, Output, If nothing or something is missing, Never.
-2. **A schedule first; a trigger only when minutes matter.** A daily or weekly check is simpler and cheaper. For an event, such as a new email from one sender, use ChatGPT Work, Copilot Cowork at work, or a no-code platform.
+2. **A schedule first; a trigger only when minutes matter.** A daily or weekly check is simpler and cheaper. For an event, such as a new email from one sender, use ChatGPT Work, a Grok automation with an email trigger, Copilot Cowork at work, or a no-code platform.
 3. **A schedule you forget keeps reading your data.** Watch the first three runs, read the run history, and once a month switch off what you no longer use.
 
 ## The Monday brief, in seven lines
@@ -22,7 +22,7 @@ Never: send, accept, decline or delete anything.
 
 ## This week's try-out
 
-About 40 minutes, spread over two weeks. Page 2 has the clicks for all four tools.
+About 40 minutes, spread over two weeks. Page 2 has the clicks for all five tools.
 
 1. Paste the Monday brief into a normal chat and run it once by hand. Read the result as if it had arrived on Monday morning.
 2. Schedule it: weekly, Monday, 08:00. If your tool has **Run now**, use it once.
@@ -32,7 +32,7 @@ About 40 minutes, spread over two weeks. Page 2 has the clicks for all four tool
 
 ## When your tool has no monthly option
 
-As of 9 December 2026, ChatGPT (with a custom rule) and Gemini (monthly routines) can run a task every month; Claude's form and Copilot's scheduled tasks don't list it. Two workarounds: a monthly calendar reminder and **Run now**, or a weekly task that starts like this. The 6th to the 12th is seven days, so a weekly run lands in it exactly once a month.
+As of 9 December 2026, ChatGPT (with a custom rule), Gemini (monthly routines) and Grok (monthly automations) can run a task every month; Claude's form and Copilot's scheduled tasks don't list it. Two workarounds: a monthly calendar reminder and **Run now**, or a weekly task that starts like this. The 6th to the 12th is seven days, so a weekly run lands in it exactly once a month.
 
 ```prompt
 First check today's date. If today is not between the 6th and the 12th of the month, stop and reply only "Not this week". Otherwise, carry on with the task below.
