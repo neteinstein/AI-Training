@@ -18,7 +18,7 @@ Esta semana retoma o primeiro bloco da sessão: conectores, fontes e memória. L
 
 ## A experiência desta semana
 
-Cerca de 30 minutos, na ferramenta que a sua organização aprovou ou, para casa, na sua. A página 2 tem os cliques nas quatro ferramentas.
+Cerca de 30 minutos, na ferramenta que a sua organização aprovou ou, para casa, na sua. A página 2 tem os cliques nas cinco ferramentas.
 
 1. Ligue dois serviços, só em leitura: o seu calendário e os seus ficheiros.
 2. Abra as permissões de cada conector. Ler: permitir. Rascunhos e alterações: perguntar primeiro. Enviar e apagar: nunca, ou bloqueado, se a sua ferramenta tiver essa opção. Anote o que cada um pode fazer.

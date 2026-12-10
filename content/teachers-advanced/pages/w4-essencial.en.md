@@ -2,7 +2,7 @@ This week returns to the last part of the session: the recipe card, the Sunday b
 
 ## Three ideas to keep
 
-1. **Write the recipe card before you open a tool.** Trigger, Gather, Work, Check, Act, Report. It describes the job, not the buttons, so it works in all four tools. Check (what to flag rather than guess) and Act (what waits for you) are the steps people skip.
+1. **Write the recipe card before you open a tool.** Trigger, Gather, Work, Check, Act, Report. It describes the job, not the buttons, so it works in all five tools. Check (what to flag rather than guess) and Act (what waits for you) are the steps people skip.
 2. **Draft, never send.** Send, publish, delete and grade never happen without you. The AI prepares a draft, a preview, an archive or a label, or suggested comments; you press the button.
 3. **Free school accounts don't schedule.** Google's free Education editions have no scheduled actions, and Microsoft's A1, A3 and A5 licences have no scheduled prompts. Save the seven lines and run them by hand on Sunday in your school account: the habit is the point.
 
@@ -31,9 +31,10 @@ School mail holds families' messages, and they name students: that is Level 3. R
 
 | Tool    | Schedule it                                                                                                  | On a school account                                                                                                                                              |
 | ------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude  | Ask in a chat, or **Scheduled** > **New task**. Pro and up; runs in the cloud with your computer off         | Team or Enterprise plans only                                                                                                                                    |
 | ChatGPT | Sidebar **Scheduled** > **New task**, or ask in a chat. All plans; a run pauses when an action needs your OK | Business or Enterprise plans                                                                                                                                     |
+| Claude  | Ask in a chat, or **Scheduled** > **New task**. Pro and up; runs in the cloud with your computer off         | Team or Enterprise plans only                                                                                                                                    |
 | Gemini  | Write when and how often in a chat; manage it in **Scheduled**. Google AI Plus and up                        | Only with the paid Google AI Pro for Education add-on (18+). Otherwise: Gmail and Calendar connected, and the seven lines pasted by hand                         |
+| Grok    | grok.com/automations, or ask in a chat. All plans, monthly included; **Run now** to test                     | No school plan as of December 2026: not for school mail. Run the seven lines by hand in the school account                                                       |
 | Copilot | Work account: hover over a prompt > **Schedule this**, or Cowork **Automations**                             | Not on A1, A3 or A5: it needs a paid Microsoft 365 Copilot licence. Otherwise: Copilot Chat with the emails open or uploaded, and the seven lines pasted by hand |
 
 Checked on 9 December 2026. Menus, plans and age terms change: check before each session.
@@ -49,10 +50,10 @@ Checked on 9 December 2026. Menus, plans and age terms change: check before each
 
 ## The 30-day review
 
-1. **What ran?** Open the scheduled list in each tool (Claude, ChatGPT and Gemini: **Scheduled**; Copilot at work: **Task** > **Scheduled**, or Cowork **Automations**), and count the Sundays you ran the brief by hand. Look for failed runs, empty runs and runs nobody read.
+1. **What ran?** Open the scheduled list in each tool (ChatGPT, Claude and Gemini: **Scheduled**; Grok: grok.com/automations > **Runs**; Copilot at work: **Task** > **Scheduled**, or Cowork **Automations**), and count the Sundays you ran the brief by hand. Look for failed runs, empty runs and runs nobody read.
 2. **What did it touch?** Compare what each connector read, drafted or changed with the list you wrote in week 1.
 3. **Which data level did each thing use?** Mark every project, chat, connector and schedule 1, 2 or 3. Anything at Level 2 or 3 in a personal account: delete it there, and move the task to the school account or stop it.
-4. **What to switch off?** Pause or delete what you don't read. Disconnect what you don't use: Claude, your connectors > **Disconnect**; ChatGPT, **Settings > Plugins** > the app > **Connected accounts** > **•••** > **Disconnect**; Gemini, **Customize > Connectors** > **More options** > **Disconnect**; Copilot, **Profile** > **Connectors** (personal) or **Settings** > **Sources** (work). Then delete old chats and memories, starting with the feedback chats.
+4. **What to switch off?** Pause or delete what you don't read. Disconnect what you don't use: ChatGPT, **Settings > Plugins** > the app > **Connected accounts** > **•••** > **Disconnect**; Claude, your connectors > **Disconnect**; Gemini, **Customize > Connectors** > **More options** > **Disconnect**; Grok, grok.com/connectors > the connector > **Disconnect**; Copilot, **Profile** > **Connectors** (personal) or **Settings** > **Sources** (work). Then delete old chats and memories, starting with the feedback chats.
 5. **What stays?** Keep the task that earned its place, and put next month's review in your calendar.
 
 © 2026 Pedro Vicente · training.pedrovicente.pt

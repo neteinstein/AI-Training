@@ -71,8 +71,8 @@
             "en": "Recipe book · 12 automations step by step"
           },
           "description": {
-            "pt": "Doze automatizações para o trabalho e para casa, cada uma montada no Claude, no ChatGPT, no Gemini e no Copilot, em Word.",
-            "en": "Twelve automations for work and home, each set up in Claude, ChatGPT, Gemini and Copilot, in Word."
+            "pt": "Doze automatizações para o trabalho e para casa, cada uma montada no ChatGPT, no Claude, no Gemini, no Grok e no Copilot, em Word.",
+            "en": "Twelve automations for work and home, each set up in ChatGPT, Claude, Gemini, Grok and Copilot, in Word."
           },
           "files": {
             "pt": "Livro de receitas · 12 automatizações passo a passo.docx",
@@ -145,34 +145,18 @@
         {
           "kind": "page",
           "title": {
-            "pt": "Conectores e memória nas quatro ferramentas, passo a passo",
-            "en": "Connectors and memory in the four tools, step by step"
+            "pt": "Conectores e memória nas cinco ferramentas, passo a passo",
+            "en": "Connectors and memory in the five tools, step by step"
           },
           "description": {
-            "pt": "Onde ligar, definir permissões e ver a memória no Claude, no ChatGPT, no Gemini e no Copilot.",
-            "en": "Where to connect, set permissions and see memory in Claude, ChatGPT, Gemini and Copilot."
+            "pt": "Onde ligar, definir permissões e ver a memória no ChatGPT, no Claude, no Gemini, no Grok e no Copilot.",
+            "en": "Where to connect, set permissions and see memory in ChatGPT, Claude, Gemini, Grok and Copilot."
           },
           "page": {
             "pt": "pages/w1-conectores.pt.md",
             "en": "pages/w1-conectores.en.md"
           },
           "id": "f35d42d9-5e45-50de-bf6f-61aae1da38c6"
-        },
-        {
-          "kind": "link",
-          "title": {
-            "en": "Reading: getting started with connectors in Claude",
-            "pt": "Leitura: começar a usar conectores no Claude"
-          },
-          "description": {
-            "en": "Anthropic's guide to finding a connector, signing in and setting what each tool may do.",
-            "pt": "O guia da Anthropic para encontrar um conector, iniciar sessão e definir o que cada ferramenta pode fazer (em inglês)."
-          },
-          "url": {
-            "pt": "https://claude.com/docs/connectors/getting-started",
-            "en": "https://claude.com/docs/connectors/getting-started"
-          },
-          "id": "c85243f4-87c1-526d-ad5b-2a30b08e5294"
         },
         {
           "kind": "link",
@@ -187,6 +171,22 @@
           "url": {
             "pt": "https://help.openai.com/en/articles/20001495",
             "en": "https://help.openai.com/en/articles/20001495"
+          },
+          "id": "c85243f4-87c1-526d-ad5b-2a30b08e5294"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: getting started with connectors in Claude",
+            "pt": "Leitura: começar a usar conectores no Claude"
+          },
+          "description": {
+            "en": "Anthropic's guide to finding a connector, signing in and setting what each tool may do.",
+            "pt": "O guia da Anthropic para encontrar um conector, iniciar sessão e definir o que cada ferramenta pode fazer (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/connectors/getting-started",
+            "en": "https://claude.com/docs/connectors/getting-started"
           },
           "id": "6bbf3624-32a1-51ef-b8a5-0e9317360384"
         },
@@ -209,6 +209,22 @@
         {
           "kind": "link",
           "title": {
+            "en": "Reading: connectors in Grok",
+            "pt": "Leitura: conectores no Grok"
+          },
+          "description": {
+            "en": "xAI's guide to adding a connector, connecting a custom MCP server and disconnecting.",
+            "pt": "O guia da xAI para acrescentar um conector, ligar um servidor MCP personalizado e desligar (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/grok/connectors",
+            "en": "https://docs.grok.com/grok/connectors"
+          },
+          "id": "815403e6-0ae6-5fff-b411-5708f52f1a65"
+        },
+        {
+          "kind": "link",
+          "title": {
             "en": "Reading: connecting Microsoft Copilot to other services",
             "pt": "Leitura: ligar o Microsoft Copilot a outros serviços"
           },
@@ -220,7 +236,7 @@
             "pt": "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services",
             "en": "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
           },
-          "id": "815403e6-0ae6-5fff-b411-5708f52f1a65"
+          "id": "5c52af57-6264-5837-8e40-4623d98e3528"
         },
         {
           "kind": "quiz",
@@ -267,8 +283,8 @@
         {
           "kind": "page",
           "title": {
-            "pt": "Agentes e agentes de navegador nas quatro ferramentas, passo a passo",
-            "en": "Agents and browser agents in the four tools, step by step"
+            "pt": "Agentes e agentes de navegador nas cinco ferramentas, passo a passo",
+            "en": "Agents and browser agents in the five tools, step by step"
           },
           "description": {
             "pt": "Onde trabalha o agente, como guardar um fluxo de trabalho e como um agente de navegador para antes de submeter.",
@@ -283,22 +299,6 @@
         {
           "kind": "link",
           "title": {
-            "en": "Reading: using Claude in Chrome safely",
-            "pt": "Leitura: usar o Claude in Chrome em segurança"
-          },
-          "description": {
-            "en": "Anthropic on hidden instructions in web pages, and the habits it recommends for browser agents.",
-            "pt": "A Anthropic sobre as instruções escondidas em páginas web e os hábitos que recomenda para os agentes de navegador (em inglês)."
-          },
-          "url": {
-            "pt": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely",
-            "en": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely"
-          },
-          "id": "4e59eca9-9982-5047-89db-2a7d4a87fb32"
-        },
-        {
-          "kind": "link",
-          "title": {
             "en": "Reading: getting started with ChatGPT Work",
             "pt": "Leitura: começar a usar o Work do ChatGPT"
           },
@@ -309,6 +309,22 @@
           "url": {
             "pt": "https://learn.chatgpt.com/docs/get-started-with-work",
             "en": "https://learn.chatgpt.com/docs/get-started-with-work"
+          },
+          "id": "4e59eca9-9982-5047-89db-2a7d4a87fb32"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: using Claude in Chrome safely",
+            "pt": "Leitura: usar o Claude in Chrome em segurança"
+          },
+          "description": {
+            "en": "Anthropic on hidden instructions in web pages, and the habits it recommends for browser agents.",
+            "pt": "A Anthropic sobre as instruções escondidas em páginas web e os hábitos que recomenda para os agentes de navegador (em inglês)."
+          },
+          "url": {
+            "pt": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely",
+            "en": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely"
           },
           "id": "8c49f0e9-1e2f-533b-a5da-d8ba35834b02"
         },
@@ -331,6 +347,22 @@
         {
           "kind": "link",
           "title": {
+            "en": "Reading: approvals and safety in Grok Bot",
+            "pt": "Leitura: aprovações e segurança no Grok Bot"
+          },
+          "description": {
+            "en": "xAI on Auto Review, approval cards, Ask first rules and handing over for sign-ins.",
+            "pt": "A xAI sobre o Auto Review, os cartões de aprovação, as regras Ask first e a passagem do controlo para iniciar sessão (em inglês)."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
+            "en": "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
+          },
+          "id": "0b122fa9-2a8e-501f-ae77-bc2a5ad3e235"
+        },
+        {
+          "kind": "link",
+          "title": {
             "en": "Reading: using Copilot Cowork",
             "pt": "Leitura: usar o Copilot Cowork"
           },
@@ -342,7 +374,7 @@
             "pt": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
             "en": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork"
           },
-          "id": "0b122fa9-2a8e-501f-ae77-bc2a5ad3e235"
+          "id": "5f8011b1-9aba-58c0-9f3b-ca09c8b1d3f5"
         },
         {
           "kind": "quiz",
@@ -389,34 +421,18 @@
         {
           "kind": "page",
           "title": {
-            "pt": "Agendamentos e acionadores nas quatro ferramentas, passo a passo",
-            "en": "Schedules and triggers in the four tools, step by step"
+            "pt": "Agendamentos e acionadores nas cinco ferramentas, passo a passo",
+            "en": "Schedules and triggers in the five tools, step by step"
           },
           "description": {
-            "pt": "Tarefas agendadas no Claude, no ChatGPT, no Gemini e no Copilot, a alternativa mensal e as plataformas sem código.",
-            "en": "Scheduled tasks in Claude, ChatGPT, Gemini and Copilot, the monthly workaround and the no-code platforms."
+            "pt": "Tarefas agendadas no ChatGPT, no Claude, no Gemini, no Grok e no Copilot, a alternativa mensal e as plataformas sem código.",
+            "en": "Scheduled tasks in ChatGPT, Claude, Gemini, Grok and Copilot, the monthly workaround and the no-code platforms."
           },
           "page": {
             "pt": "pages/w3-agendamentos.pt.md",
             "en": "pages/w3-agendamentos.en.md"
           },
           "id": "96d243cd-32a2-5936-ab1c-84d55591cc7a"
-        },
-        {
-          "kind": "link",
-          "title": {
-            "en": "Reading: scheduled tasks in Claude",
-            "pt": "Leitura: tarefas agendadas no Claude"
-          },
-          "description": {
-            "en": "Anthropic on creating, running and watching scheduled tasks, and what not to schedule.",
-            "pt": "A Anthropic sobre criar, executar e acompanhar tarefas agendadas, e sobre o que não agendar (em inglês)."
-          },
-          "url": {
-            "pt": "https://claude.com/docs/cowork/scheduled-tasks",
-            "en": "https://claude.com/docs/cowork/scheduled-tasks"
-          },
-          "id": "5cc1581c-0dc0-5b98-b942-c42da49929b2"
         },
         {
           "kind": "link",
@@ -431,6 +447,22 @@
           "url": {
             "pt": "https://help.openai.com/en/articles/10291617",
             "en": "https://help.openai.com/en/articles/10291617"
+          },
+          "id": "5cc1581c-0dc0-5b98-b942-c42da49929b2"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "en": "Reading: scheduled tasks in Claude",
+            "pt": "Leitura: tarefas agendadas no Claude"
+          },
+          "description": {
+            "en": "Anthropic on creating, running and watching scheduled tasks, and what not to schedule.",
+            "pt": "A Anthropic sobre criar, executar e acompanhar tarefas agendadas, e sobre o que não agendar (em inglês)."
+          },
+          "url": {
+            "pt": "https://claude.com/docs/cowork/scheduled-tasks",
+            "en": "https://claude.com/docs/cowork/scheduled-tasks"
           },
           "id": "46746ec5-9b89-5694-a6a7-1fb6843cb9ad"
         },
@@ -453,6 +485,22 @@
         {
           "kind": "link",
           "title": {
+            "en": "Reading: Automations in Grok",
+            "pt": "Leitura: Automations no Grok"
+          },
+          "description": {
+            "en": "xAI's announcement of Automations: schedules from once to yearly, email triggers and the run history.",
+            "pt": "O anúncio da xAI sobre as Automations: agendamentos de uma vez a anual, acionadores por email e o histórico das execuções (em inglês)."
+          },
+          "url": {
+            "pt": "https://grok.com/news/grok-automations",
+            "en": "https://grok.com/news/grok-automations"
+          },
+          "id": "ad423260-1020-5e68-a53c-4ad1b717b68e"
+        },
+        {
+          "kind": "link",
+          "title": {
             "en": "Reading: scheduling your Copilot prompts",
             "pt": "Leitura: agendar os seus pedidos no Copilot"
           },
@@ -464,7 +512,7 @@
             "pt": "https://support.microsoft.com/en-us/topic/schedule-your-most-used-copilot-prompts-29dfd5fb-211a-4515-88a6-730b8074e489",
             "en": "https://support.microsoft.com/en-us/topic/schedule-your-most-used-copilot-prompts-29dfd5fb-211a-4515-88a6-730b8074e489"
           },
-          "id": "ad423260-1020-5e68-a53c-4ad1b717b68e"
+          "id": "c53544aa-ae2f-5dbf-9616-8ad2584594f6"
         },
         {
           "kind": "quiz",

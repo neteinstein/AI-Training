@@ -2,7 +2,7 @@ This week goes back to the second block of the session: agents that do the work,
 
 ## Three ideas to keep
 
-1. **Write the recipe card before you choose the tool.** Trigger, Gather, Work, Check, Act, Report. It describes the task, not the buttons, so the same card works in Claude, ChatGPT, Gemini and Copilot.
+1. **Write the recipe card before you choose the tool.** Trigger, Gather, Work, Check, Act, Report. It describes the task, not the buttons, so the same card works in ChatGPT, Claude, Gemini, Grok and Copilot.
 2. **An agent is only as safe as the most dangerous tool you give it.** If it can only read and draft, the worst case is a bad draft. The four actions stay with you: send, pay, delete, publish. Ask for the safe version of each: a draft, a list or a cart, an archive or a label, a preview.
 3. **Watch the first run, then save what worked.** Run the task once while you follow every step. When it works, save it as project instructions or a skill: that is your workflow. A second agent can then review the result with fresh eyes.
 

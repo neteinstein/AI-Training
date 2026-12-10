@@ -2,7 +2,7 @@ Esta semana retoma a última parte da sessão: a ficha da receita, o resumo de d
 
 ## Três ideias para guardar
 
-1. **Escreva a ficha da receita antes de abrir qualquer ferramenta.** Acionar, Recolher, Processar, Verificar, Agir, Avisar. Descreve o trabalho e não os botões, por isso serve nas quatro ferramentas. Verificar (o que assinalar em vez de adivinhar) e Agir (o que fica à sua espera) são os passos que mais se saltam.
+1. **Escreva a ficha da receita antes de abrir qualquer ferramenta.** Acionar, Recolher, Processar, Verificar, Agir, Avisar. Descreve o trabalho e não os botões, por isso serve nas cinco ferramentas. Verificar (o que assinalar em vez de adivinhar) e Agir (o que fica à sua espera) são os passos que mais se saltam.
 2. **Rascunho, nunca envio.** Enviar, publicar, apagar e classificar nunca acontecem sem si. A IA prepara um rascunho, uma pré-visualização, uma proposta para arquivar ou etiquetar, ou comentários sugeridos; quem carrega no botão é o professor.
 3. **As contas gratuitas da escola não agendam.** As edições Education gratuitas da Google não têm ações agendadas, e as licenças A1, A3 e A5 da Microsoft não têm pedidos agendados. Guarde as sete linhas do pedido (prompt) e execute-as à mão ao domingo, na conta da escola: o que conta é o hábito.
 
@@ -31,9 +31,10 @@ O email da escola tem mensagens das famílias, e essas mensagens referem alunos 
 
 | Ferramenta | Agendar                                                                                                                                                   | Numa conta da escola                                                                                                                                                   |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude     | Peça numa conversa, ou **Scheduled** > **New task**. A partir do Pro; corre na nuvem com o computador desligado                                           | Só nos planos Team ou Enterprise                                                                                                                                       |
 | ChatGPT    | Barra lateral **Scheduled** > **New task**, ou peça numa conversa. Todos os planos; uma execução fica em pausa quando uma ação precisa da sua autorização | Planos Business ou Enterprise                                                                                                                                          |
+| Claude     | Peça numa conversa, ou **Scheduled** > **New task**. A partir do Pro; corre na nuvem com o computador desligado                                           | Só nos planos Team ou Enterprise                                                                                                                                       |
 | Gemini     | Escreva numa conversa quando e com que frequência; faça a gestão em **Scheduled**. A partir do Google AI Plus                                             | Só com o suplemento pago Google AI Pro for Education (18+). Caso contrário: Gmail e Calendar ligados, e as sete linhas coladas à mão                                   |
+| Grok       | grok.com/automations, ou peça numa conversa. Todos os planos, incluindo mensal; **Run now** para testar                                                   | Sem plano para escolas em dezembro de 2026: não serve para o email da escola. Execute as sete linhas à mão na conta da escola                                          |
 | Copilot    | Conta de trabalho: passe o rato sobre um pedido > **Schedule this**, ou **Automations** no Cowork                                                         | Não com A1, A3 ou A5: exige uma licença paga Microsoft 365 Copilot. Caso contrário: o Copilot Chat com os emails abertos ou carregados, e as sete linhas coladas à mão |
 
 Verificado a 9 de dezembro de 2026. Menus, planos e idades mínimas mudam: confirme antes de cada sessão.
@@ -49,10 +50,10 @@ Verificado a 9 de dezembro de 2026. Menus, planos e idades mínimas mudam: confi
 
 ## A revisão dos 30 dias
 
-1. **O que correu?** Abra a lista de tarefas agendadas de cada ferramenta (Claude, ChatGPT e Gemini: **Scheduled**; Copilot no trabalho: **Task** > **Scheduled**, ou **Automations** no Cowork) e conte os domingos em que fez o resumo à mão. Procure execuções falhadas, vazias e que ninguém leu.
+1. **O que correu?** Abra a lista de tarefas agendadas de cada ferramenta (ChatGPT, Claude e Gemini: **Scheduled**; Grok: grok.com/automations > **Runs**; Copilot no trabalho: **Task** > **Scheduled**, ou **Automations** no Cowork) e conte os domingos em que fez o resumo à mão. Procure execuções falhadas, vazias e que ninguém leu.
 2. **Em que mexeu?** Compare o que cada conector leu, rascunhou ou alterou com a lista que escreveu na semana 1.
 3. **Que nível de dados usou cada coisa?** Marque cada projeto, conversa, conector e agendamento com 1, 2 ou 3. Se houver nível 2 ou 3 numa conta pessoal, apague-o lá e passe a tarefa para a conta da escola, ou pare-a.
-4. **O que desligar?** Ponha em pausa ou apague as tarefas cujos resultados ninguém lê. Desligue o que não usa: no Claude, os seus conectores > **Disconnect**; no ChatGPT, **Settings > Plugins** > a aplicação > **Connected accounts** > **•••** > **Disconnect**; no Gemini, **Customize > Connectors** > **More options** > **Disconnect**; no Copilot, **Profile** > **Connectors** (conta pessoal) ou **Settings** > **Sources** (trabalho). Depois apague as conversas e memórias antigas, a começar pelas de feedback.
+4. **O que desligar?** Ponha em pausa ou apague as tarefas cujos resultados ninguém lê. Desligue o que não usa: no ChatGPT, **Settings > Plugins** > a aplicação > **Connected accounts** > **•••** > **Disconnect**; no Claude, os seus conectores > **Disconnect**; no Gemini, **Customize > Connectors** > **More options** > **Disconnect**; no Grok, grok.com/connectors > o conector > **Disconnect**; no Copilot, **Profile** > **Connectors** (conta pessoal) ou **Settings** > **Sources** (trabalho). Depois apague as conversas e memórias antigas, a começar pelas de feedback.
 5. **O que fica?** Mantenha a tarefa que mereceu o lugar e marque no calendário a revisão do próximo mês.
 
 © 2026 Pedro Vicente · training.pedrovicente.pt

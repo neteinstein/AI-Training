@@ -18,7 +18,7 @@ This week goes back to the first block of the session: connectors, sources and m
 
 ## This week's try-out
 
-About 30 minutes, in the tool your organisation approved, or your own for home. Page 2 has the clicks for all four tools.
+About 30 minutes, in the tool your organisation approved, or your own for home. Page 2 has the clicks for all five tools.
 
 1. Connect two services, read-only: your calendar and your files.
 2. Open each connector's permissions. Reading: allow. Drafts and edits: ask first. Send and delete: never, or blocked where your tool offers it. Note what each one may do.

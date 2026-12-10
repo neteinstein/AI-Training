@@ -3,7 +3,7 @@ Esta semana retoma o terceiro bloco da sessão: o trabalho que corre a uma hora 
 ## Três ideias para guardar
 
 1. **Um pedido (prompt) agendado tem de estar completo por si só.** Corre quando não está lá para responder a perguntas. Escreva-o em sete linhas: Quando, Período, Fontes, Passos, Resultado, Se não houver nada ou faltar algo, Nunca.
-2. **Primeiro um agendamento; um acionador só quando os minutos contam.** Uma verificação diária ou semanal é mais simples e mais barata. Para um acontecimento, como um email novo de um certo remetente, use o Work do ChatGPT, o Copilot Cowork no trabalho ou uma plataforma de automação sem código.
+2. **Primeiro um agendamento; um acionador só quando os minutos contam.** Uma verificação diária ou semanal é mais simples e mais barata. Para um acontecimento, como um email novo de um certo remetente, use o Work do ChatGPT, uma automatização do Grok com acionador por email, o Copilot Cowork no trabalho ou uma plataforma de automação sem código.
 3. **Um agendamento esquecido continua a ler os seus dados.** Acompanhe as três primeiras execuções, leia o histórico de execuções e, uma vez por mês, desligue o que já não usa.
 
 ## O resumo de segunda-feira, em sete linhas
@@ -22,7 +22,7 @@ Nunca: enviar, aceitar, recusar ou apagar nada.
 
 ## A experiência desta semana
 
-Cerca de 40 minutos, repartidos por duas semanas. A página 2 tem os cliques nas quatro ferramentas.
+Cerca de 40 minutos, repartidos por duas semanas. A página 2 tem os cliques nas cinco ferramentas.
 
 1. Cole o resumo de segunda-feira numa conversa normal e execute-o uma vez à mão. Leia o resultado como se tivesse chegado na segunda-feira de manhã.
 2. Agende-o: semanal, segunda-feira, 08:00. Se a sua ferramenta tiver **Run now**, use-o uma vez.
@@ -32,7 +32,7 @@ Cerca de 40 minutos, repartidos por duas semanas. A página 2 tem os cliques nas
 
 ## Quando a sua ferramenta não tem opção mensal
 
-A 9 de dezembro de 2026, o ChatGPT (com uma regra personalizada) e o Gemini (com agendamentos mensais) conseguem executar uma tarefa todos os meses; o formulário do Claude e as tarefas agendadas do Copilot não incluem essa opção. Há duas alternativas: um lembrete mensal no calendário e **Run now**, ou uma tarefa semanal que comece assim. Do dia 6 ao dia 12 vão sete dias, por isso uma execução semanal cai lá exatamente uma vez por mês.
+A 9 de dezembro de 2026, o ChatGPT (com uma regra personalizada), o Gemini (com agendamentos mensais) e o Grok (com automatizações mensais) conseguem executar uma tarefa todos os meses; o formulário do Claude e as tarefas agendadas do Copilot não incluem essa opção. Há duas alternativas: um lembrete mensal no calendário e **Run now**, ou uma tarefa semanal que comece assim. Do dia 6 ao dia 12 vão sete dias, por isso uma execução semanal cai lá exatamente uma vez por mês.
 
 ```prompt
 Primeiro, confirma a data de hoje. Se hoje não estiver entre o dia 6 e o dia 12 do mês, para e responde só «Esta semana não». Caso contrário, continua com a tarefa abaixo.
