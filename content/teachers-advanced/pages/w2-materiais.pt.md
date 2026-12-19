@@ -33,6 +33,16 @@ Verificado a 9 de dezembro de 2026. Menus, planos e idades mínimas mudam: confi
 
 As páginas da Google não estão de acordo sobre se um questionário do Forms feito com o Gemini funciona em português, por isso experimente um antes de um teste depender disso.
 
+## O mesmo banco, ao vivo na sala
+
+Para uma revisão em aula, o mesmo banco de perguntas também vai para uma ferramenta de interação gratuita: os alunos respondem no seu dispositivo, com um código e sem conta, e a turma vê os resultados no projetor.
+
+- **Quiz em jogo:** Kahoot! (até 40 jogadores no plano gratuito) ou Wayground, o antigo Quizizz (100 alunos por sessão).
+- **Perguntas, sondagens e nuvem de palavras:** Wooclap (5 perguntas por mês no plano gratuito, em português de Portugal) ou Mentimeter (50 participantes por mês).
+- **Sem dispositivos:** Plickers, com cartões impressos que o telemóvel do professor lê.
+
+Os alunos entram com um pseudónimo, nunca com o nome verdadeiro, e as pontuações com nomes ficam na conta da escola. Várias destas ferramentas pedem 16 anos nos termos ou limitam as respostas livres abaixo dessa idade: confirme antes. A comparação completa, com línguas, IA e idades, está no «Apêndice · Apresentar e pôr a turma a participar», no Guia do curso (verificado a 19 de dezembro de 2026).
+
 ## Verificar cada pergunta
 
 Antes de um banco de perguntas chegar aos alunos, use este pedido numa conversa nova, com o texto de origem em anexo, e depois responda a todas as perguntas.
