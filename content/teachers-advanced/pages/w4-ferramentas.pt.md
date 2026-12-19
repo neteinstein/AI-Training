@@ -1,5 +1,7 @@
 Criar uma ferramenta para a turma a partir de um só pedido (prompt), partilhá-la de forma que os alunos a consigam abrir e deixar de fora tudo o que é pessoal.
 
+> **Antes de construir.** Para um quiz, uma sondagem, uma nuvem de palavras ou um mural, uma ferramenta gratuita já pronta pode chegar: Kahoot!, Wayground, Wooclap, Mentimeter, Slido ou Padlet. Veja o «Apêndice · Apresentar e pôr a turma a participar», no Guia do curso. Construa uma miniaplicação quando quiser algo que nenhuma delas faz, ou quando as respostas não devem ficar guardadas numa empresa nem depender da idade mínima de uma ferramenta.
+
 ## Um pedido, depois alterar a pedir
 
 Parta do banco de perguntas da semana 2, ou de dez perguntas sobre uma aula. Este é o pedido de partida da Ficha 5:

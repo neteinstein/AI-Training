@@ -33,6 +33,16 @@ Checked on 9 December 2026. Menus, plans and age terms change: check before each
 
 Google's pages disagree on whether a Forms quiz drafted by Gemini works in Portuguese, so try one before a test depends on it.
 
+## The same bank, live in class
+
+For a review in class, the same question bank can also go into a free interaction tool: students answer on their own device with a code and no account, and the class sees the results on the projector.
+
+- **Quiz as a game:** Kahoot! (up to 40 players on the free plan) or Wayground, formerly Quizizz (100 students per session).
+- **Questions, polls and word clouds:** Wooclap (5 questions a month on the free plan, in European Portuguese) or Mentimeter (50 participants a month).
+- **No devices:** Plickers, with printed cards that the teacher's phone reads.
+
+Students join with a pseudonym, never their real name, and scores with names stay in the school account. Several of these tools ask for 16 in their terms or limit free-text answers below that age: check first. The full comparison, with languages, AI and ages, is in "Appendix · Presenting and getting the class to take part", in the Course guide (checked on 19 December 2026).
+
 ## Check every item
 
 Before a question bank reaches students, run this in a new chat with the source text attached, then answer every question yourself.

@@ -1,5 +1,7 @@
 Build a class tool from one prompt, share it in a way your students can open, and keep everything personal out of it.
 
+> **Before you build.** For a quiz, a poll, a word cloud or a wall, a free ready-made tool may be enough: Kahoot!, Wayground, Wooclap, Mentimeter, Slido or Padlet. See "Appendix · Presenting and getting the class to take part", in the Course guide. Build a mini-app when you want something none of them does, or when answers should not be stored by a company or depend on a tool's minimum age.
+
 ## One prompt, then change it by asking
 
 Start from your question bank from week 2, or ten questions from one lesson. This is the starter prompt from Sheet 5:
