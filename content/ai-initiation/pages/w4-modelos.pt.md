@@ -31,7 +31,7 @@ Três modelos para copiar e adaptar, e a revisão dos 30 dias.
 
 ## Modelo de skill
 
-Guarde em `.claude/skills/<nome>/SKILL.md` (Claude Code) ou `.agents/skills/<nome>/SKILL.md` (Codex, GitHub Copilot, Gemini CLI, Antigravity). O nome usa minúsculas e hífenes e é igual ao nome da pasta.
+Guarde em `.agents/skills/<nome>/SKILL.md` (Codex, Gemini CLI, Antigravity, GitHub Copilot). Pastas próprias de cada ferramenta: `.claude/skills/<nome>/SKILL.md` (Claude Code) e `.grok/skills/<nome>/SKILL.md` (Grok Build, que também lê `.claude/skills/`). O nome usa minúsculas e hífenes e é igual ao nome da pasta.
 
 ```markdown
 ---

@@ -39,8 +39,8 @@
         }
       ],
       "explanation": {
-        "pt": "As quatro famílias fazem quase tudo e copiam-se em semanas. O que muda é onde os dados ficam e em que condições: isso depende da ferramenta aprovada e da conta usada.",
-        "en": "The four families do nearly everything and copy each other within weeks. What differs is where the data goes and on what terms: that depends on the approved tool and the account used."
+        "pt": "As cinco famílias fazem quase tudo e copiam-se em semanas. O que muda é onde os dados ficam e em que condições: isso depende da ferramenta aprovada e da conta usada.",
+        "en": "The five families do nearly everything and copy each other within weeks. What differs is where the data goes and on what terms: that depends on the approved tool and the account used."
       }
     },
     {
@@ -80,8 +80,8 @@
         }
       ],
       "explanation": {
-        "pt": "O Codex CLI corre no terminal, lê e altera ficheiros e corre comandos. O mesmo fazem o Claude Code, o Copilot CLI e o Antigravity CLI.",
-        "en": "Codex CLI runs in the terminal, reads and changes files and runs commands. So do Claude Code, Copilot CLI and Antigravity CLI."
+        "pt": "O Codex CLI corre no terminal, lê e altera ficheiros e corre comandos. O mesmo fazem o Claude Code, o Antigravity CLI, o Grok Build (antigo Cursor) e o Copilot CLI.",
+        "en": "Codex CLI runs in the terminal, reads and changes files and runs commands. So do Claude Code, Antigravity CLI, Grok Build (formerly Cursor) and Copilot CLI."
       }
     },
     {
@@ -244,8 +244,8 @@
         }
       ],
       "explanation": {
-        "pt": "A conta e o histórico são os mesmos. A app de computador acrescenta atalhos, ver o ecrã ou uma janela, pastas locais e conectores, e é onde vivem o Cowork, o Work e o Codex.",
-        "en": "The account and history are the same. The desktop app adds shortcuts, sharing a screen or window, local folders and connectors, and it is where Cowork, Work and Codex live."
+        "pt": "A conta e o histórico são os mesmos. A app de computador acrescenta atalhos, ver o ecrã ou uma janela, pastas locais e conectores, e é onde vivem o Work, o Codex e o Cowork. Em dezembro de 2026, o Grok só tem apps de computador para o Grok Build e o Grok Bot; para conversar, use o grok.com no browser.",
+        "en": "The account and history are the same. The desktop app adds shortcuts, sharing a screen or window, local folders and connectors, and it is where Work, Codex and Cowork live. As of December 2026, Grok has desktop apps only for Grok Build and Grok Bot; for chat, use grok.com in the browser."
       }
     },
     {

@@ -2,13 +2,13 @@ This week returns to the last part of the session: what you always explain goes 
 
 ## Three ideas to keep
 
-1. **AGENTS.md is a README for agents.** A Markdown file at the project root with what an agent needs to know and cannot guess: commands, conventions, what never to do. It is an open standard, run by the Agentic AI Foundation (Linux Foundation), and read by Codex, GitHub Copilot, Cursor, Jules, Antigravity and many others.
+1. **AGENTS.md is a README for agents.** A Markdown file at the project root with what an agent needs to know and cannot guess: commands, conventions, what never to do. It is an open standard, run by the Agentic AI Foundation (Linux Foundation), and read by Codex, Antigravity, Grok Build, GitHub Copilot and many others.
 2. **Short wins.** Include only what the agent cannot learn by reading the code. Anthropic suggests adding a line whenever you correct the agent twice for the same thing. Rules that must always hold go in hooks and permissions, not in text.
-3. **A skill is a procedure that loads when needed.** A folder with a SKILL.md: name, description and instructions. At start-up only the name and description load (about 100 tokens); the rest comes in when the skill is used. Open standard (agentskills.io), supported by Claude, Codex and ChatGPT, GitHub Copilot, Gemini CLI and Antigravity.
+3. **A skill is a procedure that loads when needed.** A folder with a SKILL.md: name, description and instructions. At start-up only the name and description load (about 100 tokens); the rest comes in when the skill is used. Open standard (agentskills.io), supported by Codex and ChatGPT, Claude, Gemini CLI and Antigravity, Grok Build and GitHub Copilot.
 
-## Claude Code and AGENTS.md
+## AGENTS.md in each tool
 
-Claude Code reads AGENTS.md when there is no CLAUDE.md. If the project already has a CLAUDE.md, put this line in it to keep the two in step:
+Codex, Antigravity, Grok Build and GitHub Copilot read AGENTS.md as it is. Claude Code reads AGENTS.md when there is no CLAUDE.md. If the project already has a CLAUDE.md, put this line in it to keep the two in step:
 
 ```text
 @AGENTS.md
@@ -31,7 +31,7 @@ In Gemini CLI, add `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` to `set
 
 Forty-five minutes, in two goes.
 
-1. **If you code:** in a test repository, run `/init` (Claude Code, Codex or Gemini CLI) and cut the generated file down to the essentials, using the template on the next page. **If you don't:** write the instructions for a project in your chat app.
+1. **If you code:** in a test repository, run `/init` (Codex, Claude Code or Gemini CLI; Grok Build has no such command as of December 2026, so use `grok generate-rule` or the prompt below) and cut the generated file down to the essentials, using the template on the next page. **If you don't:** write the instructions for a project in your chat app.
 2. Write two skills for tasks you repeat every week. Start with the description: what it does and when to use it.
 3. Test: ask for the task without naming the skill. If the tool doesn't use it, improve the description.
 4. Share one skill with a colleague and ask them to try it.

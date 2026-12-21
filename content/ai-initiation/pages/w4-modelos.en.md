@@ -31,7 +31,7 @@ Three templates to copy and adapt, and the 30-day review.
 
 ## Skill template
 
-Save it in `.claude/skills/<name>/SKILL.md` (Claude Code) or `.agents/skills/<name>/SKILL.md` (Codex, GitHub Copilot, Gemini CLI, Antigravity). The name uses lowercase letters and hyphens and matches the folder name.
+Save it in `.agents/skills/<name>/SKILL.md` (Codex, Gemini CLI, Antigravity, GitHub Copilot). Tool-specific folders: `.claude/skills/<name>/SKILL.md` (Claude Code) and `.grok/skills/<name>/SKILL.md` (Grok Build, which also reads `.claude/skills/`). The name uses lowercase letters and hyphens and matches the folder name.
 
 ```markdown
 ---

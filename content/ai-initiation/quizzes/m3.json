@@ -87,8 +87,8 @@
     {
       "id": "m3-q3",
       "prompt": {
-        "pt": "Que comando mostra o que ocupa a janela de contexto no Claude Code?",
-        "en": "Which command shows what fills the context window in Claude Code?"
+        "pt": "Que comando mostra o que ocupa a janela de contexto no Claude Code, no Antigravity CLI, no Grok Build e no Copilot CLI?",
+        "en": "Which command shows what fills the context window in Claude Code, Antigravity CLI, Grok Build and Copilot CLI?"
       },
       "options": [
         {
@@ -121,8 +121,8 @@
         }
       ],
       "explanation": {
-        "pt": "No Claude Code é /context; no Codex, /status; no Gemini CLI, /stats.",
-        "en": "In Claude Code it is /context; in Codex, /status; in Gemini CLI, /stats."
+        "pt": "O Codex usa /status; o Claude Code, o Antigravity CLI, o Grok Build e o Copilot CLI usam /context; o Gemini CLI usa /stats.",
+        "en": "Codex uses /status; Claude Code, Antigravity CLI, Grok Build and Copilot CLI use /context; Gemini CLI uses /stats."
       }
     },
     {
@@ -244,8 +244,8 @@
         }
       ],
       "explanation": {
-        "pt": "A passagem de testemunho leva o essencial para a sessão nova sem levar o ruído. A Anthropic sugere escrever uma especificação e construí-la numa sessão nova.",
-        "en": "The handover carries the essentials into the new session without the noise. Anthropic suggests writing a spec and building it in a fresh session."
+        "pt": "A passagem de testemunho leva o essencial para a sessão nova sem levar o ruído. A OpenAI pede, para o Codex, um ficheiro de plano autossuficiente (ExecPlan); a Anthropic sugere escrever uma especificação e construí-la numa sessão nova; o GitHub Copilot deixa anexar um plano guardado a uma sessão nova.",
+        "en": "The handover carries the essentials into the new session without the noise. OpenAI asks for a self-contained plan file (ExecPlan) for Codex; Anthropic suggests writing a spec and building it in a fresh session; GitHub Copilot lets you attach a saved plan to a new session."
       }
     },
     {
@@ -285,8 +285,8 @@
         }
       ],
       "explanation": {
-        "pt": "A documentação da Anthropic diz: \"If you're unsure which model to use, start with Claude Opus 5.5.\" O Fable 5.2 fica para quando o Opus, mesmo com mais esforço, não chega.",
-        "en": "Anthropic's documentation says: \"If you're unsure which model to use, start with Claude Opus 5.5.\" Fable 5.2 is for when Opus, even at higher effort, falls short."
+        "pt": "A documentação da Anthropic diz: \"If you're unsure which model to use, start with Claude Opus 5.5.\" O Fable 5.2 fica para quando o Opus, mesmo com mais esforço, não chega. Na OpenAI, o conselho equivalente é começar pelo GPT-6.2 Sol; a xAI recomenda o Grok 4.7 para a maior parte do trabalho.",
+        "en": "Anthropic's documentation says: \"If you're unsure which model to use, start with Claude Opus 5.5.\" Fable 5.2 is for when Opus, even at higher effort, falls short. OpenAI's equivalent advice is to start with GPT-6.2 Sol; xAI recommends Grok 4.7 for most work."
       }
     },
     {
@@ -367,8 +367,8 @@
         }
       ],
       "explanation": {
-        "pt": "Tarefas simples, repetitivas e de volume (classificar, extrair, reescrever) servem bem modelos como Haiku, Luna, Hydrogen ou a resposta rápida do Copilot.",
-        "en": "Simple, repetitive, high-volume tasks (classifying, extracting, rewriting) suit models such as Haiku, Luna, Hydrogen or Copilot's quick response."
+        "pt": "Tarefas simples, repetitivas e de volume (classificar, extrair, reescrever) servem bem modelos como Luna, Haiku, Flash-Lite, Grok 4.3 ou a resposta rápida do Copilot.",
+        "en": "Simple, repetitive, high-volume tasks (classifying, extracting, rewriting) suit models such as Luna, Haiku, Flash-Lite, Grok 4.3 or Copilot's quick response."
       }
     },
     {

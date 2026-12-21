@@ -121,8 +121,8 @@
         }
       ],
       "explanation": {
-        "pt": "O Claude Code lê o AGENTS.md quando não há CLAUDE.md. Com os dois, importa-se o AGENTS.md com @AGENTS.md (ou muda-se a definição de instruções do projeto em /config).",
-        "en": "Claude Code reads AGENTS.md when there is no CLAUDE.md. With both, import AGENTS.md with @AGENTS.md (or change the project instructions setting in /config)."
+        "pt": "O Claude Code lê o AGENTS.md quando não há CLAUDE.md. Com os dois, importa-se o AGENTS.md com @AGENTS.md (ou muda-se a definição de instruções do projeto em /config). O Codex, o Antigravity, o Grok Build e o GitHub Copilot leem o AGENTS.md tal como está; o Gemini CLI precisa de uma linha no settings.json.",
+        "en": "Claude Code reads AGENTS.md when there is no CLAUDE.md. With both, import AGENTS.md with @AGENTS.md (or change the project instructions setting in /config). Codex, Antigravity, Grok Build and GitHub Copilot read AGENTS.md as it is; Gemini CLI needs a line in settings.json."
       }
     },
     {
@@ -292,8 +292,8 @@
     {
       "id": "m4-q8",
       "prompt": {
-        "pt": "Que pasta de skills é lida pelo Codex, GitHub Copilot, Gemini CLI e Antigravity?",
-        "en": "Which skills folder is read by Codex, GitHub Copilot, Gemini CLI and Antigravity?"
+        "pt": "Que pasta de skills é lida pelo Codex, Gemini CLI, Antigravity e GitHub Copilot?",
+        "en": "Which skills folder is read by Codex, Gemini CLI, Antigravity and GitHub Copilot?"
       },
       "options": [
         {
@@ -326,8 +326,8 @@
         }
       ],
       "explanation": {
-        "pt": "A pasta .agents/skills/ é comum a várias ferramentas. O Claude Code usa .claude/skills/, que o GitHub Copilot também lê.",
-        "en": ".agents/skills/ is shared by several tools. Claude Code uses .claude/skills/, which GitHub Copilot also reads."
+        "pt": "A pasta .agents/skills/ é comum a várias ferramentas. O Claude Code usa .claude/skills/, que o GitHub Copilot também lê. O Grok Build tem a sua própria .grok/skills/ e também lê .claude/skills/.",
+        "en": ".agents/skills/ is shared by several tools. Claude Code uses .claude/skills/, which GitHub Copilot also reads. Grok Build has its own .grok/skills/ and also reads .claude/skills/."
       }
     },
     {

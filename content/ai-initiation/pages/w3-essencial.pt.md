@@ -5,7 +5,7 @@ Esta semana retoma a terceira parte da sessão: gerir o contexto, decidir entre 
 1. **Uma tarefa, uma conversa.** Assunto novo, conversa nova. Nos agentes, `/clear` entre tarefas sem relação. (Anthropic, GitHub)
 2. **Só o que é preciso.** Aponte para o ficheiro ou a secção certa em vez de colar tudo. (Google)
 3. **Documentos primeiro, pergunta no fim.** Em textos longos, o material vai para o topo. (Anthropic, Google)
-4. **Veja o medidor e compacte com foco.** `/context`, `/status` ou `/stats`; depois `/compact` com o que quer manter. (Claude Code, Codex, Gemini CLI)
+4. **Veja o medidor e compacte com foco.** `/status` (Codex), `/context` (Claude Code, Antigravity CLI, Grok Build, Copilot CLI) ou `/stats` (Gemini CLI); depois `/compact` com o que quer manter.
 5. **O permanente vai para ficheiros.** Projetos, instruções personalizadas, AGENTS.md. Não repita em cada conversa.
 6. **Duas correções falhadas? Recomece.** Uma conversa nova com um pedido melhor sai mais barata do que insistir. (Anthropic)
 

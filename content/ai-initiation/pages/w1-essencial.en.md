@@ -2,9 +2,9 @@ This week returns to the first part of the session: who the main players are and
 
 ## Three ideas to keep
 
-1. **The four families do nearly everything.** Claude, ChatGPT, Gemini and Copilot copy each other within weeks. The useful question is not "which is best" but "which one has my organisation approved for work data".
+1. **The five families do nearly everything.** ChatGPT, Claude, Gemini, Grok and Copilot copy each other within weeks. The useful question is not "which is best" but "which one has my organisation approved for work data".
 2. **There are three places to work.** Chat (web, desktop, phone), inside work apps (Word, Gmail, Teams), and in the terminal or code editor, home of the agents that read and change files.
-3. **The desktop app is worth installing.** Same account and history, plus a keyboard shortcut, local folders and links to other apps. It is where Claude Cowork, ChatGPT's Work mode and Codex live.
+3. **The desktop app is worth installing.** Same account and history, plus a keyboard shortcut, local folders and links to other apps. It is where ChatGPT's Work mode, Codex and Claude Cowork live. As of December 2026, Grok has no desktop app for chat, only for Grok Build (formerly Cursor) and Grok Bot. For chat, use grok.com in the browser.
 
 ## This week's try-out
 
@@ -13,7 +13,7 @@ Thirty minutes, with no real work data.
 1. Install the desktop app of the tool your organisation approved. The links are on the "Install and set up" page.
 2. Open the privacy settings and check whether your chats are used to train models. With a work account they usually are not; with a personal account, decide.
 3. Give the same prompt to two tools and compare format, length and what each one invented.
-4. If you code: install a terminal agent in a test folder and ask it to explain the project. If you don't: try Claude Cowork or ChatGPT's Work mode on a multi-step task.
+4. If you code: install a terminal agent in a test folder and ask it to explain the project. If you don't: try ChatGPT's Work mode, Claude Cowork, Grok Bot or Copilot Cowork on a multi-step task.
 5. Note in one line what you kept and what you left out.
 
 ```prompt

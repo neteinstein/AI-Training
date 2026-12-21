@@ -39,8 +39,8 @@
             "en": "Four-hour session · slides"
           },
           "description": {
-            "pt": "Os 42 diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's 42 slides, with presenter notes, in PowerPoint."
+            "pt": "Os 43 diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's 43 slides, with presenter notes, in PowerPoint."
           },
           "files": {
             "pt": "Sessão de 4 horas · IA no trabalho, iniciação.pptx",
@@ -90,8 +90,8 @@
         "en": "Week 1 · The tools: who is who, and where to work"
       },
       "description": {
-        "pt": "Retoma o primeiro bloco da sessão: Claude, ChatGPT, Gemini e Copilot, a app de computador, os agentes de terminal e a privacidade de cada conta.",
-        "en": "Goes back over the first block of the session: Claude, ChatGPT, Gemini and Copilot, the desktop app, the terminal agents and the privacy of each account."
+        "pt": "Retoma o primeiro bloco da sessão: ChatGPT, Claude, Gemini, Grok e Copilot, a app de computador, os agentes de terminal e a privacidade de cada conta.",
+        "en": "Goes back over the first block of the session: ChatGPT, Claude, Gemini, Grok and Copilot, the desktop app, the terminal agents and the privacy of each account."
       },
       "materials": [
         {
@@ -157,6 +157,22 @@
             "en": "https://code.claude.com/docs/en/overview"
           },
           "id": "1f12db5a-90ad-5270-9a49-9b72b84d4cbf"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: o Grok Build no terminal",
+            "en": "Reading: Grok Build in the terminal"
+          },
+          "description": {
+            "pt": "Documentação da xAI: instalação e primeiros passos (em inglês).",
+            "en": "xAI's documentation: install and first steps."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/build/overview",
+            "en": "https://docs.grok.com/build/overview"
+          },
+          "id": "140e6b5b-db2b-52b2-b32d-10e5fed8b41f"
         },
         {
           "kind": "link",
@@ -283,6 +299,22 @@
         {
           "kind": "link",
           "title": {
+            "pt": "Leitura: pedidos ao agente no Grok Build",
+            "en": "Reading: prompting the agent in Grok Build"
+          },
+          "description": {
+            "pt": "Documentação da xAI (em inglês).",
+            "en": "xAI's documentation."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/build/agents-window/agent/prompting",
+            "en": "https://docs.grok.com/build/agents-window/agent/prompting"
+          },
+          "id": "4891c8be-9ea2-502b-b15f-51a34fe71b24"
+        },
+        {
+          "kind": "link",
+          "title": {
             "pt": "Leitura: pedidos no Microsoft Copilot",
             "en": "Reading: prompts in Microsoft Copilot"
           },
@@ -357,6 +389,22 @@
         {
           "kind": "link",
           "title": {
+            "pt": "Leitura: escolher o modelo no Codex",
+            "en": "Reading: choosing the model in Codex"
+          },
+          "description": {
+            "pt": "Documentação da OpenAI (em inglês).",
+            "en": "OpenAI's documentation."
+          },
+          "url": {
+            "pt": "https://learn.chatgpt.com/docs/model-selection",
+            "en": "https://learn.chatgpt.com/docs/model-selection"
+          },
+          "id": "6081b7eb-1ecc-59f6-a7b9-5e47cee9fd0b"
+        },
+        {
+          "kind": "link",
+          "title": {
             "pt": "Leitura: boas práticas do Claude Code",
             "en": "Reading: Claude Code best practices"
           },
@@ -389,18 +437,18 @@
         {
           "kind": "link",
           "title": {
-            "pt": "Leitura: escolher o modelo no Codex",
-            "en": "Reading: choosing the model in Codex"
+            "pt": "Leitura: os modelos Grok",
+            "en": "Reading: Grok models"
           },
           "description": {
-            "pt": "Documentação da OpenAI (em inglês).",
-            "en": "OpenAI's documentation."
+            "pt": "Documentação da xAI, com a janela de contexto de cada modelo (em inglês).",
+            "en": "xAI's documentation, with each model's context window."
           },
           "url": {
-            "pt": "https://learn.chatgpt.com/docs/model-selection",
-            "en": "https://learn.chatgpt.com/docs/model-selection"
+            "pt": "https://docs.grok.com/developers/models",
+            "en": "https://docs.grok.com/developers/models"
           },
-          "id": "6081b7eb-1ecc-59f6-a7b9-5e47cee9fd0b"
+          "id": "28e3be1c-9ebf-58a4-8121-c999f66663f6"
         },
         {
           "kind": "link",
@@ -451,8 +499,8 @@
             "en": "The essentials and this week's try-out"
           },
           "description": {
-            "pt": "Três ideias, o Claude Code e o AGENTS.md, a tabela de decisão e uma experiência de 45 minutos.",
-            "en": "Three ideas, Claude Code and AGENTS.md, the decision table and a 45-minute try-out."
+            "pt": "Três ideias, o AGENTS.md em cada ferramenta, a tabela de decisão e uma experiência de 45 minutos.",
+            "en": "Three ideas, AGENTS.md in each tool, the decision table and a 45-minute try-out."
           },
           "page": {
             "pt": "pages/w4-essencial.pt.md",
@@ -511,6 +559,22 @@
         {
           "kind": "link",
           "title": {
+            "pt": "Leitura: skills no ChatGPT",
+            "en": "Reading: skills in ChatGPT"
+          },
+          "description": {
+            "pt": "OpenAI Academy (em inglês).",
+            "en": "OpenAI Academy."
+          },
+          "url": {
+            "pt": "https://openai.com/academy/skills/",
+            "en": "https://openai.com/academy/skills/"
+          },
+          "id": "2b824f93-29f5-5ebd-acb9-a41f9905f47b"
+        },
+        {
+          "kind": "link",
+          "title": {
             "pt": "Leitura: CLAUDE.md, AGENTS.md e memória no Claude Code",
             "en": "Reading: CLAUDE.md, AGENTS.md and memory in Claude Code"
           },
@@ -523,6 +587,22 @@
             "en": "https://code.claude.com/docs/en/memory"
           },
           "id": "d74b6a34-04fd-5d3d-a9b8-4fc84568883c"
+        },
+        {
+          "kind": "link",
+          "title": {
+            "pt": "Leitura: o AGENTS.md no Grok Build",
+            "en": "Reading: AGENTS.md in Grok Build"
+          },
+          "description": {
+            "pt": "Documentação da xAI (em inglês).",
+            "en": "xAI's documentation."
+          },
+          "url": {
+            "pt": "https://docs.grok.com/build/features/project-rules",
+            "en": "https://docs.grok.com/build/features/project-rules"
+          },
+          "id": "6a79f809-34d8-50b2-9e66-feb69c66cf24"
         },
         {
           "kind": "link",

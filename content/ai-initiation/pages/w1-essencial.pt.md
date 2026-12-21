@@ -2,9 +2,9 @@ Esta semana retoma a primeira parte da sessão: quem são os principais atores e
 
 ## Três ideias para guardar
 
-1. **As quatro famílias fazem quase tudo.** Claude, ChatGPT, Gemini e Copilot copiam-se uns aos outros em semanas. A pergunta útil não é "qual é o melhor", é "qual a minha organização aprovou para dados de trabalho".
+1. **As cinco famílias fazem quase tudo.** ChatGPT, Claude, Gemini, Grok e Copilot copiam-se uns aos outros em semanas. A pergunta útil não é "qual é o melhor", é "qual a minha organização aprovou para dados de trabalho".
 2. **Há três sítios onde trabalhar.** A conversa (web, computador, telemóvel), dentro das aplicações de trabalho (Word, Gmail, Teams) e no terminal ou editor de código, onde vivem os agentes que leem e alteram ficheiros.
-3. **A app de computador vale a instalação.** Mesma conta e mesmo histórico, mais um atalho de teclado, pastas locais e ligações a outras aplicações. É lá que vivem o Claude Cowork, o modo Work do ChatGPT e o Codex.
+3. **A app de computador vale a instalação.** Mesma conta e mesmo histórico, mais um atalho de teclado, pastas locais e ligações a outras aplicações. É lá que vivem o modo Work do ChatGPT, o Codex e o Claude Cowork. Em dezembro de 2026, o Grok não tem app de computador para conversar, só para o Grok Build (antigo Cursor) e o Grok Bot. Para conversar, use o grok.com no browser.
 
 ## A experiência desta semana
 
@@ -13,7 +13,7 @@ Trinta minutos, sem dados de trabalho reais.
 1. Instale a app de computador da ferramenta que a sua organização aprovou. As ligações estão na página "Instalar e configurar".
 2. Abra as definições de privacidade e confirme se as conversas servem para treinar modelos. Com conta de trabalho, normalmente não; com conta pessoal, decida.
 3. Faça o mesmo pedido em duas ferramentas e compare formato, tamanho e o que cada uma inventou.
-4. Se programa: instale um agente de terminal numa pasta de teste e peça-lhe para explicar o projeto. Se não programa: experimente o Claude Cowork ou o modo Work do ChatGPT numa tarefa de vários passos.
+4. Se programa: instale um agente de terminal numa pasta de teste e peça-lhe para explicar o projeto. Se não programa: experimente o modo Work do ChatGPT, o Claude Cowork, o Grok Bot ou o Copilot Cowork numa tarefa de vários passos.
 5. Registe numa linha o que guardou e o que deixou de fora.
 
 ```prompt

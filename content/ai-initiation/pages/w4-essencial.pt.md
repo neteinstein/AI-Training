@@ -2,13 +2,13 @@ Esta semana retoma a última parte da sessão: o que explica sempre vai para o A
 
 ## Três ideias para guardar
 
-1. **AGENTS.md é um README para agentes.** Um ficheiro Markdown na raiz do projeto com o que um agente precisa de saber e não consegue adivinhar: comandos, convenções, o que nunca fazer. É um padrão aberto, gerido pela Agentic AI Foundation (Linux Foundation), lido pelo Codex, GitHub Copilot, Cursor, Jules, Antigravity e muitos outros.
+1. **AGENTS.md é um README para agentes.** Um ficheiro Markdown na raiz do projeto com o que um agente precisa de saber e não consegue adivinhar: comandos, convenções, o que nunca fazer. É um padrão aberto, gerido pela Agentic AI Foundation (Linux Foundation), lido pelo Codex, Antigravity, Grok Build, GitHub Copilot e muitos outros.
 2. **Curto ganha.** Ponha só o que o agente não aprende a ler o código. A Anthropic sugere acrescentar uma linha sempre que corrigir o agente duas vezes pela mesma coisa. Regras que têm de ser sempre cumpridas vão para hooks e permissões, não para texto.
-3. **Uma skill é um procedimento que se carrega quando é preciso.** Uma pasta com um SKILL.md: nome, descrição e instruções. No arranque só se carregam o nome e a descrição (cerca de 100 tokens); o resto entra quando a skill é usada. Padrão aberto (agentskills.io), suportado por Claude, Codex e ChatGPT, GitHub Copilot, Gemini CLI e Antigravity.
+3. **Uma skill é um procedimento que se carrega quando é preciso.** Uma pasta com um SKILL.md: nome, descrição e instruções. No arranque só se carregam o nome e a descrição (cerca de 100 tokens); o resto entra quando a skill é usada. Padrão aberto (agentskills.io), suportado por Codex e ChatGPT, Claude, Gemini CLI e Antigravity, Grok Build e GitHub Copilot.
 
-## Claude Code e o AGENTS.md
+## O AGENTS.md em cada ferramenta
 
-O Claude Code lê o AGENTS.md quando não há CLAUDE.md. Se o projeto já tiver um CLAUDE.md, ponha esta linha dentro dele para os dois ficarem em sintonia:
+O Codex, o Antigravity, o Grok Build e o GitHub Copilot leem o AGENTS.md tal como está. O Claude Code lê o AGENTS.md quando não há CLAUDE.md. Se o projeto já tiver um CLAUDE.md, ponha esta linha dentro dele para os dois ficarem em sintonia:
 
 ```text
 @AGENTS.md
@@ -31,7 +31,7 @@ No Gemini CLI, acrescente `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` 
 
 Quarenta e cinco minutos, em duas vezes.
 
-1. **Quem programa:** num repositório de teste, corra `/init` (Claude Code, Codex ou Gemini CLI) e corte o ficheiro gerado para o essencial, com o modelo da página seguinte. **Quem não programa:** escreva as instruções de um projeto na sua app de conversa.
+1. **Quem programa:** num repositório de teste, corra `/init` (Codex, Claude Code ou Gemini CLI; o Grok Build não tem este comando em dezembro de 2026, por isso use `grok generate-rule` ou o pedido abaixo) e corte o ficheiro gerado para o essencial, com o modelo da página seguinte. **Quem não programa:** escreva as instruções de um projeto na sua app de conversa.
 2. Escreva duas skills para tarefas que repete todas as semanas. Comece pela descrição: o que faz e quando usar.
 3. Teste: peça a tarefa sem dizer o nome da skill. Se a ferramenta não a usar, melhore a descrição.
 4. Partilhe uma skill com um colega e peça-lhe que a experimente.

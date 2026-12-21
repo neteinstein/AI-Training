@@ -285,8 +285,8 @@
         }
       ],
       "explanation": {
-        "pt": "A Anthropic e a OpenAI recomendam usar etiquetas ou secções para separar instruções, contexto e dados. Ajuda o modelo a não confundir uns com os outros.",
-        "en": "Anthropic and OpenAI recommend tags or sections to separate instructions, context and data. It helps the model not to mix them up."
+        "pt": "A OpenAI e a Anthropic recomendam usar etiquetas ou secções para separar instruções, contexto e dados. Ajuda o modelo a não confundir uns com os outros.",
+        "en": "OpenAI and Anthropic recommend tags or sections to separate instructions, context and data. It helps the model not to mix them up."
       }
     },
     {

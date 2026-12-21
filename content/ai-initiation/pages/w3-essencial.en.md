@@ -5,7 +5,7 @@ This week returns to the third part of the session: managing context, choosing b
 1. **One task, one chat.** New subject, new chat. In agents, `/clear` between unrelated tasks. (Anthropic, GitHub)
 2. **Only what is needed.** Point to the right file or section rather than pasting everything. (Google)
 3. **Documents first, question last.** With long texts, the material goes at the top. (Anthropic, Google)
-4. **Watch the meter and compact with a focus.** `/context`, `/status` or `/stats`; then `/compact` with what you want to keep. (Claude Code, Codex, Gemini CLI)
+4. **Watch the meter and compact with a focus.** `/status` (Codex), `/context` (Claude Code, Antigravity CLI, Grok Build, Copilot CLI) or `/stats` (Gemini CLI); then `/compact` with what you want to keep.
 5. **Standing rules go in files.** Projects, custom instructions, AGENTS.md. Don't repeat them in every chat.
 6. **Two failed corrections? Start over.** A fresh chat with a better prompt is cheaper than pushing on. (Anthropic)
 

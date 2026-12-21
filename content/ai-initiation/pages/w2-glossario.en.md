@@ -14,7 +14,7 @@ The words from the session, in alphabetical order, to keep at hand through the m
 | **LLM**                       | Large language model: predicts the next token from learned patterns.                                                               |
 | **MCP**                       | Model Context Protocol: an open standard for connecting AI tools to data and services. The "USB-C of AI apps".                     |
 | **Memory**                    | What the tool keeps between chats about you and your work. It can be turned off.                                                   |
-| **Model**                     | The "brain" behind the tool (for example Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon). One app can use several.                    |
+| **Model**                     | The "brain" behind the tool (for example GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Hydrogen, Grok 4.7). One app can use several.      |
 | **Multimodal**                | Understands and produces more than text: images, PDFs, audio, voice.                                                               |
 | **Plan mode**                 | The agent investigates and proposes changes without making them, until you approve.                                                |
 | **Project**                   | A space with its own instructions and files, shared by several chats.                                                              |
