@@ -16,6 +16,35 @@ O Codex, o Antigravity, o Grok Build e o GitHub Copilot leem o AGENTS.md tal com
 
 No Gemini CLI, acrescente `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` ao `settings.json`.
 
+## Onde ficam os ficheiros de instruções
+
+| Nível        | Onde                                                                              | Para quê                                   |
+| ------------ | --------------------------------------------------------------------------------- | ------------------------------------------ |
+| **Pessoal**  | `~/.codex/AGENTS.md` · `~/.claude/CLAUDE.md` · `~/.gemini/GEMINI.md` · `~/.grok/` | As suas preferências, em todos os projetos |
+| **Projeto**  | `AGENTS.md` na raiz do repositório                                                | Partilhado pela equipa no Git              |
+| **Pasta**    | `frontend/AGENTS.md`                                                              | Regras só dessa parte; ganha às de cima    |
+| **Conversa** | O seu pedido                                                                      | Ganha a todos os ficheiros                 |
+
+Do mais geral para o mais próximo: ganha o mais próximo. Nas apps de conversa, os equivalentes são as instruções personalizadas (pessoais) e as instruções do projeto.
+
+## De uma boa conversa a uma skill
+
+Os bons resultados chegam quase sempre ao fim de algumas voltas. Antes de fechar a conversa, guarde o que resultou.
+
+```prompt
+Critica a tua última resposta: o que falta, o que é fraco ou demasiado genérico? Depois reescreve-a com essas correções.
+```
+
+```prompt
+Para este passo, dá-me três abordagens diferentes, com os prós e os contras de cada uma.
+```
+
+```prompt
+Escreve um único pedido que dê este mesmo resultado numa conversa nova, de uma vez.
+```
+
+Teste esse pedido numa conversa nova. Se resultar, guarde-o nas instruções de um projeto, ou use-o como corpo de uma skill.
+
 ## Qual usar?
 
 | Use…                  | quando…                                                  |
@@ -32,7 +61,7 @@ No Gemini CLI, acrescente `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` 
 Quarenta e cinco minutos, em duas vezes.
 
 1. **Quem programa:** num repositório de teste, corra `/init` (Codex, Claude Code ou Gemini CLI; o Grok Build não tem este comando em dezembro de 2026, por isso use `grok generate-rule` ou o pedido abaixo) e corte o ficheiro gerado para o essencial, com o modelo da página seguinte. **Quem não programa:** escreva as instruções de um projeto na sua app de conversa.
-2. Escreva duas skills para tarefas que repete todas as semanas. Comece pela descrição: o que faz e quando usar.
+2. Escreva duas skills para tarefas que repete todas as semanas. Parta de uma conversa que resultou e peça o pedido único que a reproduz; depois escreva a descrição: o que faz e quando usar.
 3. Teste: peça a tarefa sem dizer o nome da skill. Se a ferramenta não a usar, melhore a descrição.
 4. Partilhe uma skill com um colega e peça-lhe que a experimente.
 

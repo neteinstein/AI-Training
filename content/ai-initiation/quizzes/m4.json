@@ -411,6 +411,47 @@
         "pt": "As skills podem trazer scripts que correm na sua máquina. Os fornecedores recomendam usar só skills de fontes em que confia.",
         "en": "Skills can bring scripts that run on your machine. The vendors recommend using only skills from sources you trust."
       }
+    },
+    {
+      "id": "m4-q11",
+      "prompt": {
+        "pt": "Ao fim de várias voltas, tem finalmente o formato de relatório que quer. O que deve fazer antes de fechar a conversa?",
+        "en": "After several rounds, you finally have the report format you want. What should you do before you close the chat?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Manter a conversa aberta e continuá-la todas as semanas",
+            "en": "Keep the chat open and continue it every week"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir um único pedido que dê este resultado numa conversa nova, testá-lo e guardá-lo nas instruções de um projeto ou numa skill",
+            "en": "Ask for a single prompt that gets this result in a new chat, test it, and save it as project instructions or a skill"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Copiar só a última resposta para um ficheiro",
+            "en": "Copy only the last answer into a file"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Recomeçar na semana seguinte numa conversa em branco",
+            "en": "Start again next week from a blank chat"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um pedido testado que reproduz o resultado é o primeiro rascunho de instruções de projeto ou de uma skill. Uma conversa que se arrasta durante semanas deriva e enche o contexto.",
+        "en": "A tested prompt that reproduces the result is the first draft of project instructions or a skill. A chat that runs on for weeks drifts and fills the context."
+      }
     }
   ]
 }

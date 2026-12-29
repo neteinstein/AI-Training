@@ -31,7 +31,15 @@ Três modelos para copiar e adaptar, e a revisão dos 30 dias.
 
 ## Modelo de skill
 
-Guarde em `.agents/skills/<nome>/SKILL.md` (Codex, Gemini CLI, Antigravity, GitHub Copilot). Pastas próprias de cada ferramenta: `.claude/skills/<nome>/SKILL.md` (Claude Code) e `.grok/skills/<nome>/SKILL.md` (Grok Build, que também lê `.claude/skills/`). O nome usa minúsculas e hífenes e é igual ao nome da pasta.
+Guarde-a numa pasta com o nome da skill, numa das pastas abaixo; `.agents/skills/` é a que a maioria das ferramentas partilha. O nome usa minúsculas e hífenes e é igual ao nome da pasta.
+
+| Ferramenta                   | Pasta do projeto                                          | Pasta pessoal                           | Também                                                    |
+| ---------------------------- | --------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
+| **Codex · ChatGPT**          | `.agents/skills/`                                         | `~/.agents/skills/`                     | App ChatGPT de computador; chamar com `$` no Codex        |
+| **Claude Code**              | `.claude/skills/`                                         | `~/.claude/skills/`                     | claude.ai e app (ZIP, planos pagos), API                  |
+| **Gemini CLI · Antigravity** | `.gemini/skills/` · `.agents/skills/`                     | `~/.gemini/skills/`                     | Skills na app Gemini, chamadas com `/`                    |
+| **Grok Build · Grok**        | `.grok/skills/` · `.claude/skills/` · `.codex/skills/`    | `~/.grok/skills/` · `~/.agents/skills/` | App de computador: `.agents/skills/` · Skills na app Grok |
+| **GitHub Copilot**           | `.github/skills/` · `.agents/skills/` · `.claude/skills/` | `~/.copilot/skills/`                    | VS Code, JetBrains, CLI, agente na cloud                  |
 
 ```markdown
 ---

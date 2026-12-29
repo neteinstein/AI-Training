@@ -411,6 +411,47 @@
         "pt": "Mais esforço é mais lento e mais caro. A OpenAI recomenda a definição mais leve que dá a qualidade de que precisa; a Google avisa que o máximo pode pensar demais.",
         "en": "More effort is slower and dearer. OpenAI recommends the lightest setting that gives the quality you need; Google warns the maximum can overthink."
       }
+    },
+    {
+      "id": "m3-q11",
+      "prompt": {
+        "pt": "Responde todas as semanas às mesmas perguntas sobre regras internas. Que montagem serve melhor?",
+        "en": "You answer the same questions about internal rules every week. Which setup fits best?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Uma conversa longa onde cola outra vez os documentos de cada vez",
+            "en": "One long chat where you paste the documents again each time"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "O modelo de topo com esforço máximo, sem documentos",
+            "en": "The top model at maximum effort, with no documents"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Um projeto com os documentos das regras, com instrução para responder só a partir deles e dizer quando a resposta não está lá",
+            "en": "A project with the rule documents, told to answer only from them and to say when the answer isn't there"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Um pedido para responder com o que já sabe",
+            "en": "A prompt that asks it to answer from what it already knows"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "O material permanente vai para um projeto ou notebook. Mandar responder só a partir dos ficheiros, e dizer quando falta algo, mantém-no nas fontes e evita que adivinhe.",
+        "en": "Standing material goes in a project or notebook. Telling it to answer only from the files, and to say when something is missing, keeps it on the sources and stops it guessing."
+      }
     }
   ]
 }

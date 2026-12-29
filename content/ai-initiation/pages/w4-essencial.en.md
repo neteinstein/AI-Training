@@ -16,6 +16,35 @@ Codex, Antigravity, Grok Build and GitHub Copilot read AGENTS.md as it is. Claud
 
 In Gemini CLI, add `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` to `settings.json`.
 
+## Where instruction files live
+
+| Level        | Where                                                                             | What for                                       |
+| ------------ | --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **Personal** | `~/.codex/AGENTS.md` · `~/.claude/CLAUDE.md` · `~/.gemini/GEMINI.md` · `~/.grok/` | Your preferences, across projects              |
+| **Project**  | `AGENTS.md` at the repository root                                                | Shared with the team in Git                    |
+| **Folder**   | `frontend/AGENTS.md`                                                              | Rules for that part only; beats the ones above |
+| **Chat**     | Your prompt                                                                       | Beats every file                               |
+
+From most general to closest: the closest wins. In chat apps the equivalents are custom instructions (personal) and project instructions.
+
+## From a good chat to a skill
+
+Most good results come after a few rounds. Before you close the chat, keep what worked.
+
+```prompt
+Critique your last answer: what is missing, weak or too generic? Then rewrite it with those fixes.
+```
+
+```prompt
+For this step, give me three different approaches, with the pros and cons of each.
+```
+
+```prompt
+Write a single prompt that gets this same result in a new chat, in one go.
+```
+
+Test that prompt in a fresh chat. If it works, save it as project instructions, or use it as the body of a skill.
+
 ## Which one?
 
 | Use…                 | when…                                            |
@@ -32,7 +61,7 @@ In Gemini CLI, add `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` to `set
 Forty-five minutes, in two goes.
 
 1. **If you code:** in a test repository, run `/init` (Codex, Claude Code or Gemini CLI; Grok Build has no such command as of December 2026, so use `grok generate-rule` or the prompt below) and cut the generated file down to the essentials, using the template on the next page. **If you don't:** write the instructions for a project in your chat app.
-2. Write two skills for tasks you repeat every week. Start with the description: what it does and when to use it.
+2. Write two skills for tasks you repeat every week. Start from a chat that worked and ask for the single prompt that reproduces it; then write the description: what it does and when to use it.
 3. Test: ask for the task without naming the skill. If the tool doesn't use it, improve the description.
 4. Share one skill with a colleague and ask them to try it.
 

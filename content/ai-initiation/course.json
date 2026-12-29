@@ -39,8 +39,8 @@
             "en": "Four-hour session · slides"
           },
           "description": {
-            "pt": "Os 43 diapositivos da sessão, com notas do formador, em PowerPoint.",
-            "en": "The session's 43 slides, with presenter notes, in PowerPoint."
+            "pt": "Os 45 diapositivos da sessão, com notas do formador, em PowerPoint.",
+            "en": "The session's 45 slides, with presenter notes, in PowerPoint."
           },
           "files": {
             "pt": "Sessão de 4 horas · IA no trabalho, iniciação.pptx",
@@ -212,8 +212,8 @@
         "en": "Week 2 · The words and the prompts"
       },
       "description": {
-        "pt": "Retoma o segundo bloco da sessão e o início do terceiro: token, janela de contexto e o resto do jargão, e o pedido em cinco partes.",
-        "en": "Goes back over the second block of the session and the start of the third: token, context window and the rest of the jargon, and the five-part prompt."
+        "pt": "Retoma o segundo bloco da sessão e o início do terceiro: token, janela de contexto e o resto do jargão, o pedido em cinco partes, perguntas neutras, ditado e números.",
+        "en": "Goes back over the second block of the session and the start of the third: token, context window and the rest of the jargon, the five-part prompt, neutral questions, dictation and numbers."
       },
       "materials": [
         {
@@ -223,8 +223,8 @@
             "en": "The essentials and this week's try-out"
           },
           "description": {
-            "pt": "Três ideias, o pedido em cinco partes, dois pedidos para copiar e uma experiência com o contador de tokens.",
-            "en": "Three ideas, the five-part prompt, two prompts to copy and a try-out with the token counter."
+            "pt": "Três ideias, o pedido em cinco partes, diga isto e não aquilo, fale e mostre, dois pedidos para copiar e uma experiência com o contador de tokens.",
+            "en": "Three ideas, the five-part prompt, say this not that, speak and show, two prompts to copy and a try-out with the token counter."
           },
           "page": {
             "pt": "pages/w2-essencial.pt.md",
@@ -335,8 +335,8 @@
             "en": "Week 2 test"
           },
           "description": {
-            "pt": "10 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
-            "en": "10 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+            "pt": "12 perguntas sobre a Semana 2. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "12 questions on Week 2. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
           },
           "quiz": "quizzes/m2.json",
           "id": "505bb21d-a198-5aab-b686-5803b7ffbbc9"
@@ -350,8 +350,8 @@
         "en": "Week 3 · Context, sessions and models"
       },
       "description": {
-        "pt": "Retoma o terceiro bloco da sessão: as seis regras do contexto, uma sessão ou várias, e que modelo para que tarefa.",
-        "en": "Goes back over the third block of the session: the six context rules, one session or many, and which model for which task."
+        "pt": "Retoma o terceiro bloco da sessão: as seis regras do contexto, uma sessão ou várias, que modelo para que tarefa, e seis tarefas do dia a dia.",
+        "en": "Goes back over the third block of the session: the six context rules, one session or many, which model for which task, and six everyday tasks."
       },
       "materials": [
         {
@@ -385,6 +385,22 @@
             "en": "pages/w3-modelos.en.md"
           },
           "id": "80019afd-aa85-5d85-b059-2ebd23b6a16e"
+        },
+        {
+          "kind": "page",
+          "title": {
+            "pt": "Seis tarefas para todos os dias",
+            "en": "Six tasks for every day"
+          },
+          "description": {
+            "pt": "Comparar versões, ver o que falta, responder com os seus ficheiros, defender o outro lado, pré-mortem e das notas às ações: um pedido e uma verificação para cada.",
+            "en": "Compare versions, find what is missing, answer from your files, argue the other side, a pre-mortem and notes to actions: a prompt and a check for each."
+          },
+          "page": {
+            "pt": "pages/w3-tarefas.pt.md",
+            "en": "pages/w3-tarefas.en.md"
+          },
+          "id": "4bf78174-56c9-53d5-854e-8e351c9e7b10"
         },
         {
           "kind": "link",
@@ -473,8 +489,8 @@
             "en": "Week 3 test"
           },
           "description": {
-            "pt": "10 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
-            "en": "10 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+            "pt": "11 perguntas sobre a Semana 3. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "11 questions on Week 3. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
           },
           "quiz": "quizzes/m3.json",
           "id": "ffc489f8-c8f2-5591-aec3-b0731a68ca5b"
@@ -499,8 +515,8 @@
             "en": "The essentials and this week's try-out"
           },
           "description": {
-            "pt": "Três ideias, o AGENTS.md em cada ferramenta, a tabela de decisão e uma experiência de 45 minutos.",
-            "en": "Three ideas, AGENTS.md in each tool, the decision table and a 45-minute try-out."
+            "pt": "Três ideias, o AGENTS.md em cada ferramenta, onde ficam os ficheiros de instruções, de uma boa conversa a uma skill, a tabela de decisão e uma experiência de 45 minutos.",
+            "en": "Three ideas, AGENTS.md in each tool, where instruction files live, from a good chat to a skill, the decision table and a 45-minute try-out."
           },
           "page": {
             "pt": "pages/w4-essencial.pt.md",
@@ -515,8 +531,8 @@
             "en": "Templates to copy and the 30-day review"
           },
           "description": {
-            "pt": "Um AGENTS.md, uma skill, instruções de projeto e seis perguntas para fechar o mês.",
-            "en": "An AGENTS.md, a skill, project instructions and six questions to close the month."
+            "pt": "Um AGENTS.md, uma skill e as pastas onde cada ferramenta a lê, instruções de projeto e seis perguntas para fechar o mês.",
+            "en": "An AGENTS.md, a skill and the folders where each tool reads it, project instructions and six questions to close the month."
           },
           "page": {
             "pt": "pages/w4-modelos.pt.md",
@@ -627,8 +643,8 @@
             "en": "Week 4 test"
           },
           "description": {
-            "pt": "10 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
-            "en": "10 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
+            "pt": "11 perguntas sobre a Semana 4. É corrigido quando o entrega e pode repeti-lo as vezes que quiser.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt",
+            "en": "11 questions on Week 4. It is marked when you hand it in, and you can take it as often as you like.\n\n© 2026 Pedro Vicente · training.pedrovicente.pt"
           },
           "quiz": "quizzes/m4.json",
           "id": "84825b6c-7df1-5737-a976-b1d1bb861a76"
