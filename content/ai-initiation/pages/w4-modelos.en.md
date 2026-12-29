@@ -31,7 +31,15 @@ Three templates to copy and adapt, and the 30-day review.
 
 ## Skill template
 
-Save it in `.agents/skills/<name>/SKILL.md` (Codex, Gemini CLI, Antigravity, GitHub Copilot). Tool-specific folders: `.claude/skills/<name>/SKILL.md` (Claude Code) and `.grok/skills/<name>/SKILL.md` (Grok Build, which also reads `.claude/skills/`). The name uses lowercase letters and hyphens and matches the folder name.
+Save it in a folder with the skill's name, in one of the folders below; `.agents/skills/` is the one most tools share. The name uses lowercase letters and hyphens and matches the folder name.
+
+| Tool                         | Project folder                                            | Personal folder                         | Also                                                    |
+| ---------------------------- | --------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------- |
+| **Codex · ChatGPT**          | `.agents/skills/`                                         | `~/.agents/skills/`                     | ChatGPT desktop app; call with `$` in Codex             |
+| **Claude Code**              | `.claude/skills/`                                         | `~/.claude/skills/`                     | claude.ai and app (ZIP, paid plans), API                |
+| **Gemini CLI · Antigravity** | `.gemini/skills/` · `.agents/skills/`                     | `~/.gemini/skills/`                     | Skills in the Gemini app, called with `/`               |
+| **Grok Build · Grok**        | `.grok/skills/` · `.claude/skills/` · `.codex/skills/`    | `~/.grok/skills/` · `~/.agents/skills/` | Desktop app: `.agents/skills/` · Skills in the Grok app |
+| **GitHub Copilot**           | `.github/skills/` · `.agents/skills/` · `.claude/skills/` | `~/.copilot/skills/`                    | VS Code, JetBrains, CLI, cloud agent                    |
 
 ```markdown
 ---

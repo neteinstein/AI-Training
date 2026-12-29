@@ -6,7 +6,7 @@ This week returns to the third part of the session: managing context, choosing b
 2. **Only what is needed.** Point to the right file or section rather than pasting everything. (Google)
 3. **Documents first, question last.** With long texts, the material goes at the top. (Anthropic, Google)
 4. **Watch the meter and compact with a focus.** `/status` (Codex), `/context` (Claude Code, Antigravity CLI, Grok Build, Copilot CLI) or `/stats` (Gemini CLI); then `/compact` with what you want to keep.
-5. **Standing rules go in files.** Projects, custom instructions, AGENTS.md. Don't repeat them in every chat.
+5. **Standing rules go in files.** Will you explain it again? Then it goes in a project, custom instructions or AGENTS.md, not in every chat.
 6. **Two failed corrections? Start over.** A fresh chat with a better prompt is cheaper than pushing on. (Anthropic)
 
 ## One session or many?
@@ -28,7 +28,8 @@ For five working days, with the approved tool:
 1. Before each prompt, decide: do I carry on in this chat or start a new one? Note the decision.
 2. Once a day, look at the context meter (in agents) or the length of the chat (in apps).
 3. Do one simple task with the fast model and one hard task with the top model or more effort. Compare time and quality.
-4. At the end of a long task, ask for the handover below and start the next one in a fresh session.
+4. Try two of the tasks on the page "Six tasks for every day", with made-up material or in the approved tool.
+5. At the end of a long task, ask for the handover below and start the next one in a fresh session.
 
 ```prompt
 Summarise what we decided in this chat, what is done, what is left and the open questions, in up to 15 lines. Write it so I can paste it at the start of a new session.

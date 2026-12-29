@@ -23,6 +23,7 @@ The words from the session, in alphabetical order, to keep at hand through the m
 | **RAG**                       | Retrieval-augmented generation: fetching relevant documents and answering from them.                                               |
 | **Skill**                     | A folder with a SKILL.md file (name, description and instructions) that the tool loads only when needed. Open standard.            |
 | **Subagent**                  | An agent started by another one, with its own context window, for a separate task.                                                 |
+| **Sycophancy**                | When the model agrees with you or praises your work because of how you asked. Ask neutral questions and ask for the weak points.   |
 | **System prompt**             | Rules that come before the chat: from the vendor, the project or your custom instructions.                                         |
 | **Token**                     | The unit models read and write in: a piece of a word. About 4 characters in English.                                               |
 | **Tool use**                  | The model asks to use something: search, run code, read a file.                                                                    |

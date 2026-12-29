@@ -6,7 +6,7 @@ Esta semana retoma a terceira parte da sessão: gerir o contexto, decidir entre 
 2. **Só o que é preciso.** Aponte para o ficheiro ou a secção certa em vez de colar tudo. (Google)
 3. **Documentos primeiro, pergunta no fim.** Em textos longos, o material vai para o topo. (Anthropic, Google)
 4. **Veja o medidor e compacte com foco.** `/status` (Codex), `/context` (Claude Code, Antigravity CLI, Grok Build, Copilot CLI) ou `/stats` (Gemini CLI); depois `/compact` com o que quer manter.
-5. **O permanente vai para ficheiros.** Projetos, instruções personalizadas, AGENTS.md. Não repita em cada conversa.
+5. **O permanente vai para ficheiros.** Vai ter de o explicar outra vez? Então vai para um projeto, para as instruções personalizadas ou para o AGENTS.md, e não para cada conversa.
 6. **Duas correções falhadas? Recomece.** Uma conversa nova com um pedido melhor sai mais barata do que insistir. (Anthropic)
 
 ## Uma sessão ou várias?
@@ -28,7 +28,8 @@ Durante cinco dias de trabalho, com a ferramenta aprovada:
 1. Antes de cada pedido, decida: continuo nesta conversa ou abro uma nova? Anote a decisão.
 2. Uma vez por dia, olhe para o medidor de contexto (nos agentes) ou para o tamanho da conversa (nas apps).
 3. Faça uma tarefa simples com o modelo rápido e uma difícil com o modelo de topo ou com mais esforço. Compare tempo e qualidade.
-4. Ao fim de uma tarefa longa, peça a passagem de testemunho abaixo e comece a seguinte numa sessão nova.
+4. Experimente duas das tarefas da página "Seis tarefas para todos os dias", com material fictício ou na ferramenta aprovada.
+5. Ao fim de uma tarefa longa, peça a passagem de testemunho abaixo e comece a seguinte numa sessão nova.
 
 ```prompt
 Resume o que decidimos nesta conversa, o que ficou feito, o que falta e as dúvidas em aberto, em até 15 linhas. Escreve-o para eu colar no início de uma sessão nova.

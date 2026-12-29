@@ -411,6 +411,88 @@
         "pt": "Dizer o que fazer quando falta informação dá ao modelo uma saída que não seja inventar. É a parte \"verificação\" do pedido em cinco partes.",
         "en": "Saying what to do when information is missing gives the model a way out other than inventing. It is the \"check\" part of the five-part prompt."
       }
+    },
+    {
+      "id": "m2-q11",
+      "prompt": {
+        "pt": "Cola uma lista de 40 valores de faturas e pede o total. Qual é a forma mais segura de acertar?",
+        "en": "You paste a list of 40 invoice amounts and ask for the total. What is the safest way to get it right?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "Usar o modelo mais capaz e confiar na resposta",
+            "en": "Use the most capable model and trust the answer"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir que calcule com código e depois conferir o total com a fonte",
+            "en": "Ask it to calculate with code, then check the total against the source"
+          },
+          "correct": true
+        },
+        {
+          "label": {
+            "pt": "Fazer a mesma pergunta três vezes e ficar com a resposta mais comum",
+            "en": "Ask the same question three times and take the most common answer"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Pedir que tenha muito cuidado com os números",
+            "en": "Ask it to be very careful with the numbers"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "pt": "Um modelo de linguagem prevê palavras; não faz contas. Quando corre código, é o programa que calcula. Mesmo assim, confira o total com a fonte.",
+        "en": "A language model predicts words; it does not add up. When it runs code, the program does the arithmetic. Check the total against the source anyway."
+      }
+    },
+    {
+      "id": "m2-q12",
+      "prompt": {
+        "pt": "Que pedido tem mais probabilidade de dar uma revisão honesta do seu plano?",
+        "en": "Which prompt is most likely to get an honest review of your plan?"
+      },
+      "options": [
+        {
+          "label": {
+            "pt": "O meu plano é boa ideia?",
+            "en": "Is my plan a good idea?"
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Explica porque é que o meu plano é a melhor opção.",
+            "en": "Explain why my plan is the best option."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Não sejas negativo com o meu plano.",
+            "en": "Don't be negative about my plan."
+          },
+          "correct": false
+        },
+        {
+          "label": {
+            "pt": "Onde pode este plano falhar? Dá-me os três pontos mais fracos.",
+            "en": "Where could this plan fail? Give me the three weakest points."
+          },
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "pt": "Os modelos tendem a concordar com quem pergunta (bajulação). Uma pergunta neutra que pede os pontos fracos dá uma resposta mais útil, e dizer o que fazer resulta melhor do que dizer o que evitar.",
+        "en": "Models tend to agree with the person asking (sycophancy). A neutral question that asks for the weak points gets a more useful answer, and saying what to do works better than saying what to avoid."
+      }
     }
   ]
 }
